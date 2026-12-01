@@ -2,6 +2,326 @@
  "paper": "The Daily Draft",
  "issues": [
   {
+   "number": 45,
+   "date": "2026-12-01",
+   "items": [
+    {
+     "id": "2026-12-01-1",
+     "kind": "AI NEWS",
+     "headline": "Anthropic Says Its AI Found a Way Through Post-Quantum Encryption",
+     "deck": "Theoretical for now, with zero practical attacks today - but the company delayed its next model over it.",
+     "lead": "Anthropic has announced that its AI models identified a new theoretical method to break two widely used post-quantum encryption standards, while stressing the finding cannot be exploited in practice today.",
+     "ptrs": [
+      "The targets are ML-KEM and ML-DSA, lattice-based standards promoted by the US National Institute of Standards and Technology (NIST) precisely because they were designed to resist future quantum computers.",
+      "Anthropic's own statement, quoted by the AP: 'The results do not have practical, real-world consequences for today's security systems.' The method cannot currently be used to attack anything real.",
+      "The Guardian reports the $1.3tn company is delaying its next model by at least six weeks to reduce the safety threat from the pace of its own breakthroughs.",
+      "Who cares long-term: organisations like Amazon, Signal, VPN providers and the US National Security Agency rely on these standards and may need to shift strategy, though nothing changes immediately.",
+      "Context: lattice cryptography hides information in grids of hundreds of dimensions. It was the answer to Shor's algorithm, the quantum technique expected to crack older RSA encryption one day.",
+      "Keep it separate: a rumour that RSA-2048 itself has been broken is unverified; Germany's cybersecurity agency is investigating that claim, which is unrelated to Anthropic's announcement."
+     ],
+     "why": "This is the shape of big AI news from now on: a model doing novel mathematics, a company publishing with brakes on, and everyone else updating their threat model. Read the hedges, not the headlines - 'theoretical' and 'not exploitable today' are the whole story.",
+     "body": "Encryption protects everything from bank logins to WhatsApp messages. Today's common systems rely on maths that classical computers cannot reverse in any reasonable time, and the next generation of standards, ML-KEM and ML-DSA, was designed to also survive quantum computers. On Monday Anthropic announced that its models found a new theoretical route through both standards. Two disciplines collided at once: AI doing original mathematics, and cryptography losing a wall it thought was load-bearing. The company is explicit that nothing can be attacked with this today - it is a theoretical method, and practical exploitation is not currently possible. The Guardian, which broke the story, also reports Anthropic is holding its next model back by at least six weeks over safety concerns about the pace of progress. A separate rumour about RSA-2048 being broken is floating around too; it is unverified, unrelated, and Germany's cyber agency is looking into it. The honest summary: no panic, but a real signal that AI-assisted cryptanalysis is arriving faster than the defensive roadmap assumed.",
+     "plain": "One of the maths problems hiding your messages from hackers lives in a huge grid of hundreds of dimensions, and it was supposed to be safe even from quantum computers. Anthropic says its AI found a new theoretical shortcut through that grid. It cannot be used to read anything today, but it tells the people who build digital locks to start designing the next one.",
+     "example": "The plate is the story in one image: a padlock woven from lattice grid lines, with one thin vermilion crack running through it. The lock still holds today - the crack is a proof that a path exists, not a break-in.",
+     "questions": [
+      {
+       "q": "Is my data at risk right now?",
+       "a": "No. Anthropic itself says the results have no practical, real-world consequences for today's security systems, and the method cannot currently be exploited."
+      },
+      {
+       "q": "What exactly did the AI break?",
+       "a": "Two post-quantum standards, ML-KEM and ML-DSA - lattice-based schemes NIST promoted as safe against future quantum computers. The break is a new theoretical method, not a working attack."
+      },
+      {
+       "q": "Why delay a model over this?",
+       "a": "Per the Guardian, Anthropic is slowing its next release by at least six weeks to reduce safety risk as its systems start producing breakthroughs in security-sensitive mathematics."
+      }
+     ],
+     "source_name": "The Guardian",
+     "source_url": "https://www.theguardian.com/technology/2026/nov/30/anthropic-to-announce-it-has-cracked-encryption-designed-to-protect-against-quantum-computers",
+     "reading_time": 3,
+     "accent": "#141414",
+     "accents": [
+      "#141414"
+     ],
+     "image": "img/2026-12-01-1.jpg",
+     "image_alt": "Cut-paper padlock woven from fine ink lattice grid lines, with one thin vermilion crack of light running diagonally through its body and a small amber keyhole.",
+     "info_image": "img/2026-12-01-1-schematic.jpg",
+     "info_alt": "Two-panel diagram: a dense lattice grid unbroken on the left, and the same grid on the right with a thin vermilion path traced through it.",
+     "info_caption": "Diagram: a lattice shield as designed (left), and the same lattice with a theoretical route traced through it (right).",
+     "info_labels": [
+      {
+       "t": "the lattice, unbroken",
+       "x": 26,
+       "y": 90,
+       "c": "#141414"
+      },
+      {
+       "t": "one route found through",
+       "x": 72,
+       "y": 90,
+       "c": "#E8480C"
+      },
+      {
+       "t": "theory, not a break-in",
+       "x": 50,
+       "y": 6,
+       "c": "#141414"
+      }
+     ]
+    },
+    {
+     "id": "2026-12-01-2",
+     "kind": "AI TIP",
+     "headline": "Stop Watching ML Tutorials. Build the Thing Instead.",
+     "deck": "TrenTorch is a free site with 1,639+ problems where you learn machine learning by writing it - GPU kernels included.",
+     "lead": "TrenTorch, trending on Hacker News, is a free practice site built on one principle: do not read about AI, write it yourself, one small step at a time, and see exactly what your code does.",
+     "ptrs": [
+      "The library: 1,639+ practice problems across 74 topics, each with a clear explanation, spanning machine learning from scratch, a structured DSA sheet, and GPU programming.",
+      "The company case studies turn real engineering needs into focused problems: a stable softmax for Netflix-style ranking scores, distance-normalized features for Uber, entropy-of-clicks for Google - each checked by hidden tests.",
+      "The CUDA section teaches the GPU by having you write kernels: 39 theory chapters with interactive figures, 53 kernel problems that run right in the browser, and 60+ interactive figures covering warps, bank conflicts and ring AllReduce, up to multi-GPU.",
+      "The kernel problems execute in the browser, so you need no GPU, no CUDA install and no setup - a laptop with a browser is the whole requirement. Your own local experiments can come later, and your current PC handles the small ones fine.",
+      "The method is the lesson: implement the function, watch hidden tests probe edge cases like overflow on large logits, and fix your reasoning - not your prompt."
+     ],
+     "why": "This is the exact gap between knowing about transformers and being able to build one. As an AIML student you get the most durable skills from writing the softmax, the kernel and the attention loop yourself once - and this costs zero rupees, which beats every paid course promising the same.",
+     "body": "Most ML learning is passive: videos, blogs, notebooks you run once and forget. TrenTorch flips it into active reps. You get a problem like 'write a numerically stable softmax for ranking scores,' you write the function yourself, and hidden tests immediately check the cases you did not think of - huge logits, rows that must sum to one. The site spans 1,639+ problems over 74 topics: machine learning built from scratch, a data-structures sheet, and a genuinely rare thing, a free CUDA track where 53 kernel problems run in the browser alongside 39 theory chapters and 60+ interactive figures. The company-flavoured cases (Netflix ranking, Uber features, Google click entropy) teach you why the trick exists, not just how. It is free, it is trending on HN for a reason, and it maps directly onto your first-year AIML syllabus with room to spare.",
+     "plain": "A free website gives you small AI coding problems and you solve them by writing the real code, like learning to cook by cooking instead of watching recipes. It even teaches GPU programming in your browser, so you can try the hard stuff on any laptop.",
+     "example": "Try the Netflix case yourself: write softmax(logits) the naive way, watch it overflow on big scores, then fix it with one line - subtract the max first. That single bug-fix teaches numerical stability better than a chapter of any textbook.",
+     "questions": [
+      {
+       "q": "What does it cost?",
+       "a": "Nothing. The practice library, DSA sheet and CUDA section are free; the kernel problems run in the browser with no setup."
+      },
+      {
+       "q": "Do I need a GPU for the CUDA part?",
+       "a": "No - the 53 kernel problems execute in the browser. Your RTX 4050 only matters when you later run local experiments of your own, which it handles at small scale."
+      },
+      {
+       "q": "Why is building better than watching?",
+       "a": "Hidden tests expose the edge cases you never thought about, forcing real understanding. Watching a solution creates recognition, not skill."
+      }
+     ],
+     "source_name": "TrenTorch",
+     "source_url": "https://trentorch.com",
+     "reading_time": 2,
+     "accent": "#F2C200",
+     "accents": [
+      "#F2C200",
+      "#E8480C",
+      "#2B4BE0"
+     ],
+     "image": "img/2026-12-01-2.jpg",
+     "image_alt": "Cut-paper infographic of three horizontal bars hanging from a shared vertical ink line: cobalt shortest, vermilion slightly longer, amber longest.",
+     "image_caption": "Bars to scale, top to bottom: 39 CUDA theory chapters · 53 browser-run kernel problems · 60+ interactive figures. The full site: 1,639+ problems across 74 topics."
+    },
+    {
+     "id": "2026-12-01-3",
+     "kind": "DESIGN",
+     "headline": "These Letters Are Made of Cells, Brain Scans and Cables",
+     "deck": "Hiroshi Imaeda's bio-typography series turns social-media anxiety into anatomy - with AI as the paintbrush, not the painter.",
+     "lead": "Graphic designer Hiroshi Imaeda's self-initiated series CONNECTION / LONELINESS builds typography out of cellular matter, jellyfish-like organisms, medical scans and vascular cables - and the workflow is as instructive as the result.",
+     "ptrs": [
+      "The series is four experimental works - MEET, OOZE, PROTOCOL and SEEP - each treating typographic characters as biological structures, designed to work on digital displays and printed posters alike.",
+      "Each piece is a distinct visual state: MEET intersects two bands of cellular structures into an X that fractures as connections multiply; OOZE builds letters from intertwining translucent organisms that expand and dissolve; PROTOCOL constructs type from cross-sectional brain scans, framing identity as diagnostic data; SEEP swaps cerebral blood vessels for tangled cables.",
+      "The theme: how constant digital connection moves beyond the screen and into the body - social media reshaping identity and perception, rendered as anatomy.",
+      "The workflow is the lesson for you: Imaeda designed the foundational letterforms, layouts and art direction himself first; AI image generation was applied mainly to introduce organic textures onto his structures; then came manual compositing to finish.",
+      "Published on designboom on November 24 as a self-initiated project under his studio name PENETRATE - personal work, not a client brief."
+     ],
+     "why": "This is the AI-era workflow that actually works for a creator: you own the concept, the structure and the finish; the model fills in texture. For your reels and agency ideas, that division of labour - human art direction, machine texture - is the pitch and the practice in one.",
+     "body": "Typographic posters usually start with a font. Imaeda starts with a feeling - what constant connection does to a body - and grows letters from cells, translucent organisms, brain-scan cross-sections and vessel-like cables to match it. The four resulting works each carry one visual state of the same anxiety: connection multiplying until it fractures, organisms oozing together, identity read as diagnostic data, networks seeping into consciousness. The production method deserves your attention as much as the images: the letterform structures, layouts and art direction were designed by hand first, AI generation supplied the biological textures, and manual compositing pulled it together. That ordering is why the series reads as authored rather than generated. It is also a reminder that the strongest portfolio pieces are often self-initiated - no client asked for this, and it is the work getting covered.",
+     "plain": "A designer made posters where the letters are built from things like cells, jellyfish and brain scans, to show how social media gets under our skin. He drew the letters himself, used AI only to add the squishy textures, then finished everything by hand - like an architect who designs the house and lets a machine rough-cast the walls.",
+     "example": "The schematic shows the pipeline: your hand-drawn structural skeleton on the left, generated organic texture poured over it in the middle, and the hand-finished poster on the right. Notice which steps the human keeps - the first and the last.",
+     "questions": [
+      {
+       "q": "Where does AI fit in this workflow?",
+       "a": "In the middle only: generating organic textures onto hand-designed letterforms. Structure, layout, art direction and final compositing stay manual."
+      },
+      {
+       "q": "Why does the concept come before the tool?",
+       "a": "The four works each express one visual state of the same theme - connection felt in the body. A strong concept survives any tool; a tool without a concept produces decoration."
+      },
+      {
+       "q": "Why does self-initiated work matter?",
+       "a": "No client constrained it, so the idea stayed pure - and personal projects like this are what earn coverage and define a designer's voice."
+      }
+     ],
+     "source_name": "designboom",
+     "source_url": "https://www.designboom.com/design/medical-scans-vascular-cable-networks-letters-experimental-bio-typography-poster-series-hiroshi-imaeda-penetrate/",
+     "reading_time": 3,
+     "accent": "#2B4BE0",
+     "accents": [
+      "#2B4BE0",
+      "#E8480C",
+      "#F2C200"
+     ],
+     "image": "img/2026-12-01-3.jpg",
+     "image_alt": "Cut-paper composition of cell-like blobs and jellyfish shapes in cobalt and vermilion, chaotic on the left, resolving into orderly rows and columns on the right, joined by thin amber vessel threads.",
+     "info_image": "img/2026-12-01-3-schematic.jpg",
+     "info_alt": "Three-step flow diagram: a bare ink geometric skeleton, the same skeleton overlaid with chaotic vermilion organic texture, and the fused result hand-finished in cobalt inside an amber poster frame.",
+     "info_caption": "Diagram: hand-designed structure (left), generated texture poured on (middle), hand-finished artwork (right) - the human keeps the first and last step.",
+     "info_labels": [
+      {
+       "t": "your structure, by hand",
+       "x": 16,
+       "y": 93,
+       "c": "#141414"
+      },
+      {
+       "t": "generated texture",
+       "x": 50,
+       "y": 93,
+       "c": "#E8480C"
+      },
+      {
+       "t": "your finish, by hand",
+       "x": 84,
+       "y": 93,
+       "c": "#2B4BE0"
+      }
+     ]
+    },
+    {
+     "id": "2026-12-01-4",
+     "kind": "ON SCREEN",
+     "headline": "Jaadugar's Best Trick: Choose Accuracy OR Recognition - On Purpose",
+     "deck": "Science SARU's anime built its style through one character, then admitted every historical cheat it made for clarity.",
+     "lead": "Jaadugar: A Witch in Mongolia, Science SARU's 13th-century historical anime, is a masterclass in two design moves: locking a style through a single character, and trading historical accuracy for instant readability - deliberately, and out loud.",
+     "ptrs": [
+      "The series (directors Naoko Yamada and Abel Góngora, adapting Tomato Soup's manga) follows Sitara, an orphan in servitude to the Mongols who destroyed her home, who allies with Töregene to undermine the empire from within; 12 episodes aired on TV Asahi and streamed on Crunchyroll from September.",
+      "Style was locked through one character first: Yamada, Góngora and character designer Kenichi Yoshida pushed the manga's signature silhouettes - big hands and feet, long noses - through Sitara until balanced, then Yoshida owned the rest of the cast.",
+      "Calm scenes use shallow, symmetrical, decorative compositions inspired by Yasujirō Ozu and Wes Anderson; dramatic scenes shift to extreme perspectives and classic Science SARU camera energy. Animators were told to study Disney 2D films like Aladdin and Pinocchio for movement.",
+      "The admitted cheats: Tus probably never had badgir wind towers, but they read as instantly Persian, so Góngora included them; period-accurate gers would have been plainer, but decoration was added so each character's home reads apart, especially the royal family's.",
+      "The research underneath: Tomato Soup's own manga research was respected, the team visited a large mosque in Tokyo, two consultants reviewed scripts, storyboards and designs, and a Mongolia scouting trip included staying in a ger - where they learned the doors are so low you must duck to enter.",
+      "Art director Yuri Kabasawa tested many background styles to land the tactile, near-abstract look that had to serve both Persian and Mongol worlds - Góngora calls imitating an unconventional style across a big team an arduous task."
+     ],
+     "why": "Every stylised project you make faces the same fork: show what it really looked like, or show what the audience instantly recognises. Jaadugar proves the pro move is not picking a side - it is knowing exactly which trade you are making and why, then documenting it.",
+     "body": "Historical design is a negotiation between truth and legibility, and Jaadugar's team negotiated in the open. Where references existed - the manga's research, mosque visits, museum artifacts, a stay in a real ger - they followed them. Where accuracy fought communication, they chose communication and said so: anachronistic wind towers because they read as Persia at a glance, over-decorated gers because viewers must tell homes apart. Underneath sits an equally transferable production lesson: they did not design a whole world and hope it held together - they pushed one character, Sitara, until her silhouette carried the manga's essence in animatable form, then let that template propagate through the cast, the Ozu-and-Wes-Anderson compositions, and the Disney-informed movement. One well-solved example scales; a hundred unsolved ones do not.",
+     "plain": "The artists making this anime had to choose between showing history exactly as it was and showing it so viewers instantly understand. They chose understanding on purpose - like adding famous-looking towers to a city that maybe never had them, because one glance tells you 'Persia'.",
+     "example": "The schematic is the whole lesson: a balance scale with a small historically-accurate pot on one side and a big instantly-readable silhouette on the other, tipping toward readability. Every design brief secretly contains this scale.",
+     "questions": [
+      {
+       "q": "Why lock the style through one character?",
+       "a": "Sitara became the proof that the manga's silhouettes could work in animation. Solve one completely, and the rest of the cast inherits a tested template instead of a hundred fresh guesses."
+      },
+      {
+       "q": "Isn't changing history just sloppy?",
+       "a": "Not when it is deliberate and disclosed: wind towers for instant Persia, decorated gers for telling homes apart. The research came first - the cheats were chosen, not lazy."
+      },
+      {
+       "q": "Why mix Ozu and Wes Anderson framing?",
+       "a": "Calm political scenes gain weight from symmetrical, shallow, decorative compositions, while extreme perspectives carry the dramatic peaks - the contrast itself is the rhythm."
+      }
+     ],
+     "source_name": "Animation Magazine",
+     "source_url": "https://www.animationmagazine.net/2026/11/jaadugar-a-witch-in-mongolia-director-abel-gongora-on-retelling-persian-girls-epic-journey-in-stylized-anime/",
+     "reading_time": 3,
+     "accent": "#2B4BE0",
+     "accents": [
+      "#2B4BE0",
+      "#F2C200",
+      "#E8480C"
+     ],
+     "image": "img/2026-12-01-4.jpg",
+     "image_alt": "Perfectly symmetrical cut-paper landscape with an ink Mongolian ger tent at center, flanked by two amber Persian wind towers, cobalt domes, cypress trees and layered hills.",
+     "info_image": "img/2026-12-01-4-schematic.jpg",
+     "info_alt": "Diagram of an ink balance scale: left pan holds a small detailed amber historical pot, right pan holds a larger bold cobalt silhouette, the beam tilting toward the cobalt side.",
+     "info_caption": "Diagram: the trade every period design makes - historical accuracy (small, detailed) against instant recognizability (big, readable), chosen on purpose.",
+     "info_labels": [
+      {
+       "t": "what really was",
+       "x": 22,
+       "y": 90,
+       "c": "#F2C200"
+      },
+      {
+       "t": "what reads instantly",
+       "x": 79,
+       "y": 90,
+       "c": "#2B4BE0"
+      },
+      {
+       "t": "the trade-off, chosen on purpose",
+       "x": 50,
+       "y": 6,
+       "c": "#141414"
+      }
+     ]
+    },
+    {
+     "id": "2026-12-01-5",
+     "kind": "TRY THIS",
+     "headline": "Today's Reps: Write One Function the Hard Way",
+     "deck": "Fifteen minutes, one small function, zero libraries doing the work for you - the stable softmax special.",
+     "lead": "Take the TrenTorch idea (AI TIP, above) for a single rep today: implement one tiny machine-learning function yourself, break it, and fix it - the whole loop in fifteen minutes.",
+     "ptrs": [
+      "Pick the classic: a numerically stable softmax. Write the naive version first - exponentiate each score, divide by the total.",
+      "Now break it: feed it logits like [1000, 1001, 1002] and watch the naive version overflow to nonsense or NaN.",
+      "Apply the one-line fix used in the real ranking world: subtract the maximum logit before exponentiating. The probabilities stay identical; the overflow disappears.",
+      "Verify like the site's hidden tests do: check that huge inputs no longer overflow and that every output row still sums to one.",
+      "You need only Python and NumPy on your Windows PC - or skip setup entirely and run it in the site's browser runner. Fifteen minutes, one function, done."
+     ],
+     "why": "This is the smallest possible unit of the skill that separates builders from watchers: write, break, fix, verify. One rep today proves the loop; the loop repeated is the whole TrenTorch philosophy, and it compounds faster than any course.",
+     "body": "Here is your concrete rep. A softmax turns raw model scores into probabilities: exponentiate each score, then divide each by the sum. The naive version works until scores get big - exp(1000) is more than any float can hold, and your probabilities become NaN. The fix is one line with real elegance: subtract the maximum score first, because shifting every input by the same constant leaves the probabilities mathematically unchanged while keeping every exponent in range. Then verify the way a hidden test would: huge logits produce no overflow, and each row of outputs sums to one. That is the complete professional loop - implement, attack your own edge cases, repair, verify - performed on a function you will genuinely meet inside every classifier and attention layer you ever build.",
+     "plain": "Today's tiny challenge: write the little function that turns AI scores into percentages. It secretly breaks on big numbers, and the fix is one clever line - subtract the biggest number first. Finding that fix yourself is the whole point.",
+     "example": "The schematic is your loop: study the problem, build the function, verify against nasty inputs, ship the fix - then circle back for the next one. The flag only plants after the checkbox.",
+     "questions": [
+      {
+       "q": "Why does the naive softmax break?",
+       "a": "exp() of a large score like 1000 overflows the float range, producing inf or NaN, and every probability collapses with it."
+      },
+      {
+       "q": "Why doesn't subtracting the max change the answer?",
+       "a": "Shifting all logits by the same constant multiplies numerator and denominator by the same factor, which cancels - probabilities are unchanged, but exponents stay in range."
+      },
+      {
+       "q": "What makes this a 'rep' and not a tutorial?",
+       "a": "You write it, break it on edge cases, fix it and verify it yourself - the same hidden-test loop the site uses, compressed into fifteen minutes."
+      }
+     ],
+     "source_name": "TrenTorch",
+     "source_url": "https://trentorch.com",
+     "reading_time": 2,
+     "accent": "#2B4BE0",
+     "accents": [
+      "#2B4BE0",
+      "#F2C200",
+      "#E8480C"
+     ],
+     "image": "img/2026-12-01-5.jpg",
+     "image_alt": "Cut-paper workbench with an arch being built from ink blocks, one vermilion block suspended mid-air about to complete it, amber wedges and tools on the bench.",
+     "info_image": "img/2026-12-01-5-schematic.jpg",
+     "info_alt": "Circular loop diagram of four stations joined by arrows: an amber open book, a vermilion hammer striking a block, a cobalt checkbox, and an ink flag on a hill, looping back to the book.",
+     "info_caption": "Diagram: the builder's loop - study, build, verify, ship, then circle back for the next problem.",
+     "info_labels": [
+      {
+       "t": "study",
+       "x": 50,
+       "y": 4,
+       "c": "#F2C200"
+      },
+      {
+       "t": "build",
+       "x": 90,
+       "y": 44,
+       "c": "#E8480C"
+      },
+      {
+       "t": "verify",
+       "x": 50,
+       "y": 94,
+       "c": "#2B4BE0"
+      },
+      {
+       "t": "ship, then repeat",
+       "x": 10,
+       "y": 44,
+       "c": "#141414"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "number": 44,
    "date": "2026-11-30",
    "items": [
