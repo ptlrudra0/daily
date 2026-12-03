@@ -2,6 +2,335 @@
   "paper": "The Daily Draft",
   "issues": [
     {
+      "number": 47,
+      "date": "2026-12-03",
+      "items": [
+        {
+          "id": "2026-12-03-1",
+          "kind": "AI NEWS",
+          "headline": "DeepMind Gave Its Agents a Conference Table and a Proof Checker",
+          "deck": "Teams of Gemini 4 agents just made famous quantum algorithms up to 290x cheaper - and every claim had to survive Lean.",
+          "lead": "Google DeepMind and Google Quantum AI set teams of Gemini 4 agents loose on well-known quantum algorithms and came back with circuits that are dramatically cheaper to run - and because nobody can test these circuits on real hardware yet, every single result was proved correct in Lean, a formal theorem prover, before it counted.",
+          "ptrs": [
+            "The setup: separate, independent agent teams worked each problem; every four hours, agents from each team met at a virtual conference to trade, debate and compare ideas, with verified results entering a shared notebook.",
+            "Fusion: the teams cut the computing cost (a metric combining required qubits and operations) of a circuit for an inertial confinement fusion property by 11.8x, and lowered the required memory from 5,650 to 4,338 qubits.",
+            "Chemistry: for a common light-sensitive molecule, quantum simulation got 8x cheaper, thanks to simplifying how the algorithm tracks particle positions.",
+            "The classics: a 2.57x speedup for a specific implementation of Grover's search algorithm, and a 290x speedup for arcsin, a routine many quantum algorithms use to load numbers.",
+            "The catch, honestly stated: these simulations would still demand more resources than the first error-corrected quantum computers are likely to provide - the wins are significant but the hardware is not here yet.",
+            "The byproduct: a new open-source Lean library for quantum algorithms, built so agent teams' ideas carry mathematical correctness guarantees; the researchers set direction and supervised while proof-checked AI search compressed work that once took years of manual design."
+          ],
+          "why": "This is the agent pattern worth stealing for your own projects: don't ask one agent for the answer - run teams, make them debate on a schedule, and put a machine-checkable gate between 'idea' and 'accepted'. The verifier is the boss, not the model.",
+          "body": "Google DeepMind and Google Quantum AI used teams of Gemini 4 agents to improve well-known quantum algorithms, producing circuits that could one day run simulations for fusion energy, drug design and chemistry. Independent agent teams worked each problem separately and met at a virtual conference every four hours to trade and debate ideas; because resource-intensive quantum circuits cannot be tested on classical computers or today's small quantum processors, every result was proved mathematically in Lean, a formal theorem prover, using a new open-source Lean library for quantum algorithms. The headline numbers: an 11.8x cost reduction for a circuit calculating an inertial confinement fusion property (memory down from 5,650 to 4,338 qubits), 8x cheaper simulation of a common light-sensitive molecule, a 2.57x speedup for a specific Grover's algorithm implementation, and a 290x speedup for the arcsin routine used to load numbers in many quantum algorithms. The teams caution that even these improved algorithms would still outstrip the first error-corrected quantum computers. The broader claim: proof-checked AI search compresses years of manual design, letting researchers focus on choosing problems and interpreting results.",
+          "plain": "Quantum computers are hard to program, and today nobody has one big enough to test the programs on. So DeepMind had teams of AI agents propose shortcuts for famous quantum programs, and a maths-checking program proved each shortcut correct - like having contestants invent recipes and a food scientist certify each one before it enters the cookbook.",
+          "example": "The 290x arcsin win is the pattern in miniature: a boring, widely-used arithmetic building block got dramatically cheaper because agent teams kept trading circuit ideas at scheduled conferences, and only Lean-verified versions made it into the shared notebook - volume of ideas, filtered by proof.",
+          "questions": [
+            {
+              "q": "Why did the results need Lean proofs instead of testing?",
+              "a": "Resource-intensive quantum circuits can't be run on classical computers or today's small quantum processors, so correctness has to be proved mathematically."
+            },
+            {
+              "q": "How did the agent teams coordinate?",
+              "a": "Independent teams worked each problem separately and met at a virtual conference every four hours to trade, debate and compare ideas; verified results went into a shared notebook."
+            },
+            {
+              "q": "Can today's quantum computers run these improved algorithms?",
+              "a": "No - DeepMind says they would still demand more resources than the first error-corrected quantum computers are likely to provide."
+            }
+          ],
+          "source_name": "Google DeepMind",
+          "source_url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+          "reading_time": 3,
+          "accent": "#E8480C",
+          "accents": [
+            "#E8480C",
+            "#2B4BE0",
+            "#F2C200"
+          ],
+          "image": "img/2026-12-03-1.jpg",
+          "image_alt": "Cut-paper quantum circuit: three horizontal ink wires carrying a cobalt square gate, an amber circle gate and a bold vermilion X gate, with small vertical connecting ticks.",
+          "info_image": "img/2026-12-03-1-schematic.jpg",
+          "info_alt": "Clockwise loop of cut-paper icons: three cobalt agent chips, an amber conference circle where arrows merge, an ink shield with a checkmark, and a vermilion notebook, with an arrow returning to the chips.",
+          "info_caption": "Diagram: agent teams (chips) trade ideas at a scheduled conference (table), only proof-checked results pass the shield (Lean), and accepted work lands in the shared notebook - then the loop repeats.",
+          "info_labels": [
+            {
+              "t": "teams work alone first",
+              "x": 50,
+              "y": 8,
+              "c": "#2B4BE0"
+            },
+            {
+              "t": "debate on a schedule",
+              "x": 84,
+              "y": 45,
+              "c": "#F2C200"
+            },
+            {
+              "t": "no proof, no entry",
+              "x": 50,
+              "y": 92,
+              "c": "#141412"
+            },
+            {
+              "t": "verified ideas are shared",
+              "x": 12,
+              "y": 45,
+              "c": "#E8480C"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-03-2",
+          "kind": "AI TIP",
+          "headline": "One Desktop GPU, One Month, 13.8 Million Games",
+          "deck": "Amber Eye taught itself elite Slay the Spire from scratch - and its maker swears he is not a deep-learning person.",
+          "lead": "A solo developer built Amber Eye, an engine that wins 90 of 100 Slay the Spire runs on the game's hardest setting (Ironclad A20H), trained AlphaZero-style from scratch on a single desktop GPU in about a month - roughly 13.8 million self-play games, no human gameplay knowledge baked in.",
+          "ptrs": [
+            "The result: 90 wins in a 100-game sample, including a 19-game streak, played through a real game instance via a modified CommunicationMod with a search budget of 262k positions per move (about 30-60 minutes per game) - and no access to the seed or RNG state.",
+            "The recipe: AlphaZero's loop - a network predicts each position's value and a policy over moves, search improves both, and the stronger player generates the next round of training data. The original AlphaZero needed 5,000 TPUs for self-play and 64 for training over up to 13 days; this was one GPU.",
+            "The adaptations: Spire is single-player (a losing model would learn everything is hopeless and give up), runs past 1,000 decisions per game, and rolls random outcomes every 2-3 decisions - each needed domain-specific fixes adapted from KataGo and Leela Chess Zero.",
+            "The engine room: a custom simulator built on sts_lightspeed searching about 800,000 positions per second on an 8-core CPU, debugged by running the simulator and the real game in parallel and flagging state divergences.",
+            "The honest weirdness: its micro is 'usually rather terrible' - it bleeds HP and wastes potions - yet it hard-forces endgame looping decks and wins anyway; its author rates his own play at a 30-40% winrate and says he is not qualified to explain its macro.",
+            "The bonus artifact: because the engine estimates win probability for every position, the author mined ~43,000 logged games into 'Objectively Correct' tier lists - boss swap costs about 7-8 percentage points of winrate, Runic Pyramid is literally off the chart."
+          ],
+          "why": "Scale the claim down to your desk: the gap between you and this project is not compute - one consumer GPU and a month - it is the simulator and the loop. If you want one ambitious AIML build this year, pick a game you love, write a fast simulator, and let self-play do the lifting.",
+          "body": "Amber Eye is a Slay the Spire engine that won 90 of 100 Ironclad A20H runs - the game's hardest setting - with a 19-game win streak, trained from scratch in about a month on its author's single-GPU desktop over roughly 13.8 million self-play games. It uses AlphaZero-style training: a neural network predicts a position's value and a policy over legal moves, search sharpens both, and the improved player generates fresh training data. Where the original AlphaZero used 5,000 TPUs for self-play and 64 for training over up to 13 days, Amber Eye ran on one GPU, helped by a custom simulator (built on sts_lightspeed) searching about 800,000 positions per second on an 8-core machine, validated by playing simulator and real game in parallel and patching divergences. The single-player nature of Spire, its 1,000-plus decision horizon and its frequent random rolls each required adaptations drawn from KataGo and Leela Chess Zero. Amusingly, the engine's moment-to-moment play looks sloppy - it wastes HP and potions - while its macro strategy (forcing looping endgame decks) wins anyway. A side effect of having a win-probability estimate for every position: the author mined logged games into tier lists measuring each choice's winrate impact.",
+          "plain": "A person taught a computer to play a hard card game by letting it play itself millions of times, starting from knowing almost nothing - like a kid learning chess by playing against themselves in the garage for a month. The computer got so good it now wins 9 games out of 10 on the hardest difficulty, and it did this on an ordinary home PC.",
+          "example": "The tier-list trick is the reusable idea: once the engine could estimate win probability for any position, its author measured every card, relic and event choice by how many percentage points of winrate it adds - so boss swaps (-7-8 points) and Runic Pyramid (off the chart) became knowledge, not opinion.",
+          "questions": [
+            {
+              "q": "What hardware did Amber Eye need?",
+              "a": "One desktop with a single GPU for both self-play and training, about a month - versus AlphaZero's original 5,000 TPUs for self-play and 64 for training."
+            },
+            {
+              "q": "Does the engine play perfectly?",
+              "a": "No - its author calls its micro 'usually rather terrible' (it bleeds HP and wastes potions); it wins through strong macro strategy like forcing looping decks."
+            },
+            {
+              "q": "How does the network keep improving?",
+              "a": "Bootstrap: value and policy predictions guide the search, the search-guided player is stronger than the raw network, and its games become the next training data."
+            }
+          ],
+          "source_name": "8e9f",
+          "source_url": "https://8e9f.github.io/amber_eye/",
+          "reading_time": 3,
+          "accent": "#E8480C",
+          "accents": [
+            "#E8480C",
+            "#F2C200",
+            "#2B4BE0"
+          ],
+          "image": "img/2026-12-03-2.jpg",
+          "image_alt": "Three fanned cut-paper playing cards: cobalt with a shield, a raised vermilion card with a spiral, and amber with a black star.",
+          "info_image": "img/2026-12-03-2-schematic.jpg",
+          "info_alt": "Clockwise loop of cut-paper icons joined by ink arrows: a playing card, a magnifying glass, a round brain shape, and a short upward staircase.",
+          "info_caption": "Diagram: the self-play loop - play games (card), search ahead (magnifier), train the network (brain), climb in strength (steps) - and the stronger player generates the next round.",
+          "info_labels": [
+            {
+              "t": "play itself, millions of times",
+              "x": 50,
+              "y": 6,
+              "c": "#E8480C"
+            },
+            {
+              "t": "search ahead",
+              "x": 82,
+              "y": 48,
+              "c": "#141412"
+            },
+            {
+              "t": "learn from outcomes",
+              "x": 50,
+              "y": 93,
+              "c": "#F2C200"
+            },
+            {
+              "t": "stronger next round",
+              "x": 14,
+              "y": 48,
+              "c": "#2B4BE0"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-03-3",
+          "kind": "DESIGN",
+          "headline": "Make a Right to Make a Left",
+          "deck": "The Michigan Left is infuriating, indirect, and 54% safer - a masterclass in moving the problem instead of solving it.",
+          "lead": "The Michigan Left bans the direct left turn at divided-highway intersections and makes drivers turn right, merge across, and U-turn through the median - and the Federal Highway Administration found this detour cuts fatal and injury crashes by 54% at two-way stops.",
+          "ptrs": [
+            "The move: to go left from a crossing road, you turn right onto the highway, merge to the left-most lane, cross the median, wait facing the other direction, then complete your 'left'. Tourists hate it; the data loves it.",
+            "The numbers: FHWA measured 54% fewer fatal and injury crashes; Michigan's DOT puts the safety gain at 30-60%. That's against a backdrop where 30% of the state's crashes happen at regular intersections, 58% of them head-on left-turn and angle crashes.",
+            "The speed bonus: introduced in 1960 to fix Detroit-area congestion, the design increases traffic efficiency by about 30% and cuts travel time through an intersection by 40%; the first experiment worked so well Michigan installed 700 more crossings.",
+            "The design principle: the left turn's conflict point - crossing oncoming traffic - is not patched, it is relocated to a controlled median stop. One dangerous moment becomes two safe ones.",
+            "The transferable lesson: indirection is a design tool. Like one-way streets, the Michigan Left trades a little user annoyance for a lot of system safety - and users forgive the detour because they keep moving instead of waiting at a red."
+          ],
+          "why": "Every interface you design has a 'left turn' - the action that causes the crashes. The instinct is to add warnings; the Michigan Left teaches the better move: remove the direct path and route people through a safer indirect one, even if they grumble for a week.",
+          "body": "The Michigan Left replaces the direct left turn at divided-highway intersections with an indirect route: turn right, merge left, U-turn through a median crossover, and complete the turn from safety. The Federal Highway Administration found these median U-turn designs with two-way stops reduce fatal and injury crashes by 54%; Michigan's Department of Transportation cites a 30-60% safety improvement, significant given that 30% of the state's crashes occur at regular intersections, with 58% of those being head-on left-turn and angle crashes. The design dates to 1960, when it was introduced to relieve Detroit-area congestion; after the first installation succeeded, Michigan built about 700 more. Beyond safety, studies credit the design with roughly 30% higher traffic efficiency and 40% shorter travel time through the intersection. The mechanism is relocation: instead of engineering around the deadliest moment in an intersection - a left across oncoming traffic - the design moves that conflict to a dedicated, controlled stop. It is the same logic as one-way streets: mild annoyance, major gains.",
+          "plain": "In Michigan, some roads won't let you turn left directly. You turn right, loop around through the middle of the highway, and come back - a small detour that feels silly until you learn it cuts deadly crashes by more than half, because you never cross in front of speeding oncoming cars.",
+          "example": "Look at the plate's three bars: 54% fewer fatal and injury crashes, 40% less travel time through the intersection, 30% more traffic efficiency - all from banning one movement and rerouting it. No new technology, no enforcement campaign; just a road redesigned around where crashes actually happen.",
+          "questions": [
+            {
+              "q": "How do you turn left at a Michigan Left?",
+              "a": "You don't - turn right, merge to the left lane, U-turn through the median crossover, then continue or turn right to complete the 'left'."
+            },
+            {
+              "q": "How much safer is it?",
+              "a": "The FHWA measured 54% fewer fatal and injury crashes at two-way-stop versions; Michigan's DOT cites a 30-60% safety gain."
+            },
+            {
+              "q": "Why was it invented?",
+              "a": "To fix Detroit-area traffic congestion in 1960 - the safety benefit came with the design, and Michigan went on to install about 700 more."
+            }
+          ],
+          "source_name": "Jalopnik",
+          "source_url": "https://www.jalopnik.com/2329199/highway-michigan-left-turn-crashes-median-u-turn/",
+          "reading_time": 2,
+          "accent": "#E8480C",
+          "accents": [
+            "#E8480C",
+            "#2B4BE0",
+            "#F2C200"
+          ],
+          "image": "img/2026-12-03-3.jpg",
+          "image_alt": "Cut-paper bar chart of three vertical bars descending in height on a shared ink baseline: vermilion tallest, cobalt middle, amber shortest.",
+          "image_caption": "Bars to scale, left to right: 54% fewer fatal & injury crashes (FHWA) · 40% less travel time · 30% more traffic efficiency."
+        },
+        {
+          "id": "2026-12-03-4",
+          "kind": "ON SCREEN",
+          "headline": "Brad Bird's 30-Year Bet on Looking Up",
+          "deck": "Ray Gunn took three decades to greenlight, 18 months to shoot, and half an hour to cast its femme fatale's face.",
+          "lead": "Brad Bird spent 30 years trying to get Ray Gunn made - and in a post-screening Q&A with Cartoon Brew, he and his team revealed the film's noir look rests on ancient Hollywood tricks: built ceilings, a low camera, and a hero who keeps his bruises.",
+          "ptrs": [
+            "The look: Metropia is a 1930s retro-futurist city so tall that even in widescreen the camera keeps looking up - 'you don't see a lot of sky.' Bird borrowed from The Maltese Falcon, where John Huston built ceilings when Hollywood sets skipped them, and from Casablanca's Michael Curtiz, whose low camera 'made people kind of mythic looking.'",
+            "The faces: art director Tony Fucile's first sketch of Venus Nova, drawn in about half an hour, stayed the reference through every refinement - 'which never happens,' Bird said. Ray's hooded blue eyes were modeled on Paul Newman and Montgomery Clift, with constant tuning to keep them from going 'a little dead.'",
+            "The animation needle: at Cinesite, supervisors Michal Makarewicz and Doug Frankel calibrated performances to sit between too cartoony and too stiff - Bird originally wanted the film hand-drawn, then found CG's silver linings.",
+            "The stakes rule: Bird believes jeopardy is one of the hardest things in feature animation, so Ray takes real damage and wears his scratches - the same trick as Hogarth bloodying his nose on a tree in The Iron Giant and Nicholson's bandaged nose through half of Chinatown.",
+            "The details: both elevator action sequences date to Bird's first draft. Ray Gunn opens in select theaters December 4 - some in 70mm, 'designed to be seen big' - and streams on Netflix December 18."
+          ],
+          "why": "Two reusable tricks for your reels: camera height is a power dial (low angle makes anything mythic), and rules announced early buy you stakes later - show the audience that hits land in your world, and every later punch matters.",
+          "body": "Ray Gunn, Brad Bird's 1930s retro-futurist noir, took 30 years to reach production and roughly 18 months to make - while the look of its femme fatale Venus Nova arrived in art director Tony Fucile's very first half-hour sketch, which the team kept returning to ('which never happens,' Bird noted). In a Q&A after Cartoon Brew's November 10 screening, the team described a Metropia so tall the camera keeps looking up, with Bird citing John Huston's built ceilings on The Maltese Falcon and Michael Curtiz's myth-making low camera on Casablanca. Ray's eyes were designed from Paul Newman and Montgomery Clift archetypes, tuned to avoid going 'dead'. At Cinesite, animation supervisors Michal Makarewicz and Doug Frankel threaded performances between cartoony and stiff; Bird had wanted the film hand-drawn but embraced CG's advantages. On stakes, Bird holds that jeopardy is feature animation's hardest problem - so Ray takes hits and keeps the scratches, in the tradition of The Iron Giant's bloody nose and Chinatown's bandaged detective. The film opens in select theaters December 4, some in 70mm, and streams on Netflix December 18.",
+          "plain": "A famous director wanted to make this cartoon noir movie for 30 years. To make its city and hero feel larger than life, the team used old tricks: real ceilings on sets, a camera placed low so everyone looks up at the characters, and a hero whose bruises stay on his face - like a boxer's black eye in the next scene, proof the last fight was real.",
+          "example": "The Chinatown rule, applied: Jack Nicholson's detective wears a nose bandage through half the film because snooping has consequences. Ray Gunn does the same - Ray collects scratches that don't vanish next scene, which is what makes the elevator fights (in the script since draft one) feel dangerous instead of bouncy.",
+          "questions": [
+            {
+              "q": "How do you make an animated character look mythic?",
+              "a": "Put the camera low and keep it there - Bird cites Curtiz's low angles on Casablanca - and build ceilings so rooms close over the characters."
+            },
+            {
+              "q": "Why do Ray's injuries stick around?",
+              "a": "Jeopardy: if damage vanishes, nothing is at stake. Visible, lasting hits tell the audience the world's rules are real."
+            },
+            {
+              "q": "How long did Venus Nova's design take?",
+              "a": "About half an hour - Fucile's first sketch became the reference the team kept returning to, which Bird says never happens."
+            }
+          ],
+          "source_name": "Cartoon Brew",
+          "source_url": "https://www.cartoonbrew.com/interviews/ray-gunn-brad-bird-tony-fucile-michal-makarewicz-doug-frankel-269895.html",
+          "reading_time": 3,
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#E8480C",
+            "#F2C200"
+          ],
+          "image": "img/2026-12-03-4.jpg",
+          "image_alt": "Worm's-eye view of towering ink and cobalt art-deco skyscrapers converging upward, amber window dots, one sweeping vermilion searchlight beam.",
+          "info_image": "img/2026-12-03-4-schematic.jpg",
+          "info_alt": "A small ink camera on a tripod low at the bottom left, dashed sight lines fanning up to a tall cobalt art-deco tower, a small amber crown floating above its top.",
+          "info_caption": "Diagram: drop the camera (low left), the eye travels up the building (dashed sight lines), and whatever stands at the top reads as mythic (crown).",
+          "info_labels": [
+            {
+              "t": "camera stays low",
+              "x": 8,
+              "y": 92,
+              "c": "#141412"
+            },
+            {
+              "t": "eyes travel up",
+              "x": 38,
+              "y": 55,
+              "c": "#2B4BE0"
+            },
+            {
+              "t": "instant myth",
+              "x": 76,
+              "y": 8,
+              "c": "#F2C200"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-03-5",
+          "kind": "TRY THIS",
+          "headline": "Write English So Precise It Compiles",
+          "deck": "Stated turns controlled English into deterministic Go - one meaning, or a compiler error. Vague does not ship.",
+          "lead": "Stated, a toy language trending on Hacker News, lets you write programs in English-shaped sentences - but with programming-language rules: every accepted phrase comes from checked grammar and typed vocabulary, and the compiler emits deterministic, readable Go with no AI involved.",
+          "ptrs": [
+            "The deal: you write 'The program accepts an integer sequence named input' and 'Retain each value only when it is greater than the threshold' - Stated lowers that into explicit Go: a loop, a comparison, a checked doubling with overflow handling, an append.",
+            "The rules: no arbitrary-English interpretation, no hidden behavior from familiar names - one meaning, or a compiler error. Ambiguity simply does not compile.",
+            "The output: stable lowering from the same source every time, checked integer arithmetic, explicit ownership and traversal order, and Go code you can read, review, diff and build with ordinary tooling - source locations preserved.",
+            "The key contrast: no model participates in compilation. This is not an LLM guessing what you meant; it is a grammar accepting exactly what it can prove you meant.",
+            "The exercise: open stated-lang.github.io, study the filter example (input sequence + threshold, double the survivors), then write your own tiny variant and inspect the generated Go line by line against your English.",
+            "The payoff: ten minutes of Stated is a gym session for prompt writing and spec writing - you feel, with a hard gate, the exact moment a sentence stops having one meaning."
+          ],
+          "why": "You write prompts and specs constantly, and their silent failure mode is vagueness that something downstream has to guess at. Stated is the opposite extreme on purpose: practice there, and your everyday instructions get measurably tighter.",
+          "body": "Stated is a toy programming language whose source code is controlled English: English-shaped syntax backed by checked grammar and typed vocabulary, where every phrase has one meaning or fails to compile. The compiler resolves a whole document into explicit operations - bindings, branches, data movement - before emitting deterministic Go with checked integer arithmetic and explicit traversal order; the same source always lowers to the same output, and the generated code preserves source locations so you can review and diff it with ordinary tools. No language model participates in compilation. The site's example says it all: an English paragraph accepting an integer sequence and a threshold, retaining values above the threshold and doubling them, becomes a readable Go function with an explicit overflow check. The invitation: write one small Stated program, emit the Go, and compare every authored operation with the generated code.",
+          "plain": "Normal English is fuzzy - 'double the big numbers' could mean several things. Stated is a practice language where your English must be so exact that a compiler can turn it into working code, word for word. It's like writing a recipe a robot follows literally: if 'a pinch of salt' is too vague, the recipe is rejected.",
+          "example": "The filter demo: four English sentences - accept a sequence and a threshold, keep values above the threshold, double each survivor - compile into a Go loop with a checkedAdd that returns an overflow diagnostic. Read both side by side: every English clause maps to exactly one code construct, and nothing in the code was guessed.",
+          "questions": [
+            {
+              "q": "Does Stated use an AI model to understand your English?",
+              "a": "No - compilation is deterministic, from checked grammar and typed vocabulary. No model participates."
+            },
+            {
+              "q": "What happens when your sentence is ambiguous?",
+              "a": "It doesn't compile: the rule is one meaning, or a compiler error."
+            },
+            {
+              "q": "What does it compile to?",
+              "a": "Readable, reviewable Go with checked arithmetic and preserved source locations."
+            }
+          ],
+          "source_name": "Stated",
+          "source_url": "https://stated-lang.github.io/",
+          "reading_time": 2,
+          "accent": "#F2C200",
+          "accents": [
+            "#F2C200",
+            "#2B4BE0",
+            "#E8480C"
+          ],
+          "image": "img/2026-12-03-5.jpg",
+          "image_alt": "A large amber cut-paper funnel with chaotic ink and cobalt shapes pouring in the top and a single neat row of identical cobalt squares emerging from the spout.",
+          "info_image": "img/2026-12-03-5-schematic.jpg",
+          "info_alt": "Left-to-right flow: a document with loose wavy ink lines, an ink shield checkpoint bouncing back a small vermilion squiggle, then a document with neat straight cobalt lines.",
+          "info_caption": "Diagram: write it in English (left), the compiler gate admits one meaning and bounces the vague (shield), readable Go comes out (right).",
+          "info_labels": [
+            {
+              "t": "write it in English",
+              "x": 14,
+              "y": 90,
+              "c": "#141412"
+            },
+            {
+              "t": "one meaning or an error",
+              "x": 47,
+              "y": 90,
+              "c": "#E8480C"
+            },
+            {
+              "t": "deterministic Go out",
+              "x": 80,
+              "y": 90,
+              "c": "#2B4BE0"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "number": 46,
       "date": "2026-12-02",
       "items": [
