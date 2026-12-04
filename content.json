@@ -2,6 +2,420 @@
   "paper": "The Daily Draft",
   "issues": [
     {
+      "number": 48,
+      "date": "2026-12-04",
+      "items": [
+        {
+          "id": "2026-12-04-1",
+          "kind": "AI NEWS",
+          "headline": "Europe Just Open-Sourced the Whole Recipe, Not Just the Cake",
+          "deck": "Prelude 9B ships weights, data, code, training logs and evals under Apache 2.0 - the most open 'open model' release yet.",
+          "lead": "The OpenEuroLLM consortium released Prelude 9B, its first model, and published everything behind it: base, pre-anneal and post-anneal checkpoints plus intermediates, the training data, the training config and code, the W&B training logs, and the evaluation results, all under Apache 2.0.",
+          "ptrs": [
+            "The model: a dense, text-only 9B base model closely following the Qwen 3 architecture - 36 layers, decoder-only, untied embeddings, RoPE, WSD scheduling - trained on the Leonardo supercomputer (CINECA) with 1,024 GPUs on roughly 10 trillion tokens.",
+            "The tokenizer: a 256k SentencePiece BPE they trained themselves for European languages (a 128k variant too); context was trained at 4K and extended to 256k tokens.",
+            "The data: 35 languages with a European flavour - DCLM, Nemotron-CC, FinePDFs, HPLT 3.0, MultiSynt/MT, Starcoder, Olmo-mix, MegaMath, FineMath - mixed 80% English/math/code and 20% everything else.",
+            "The scores: on multilingual benchmarks (Belebele, Global MMLU, INCLUDE, MultiBLiMP, xHellaSwag) it ranks among the strongest open models evaluated; on decontaminated English benchmarks it's broadly competitive at its scale, with deep dives for German, Norwegian and Finnish.",
+            "The honesty: it's a base model - not instruction-tuned, no refusals, no chat ability, knowledge cutoff end-2025, no tools. Don't deploy it as a chatbot; a post-trained version lands in the next few weeks. It works out of the box with transformers, vLLM and SGLang, co-funded by the EU's Digital Europe Programme."
+          ],
+          "why": "Most 'open' models hand you the cake and keep the recipe secret. Prelude hands you the recipe, the shopping list and the oven logs - which means your college projects can finally answer 'but WHY does it do that?' by reading the actual training runs. That's a research career starter pack, free.",
+          "body": "The OpenEuroLLM consortium released Prelude 9B, its first model, and published everything behind it: base, pre-anneal and post-anneal checkpoints plus intermediate checkpoints, the training data, the training configuration and code, the W&B training logs, and the evaluation results, all under Apache 2.0. The model is a dense, text-only 9B base closely following the Qwen 3 architecture - 36 layers, decoder-only, untied embeddings, RoPE and WSD - trained on the Leonardo supercomputer at CINECA with 1,024 GPUs on roughly 10 trillion tokens. Its 256k SentencePiece BPE tokenizer was trained in-house for European languages (a 128k variant is available), and context was trained at 4K then extended to 256k tokens. The data spans 35 languages from DCLM, Nemotron-CC, FinePDFs, HPLT 3.0, MultiSynt/MT, Starcoder, Olmo-mix, MegaMath and FineMath, mixed 80% English, math and code with 20% across the rest. On multilingual benchmarks including Belebele, Global MMLU, INCLUDE, MultiBLiMP and xHellaSwag it ranks consistently among the strongest open models evaluated; on decontaminated English benchmarks it is broadly competitive with fully open models at similar scale, with in-depth German, Norwegian and Finnish evaluations. It is a base model: not instruction-tuned or safety-filtered, no refusal behaviour or conversational ability, knowledge cutoff end-2025, no real-time access or tools - a research foundation, not a chatbot, with a post-trained version promised in the next few weeks. It runs out of the box with transformers, vLLM and SGLang, and is co-funded by the EU Digital Europe Programme.",
+          "plain": "When teams release an AI model, they usually share only the finished brain. This team shared the brain plus its diary: what data it read, what code taught it, and every note from training. It's like a cooking show where they finally show the full recipe instead of just the plated dish.",
+          "example": "Download prelude-base from Hugging Face, load it in transformers, and because the training logs are public, plot the loss curve of the exact checkpoint you're running - something impossible with Llama or Mistral releases.",
+          "questions": [
+            {
+              "q": "What makes Prelude 'fully open' compared to typical open-weight releases?",
+              "a": "It ships data, training code and config, W&B logs, intermediate checkpoints and evals under Apache 2.0 - not just the final weights."
+            },
+            {
+              "q": "Can you chat with Prelude 9B out of the box?",
+              "a": "No - it's a base model with no instruction tuning, no refusals and no conversational ability; an instruct version is coming in weeks."
+            },
+            {
+              "q": "What hardware trained it, and on how much data?",
+              "a": "The Leonardo supercomputer (CINECA) with 1,024 GPUs, on roughly 10 trillion tokens."
+            }
+          ],
+          "source_name": "OpenEuroLLM",
+          "source_url": "https://openeurollm.eu/blog/prelude-announcement",
+          "reading_time": 3,
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#F2C200",
+            "#E8480C"
+          ],
+          "image": "img/2026-12-04-1.jpg",
+          "image_alt": "Cut-paper collage of a cobalt tuning fork with three concentric sound-wave arcs in vermilion, amber and ink radiating to the right on white paper.",
+          "info_image": "img/2026-12-04-1-schematic.jpg",
+          "info_alt": "Schematic of four colored paper ribbons merging into an open box, with an arrow exiting to a single circle.",
+          "info_caption": "Diagram: four streams - weights, data, code, logs - pour into one open box; what comes out is the base model.",
+          "info_labels": [
+            {
+              "t": "weights",
+              "x": 8,
+              "y": 13,
+              "c": "#2B4BE0"
+            },
+            {
+              "t": "training data",
+              "x": 8,
+              "y": 36,
+              "c": "#E8480C"
+            },
+            {
+              "t": "code + config",
+              "x": 8,
+              "y": 59,
+              "c": "#A67C00"
+            },
+            {
+              "t": "training logs",
+              "x": 8,
+              "y": 80,
+              "c": "#141412"
+            },
+            {
+              "t": "the base model",
+              "x": 80,
+              "y": 55,
+              "c": "#2B4BE0"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-04-2",
+          "kind": "AI TIP",
+          "headline": "VRAM Is a Suggestion. Total Memory Is the Law.",
+          "deck": "A 748B model just ran on one RTX 4090 because 468 GB of plain RAM did the holding and the GPU did the thinking.",
+          "lead": "Axel Labs served the full, unmodified 748-billion-parameter DeepSeek-V4.1-Flash - a 510.3 GB release at original FP8 + MXFP4 precision - from one machine with a single active 24 GB RTX 4090, because the Axel Engine kept 468.1 GiB of weights resident in host RAM and used the GPU for compute.",
+          "ptrs": [
+            "The filmed run: DeepSeek drew an animated SVG pelican - 6,862 output tokens in 91.61 seconds, 78.76 tok/s decode, 74.91 tok/s end-to-end, 4.50s to first token; the dashboard showed 22.7 of 24.0 GiB VRAM in use, the other three installed GPUs idle at 1 MiB each.",
+            "The honesty: workload matters - a separate 18-request benchmark of shorter prose/coding prompts averaged 42.81 tok/s in aggregate, and Axel publishes both numbers plus a proof packet (prompt, SVG, receipt.json, SHA-256 checksums) so you can reproduce the math.",
+            "The long-context test: it pulled three exact values from a 127,993-token synthetic log with thinking on - all three correct under the right JSON keys - in 199.95 seconds total (196.90s waiting for the first token, then 59.69 tok/s).",
+            "The catch for your desk: the host was an AMD EPYC 9534 server socket with 468.1 GiB of RAM and zero swap. Your 16 GB / RTX 4050 setup cannot run this - the lesson is the principle, not the shopping list. Axel's next experiment is the same checkpoint on cheaper DDR4 systems to find the real price floor.",
+            "The principle: when you ask 'can I run this model?', stop looking at VRAM alone. The real budget is total memory (VRAM + RAM) and the bandwidth between them - speed is set by how fast weights travel to the compute, not by where they sleep."
+          ],
+          "why": "You're about to spend years hearing 'that model needs a datacenter.' This is the counter-muscle: size the whole memory hierarchy, not the GPU sticker. When you spec your own rig someday - or that 32 GB upgrade - you'll think in bandwidth and total gigabytes like an engineer, not a shopper.",
+          "body": "Axel Labs served the full, unmodified 748-billion-parameter DeepSeek-V4.1-Flash - a 510.3 GB release kept at its original FP8 + MXFP4 precision - from one machine with a single active 24 GB RTX 4090 and one AMD EPYC 9534 CPU socket, because the Axel Engine kept 468.1 GiB of weights resident in host RAM while the GPU did the compute. In the filmed run, the model drew an animated SVG pelican: 6,862 output tokens in 91.61 seconds, averaging 78.76 tokens per second during decode and 74.91 end-to-end, with a 4.50-second wait for the first token; the dashboard showed 22.7 of 24.0 GiB of VRAM in use while three other installed GPUs sat idle at 1 MiB each. Workload matters: a separate 18-request benchmark of shorter prose and coding prompts averaged 42.81 committed decode tok/s in aggregate, and Axel ships a proof packet - prompt, byte-for-byte SVG, receipt.json and SHA-256 checksums - so readers can reproduce both throughput calculations. In a second test, DeepSeek retrieved three exact values from a 127,993-token synthetic engineering log with thinking enabled, returning all three under the correct JSON keys in 199.95 seconds total (196.90 seconds to first token, then 59.69 tok/s across 183 output tokens). None of this fits a 16 GB desktop with a 6 GB GPU: the demo needed nearly half a terabyte of host RAM. The transferable lesson is the principle - when you ask whether a machine can run a model, budget total memory and the bandwidth between RAM and GPU, not VRAM alone; where the weights live, and how far they travel, sets the speed. Axel's own next step is rerunning the same checkpoint on lower-cost DDR4 systems to measure the real price floor.",
+          "plain": "Big AI models are heavy files. This demo put the heavy file in the computer's big slow closet (RAM) and let the small fast desk (the GPU) fetch pieces as it worked. Like cooking a huge meal in a tiny kitchen: you can't fit everything on the counter, but if the pantry is close, dinner still gets served.",
+          "example": "Next time a model card says '24 GB VRAM required', check its file size first: a 510 GB model at 78 tok/s on one 4090 proves the requirement was really '510 GB of memory somewhere, plus enough bandwidth' - the VRAM number was only about speed.",
+          "questions": [
+            {
+              "q": "How did one 24 GB GPU serve a 510 GB model?",
+              "a": "468.1 GiB of weights lived in host RAM on an EPYC server; the GPU held only 22.7 GiB and did the compute while weights streamed in."
+            },
+            {
+              "q": "What were the two honest speed numbers?",
+              "a": "78.76 tok/s decode on the filmed long SVG run, but 42.81 tok/s aggregate across a separate 18-request short-prompt benchmark."
+            },
+            {
+              "q": "Can Rudy's 16 GB / RTX 4050 machine do this?",
+              "a": "No - the demo needed 468 GiB of RAM. The takeaway is the memory-hierarchy principle, not this specific build."
+            }
+          ],
+          "source_name": "Axel Labs",
+          "source_url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
+          "reading_time": 3,
+          "accent": "#E8480C",
+          "accents": [
+            "#E8480C",
+            "#2B4BE0",
+            "#F2C200"
+          ],
+          "image": "img/2026-12-04-2.jpg",
+          "image_alt": "Cut-paper bar chart of three horizontal bars on a shared left edge: vermilion longest, cobalt nearly as long, amber about half.",
+          "image_caption": "Bars to scale, top to bottom: 78.8 tok/s decode (filmed SVG run) · 74.9 end-to-end · 42.8 across 18 short requests (Axel Labs)"
+        },
+        {
+          "id": "2026-12-04-3",
+          "kind": "AI NEWS",
+          "headline": "The Open-Weight Lag, Measured in Days Instead of Vibes",
+          "deck": "Sebastian Raschka put a ruler on the open-vs-closed gap: about 3 months for the Chinese leader, 6 for the US one.",
+          "lead": "Sebastian Raschka measured how far open-weight models trail the proprietary frontier by taking each open model's release-day score on the Artificial Analysis Progress Index v1 and finding the first day a public proprietary model had already matched it - the difference is the lag.",
+          "ptrs": [
+            "The scoreboard on December 3, 2026: Claude Fable 5.2 led the frontier at 368. Kimi K3.1 Pro led open weights at 337 - a level Claude Fable 5.1 had hit 93 days earlier (about 3 months); at its November 4 release the gap was 64 days. Amazon Ergo led US open weights at 323, a level Claude Fable 5 had reached 177 days earlier (about 6 months); 175 at its December 1 release.",
+            "The history: flagship open releases typically launched 2-6 months behind - Llama 3.1 405B was 71 days behind at launch, DeepSeek-R1 130, Kimi K3 95, Amazon Ergo 175.",
+            "The trend inside the numbers: the Chinese and US open-weight leaders sit about 3 months apart by this measure, and a lag measured at release keeps growing afterwards as the frontier moves on - Kimi's grew from 64 to 93 days in 29 days.",
+            "The caveats Raschka keeps: the index's evaluations change between versions so he used the stable Progress Index v1 for time comparisons, and labs may have reached these scores earlier with private models - the chart tracks public releases only.",
+            "The context: he ran the numbers after the day's cryptography announcements made him curious - the chart is a LinkedIn post turned blog post, one analyst's method, transparently described, not an official benchmark body."
+          ],
+          "why": "This is your measuring-tape moment: the models you can actually download and fine-tune for class projects trail the paid frontier by a quarter to half a year. Knowing the size of the lag tells you when 'good enough and local' beats 'best and rented' - and it's a method you can rerun yourself every month.",
+          "body": "Sebastian Raschka measured how far open-weight models trail the proprietary frontier with a clean method: for each major open-weight release, take the day its weights went public, read its score on the Artificial Analysis Progress Index v1, then look back to the first day a publicly available proprietary model matched or exceeded that score - the difference is the lag at release. On December 3, 2026, Claude Fable 5.2 led the frontier at 368. Kimi K3.1 Pro led open-weight models at 337, a level Claude Fable 5.1 had reached 93 days earlier, about three months; when Kimi's weights came out on November 4 the gap was 64 days. Amazon Ergo led US open-weight models at 323, matching a score Claude Fable 5 had hit 177 days earlier, about six months; its gap at its December 1 release was 175 days. Historical launch lags ran 2 to 6 months: Llama 3.1 405B 71 days, DeepSeek-R1 130, Kimi K3 95, Amazon Ergo 175. That puts the Chinese and US open-weight leaders about three months apart by this measure, and a release-day lag keeps widening as the frontier moves - Kimi's grew from 64 to 93 days in 29 days. Raschka keeps his caveats visible: the Artificial Analysis evaluations change between index versions, so he used the stable Progress Index v1 for over-time comparison, and labs may have reached these scores earlier with private models, so the chart tracks public releases only.",
+          "plain": "Imagine two runners on a track. Every time the free runner reaches a marker, you check when the paid runner had already passed it. Today the best free models are at spots the best paid ones passed 3 to 6 months ago. It's a stopwatch for the AI race, not an opinion.",
+          "example": "Rerun the method yourself next month: when the next open model drops, note its Artificial Analysis score on release day, scroll the proprietary timeline back to the first match, and you've computed the lag - one chart, no subscriptions.",
+          "questions": [
+            {
+              "q": "How does Raschka define the open-weight lag?",
+              "a": "Days between an open model's weight release and the first earlier day a public proprietary model matched its Progress Index v1 score."
+            },
+            {
+              "q": "How far behind were the two open leaders on Dec 3, 2026?",
+              "a": "Kimi K3.1 Pro: 93 days (~3 months). Amazon Ergo, the US open leader: 177 days (~6 months)."
+            },
+            {
+              "q": "What's the main caveat about the measurement?",
+              "a": "It tracks public releases on one stable index - labs may have hit those scores earlier with private models."
+            }
+          ],
+          "source_name": "Sebastian Raschka",
+          "source_url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
+          "reading_time": 3,
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#E8480C"
+          ],
+          "image": "img/2026-12-04-3.jpg",
+          "image_alt": "Cut-paper collage of a cobalt staircase climbing to a flagged top step while a small vermilion circle chases it along a dashed amber trail.",
+          "info_image": "img/2026-12-04-3-schematic.jpg",
+          "info_alt": "Schematic of a stepped cobalt line rising right, a vermilion dot below, and an amber arrow walking back left from the dot to an earlier step.",
+          "info_caption": "Diagram: the frontier steps up over time; an open release (dot) walks back to the first step that matched it - that distance is the lag.",
+          "info_labels": [
+            {
+              "t": "frontier climbs in steps",
+              "x": 82,
+              "y": 10,
+              "c": "#2B4BE0"
+            },
+            {
+              "t": "open model lands here",
+              "x": 76,
+              "y": 60,
+              "c": "#E8480C"
+            },
+            {
+              "t": "walk back to the first match",
+              "x": 40,
+              "y": 48,
+              "c": "#A67C00"
+            },
+            {
+              "t": "gap, in days",
+              "x": 24,
+              "y": 92,
+              "c": "#141412"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-04-4",
+          "kind": "DESIGN",
+          "headline": "The Rebrand That Isn't: Royal Mail Just Got Out of the Way",
+          "deck": "Uncommon's new campaign adds nothing to Royal Mail - it strips everything away until only the 1970s red and double-line gold type remain.",
+          "lead": "Royal Mail's 'We Deliver' campaign, launched December 1 and created by Uncommon Creative Studio, takes its entire visual identity from the brand's early-1970s logo by Colin Banks - the crimson red of Britain's post boxes and the custom double-line golden alphabet - and adds nothing else.",
+          "ptrs": [
+            "The executions: minimalist outdoor and print posters soaked in postbox crimson, with snappy copy set in the logo's double-line gold typography - lines like 'Serotonin', 'Glee', 'A hug. In handwriting', 'A tenner in a card', and 'Dad can't say it. So he sends socks'.",
+            "The source material: graphic designer and typographer Colin Banks designed the logo in the early 1970s, including the custom double-line alphabet the campaign now uses as its headline face.",
+            "The strategy, in Uncommon co-founder Nils Leonard's words: reinvigorating an icon doesn't mean reinventing it - 'sometimes just reminding people of what they really do'; the studio's job was 'to get out of the way and let them, and what they really deliver, do the talking'.",
+            "The design principle: distinctive assets beat new ideas. A brand's own color and type, worn into public memory for fifty years, carry more recognition than any fresh design system a studio could invent - consistency compounds.",
+            "The timing: the campaign launched December 1, exactly when millions rely on Royal Mail to deliver Christmas cards and presents - the medium and the moment are the message."
+          ],
+          "why": "Your instinct on every project - reels, posters, thumbnails - will be to add: more effects, more fonts, more stuff. This is the opposite lesson, and it made a national campaign: find the two things people already recognize, remove everything else, and let familiarity do the work. Restraint is a skill you can practice today.",
+          "body": "Royal Mail's 'We Deliver' campaign, launched December 1 and created by Uncommon Creative Studio, takes its entire visual identity from the brand's early-1970s logo by Colin Banks - the crimson red of Britain's post boxes and the custom double-line golden alphabet - and adds nothing else. The regional outdoor and print push features minimalist executions soaked in postbox crimson, with copy set in the logo's double-line golden typography: 'Serotonin', 'Glee', 'A hug. In handwriting', 'A tenner in a card', 'Gifts', plus tongue-in-cheek lines like 'Warmth. Brought to you by someone in shorts. In January', 'Peace of mind. A piece of my mind' and 'Dad can't say it. So he sends socks'. The source material is heritage: Banks designed the logo in the early 1970s, including the custom double-line alphabet the campaign now uses as its display face. Uncommon co-founder Nils Leonard frames the strategy as subtraction: reinvigorating an icon doesn't mean reinventing it, 'sometimes just reminding people of what they really do' - the studio's job was 'to get out of the way and let them, and what they really deliver, do the talking'. The principle generalizes: distinctive assets beat new ideas, because a color and a typeface worn into public memory for fifty years carry more recognition than any system a studio could invent fresh. And the timing is part of the design: launching December 1, as millions rely on the service to deliver Christmas cards and presents, makes the medium and the moment carry the message.",
+          "plain": "Instead of designing something new, the studio used the post service's old red color and its special old lettering, and wrote tiny jokes in it. It's like realizing your grandfather's jacket is cooler than anything in the mall - you just wear the jacket.",
+          "example": "Pick your own 'brand': for TechBlast, choose one color and one typeface and use them on every reel cover for three months with zero variations - that repetition is what builds the recognition this campaign cashes in on.",
+          "questions": [
+            {
+              "q": "What two visual assets does the campaign use?",
+              "a": "Royal Mail's postbox crimson red and the double-line golden alphabet from Colin Banks' early-1970s logo."
+            },
+            {
+              "q": "What was Uncommon's stated strategy?",
+              "a": "Not reinvention - 'get out of the way' and let the brand's familiar assets and what it delivers do the talking."
+            },
+            {
+              "q": "Why does launching on December 1 matter?",
+              "a": "Millions rely on Royal Mail for Christmas cards and gifts right then - the moment reinforces the message."
+            }
+          ],
+          "source_name": "Creative Review",
+          "source_url": "https://www.creativereview.co.uk/royal-mail-outdoor-print-uncommon-creative-studio/",
+          "reading_time": 2,
+          "accent": "#E8480C",
+          "accents": [
+            "#E8480C",
+            "#F2C200"
+          ],
+          "image": "img/2026-12-04-4.jpg",
+          "image_alt": "Cut-paper collage of a vermilion rounded pillar shape wrapped in three amber double-line bands with a small ink slot near the top.",
+          "info_image": "img/2026-12-04-4-schematic.jpg",
+          "info_alt": "Schematic of a busy ornate ink emblem, a vermilion magnifier extracting one red square and two parallel stripes, and a clean poster holding only those two shapes.",
+          "info_caption": "Diagram: fifty years of brand detail, distilled - keep the red and the double line, drop everything else.",
+          "info_labels": [
+            {
+              "t": "the old, busy emblem",
+              "x": 14,
+              "y": 90,
+              "c": "#141412"
+            },
+            {
+              "t": "find the distinctive two",
+              "x": 50,
+              "y": 10,
+              "c": "#E8480C"
+            },
+            {
+              "t": "the new poster: nothing else",
+              "x": 82,
+              "y": 90,
+              "c": "#2B4BE0"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-04-5",
+          "kind": "ON SCREEN",
+          "headline": "Eye-Tracking Proves It: Your Poster Has Two Seconds and One Job",
+          "deck": "Figma tracked 40 people staring at famous movie posters while designer Juan Luis Garcia narrated where their eyes went - and why.",
+          "lead": "A Figma video tracked the eye movements of 40 people looking at famous movie posters, and poster designer Juan Luis Garcia - who has designed key art for A24, Lionsgate and HBO - broke down exactly why their eyes went where they did.",
+          "ptrs": [
+            "Faces first, title second: the eye lands on faces and eyes before anything - on Interstellar it starts on McConaughey's face, then a good designer guides it down to the title. On Weapons, the children's hands are laid out like literal arrows pointing at the title; on one James Bond poster, Bond framed between a woman's legs forms a triangle of leading lines.",
+            "Kerning is tone: Interstellar and Scream space their letters wide - 'it literally talks about space, and it gives you this sense of vastness' - while Obsession crams the same kind of letters tight, and the claustrophobia is the point.",
+            "The billing block is a cheat code: that wall of condensed credits is '100% contractual... legally mandated', so adding one to any image 'automatically starts feeling like a movie poster' - which is why indie films use it even when nobody makes them.",
+            "Put the trusted name last: Western readers end at the bottom-right, so Scream parks 'the highly acclaimed new thriller from Wes Craven' there; Weapons repeats 'Barbarian' in red to chain Cregger's new film to his last hit.",
+            "Color and nerve: a single color choice sets the mood (The 40-Year-Old Virgin's warm portrait-studio background), and negative space beats clutter when the core idea is strong - the Phantom Menace teaser is just young Anakin and a Vader-shaped shadow, and it's still iconic decades later."
+          ],
+          "why": "This is a free masterclass for your reel covers and thumbnails: the same heat-map rules decide whether someone stops scrolling. Face or focal point first, guide the eye to the title with leading lines, set the mood with one color, and have the courage to leave the rest empty.",
+          "body": "A Figma video tracked the eye movements of 40 people looking at famous movie posters, and poster designer Juan Luis Garcia - whose credits include A24, Lionsgate and HBO - explained why their eyes went where they did, with heat maps to prove it. Faces come first: humans are drawn to faces and eyes, so on Interstellar the gaze starts on Matthew McConaughey and the design guides it down to the title. Composition does the steering - on Weapons, the children's hands work like arrows pointing at the title, and on a James Bond poster, Bond positioned between a woman's standing legs forms a triangle of leading lines. Letter spacing sets tone: Interstellar and Scream open their kerning wide - 'it literally talks about space, and it gives you this sense of vastness' - while Obsession crams a similar font tight, expressing exactly that: obsession, claustrophobia, characters too close. The billing block - the condensed credit wall at the bottom - is '100% contractual... legally mandated', which is precisely why adding one makes any image 'automatically start feeling like a movie poster'; indie films use it for legitimacy even when not obligated. Placement exploits reading order: Western eyes end at the bottom-right, so Scream puts 'the highly acclaimed new thriller from Wes Craven' there, and Weapons uses red on 'Barbarian' to tie Zach Cregger's new film to his previous hit. And restraint closes the deal: one color choice can set a poster's whole mood, and negative space outlasts clutter - the Phantom Menace teaser, just young Anakin before a Vader-shaped shadow, remains the reference decades on.",
+          "plain": "Scientists watched where people's eyes go on movie posters. Eyes jump to faces first, then slide down to the title if the designer laid a path - like a slide at a playground. Wide letter spacing feels like space; cramped letters feel scary. The tiny credit text at the bottom is what makes it feel like a real movie.",
+          "example": "Design two versions of your next reel cover: one with a face, wide-tracked title and lots of empty space; one busy with five elements. Show friends for two seconds each and ask what they remember - you're running Figma's experiment with zero budget.",
+          "questions": [
+            {
+              "q": "Where do eyes land first on a poster, and where should they go next?",
+              "a": "On faces and eyes first - a good layout then leads them down to the title with composition or leading lines."
+            },
+            {
+              "q": "How does kerning change a poster's feeling?",
+              "a": "Wide letter spacing feels vast and cinematic (Interstellar); tight spacing feels claustrophobic and obsessive (Obsession)."
+            },
+            {
+              "q": "Why do indie posters add a billing block they don't legally need?",
+              "a": "Because the credit block reads as 'real movie poster' - it borrows legitimacy instantly."
+            }
+          ],
+          "source_name": "No Film School",
+          "source_url": "https://nofilmschool.com/movie-poster-design-eye-tracking",
+          "reading_time": 3,
+          "accent": "#E8480C",
+          "accents": [
+            "#E8480C",
+            "#2B4BE0",
+            "#F2C200"
+          ],
+          "image": "img/2026-12-04-5.jpg",
+          "image_alt": "Cut-paper collage of an abstract poster with a vermilion heat blob at top, a curving amber arrow down to a cobalt title band, and a small vermilion dot at bottom right.",
+          "info_image": "img/2026-12-04-5-schematic.jpg",
+          "info_alt": "Schematic of a cobalt eye whose amber arrows zigzag to a vermilion circle, down an ink funnel to a cobalt bar, then to a bottom-right vermilion square.",
+          "info_caption": "Diagram: the gaze path - face first, funnel down the leading lines to the title, exit at the bottom-right credit.",
+          "info_labels": [
+            {
+              "t": "the eye arrives",
+              "x": 18,
+              "y": 8,
+              "c": "#2B4BE0"
+            },
+            {
+              "t": "face wins first",
+              "x": 74,
+              "y": 14,
+              "c": "#E8480C"
+            },
+            {
+              "t": "leading lines funnel down",
+              "x": 38,
+              "y": 52,
+              "c": "#141412"
+            },
+            {
+              "t": "title lands here",
+              "x": 70,
+              "y": 66,
+              "c": "#2B4BE0"
+            },
+            {
+              "t": "trusted name last",
+              "x": 76,
+              "y": 92,
+              "c": "#E8480C"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-04-6",
+          "kind": "TRY THIS",
+          "headline": "Draw a Floor Plan by Writing Code, Get Yelled At by a Compiler",
+          "deck": "ArchLang is a free playground where you describe rooms as code and the compiler draws a dimensioned plan - and tells you what's wrong with it.",
+          "lead": "ArchLang, a Show HN project trending this week, is a small language for floor plans: you write the plan as code, and its compiler draws a precise, dimensioned drawing as SVG, DXF or PDF - and validates the plan against your brief, so mistakes come back as compiler errors instead of construction problems.",
+          "ptrs": [
+            "The playground: free and in-browser at playground.archlang.uk, loaded with dozens of example plans - First Room and Laneway House to start, up to a 3-level Townhouse, a Museum on an A1 sheet, a Corner Café, even parametric row houses generated with for-loops and resizable 'knob' flats.",
+            "The pitch in its own words: 'Floor plans as code. Your AI writes ArchLang; the compiler draws a precise, dimensioned plan and tells it what's wrong' - the language is designed to be written by LLMs and checked by a strict compiler.",
+            "The brief-as-data trick: you can write the client's brief down as data and gate the plan on it - the same contract its 'arch validate --intent' and 'arch score --brief' commands use - so a plan that misses the brief fails like a failing test.",
+            "The scale proof: one example on the start page compiles 64 lines of ArchLang into 3 rooms and 45.05 m² net - small language, real drawings, with scripting features like components, relational placement ('right-of'), mirroring and accessibility titles.",
+            "Your exercise: open the playground, load 'First Room', change one wall dimension and one door position, watch it recompile; then load 'Parametric (for loop)' and break the loop on purpose - read how the compiler complains. Fifteen minutes, no install."
+          ],
+          "why": "You've written Python that draws charts; this is code that draws a house. It's the gentlest possible entry to DSLs and compilers - the thing your AIML degree will eventually throw at you - and the 'AI writes, compiler checks' pattern is exactly how coding agents stay honest on real projects.",
+          "body": "ArchLang, a Show HN project on the front page this week, is a small language for floor plans: you describe the plan as code and its compiler draws a precise, dimensioned drawing as SVG, DXF or PDF, validating the plan against your brief so mistakes surface as compiler errors instead of construction problems. The free in-browser playground at playground.archlang.uk ships dozens of example plans: starters like First Room, One Room and Laneway House, homes from studio flats to a 3-level Townhouse and a 2-level Riverside House, public buildings including a Corner Café & Bakery, Health Centre, Library, Museum on an A1 sheet and a school Classroom Block, plus geometry experiments like a Hexagon Pavilion and scripting demos - Kit of Parts components, Row Houses with knobs, relational 'right-of' placement, a Parametric for-loop plan and a Resizable Flat. Its own pitch: 'Floor plans as code. Your AI writes ArchLang; the compiler draws a precise, dimensioned plan and tells it what's wrong' - the language is built for LLMs to write and a strict compiler to check. The brief-as-data trick: write the client's requirements as data and gate the plan on them, the same contract used by its 'arch validate --intent' and 'arch score --brief' commands, so a plan that misses the brief fails like a failing test. One start-page example compiles 64 lines into 3 rooms and 45.05 m² net. Exercise: open the playground, load First Room, change one wall dimension and one door position and watch it recompile; then open Parametric, break the loop deliberately, and read how the compiler complains. Fifteen minutes, no install.",
+          "plain": "Instead of drawing rooms with a mouse, you type instructions like 'bedroom, 4 by 3 meters' and the computer draws the plan for you. If you write something impossible, it complains like a strict teacher before anyone builds a wrong wall.",
+          "example": "Recreate your own room: measure it roughly, write it in ArchLang from the First Room template, and compile - then add your desk and see if the compiler still likes the layout.",
+          "questions": [
+            {
+              "q": "What does the ArchLang compiler output?",
+              "a": "A precise, dimensioned floor plan exported as SVG, DXF or PDF - plus validation errors when the plan breaks the rules."
+            },
+            {
+              "q": "Why is the language pitched at AI agents?",
+              "a": "It's designed so an LLM can write it and the strict compiler can check the result - 'your AI writes ArchLang; the compiler tells it what's wrong'."
+            },
+            {
+              "q": "What do 'arch validate --intent' and 'arch score --brief' do?",
+              "a": "They gate a plan against the written brief - a plan that misses the client's requirements fails like a failing test."
+            }
+          ],
+          "source_name": "ArchLang Playground",
+          "source_url": "https://playground.archlang.uk",
+          "reading_time": 2,
+          "accent": "#F2C200",
+          "accents": [
+            "#F2C200",
+            "#E8480C",
+            "#2B4BE0"
+          ],
+          "image": "img/2026-12-04-6.jpg",
+          "image_alt": "Cut-paper collage of a three-room floor plan with ink walls and rooms filled amber, vermilion and cobalt, with a small door-swing arc.",
+          "info_image": "img/2026-12-04-6-schematic.jpg",
+          "info_alt": "Schematic of a code document flowing through a vermilion gear into an amber floor plan, with a red error arrow looping back to the document.",
+          "info_caption": "Diagram: code goes in, the compiler draws the plan - and errors loop straight back to your code.",
+          "info_labels": [
+            {
+              "t": "plan as code",
+              "x": 15,
+              "y": 8,
+              "c": "#141412"
+            },
+            {
+              "t": "the compiler checks",
+              "x": 50,
+              "y": 88,
+              "c": "#E8480C"
+            },
+            {
+              "t": "errors loop back",
+              "x": 50,
+              "y": 60,
+              "c": "#A67C00"
+            },
+            {
+              "t": "dimensioned plan out",
+              "x": 84,
+              "y": 8,
+              "c": "#2B4BE0"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "number": 47,
       "date": "2026-12-03",
       "items": [
