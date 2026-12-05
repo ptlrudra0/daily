@@ -2,6 +2,325 @@
   "paper": "The Daily Draft",
   "issues": [
     {
+      "number": 49,
+      "date": "2026-12-05",
+      "items": [
+        {
+          "id": "2026-12-05-1",
+          "kind": "AI NEWS",
+          "headline": "OpenAI's Robot Mathematician Buried the Bigger Discovery in the Fine Print",
+          "deck": "An AI-written paper on matrix multiplication reportedly contains a bigger, unnoticed result - and nobody at the lab seems to have spotted it.",
+          "lead": "New Scientist reports that an AI-generated OpenAI paper, 'The matrix multiplication exponent is nine fourths', contains a much harder result inside it: the first known superlinear lower bound for a non-trivial problem in Boolean-circuit complexity. Independent researchers noticed it after release, not OpenAI.",
+          "ptrs": [
+            "The headline task: matrix multiplication, where two grids of numbers are multiplied. The schoolbook method takes about n^3 steps, Strassen's 1969 trick cut that to about n^2.8, DeepMind's 2022 AI-found method to about n^2.77, and New Scientist's earlier report says OpenAI's paper proves the best possible exponent is n^2.25 (nine fourths) - a limit on what any algorithm can achieve, not a new algorithm.",
+            "The hidden result: to get there the model first showed that faster matrix multiplication would imply a lower bound for element distinctness (checking whether all items in a list differ) on Boolean circuits, proportional to n(log n)^a. Every known Boolean-circuit lower bound before was linear; Ryan Williams (MIT) calls this territory 'a black hole for research since the early 70s'.",
+            "Nobody flagged it: Or Zamir (Tel Aviv University) says the bigger problem was not in the set OpenAI asked the AI to solve, and he doubts anyone checked the paper before release. OpenAI did not respond to New Scientist's request for comment.",
+            "The caveats: the paper is long, obfuscated and poorly written, researchers do not yet understand how the lower bound was reached, and the matrix result is proved in Lean while the circuit sub-result involves only a small amount of maths Zamir says he is confident is correct. Zamir guesses his odds for P vs NP being proved someday moved from maybe 1% to maybe 5% - 'it doesn't mean the chances are now high'.",
+            "The practical side: a lower bound does not make computers faster by itself. Researchers quoted say algorithms near n^2.25 only pay off for enormous matrices, so real AI and scientific code still uses the n^3-style method for now. The upside is knowing which hunts can stop."
+          ],
+          "why": "You'll spend years inside matrix multiplication - every neural net layer is one. This is the clean lesson: an AI can answer exactly the question you ask and miss the better question beside it. The human job is noticing, and that's a career edge you can start building now.",
+          "body": "New Scientist reports that an AI-generated OpenAI paper, 'The matrix multiplication exponent is nine fourths', contains a much harder result inside it: the first known superlinear lower bound for a non-trivial problem in Boolean-circuit complexity. Independent researchers noticed it after release, not OpenAI. The headline task: matrix multiplication, where two grids of numbers are multiplied. The schoolbook method takes about n^3 steps, Strassen's 1969 trick cut that to about n^2.8, DeepMind's 2022 AI-found method to about n^2.77, and New Scientist's earlier report says OpenAI's paper proves the best possible exponent is n^2.25 (nine fourths) - a limit on what any algorithm can achieve, not a new algorithm. The hidden result: to get there the model first showed that faster matrix multiplication would imply a lower bound for element distinctness (checking whether all items in a list differ) on Boolean circuits, proportional to n(log n)^a. Every known Boolean-circuit lower bound before was linear; Ryan Williams (MIT) calls this territory 'a black hole for research since the early 70s'. Nobody flagged it: Or Zamir (Tel Aviv University) says the bigger problem was not in the set OpenAI asked the AI to solve, and he doubts anyone checked the paper before release. OpenAI did not respond to New Scientist's request for comment. The caveats: the paper is long, obfuscated and poorly written, researchers do not yet understand how the lower bound was reached, and the matrix result is proved in Lean while the circuit sub-result involves only a small amount of maths Zamir says he is confident is correct. Zamir guesses his odds for P vs NP being proved someday moved from maybe 1% to maybe 5% - 'it doesn't mean the chances are now high'. The practical side: a lower bound does not make computers faster by itself. Researchers quoted say algorithms near n^2.25 only pay off for enormous matrices, so real AI and scientific code still uses the n^3-style method for now. The upside is knowing which hunts can stop.",
+          "plain": "Multiplying grids of numbers is the heart of AI, and mathematicians hunt for the fewest steps possible. An AI paper about that quietly proved something bigger about how hard computing problems are, and humans found it afterward. It's like asking a calculator to add your bill and it accidentally discovers a rule about all bills, without telling you.",
+          "example": "Take the 2x2 case from the story: the schoolbook way uses 8 multiplications and Strassen's trick uses 7. Count them on paper for two small matrices, then notice the extra additions - that's the trade Strassen made.",
+          "questions": [
+            {
+              "q": "What did OpenAI's paper set out to do, and what did it contain besides?",
+              "a": "It addressed the matrix multiplication exponent (nine fourths); New Scientist reports it also contained the first known superlinear Boolean-circuit lower bound for element distinctness."
+            },
+            {
+              "q": "Who noticed the bigger result?",
+              "a": "Independent researchers, including Or Zamir (Tel Aviv University) and Ryan Williams (MIT) - not OpenAI, per New Scientist."
+            },
+            {
+              "q": "Will this make computers faster soon?",
+              "a": "No. A lower bound is a limit, not a faster algorithm; the theoretically faster methods only help at very large sizes."
+            }
+          ],
+          "source_name": "New Scientist",
+          "source_url": "https://www.newscientist.com/article/2602472-openai-solved-a-huge-problem-in-computer-science-and-didnt-even-notice/",
+          "reading_time": 3,
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#E8480C",
+            "#F2C200"
+          ],
+          "image": "img/2026-12-05-1.jpg",
+          "image_alt": "Cut-paper collage of a cobalt grid of tiles with one corner peeled back to reveal a vermilion fold and an amber star.",
+          "info_image": "img/2026-12-05-1-schematic.jpg",
+          "info_alt": "Schematic of a cobalt document, a magnifier finding a tiny vermilion square inside it, and an amber arrow to a much larger vermilion circle.",
+          "info_caption": "Diagram: a small result tucked inside a long paper turns out to point at a far bigger one.",
+          "info_labels": [
+            {
+              "t": "long AI-written paper",
+              "x": 14,
+              "y": 6,
+              "c": "#2B4BE0"
+            },
+            {
+              "t": "small result, easy to miss",
+              "x": 50,
+              "y": 92,
+              "c": "#E8480C"
+            },
+            {
+              "t": "much bigger result",
+              "x": 84,
+              "y": 6,
+              "c": "#E8480C"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-05-2",
+          "kind": "AI TIP",
+          "headline": "Pick Your Vibe Level Before You Open the Chat",
+          "deck": "Dmitry Frank splits AI coding into five named levels and says to choose per task, not per project.",
+          "lead": "Developer Dmitry Frank argues that using an LLM is not a yes/no choice. He defines five levels - vibezero, vibereview, vibetyping, vibejunior, vibefull - and says to pick the level per part of a project, defaulting to vibetyping: the LLM writes the code, you read all of it and own the design.",
+          "ptrs": [
+            "The five levels: vibezero (no LLM), vibereview (you write all code, LLM reviews), vibetyping (LLM writes most or all, you review and fully understand it), vibejunior (LLM writes, you own the design but do not read most code), vibefull (LLM writes everything, you only check it seems to work).",
+            "His defaults: vibetyping for real production code; a bit more vibe for tests (and he breaks the production code on purpose to check the tests fail); vibejunior to vibefull for low-priority dev tools; vibefull for throwaway one-offs. He almost never goes below vibetyping because quality is no better and time costs more.",
+            "Why not vibefull on real code: LLMs often lack taste and strategic thinking, pick wrong abstractions (the most dangerous slop in his view), and over-engineer corner cases, so unsupervised design piles up tech debt fast.",
+            "His workflow: describe what is needed and ask the LLM for its own design, compare with yours, agree, implement, review by importance, test manually, write the commit message yourself, then ask fresh chats with different models to review the commit with no extra context.",
+            "His evidence is personal, not a study: a hobby app (Montray) he estimated at 15-20 working days took 2-4 with LLMs, about six times faster, and in corporate work he sees smaller gains because much of the job is not coding. He also dislikes LLM prose - commit messages and comments tend to list details and skip the reason for the change."
+          ],
+          "why": "You're learning to code while agents get good, and the trap is outsourcing the thinking along with the typing. Naming your level per task gives you a rule: you own design, and you read what ships. It protects your skills and your grades.",
+          "body": "Developer Dmitry Frank argues that using an LLM is not a yes/no choice. He defines five levels - vibezero, vibereview, vibetyping, vibejunior, vibefull - and says to pick the level per part of a project, defaulting to vibetyping: the LLM writes the code, you read all of it and own the design. The five levels: vibezero (no LLM), vibereview (you write all code, LLM reviews), vibetyping (LLM writes most or all, you review and fully understand it), vibejunior (LLM writes, you own the design but do not read most code), vibefull (LLM writes everything, you only check it seems to work). His defaults: vibetyping for real production code; a bit more vibe for tests (and he breaks the production code on purpose to check the tests fail); vibejunior to vibefull for low-priority dev tools; vibefull for throwaway one-offs. He almost never goes below vibetyping because quality is no better and time costs more. Why not vibefull on real code: LLMs often lack taste and strategic thinking, pick wrong abstractions (the most dangerous slop in his view), and over-engineer corner cases, so unsupervised design piles up tech debt fast. His workflow: describe what is needed and ask the LLM for its own design, compare with yours, agree, implement, review by importance, test manually, write the commit message yourself, then ask fresh chats with different models to review the commit with no extra context. His evidence is personal, not a study: a hobby app (Montray) he estimated at 15-20 working days took 2-4 with LLMs, about six times faster, and in corporate work he sees smaller gains because much of the job is not coding. He also dislikes LLM prose - commit messages and comments tend to list details and skip the reason for the change.",
+          "plain": "Think of a dial with five clicks, from doing everything yourself to letting the AI do everything. For homework you'll hand in, stay near 'AI types, I read every line'. For a one-time script you'll delete tomorrow, slide all the way to full autopilot.",
+          "example": "Next time you start a task, write one line before prompting: 'This is vibetyping' or 'this is throwaway, vibefull'. Afterward check: did you actually read at the level you named?",
+          "questions": [
+            {
+              "q": "What separates vibetyping from vibejunior?",
+              "a": "In vibetyping you review and fully understand all the code; in vibejunior you own the design but do not read most of it."
+            },
+            {
+              "q": "When does Frank use vibefull?",
+              "a": "For throwaway or low-priority code where the cost of tech debt is nearly zero."
+            },
+            {
+              "q": "What does he say about commit messages?",
+              "a": "He writes them himself, because LLM versions tend to list implementation details and skip the reason for the change."
+            }
+          ],
+          "source_name": "Dmitry Frank",
+          "source_url": "https://home.carldmitchell.com/read?id=d004d5b27e17",
+          "reading_time": 3,
+          "accent": "#E8480C",
+          "accents": [
+            "#E8480C",
+            "#F2C200",
+            "#2B4BE0"
+          ],
+          "image": "img/2026-12-05-2.jpg",
+          "image_alt": "Cut-paper collage of five vertical sliders in ink, cobalt, amber and vermilion with knobs at rising heights.",
+          "info_image": "img/2026-12-05-2-schematic.jpg",
+          "info_alt": "Schematic loop of a cobalt chat bubble, an amber plan square, a vermilion gear and a cobalt magnifier, with a return arrow.",
+          "info_caption": "Diagram: the design-then-build-then-review loop - you stay at both ends of it.",
+          "info_labels": [
+            {
+              "t": "agree the design",
+              "x": 12,
+              "y": 10,
+              "c": "#2B4BE0"
+            },
+            {
+              "t": "write the plan",
+              "x": 40,
+              "y": 8,
+              "c": "#A67C00"
+            },
+            {
+              "t": "LLM builds",
+              "x": 60,
+              "y": 70,
+              "c": "#E8480C"
+            },
+            {
+              "t": "you review",
+              "x": 90,
+              "y": 10,
+              "c": "#2B4BE0"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-05-3",
+          "kind": "DESIGN",
+          "headline": "Thredy Made Flossing Cool by Leaving the Bathroom",
+          "deck": "Unfound Studio dodged dental-aisle white, went hot pink, and put the floss in a matchbox you hand to a friend.",
+          "lead": "London studio Unfound Studio built the identity for oral-health startup Thredy by dropping clinical cues. The brief was to turn flossing from a cabinet routine into an everyday habit, and the answer was a bold pink palette, a star icon and a pocketable matchbox-style pack.",
+          "ptrs": [
+            "The problem, as Design Week reports it: 100% of dentists recommend daily flossing, but industry data suggests only 30% of adults do (the plate shows 100 against 30 to scale).",
+            "The move: take inspiration from food, friends and routines instead of oral-care brands, and place the product in restaurants, travel and daily life. The flosser's bold pink carries across the whole identity, paired with generous white space.",
+            "Restraint on purpose: founder Jay Topham says owning pink 'isn't about plastering it everywhere', so the brand can outlive trend-led identities.",
+            "The star: a symbol for post-clean shine and vintage cinema and advertising smiles, placed across photography, in gaps between teeth and sometimes inside the wordmark.",
+            "The pack and the voice: a compact matchbox-style pack replaces the tall bathroom pouch so you can hand a Thredy to a friend after dinner; photography is candid, people flossing around croissants and pizza, with stop-motion social clips and a tone of voice built on living 'life without their mouth shut'."
+          ],
+          "why": "Reels and thumbnails fight in feeds full of safe colors. The Thredy lesson is portable: study where your thing happens in real life, pick one loud color, and use it with restraint. That makes you recognizable without making you noisy.",
+          "body": "London studio Unfound Studio built the identity for oral-health startup Thredy by dropping clinical cues. The brief was to turn flossing from a cabinet routine into an everyday habit, and the answer was a bold pink palette, a star icon and a pocketable matchbox-style pack. The problem, as Design Week reports it: 100% of dentists recommend daily flossing, but industry data suggests only 30% of adults do (the plate shows 100 against 30 to scale). The move: take inspiration from food, friends and routines instead of oral-care brands, and place the product in restaurants, travel and daily life. The flosser's bold pink carries across the whole identity, paired with generous white space. Restraint on purpose: founder Jay Topham says owning pink 'isn't about plastering it everywhere', so the brand can outlive trend-led identities. The star: a symbol for post-clean shine and vintage cinema and advertising smiles, placed across photography, in gaps between teeth and sometimes inside the wordmark. The pack and the voice: a compact matchbox-style pack replaces the tall bathroom pouch so you can hand a Thredy to a friend after dinner; photography is candid, people flossing around croissants and pizza, with stop-motion social clips and a tone of voice built on living 'life without their mouth shut'.",
+          "plain": "Floss usually sells in plain white bathroom packaging, so people think of it as a chore. These designers changed where the product lives: a bright pink matchbox in your bag, not a pouch in a cabinet. Change the place and you change the feeling, like carrying a snack instead of a medicine.",
+          "example": "Pick the one place your next piece of content actually gets watched - bus, bed, class break - and design the cover for that moment, with one dominant color and plenty of empty space.",
+          "questions": [
+            {
+              "q": "What gap does the identity try to close?",
+              "a": "Dentists recommend daily flossing but only about 30% of adults floss, per the industry data cited."
+            },
+            {
+              "q": "Why a matchbox pack?",
+              "a": "So it is pocketable and shareable on the go, unlike tall pouches made to live in a bathroom cabinet."
+            },
+            {
+              "q": "What does the star symbol refer to?",
+              "a": "The post-clean shine of teeth and the sparkling smiles of vintage cinema and advertising."
+            }
+          ],
+          "source_name": "Design Week",
+          "source_url": "https://www.designweek.co.uk/unfound-studio-takes-flossing-out-of-the-bathroom-with-thredy-brand-identity/",
+          "reading_time": 3,
+          "accent": "#E8480C",
+          "accents": [
+            "#E8480C",
+            "#2B4BE0"
+          ],
+          "image": "img/2026-12-05-3.jpg",
+          "image_alt": "Cut-paper bar chart: a long vermilion bar and a bar about 30 percent as long in cobalt, flush at the left edge.",
+          "image_caption": "Bars to scale, top to bottom: 100% of dentists recommend daily flossing · about 30% of adults floss (industry data via Design Week)"
+        },
+        {
+          "id": "2026-12-05-4",
+          "kind": "ON SCREEN",
+          "headline": "Blade Runner 2099 Went for Sunshine Noir, With Zero AI",
+          "deck": "Showrunner Silka Luisa wanted heat, color and a 'sticky' LA - and says the screen is all human-made.",
+          "lead": "Prime Video's Blade Runner 2099 (released November 25) was designed around what showrunner Silka Luisa calls 'sunshine noir': a Los Angeles at the start of a metamorphosis, with heat, color and a sticky feel, in contrast to the rain-soaked 1982 original and the orange-and-snow 2049. WIRED reports she says there are no AI visuals in the series.",
+          "ptrs": [
+            "The brief: keep nostalgia for the first film but update it, 'if not, it's too familiar'. Production designer Paul Inglis, who also worked on 2049, wanted a world that does not look like it came from Andor or Silo.",
+            "The lineage: Syd Mead's 1982 design drew on noir and industrial design (mostly on a Warner Bros. back lot); Dennis Gassner's 2049 showed an ecologically wrecked world. 2099 borrows giant video billboards and almost Brutalist architecture from both.",
+            "Made by hands: over 2,000 VFX shots, many of them the flying 'spinner' cars, but the rest is practical. Sets were built by local craftspeople across a dozen Prague soundstages, with the 'human streets' on a Prague back lot and locations in Spain. Belfast was dropped because it lacked sunny exteriors.",
+            "A favorite set: the LAPD precinct, a metal fortress dozens of stories tall with a communications wall run on an old-fashioned telephone exchange - grittier but 'far less morose' than the 1982 precinct, a return to 'the Syd Mead of it all'.",
+            "The costumes: designer Helen Huang wanted resilient, not sad, human looks, built from repurposed fashion with angular, bold shoulders. Olwen's jacket was made by Stone Island in lightweight fabric with removable parts, and Michelle Yeoh tested it hard in the fitting."
+          ],
+          "why": "When everything is trending toward AI-made visuals, 'no AI, and here's the craft' became the story. For your own work, a clear look - one named mood, built by hand - is a pitch on its own. Name your style in two words before you design anything.",
+          "body": "Prime Video's Blade Runner 2099 (released November 25) was designed around what showrunner Silka Luisa calls 'sunshine noir': a Los Angeles at the start of a metamorphosis, with heat, color and a sticky feel, in contrast to the rain-soaked 1982 original and the orange-and-snow 2049. WIRED reports she says there are no AI visuals in the series. The brief: keep nostalgia for the first film but update it, 'if not, it's too familiar'. Production designer Paul Inglis, who also worked on 2049, wanted a world that does not look like it came from Andor or Silo. The lineage: Syd Mead's 1982 design drew on noir and industrial design (mostly on a Warner Bros. back lot); Dennis Gassner's 2049 showed an ecologically wrecked world. 2099 borrows giant video billboards and almost Brutalist architecture from both. Made by hands: over 2,000 VFX shots, many of them the flying 'spinner' cars, but the rest is practical. Sets were built by local craftspeople across a dozen Prague soundstages, with the 'human streets' on a Prague back lot and locations in Spain. Belfast was dropped because it lacked sunny exteriors. A favorite set: the LAPD precinct, a metal fortress dozens of stories tall with a communications wall run on an old-fashioned telephone exchange - grittier but 'far less morose' than the 1982 precinct, a return to 'the Syd Mead of it all'. The costumes: designer Helen Huang wanted resilient, not sad, human looks, built from repurposed fashion with angular, bold shoulders. Olwen's jacket was made by Stone Island in lightweight fabric with removable parts, and Michelle Yeoh tested it hard in the fitting.",
+          "plain": "Instead of copying the dark, rainy look of the old movies, the makers asked what the future would look like if it were warm and sunny, and built real sets for it. Like remaking a famous song in a new key: familiar enough to feel right, different enough to feel new.",
+          "example": "Write a two-word mood name for your next video, like 'sunshine noir', then list three physical things (a color, a prop, a location) that prove it. If you can't, the mood isn't specific enough yet.",
+          "questions": [
+            {
+              "q": "What is 'sunshine noir'?",
+              "a": "Silka Luisa's name for the show's look: heat, color and a sticky feel, a Los Angeles at the start of a metamorphosis."
+            },
+            {
+              "q": "How were most sets made?",
+              "a": "By local craftspeople in Prague, across a dozen soundstages, plus a back lot and Spanish locations; VFX covers over 2,000 shots like spinners."
+            },
+            {
+              "q": "What did Luisa say about AI visuals?",
+              "a": "'No!' - she says what you see onscreen, from dialog to sets, was made by people."
+            }
+          ],
+          "source_name": "WIRED",
+          "source_url": "https://www.wired.com/story/blade-runner-2099-behind-the-scenes/",
+          "reading_time": 3,
+          "accent": "#F2C200",
+          "accents": [
+            "#F2C200",
+            "#2B4BE0",
+            "#E8480C"
+          ],
+          "image": "img/2026-12-05-4.jpg",
+          "image_alt": "Cut-paper collage of an angular cobalt and ink city skyline against a big amber sun with a small vermilion flying car crossing it.",
+          "info_image": "img/2026-12-05-4-schematic.jpg",
+          "info_alt": "Schematic with a dark rainy cobalt city panel and an arrow to a bright amber and vermilion sunlit city panel.",
+          "info_caption": "Diagram: same city, new key - from rain-soaked noir to heat and color.",
+          "info_labels": [
+            {
+              "t": "1982: rain, night",
+              "x": 14,
+              "y": 92,
+              "c": "#2B4BE0"
+            },
+            {
+              "t": "the 2099 twist",
+              "x": 50,
+              "y": 50,
+              "c": "#E8480C"
+            },
+            {
+              "t": "heat + color",
+              "x": 84,
+              "y": 92,
+              "c": "#A67C00"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-05-5",
+          "kind": "TRY THIS",
+          "headline": "Test a 15-50x Faster Pandoc on One of Your Own Files",
+          "deck": "Weavon is a Rust rewrite of Pandoc that claims 99.93% matching output - you can check that claim on your own Markdown in a minute.",
+          "lead": "Weavon is an independent rewrite of Pandoc 3.13 in Rust. Its site says it matches 65,891 of 65,937 test units (99.93%) and runs 15.3 to 49.7 times faster on 1 MB inputs. The tool's own exercise is to run both converters on your file and compare outputs byte for byte.",
+          "ptrs": [
+            "Setup per the project: on macOS or Linux run the one-line installer from weavon.org; on Windows, run the PowerShell installer line shown on its GitHub page. Check the page yourself before running any install script.",
+            "The test: with Pandoc installed, run both converters on a Markdown file and compare, for example cmp <(pandoc README.md -t html) <(weavon --compat=pandoc-3.13 README.md -t html) && echo same. Note the shell syntax shown is for Bash-style shells.",
+            "What it replaces: Pandoc itself, a free tool - so this is speed and size, not a paid-product swap. The site cites a 9.26 MB stripped ARM64 binary (21.1 times smaller than the 195.35 MB Pandoc 3.13 release) and an embedded PDF engine that works without TeX. Those speed and size figures are the project's own claims on its own site.",
+            "Know the limits: 46 test units differ on purpose (GPL data files or crashes in the reference) and two input formats are partial. Keep Haskell Pandoc if you need exact GPL data files like default.csl, depend on those differences, or compile custom Haskell filters.",
+            "The twist: the FAQ says Weavon was built with AI coding tools from the Pandoc manual, documented interfaces and black-box tests, not from Pandoc's source. It is a live example of vibe-level work checked by a huge conformance suite."
+          ],
+          "why": "Report-writing and notes turn into PDFs and slides constantly, and Pandoc is the standard converter. Running a claim against your own files is also the habit that separates a skeptic from a fan. It takes one minute and teaches you what 'compatible' means.",
+          "body": "Weavon is an independent rewrite of Pandoc 3.13 in Rust. Its site says it matches 65,891 of 65,937 test units (99.93%) and runs 15.3 to 49.7 times faster on 1 MB inputs. The tool's own exercise is to run both converters on your file and compare outputs byte for byte. Setup per the project: on macOS or Linux run the one-line installer from weavon.org; on Windows, run the PowerShell installer line shown on its GitHub page. Check the page yourself before running any install script. The test: with Pandoc installed, run both converters on a Markdown file and compare, for example cmp <(pandoc README.md -t html) <(weavon --compat=pandoc-3.13 README.md -t html) && echo same. Note the shell syntax shown is for Bash-style shells. What it replaces: Pandoc itself, a free tool - so this is speed and size, not a paid-product swap. The site cites a 9.26 MB stripped ARM64 binary (21.1 times smaller than the 195.35 MB Pandoc 3.13 release) and an embedded PDF engine that works without TeX. Those speed and size figures are the project's own claims on its own site. Know the limits: 46 test units differ on purpose (GPL data files or crashes in the reference) and two input formats are partial. Keep Haskell Pandoc if you need exact GPL data files like default.csl, depend on those differences, or compile custom Haskell filters. The twist: the FAQ says Weavon was built with AI coding tools from the Pandoc manual, documented interfaces and black-box tests, not from Pandoc's source. It is a live example of vibe-level work checked by a huge conformance suite.",
+          "plain": "Pandoc is a translator between document formats, like Markdown to Word or PDF. Weavon is a new translator written from scratch that says it speaks the same way, only faster. You test it by translating one page with both and checking whether the words come out identical.",
+          "example": "Take one Markdown file, convert it to HTML with both tools, and time them. Then run the cmp command and see whether the two outputs match. Write down any difference you see.",
+          "questions": [
+            {
+              "q": "What does Weavon claim for conformance?",
+              "a": "65,891 of 65,937 test units (99.93%) match Pandoc 3.13; 46 differ on purpose."
+            },
+            {
+              "q": "How can you check compatibility on your own file?",
+              "a": "Convert it with both tools and compare the outputs with cmp using --compat=pandoc-3.13."
+            },
+            {
+              "q": "Were the speed numbers independently verified?",
+              "a": "No. They are the project's own claims on its site; the exercise lets you test them on your own files."
+            }
+          ],
+          "source_name": "Weavon",
+          "source_url": "https://weavon.org/pandoc-rust.html",
+          "reading_time": 3,
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#F2C200",
+            "#E8480C"
+          ],
+          "image": "img/2026-12-05-5.jpg",
+          "image_alt": "Cut-paper collage of a stack of cobalt pages converting through a vermilion arrow into an amber bracketed page, with a fast-forward chevron.",
+          "info_image": "img/2026-12-05-5-schematic.jpg",
+          "info_alt": "Schematic of a stack of cobalt pages, an amber gearbox, a stack of vermilion pages, a double chevron beneath and two check marks.",
+          "info_caption": "Diagram: same pages in, same pages out - the test is whether the outputs match.",
+          "info_labels": [
+            {
+              "t": "your file",
+              "x": 12,
+              "y": 6,
+              "c": "#2B4BE0"
+            },
+            {
+              "t": "the converter",
+              "x": 47,
+              "y": 6,
+              "c": "#A67C00"
+            },
+            {
+              "t": "compare the output",
+              "x": 82,
+              "y": 92,
+              "c": "#E8480C"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "number": 48,
       "date": "2026-12-04",
       "items": [
