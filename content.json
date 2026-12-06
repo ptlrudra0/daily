@@ -2,6 +2,306 @@
   "paper": "The Daily Draft",
   "issues": [
     {
+      "number": 50,
+      "date": "2026-12-06",
+      "items": [
+        {
+          "id": "2026-12-06-1",
+          "kind": "AI NEWS",
+          "headline": "Two Rival Labs, One Statement: AI Found Cracks in Internet Cryptography",
+          "deck": "OpenAI and Anthropic say unreleased models found weaknesses in the math protecting the internet, they went to the US government first, and both labs now migrate to post-quantum encryption by mid-2027.",
+          "lead": "In a rare joint statement dated December 5, OpenAI and Anthropic say researchers at both companies separately found weaknesses in some of the cryptography that protects the internet while testing unreleased models. The flaws sit in the underlying mathematics, the statement says they have always existed, and it stresses that NIST's post-quantum standards are not affected and the public faces no immediate threat.",
+          "ptrs": [
+            "The discovery: the weaknesses turned up while testing unreleased models at each lab independently. Per the statement, they are unrelated to Anthropic's recent papers on lattice cryptography.",
+            "The disclosure path: both companies promptly reported the findings to the US government and consulted closely on what to disclose and when, emphasizing the need to move responsibly and quickly; the government referred to the discoveries in its December 2 announcement.",
+            "The response: the statement backs the government's call to speed the move to post-quantum cryptography, whose standards rely on different math that does not share these weaknesses, and points to the steps the NSA has laid out. OpenAI and Anthropic are pulling their own migrations forward from several years out to the first half of 2027, with critical systems finishing earlier.",
+            "The lockdown: both labs restricted access to the findings, tightened security around their most capable models, are not publishing methods or exact discovery timelines, and are adding safeguards so commercial and internal models cannot help develop new attacks on widely used cryptography. They frame early discovery as best practice: systems earn trust by surviving repeated attempts to break them.",
+            "The open question (community reaction, not confirmed): the statement never names the affected algorithms. In the Hacker News discussion (903 points, 650+ comments) threads like 'Yes, P-256 is probably cooked' guess elliptic-curve crypto is implicated - treat that as informed speculation until the labs or the government say more. The statement quotes Turing Award winner Shafi Goldwasser this week: slowing legitimate research will not prevent adversaries from making similar discoveries."
+          ],
+          "why": "You are training for exactly this industry: the moment AI got strong enough to find real cryptographic flaws, the two biggest labs briefed the government before the public and set themselves a migration deadline. That is the playbook for handling powerful capability, and a hint that AI-plus-security is a career lane with real demand.",
+          "body": "In a rare joint statement dated December 5, OpenAI and Anthropic say researchers at both companies separately found weaknesses in some of the cryptography that protects the internet while testing unreleased models. The flaws sit in the underlying mathematics, the statement says they have always existed, and it stresses that NIST's post-quantum standards are not affected and the public faces no immediate threat. The discovery: the weaknesses turned up while testing unreleased models at each lab independently. Per the statement, they are unrelated to Anthropic's recent papers on lattice cryptography. The disclosure path: both companies promptly reported the findings to the US government and consulted closely on what to disclose and when, emphasizing the need to move responsibly and quickly; the government referred to the discoveries in its December 2 announcement. The response: the statement backs the government's call to speed the move to post-quantum cryptography, whose standards rely on different math that does not share these weaknesses, and points to the steps the NSA has laid out. OpenAI and Anthropic are pulling their own migrations forward from several years out to the first half of 2027, with critical systems finishing earlier. The lockdown: both labs restricted access to the findings, tightened security around their most capable models, are not publishing methods or exact discovery timelines, and are adding safeguards so commercial and internal models cannot help develop new attacks on widely used cryptography. They frame early discovery as best practice: systems earn trust by surviving repeated attempts to break them. The open question (community reaction, not confirmed): the statement never names the affected algorithms. In the Hacker News discussion (903 points, 650+ comments) threads like 'Yes, P-256 is probably cooked' guess elliptic-curve crypto is implicated - treat that as informed speculation until the labs or the government say more. The statement quotes Turing Award winner Shafi Goldwasser this week: slowing legitimate research will not prevent adversaries from making similar discoveries.",
+          "plain": "The internet's locks are made of math, and AI models are now good enough at math to spot cracks in some of today's locks. The two biggest AI labs found cracks, told the government first, and are re-keying their own systems by mid-2027. It's like discovering your house key design has a flaw and changing the locks before burglars figure it out.",
+          "example": "Watch how the news is delivered, not just what it says: two competitors published one calm joint statement - specific about what is affected, what is not, and what happens next. Next time you announce anything serious (a project, a bug, a launch), copy that structure.",
+          "questions": [
+            {
+              "q": "What did OpenAI and Anthropic announce together?",
+              "a": "That researchers at both labs, while testing unreleased models, separately found weaknesses in some of the cryptography protecting the internet; they reported them to the US government and support faster migration to post-quantum cryptography."
+            },
+            {
+              "q": "Are NIST's post-quantum standards affected?",
+              "a": "No. The statement says those standards rely on different math that does not share the weaknesses."
+            },
+            {
+              "q": "Does the statement name the weak algorithms?",
+              "a": "No. Methods and exact timelines are withheld; claims about specific algorithms (like P-256) are community speculation, not confirmed fact."
+            }
+          ],
+          "source_name": "OpenAI",
+          "source_url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+          "reading_time": 3,
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#E8480C",
+            "#F2C200"
+          ],
+          "image": "img/2026-12-06-1.jpg",
+          "image_alt": "Cut-paper collage of a cobalt shield with a round keyhole, split by a jagged vermilion crack, amber fragments scattered beside it.",
+          "info_image": "img/2026-12-06-1-schematic.jpg",
+          "info_alt": "Schematic of a cobalt padlock under an amber magnifier, an ink arrow to a vermilion envelope, and a second arrow to a larger cobalt shield.",
+          "info_caption": "Diagram: AI testing finds a crack in today's locks, the labs report it to the government, and systems move to stronger post-quantum locks.",
+          "info_labels": [
+            {
+              "t": "AI finds a weakness",
+              "x": 12,
+              "y": 8,
+              "c": "#2B4BE0"
+            },
+            {
+              "t": "reported to government first",
+              "x": 50,
+              "y": 90,
+              "c": "#E8480C"
+            },
+            {
+              "t": "post-quantum locks",
+              "x": 80,
+              "y": 8,
+              "c": "#2B4BE0"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-06-2",
+          "kind": "AI TIP",
+          "headline": "The Best Agent Memory Is a Log File and a Search Box",
+          "deck": "Hatchery ran the benchmarks: an agent that searches its own raw event log with SQL beats purpose-built memory systems on accuracy, at a fraction of the cost.",
+          "lead": "Hatchery, a team that builds RL environments, tested the simplest possible memory system: no summarising, no vector stores, just an immutable event log the agent searches with SQL and full-text search. Across five memory benchmarks it set the Pareto frontier on cost and accuracy, beating or matching specialised systems like Mem0 and Graphon.",
+          "ptrs": [
+            "The headline numbers: on DolphinBench, using the leaderboard's GPT-5.6 Luna model, the raw-log approach scores 85.7% at $4.73 - Graphon hits 84.0% at $11.84 and Mem0 70.7% at $96.21, so the plain log wins at less than half Graphon's cost and about a twentieth of Mem0's.",
+            "More benchmarks: it leads LongMemEval V1 (94.6% on the ~115K-token split, 92.2% on the ~1.5M split) and all four BEAM context sizes up to 10M tokens. On LongMemEval V2 it scores 79.8%, just behind AgentRunbook-C at 81.2% - which is also agentic search over raw transcripts, using grep over files instead of SQL over events.",
+            "Why it works: memory systems that compress at write time throw away task-relevant detail before anyone knows what will matter. Searching the raw log defers compression until query time, when the question itself decides what to extract. The authors frame this as the bitter lesson for agent memory, after Richard Sutton's essay: general search beats handcrafted knowledge.",
+            "How it is built: an append-only event log plus three tools - describe (inspect event types and schemas), search (SQLite FTS5 full-text), query (read-only SQL). For cross-session context the same idea runs as sessions_search, sessions_read and sessions_query over past sessions. The article links the complete code.",
+            "The kicker: scores scale with model capability at every tier. On DolphinBench, moving from GPT-6 Luna to GPT-6.1 Terra and GPT-6.1 Sol lifts accuracy from 87.2% ($2.47) to 90.5% ($20.32) and 93.8% ($36.38), beating bare 500K in-context learning at each tier for roughly a tenth of the cost - so the approach improves as models do, with no extra engineering."
+          ],
+          "why": "You will build agents this year, and the instinct will be to reach for a fancy memory library. This says the boring stack you already know - SQLite and full-text search - is state of the art. Fewer dependencies, lower API bills, better scores. Suit up with the log file.",
+          "body": "Hatchery, a team that builds RL environments, tested the simplest possible memory system: no summarising, no vector stores, just an immutable event log the agent searches with SQL and full-text search. Across five memory benchmarks it set the Pareto frontier on cost and accuracy, beating or matching specialised systems like Mem0 and Graphon. The headline numbers: on DolphinBench, using the leaderboard's GPT-5.6 Luna model, the raw-log approach scores 85.7% at $4.73 - Graphon hits 84.0% at $11.84 and Mem0 70.7% at $96.21, so the plain log wins at less than half Graphon's cost and about a twentieth of Mem0's. More benchmarks: it leads LongMemEval V1 (94.6% on the ~115K-token split, 92.2% on the ~1.5M split) and all four BEAM context sizes up to 10M tokens. On LongMemEval V2 it scores 79.8%, just behind AgentRunbook-C at 81.2% - which is also agentic search over raw transcripts, using grep over files instead of SQL over events. Why it works: memory systems that compress at write time throw away task-relevant detail before anyone knows what will matter. Searching the raw log defers compression until query time, when the question itself decides what to extract. The authors frame this as the bitter lesson for agent memory, after Richard Sutton's essay: general search beats handcrafted knowledge. How it is built: an append-only event log plus three tools - describe (inspect event types and schemas), search (SQLite FTS5 full-text), query (read-only SQL). For cross-session context the same idea runs as sessions_search, sessions_read and sessions_query over past sessions. The article links the complete code. The kicker: scores scale with model capability at every tier. On DolphinBench, moving from GPT-6 Luna to GPT-6.1 Terra and GPT-6.1 Sol lifts accuracy from 87.2% ($2.47) to 90.5% ($20.32) and 93.8% ($36.38), beating bare 500K in-context learning at each tier for roughly a tenth of the cost - so the approach improves as models do, with no extra engineering.",
+          "plain": "Imagine two assistants: one writes everything in a notebook and flips back to find details; the other keeps only a one-line summary of each day. The notebook wins, because summaries discard details before you know which ones matter. The surprise from the benchmarks: the notebook is also far cheaper.",
+          "example": "In your next agent project, append every event (user message, tool call, result) to a SQLite table, then give the agent exactly two tools: FTS5 search and read-only SQL. Skip the summariser entirely. The article links complete working code for this setup.",
+          "questions": [
+            {
+              "q": "What beat specialised memory systems in Hatchery's tests?",
+              "a": "Letting the agent run SQL queries and FTS5 full-text search over its own raw, immutable event log."
+            },
+            {
+              "q": "How did raw logs compare with Mem0 on DolphinBench?",
+              "a": "85.7% accuracy at $4.73 versus Mem0's 70.7% at $96.21 (leaderboard's GPT-5.6 Luna model)."
+            },
+            {
+              "q": "Why does compressing memory at write time hurt?",
+              "a": "It discards task-relevant detail before the future question is known; searching raw logs compresses only at query time."
+            }
+          ],
+          "source_name": "Hatchery",
+          "source_url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+          "reading_time": 3,
+          "accent": "#F2C200",
+          "accents": [
+            "#F2C200",
+            "#2B4BE0",
+            "#E8480C"
+          ],
+          "image": "img/2026-12-06-2.jpg",
+          "image_alt": "Cut-paper bar chart: two long bars in cobalt and amber of almost equal length, and a vermilion bar about four fifths as long, all flush at the left edge.",
+          "image_caption": "Bars to scale, top to bottom: raw event log 85.7% · Graphon 84.0% · Mem0 70.7% - DolphinBench accuracy (Hatchery)"
+        },
+        {
+          "id": "2026-12-06-3",
+          "kind": "DESIGN",
+          "headline": "The Free Design System Where a Bad Pixel Costs Lives",
+          "deck": "OpenBridge is an open-source design system for ship bridges and industrial control rooms, researched since 2017 - a masterclass in designing where confusion is not an option.",
+          "lead": "Most design systems exist to keep a brand consistent. OpenBridge exists to keep operators safe: an open-source design system and guideline for building interfaces in maritime and industrial workplaces, where a misread gauge can cost lives. It has evolved through research projects funded by the Norwegian Research Council and the EU since 2017, run from the Oslo School of Architecture and Design.",
+          "ptrs": [
+            "What you get: a comprehensive core design library for designers, open-source code repositories (GitHub and Storybook implementations) for developers, a dedicated icon set - functional and semantic icons optimised for clarity in industrial HMI - and documented design cases that each take one real problem and show the solution.",
+            "Why standardise: the project's stated benefits are lower cost (less training, development and procurement), enhanced safety (a consistent, user-centered UI reduces human error), faster learning (operators move between systems without relearning), and compliance with existing maritime standards so interfaces stay approvable.",
+            "The design lesson: constraints are the brief. Ship bridges mix screens from many vendors, so OpenBridge makes uniformity the feature - the same patterns everywhere, readability first ('simple, clear, and beautiful' is an explicit goal), modular components that scale across screen sizes, and readiness for AR, remote operations and cross-vendor integration.",
+            "Steal this: the whole toolkit is free and open. Open a design case, pick one industrial problem, and rebuild a screen using their library - you will feel how much your decisions change when the cost of confusion is real instead of theoretical."
+          ],
+          "why": "You collect design references; here is one almost nobody in creator circles studies. Industrial UI is design with the decoration stripped off - pure hierarchy, readability and error-proofing. One afternoon inside OpenBridge will tighten every thumbnail and layout you ship.",
+          "body": "Most design systems exist to keep a brand consistent. OpenBridge exists to keep operators safe: an open-source design system and guideline for building interfaces in maritime and industrial workplaces, where a misread gauge can cost lives. It has evolved through research projects funded by the Norwegian Research Council and the EU since 2017, run from the Oslo School of Architecture and Design. What you get: a comprehensive core design library for designers, open-source code repositories (GitHub and Storybook implementations) for developers, a dedicated icon set - functional and semantic icons optimised for clarity in industrial HMI - and documented design cases that each take one real problem and show the solution. Why standardise: the project's stated benefits are lower cost (less training, development and procurement), enhanced safety (a consistent, user-centered UI reduces human error), faster learning (operators move between systems without relearning), and compliance with existing maritime standards so interfaces stay approvable. The design lesson: constraints are the brief. Ship bridges mix screens from many vendors, so OpenBridge makes uniformity the feature - the same patterns everywhere, readability first ('simple, clear, and beautiful' is an explicit goal), modular components that scale across screen sizes, and readiness for AR, remote operations and cross-vendor integration. Steal this: the whole toolkit is free and open. Open a design case, pick one industrial problem, and rebuild a screen using their library - you will feel how much your decisions change when the cost of confusion is real instead of theoretical.",
+          "plain": "Big ships and factories run on screens, and every vendor used to design them differently, so crews had to relearn the controls on every machine. OpenBridge is one shared, free rulebook so every screen works the same way. It's like having one standard light switch in every building instead of a new puzzle in every room.",
+          "example": "Open the OpenBridge icon set and pick one action icon. Squint at it from arm's length: it is drawn to be read in under a second. That squint test is the bar for every icon and thumbnail you design for TechBlast.",
+          "questions": [
+            {
+              "q": "What is OpenBridge?",
+              "a": "An open-source design system and guideline for maritime and industrial user interfaces, developed through publicly funded research projects since 2017."
+            },
+            {
+              "q": "Name two things the toolkit ships.",
+              "a": "A core design library and open-source code repositories (GitHub/Storybook); also a dedicated HMI icon set and documented design cases."
+            },
+            {
+              "q": "Why does standardisation improve safety here?",
+              "a": "Consistent, user-centered interfaces reduce human error, and uniform design lets operators carry skills across different systems."
+            }
+          ],
+          "source_name": "OpenBridge",
+          "source_url": "https://openbridge.no",
+          "reading_time": 2,
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#F2C200"
+          ],
+          "image": "img/2026-12-06-3.jpg",
+          "image_alt": "Cut-paper grid of six rounded tiles showing simple cobalt and ink instrument shapes, one amber tile standing out.",
+          "info_image": "img/2026-12-06-3-schematic.jpg",
+          "info_alt": "Schematic of four mismatched ink and vermilion control panels with cobalt arrows converging into one tidy cobalt panel under an amber checkmark.",
+          "info_caption": "Diagram: many mismatched control panels flow into one shared design system - fewer errors, faster learning.",
+          "info_labels": [
+            {
+              "t": "every vendor, its own design",
+              "x": 10,
+              "y": 8,
+              "c": "#E8480C"
+            },
+            {
+              "t": "one shared system",
+              "x": 78,
+              "y": 8,
+              "c": "#2B4BE0"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-06-4",
+          "kind": "ON SCREEN",
+          "headline": "A 1981 Porsche Chose the Colour of Dune's New Ornithopter",
+          "deck": "Production designer Patrice Vermette on Dune: Part Three - sports-car paint tested in the desert, Scarpa's architecture turned into an all-seeing empire, and a Norwegian pine hiding family history.",
+          "lead": "In a designboom interview timed to the film's December 2 world premiere in Los Angeles, Oscar-winning production designer Patrice Vermette walks through the world-building of Dune: Part Three, Denis Villeneuve's final instalment of the trilogy. The through-line: every object carries story, and almost everything on screen was physically built.",
+          "ptrs": [
+            "The new rides: two new ornithopters join the film - the Manta, and the Cicada built for Irulan (Florence Pugh). Villeneuve's brief was 'a sexy ornithopter, like Irulan's sports car... not military, just for leisure', and its body took cues from the Lotus Esprit of the Bond film The Spy Who Loved Me.",
+            "The paint test: shooting in Abu Dhabi's Liwa desert, the team camera-tested candidate colours against the real dunes. The winner, when Vermette turned the sample around to show Villeneuve, was the colour of a 1981 Porsche 911 - two options worked, but that one was the best.",
+            "The architecture: Carlo Scarpa is Vermette's declared huge influence across all three films. Part two shot at Scarpa's Tomba Brion, and its circular concrete openings grow into part three's imperial architecture as an Eye of Horus motif - Paul is a god figure now, so the buildings themselves watch.",
+            "The Easter egg: the little tree by the reflection pool in Alia's meditation room is not a bonsai - it is a Norwegian pine, chosen because it only grows on Caladan, the Atreides homeworld. One plant carrying the family's whole history into the frame.",
+            "The gut-punch design: the Veterans' District houses Fremen who followed Paul's holy war and came back traumatised. Once they carved their history into sandstone sietches; now they get modular homes stamped and baked from ceramics - 'a sad image of a population uprooted from their origin', Vermette says. Material as storytelling, no dialogue needed."
+          ],
+          "why": "You already cut reels; this is the level above - production design as narrative. One interview hands you five usable moves: anchor to a real object, test in real light, repeat one architectural motif, hide lore in props, and let materials show what happened to people.",
+          "body": "In a designboom interview timed to the film's December 2 world premiere in Los Angeles, Oscar-winning production designer Patrice Vermette walks through the world-building of Dune: Part Three, Denis Villeneuve's final instalment of the trilogy. The through-line: every object carries story, and almost everything on screen was physically built. The new rides: two new ornithopters join the film - the Manta, and the Cicada built for Irulan (Florence Pugh). Villeneuve's brief was 'a sexy ornithopter, like Irulan's sports car... not military, just for leisure', and its body took cues from the Lotus Esprit of the Bond film The Spy Who Loved Me. The paint test: shooting in Abu Dhabi's Liwa desert, the team camera-tested candidate colours against the real dunes. The winner, when Vermette turned the sample around to show Villeneuve, was the colour of a 1981 Porsche 911 - two options worked, but that one was the best. The architecture: Carlo Scarpa is Vermette's declared huge influence across all three films. Part two shot at Scarpa's Tomba Brion, and its circular concrete openings grow into part three's imperial architecture as an Eye of Horus motif - Paul is a god figure now, so the buildings themselves watch. The Easter egg: the little tree by the reflection pool in Alia's meditation room is not a bonsai - it is a Norwegian pine, chosen because it only grows on Caladan, the Atreides homeworld. One plant carrying the family's whole history into the frame. The gut-punch design: the Veterans' District houses Fremen who followed Paul's holy war and came back traumatised. Once they carved their history into sandstone sietches; now they get modular homes stamped and baked from ceramics - 'a sad image of a population uprooted from their origin', Vermette says. Material as storytelling, no dialogue needed.",
+          "plain": "Movies build fake worlds, but the best ones hide real meaning in the props and walls. Dune's designer picks a car's paint for a flying machine and a specific tree to quietly say 'this family is far from home'. Nothing in the frame is random; everything is a clue.",
+          "example": "Steal the paint-test habit: before your next reel or poster, hold your colours up in the actual light where the work will be seen. Desert sun beat the studio wall for Vermette. Context picks the palette, not the monitor.",
+          "questions": [
+            {
+              "q": "Where did the new ornithopter's winning colour come from?",
+              "a": "The colour of a 1981 Porsche 911, chosen after camera tests in the Abu Dhabi desert."
+            },
+            {
+              "q": "What does the Norwegian pine in Alia's meditation room signify?",
+              "a": "It only grows on Caladan, the Atreides homeworld - a quiet marker of the family's roots."
+            },
+            {
+              "q": "How does the Veterans' District tell the Fremen's story without words?",
+              "a": "Carved sandstone sietches are replaced by stamped, baked ceramic modular homes - an uprooted culture shown through materials."
+            }
+          ],
+          "source_name": "designboom",
+          "source_url": "https://www.designboom.com/design/oscar-winning-production-designer-patrice-vermette-dune-part-three/",
+          "reading_time": 3,
+          "accent": "#F2C200",
+          "accents": [
+            "#F2C200",
+            "#E8480C",
+            "#2B4BE0"
+          ],
+          "image": "img/2026-12-06-4.jpg",
+          "image_alt": "Cut-paper silhouette of a four-winged flying machine in ink and cobalt over amber dunes, a vermilion sun low in the sky.",
+          "info_image": "img/2026-12-06-4-schematic.jpg",
+          "info_alt": "Schematic of a small cobalt sports-car silhouette, an ink arrow to cut-paper colour swatches, and a second arrow to a large ink and cobalt dragonfly-like machine.",
+          "info_caption": "Diagram: a real sports car, camera-tested swatches, then the final flying machine - reference, test, build.",
+          "info_labels": [
+            {
+              "t": "real-world reference",
+              "x": 10,
+              "y": 8,
+              "c": "#2B4BE0"
+            },
+            {
+              "t": "test in real light",
+              "x": 48,
+              "y": 90,
+              "c": "#F2C200"
+            },
+            {
+              "t": "the built machine",
+              "x": 78,
+              "y": 8,
+              "c": "#141412"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-06-5",
+          "kind": "TRY THIS",
+          "headline": "Assemble Your Own Feed. Fire the Algorithm.",
+          "deck": "RSS still works: free readers pull every blog and site you choose into one quiet inbox. Setup takes twenty minutes and the calm is immediate.",
+          "lead": "While everyone complains about algorithmic feeds, RSS quietly never stopped working. A freshly updated directory (December 5) maps the whole ecosystem - readers, feed generators, monitoring tools - and the free tiers are generous enough that your personal newspaper costs nothing.",
+          "ptrs": [
+            "The picks: Feedly (free up to 100 sources, clean and fast), Inoreader (free up to 150 sources, with rules, keyword alerts and newsletter-to-RSS) and NewsBlur (trainable filters) cover most needs. Feedbin ($5/month, well-designed, mints an email that turns newsletters into RSS) and Folo (about $1/month, built to pair with RSSHub) are the paid upgrades.",
+            "The superpower: RSSHub generates feeds for sites that do not publish one, so 'this site has no RSS' is mostly a solved problem.",
+            "The exercise: create a free Feedly or Inoreader account and add 5 to 10 sources you genuinely read - one AI lab blog, one design blog, one news site, one friend's project. Then read there exclusively for one week.",
+            "The rules: no infinite scroll, no recommendations. When the unread count hits zero you are done - that is the feature, not a bug. If a source posts too often, mute or drop it; you are the editor now.",
+            "The payoff: your morning stops starting with whatever an engagement algorithm picked overnight, and within days you will see which sources actually teach you something."
+          ],
+          "why": "Two wins for you. As a reader: a calmer, denser information diet - the exact input stream a builder needs. As a creator: your TechBlast audience lives on algorithmic platforms, and understanding the alternative makes you sharper about what those algorithms actually do.",
+          "body": "While everyone complains about algorithmic feeds, RSS quietly never stopped working. A freshly updated directory (December 5) maps the whole ecosystem - readers, feed generators, monitoring tools - and the free tiers are generous enough that your personal newspaper costs nothing. The picks: Feedly (free up to 100 sources, clean and fast), Inoreader (free up to 150 sources, with rules, keyword alerts and newsletter-to-RSS) and NewsBlur (trainable filters) cover most needs. Feedbin ($5/month, well-designed, mints an email that turns newsletters into RSS) and Folo (about $1/month, built to pair with RSSHub) are the paid upgrades. The superpower: RSSHub generates feeds for sites that do not publish one, so 'this site has no RSS' is mostly a solved problem. The exercise: create a free Feedly or Inoreader account and add 5 to 10 sources you genuinely read - one AI lab blog, one design blog, one news site, one friend's project. Then read there exclusively for one week. The rules: no infinite scroll, no recommendations. When the unread count hits zero you are done - that is the feature, not a bug. If a source posts too often, mute or drop it; you are the editor now. The payoff: your morning stops starting with whatever an engagement algorithm picked overnight, and within days you will see which sources actually teach you something.",
+          "plain": "RSS is a subscription button from the older, calmer internet: every site you choose drops new posts into one app you control. No algorithm ranks anything - newest first, and when you are caught up, it is over. It's like getting only the magazines you ordered instead of channel-surfing for hours.",
+          "example": "Starter pack for tonight: one AI lab's blog, one design publication, one general news site. Add all three to a free reader, and tomorrow morning they arrive in one place, in order, with nothing in between.",
+          "questions": [
+            {
+              "q": "What does RSS give you that algorithmic feeds don't?",
+              "a": "A chronological, complete feed of only the sources you chose, with an end point - no ranking and no infinite scroll."
+            },
+            {
+              "q": "Name two free readers and their free-tier limits.",
+              "a": "Feedly (free up to 100 sources) and Inoreader (free up to 150 sources)."
+            },
+            {
+              "q": "What if a site publishes no RSS feed?",
+              "a": "Tools like RSSHub generate feeds for such sites; the reader Folo is built to pair with RSSHub."
+            }
+          ],
+          "source_name": "The RSS Universe",
+          "source_url": "https://toolbox.rss.here.now",
+          "reading_time": 2,
+          "accent": "#E8480C",
+          "accents": [
+            "#E8480C",
+            "#F2C200",
+            "#2B4BE0"
+          ],
+          "image": "img/2026-12-06-5.jpg",
+          "image_alt": "Cut-paper serving tray holding rolled scrolls and envelopes in cobalt, vermilion and amber, an ink ribbon curling around it.",
+          "info_image": "img/2026-12-06-5-schematic.jpg",
+          "info_alt": "Schematic of scattered cobalt, vermilion and amber shapes with thin ink arrows flowing into one large cobalt tray.",
+          "info_caption": "Diagram: many scattered sources flow into one tray you control.",
+          "info_labels": [
+            {
+              "t": "scattered sources",
+              "x": 10,
+              "y": 8,
+              "c": "#E8480C"
+            },
+            {
+              "t": "one calm inbox",
+              "x": 78,
+              "y": 8,
+              "c": "#2B4BE0"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "number": 49,
       "date": "2026-12-05",
       "items": [
