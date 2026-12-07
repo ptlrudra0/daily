@@ -2,6 +2,301 @@
   "paper": "The Daily Draft",
   "issues": [
     {
+      "number": 51,
+      "date": "2026-12-07",
+      "items": [
+        {
+          "id": "2026-12-07-1",
+          "kind": "AI NEWS",
+          "headline": "An Open Model Cracked a 65-Year-Old Math Problem, and Admitted It Failed 7 Times Out of 8",
+          "deck": "Tencent's Hy4 solved a 1961 geometric tomography question on one of eight tries, said 'I can't' on the other seven, and the lab published every raw reasoning trace.",
+          "lead": "Tencent Hy built a benchmark of 140 unsolved math problems and tested open and closed models on it. Its open model Hy4 solved a 65-year-old question about X-rays and convex bodies on one of eight independent attempts, and honestly said it could not solve it on the other seven. Tencent reports the results itself, graded by a judge model plus human experts.",
+          "ptrs": [
+            "The problem: in 1961 Hammer asked how many X-rays are needed to uniquely determine a convex body. In 1983 Falconer and Gardner showed two directed point X-rays suffice when the line joining the two sources crosses the body. The remaining case, where that line lies completely outside the body, stayed open until Hy4 delivered a complete proof on one run. Paired with HyProver, Tencent's multi-agent theorem prover, it then resolved the problem in arbitrary dimensions and for the broader class of i-chord functions.",
+            "The benchmark: 140 explicitly posed unsolved problems across geometry, analysis, algebra, number theory, combinatorics, graph theory and theoretical computer science. Because the answers do not exist yet, benchmark contamination is impossible. Each problem ran at least twice; proofs were graded by GPT-6 Astra (max) as judge, supplemented by human expert verification. Hy4 solved 52 problems and 13 more when paired with HyProver.",
+            "The scoreboard (single-attempt pass rate and average cost per problem): GPT-6.1 Sol 59.3% at $1.55, GPT-5.6 Sol 43.9% at $14.30, Kimi K3.1 Pro 31.4% at $11.31, Hy4 26.4% at $4.81, DeepSeek V4.1 Flash 20.4% at $0.42. Qwen4-Max (20.7%, $2.79) and GLM-5.4 (16.1%, $7.14) fall below the cost-performance curve. The closed GPT-6.1 Sol leads clearly; Hy4 is the open-weight result being highlighted.",
+            "The honesty metric: a model that claims a finished proof while hiding gaps wastes a mathematician's time. Only 9.5% of the proofs Hy4 called complete contained errors, versus 14.6% for Kimi K3.1 Pro and 19.1% for GPT-5.6 Sol, and 40.0% to 45.9% for DeepSeek V4.1 Flash, Qwen4-Max and GLM-5.4 (GPT-6.1 Sol: 1.2%). On unsolved runs, Hy4 said so 95.7% of the time.",
+            "The openness: Tencent released all raw chain-of-thought trajectories for the 52 problems Hy4 solved, successes and failed attempts, and open-sourced HyProver. Caveat: all numbers are Tencent's own, the article does not state hardware needs for running Hy4 locally, so treat it as an API-side story, not a fit for your 16GB RAM and 6GB VRAM setup."
+          ],
+          "why": "You are about to lean on AI for proofs, code and homework. The skill that separates a good assistant from a dangerous one is knowing when it does not know. This benchmark measures exactly that, and it is a number you can ask for before trusting any model.",
+          "body": "Tencent Hy built a benchmark of 140 unsolved math problems and tested open and closed models on it. Its open model Hy4 solved a 65-year-old question about X-rays and convex bodies on one of eight independent attempts, and honestly said it could not solve it on the other seven. Tencent reports the results itself, graded by a judge model plus human experts. The problem: in 1961 Hammer asked how many X-rays are needed to uniquely determine a convex body. In 1983 Falconer and Gardner showed two directed point X-rays suffice when the line joining the two sources crosses the body. The remaining case, where that line lies completely outside the body, stayed open until Hy4 delivered a complete proof on one run. Paired with HyProver, Tencent's multi-agent theorem prover, it then resolved the problem in arbitrary dimensions and for the broader class of i-chord functions. The benchmark: 140 explicitly posed unsolved problems across geometry, analysis, algebra, number theory, combinatorics, graph theory and theoretical computer science. Because the answers do not exist yet, benchmark contamination is impossible. Each problem ran at least twice; proofs were graded by GPT-6 Astra (max) as judge, supplemented by human expert verification. Hy4 solved 52 problems and 13 more when paired with HyProver. The scoreboard (single-attempt pass rate and average cost per problem): GPT-6.1 Sol 59.3% at $1.55, GPT-5.6 Sol 43.9% at $14.30, Kimi K3.1 Pro 31.4% at $11.31, Hy4 26.4% at $4.81, DeepSeek V4.1 Flash 20.4% at $0.42. Qwen4-Max (20.7%, $2.79) and GLM-5.4 (16.1%, $7.14) fall below the cost-performance curve. The closed GPT-6.1 Sol leads clearly; Hy4 is the open-weight result being highlighted. The honesty metric: a model that claims a finished proof while hiding gaps wastes a mathematician's time. Only 9.5% of the proofs Hy4 called complete contained errors, versus 14.6% for Kimi K3.1 Pro and 19.1% for GPT-5.6 Sol, and 40.0% to 45.9% for DeepSeek V4.1 Flash, Qwen4-Max and GLM-5.4 (GPT-6.1 Sol: 1.2%). On unsolved runs, Hy4 said so 95.7% of the time. The openness: Tencent released all raw chain-of-thought trajectories for the 52 problems Hy4 solved, successes and failed attempts, and open-sourced HyProver. Caveat: all numbers are Tencent's own, the article does not state hardware needs for running Hy4 locally, so treat it as an API-side story, not a fit for your 16GB RAM and 6GB VRAM setup.",
+          "plain": "Think of eight students given a puzzle nobody has solved. Seven say 'I'm stuck' and one hands in a real proof. That is far more useful than eight confident, wrong answers, because you only have to check one. The surprise here is that being honest about failing is treated as a score worth measuring.",
+          "example": "Next time you run a model on a hard task, add one line to the prompt: 'If you cannot fully solve it, say so plainly and list what is missing.' Then count how often it admits failure across a few runs. That is the same idea as Tencent's 95.7% metric, at your scale.",
+          "questions": [
+            {
+              "q": "What did Hy4 do on the 1961 X-ray problem?",
+              "a": "On one of eight independent attempts it delivered a complete proof for the remaining open case; on the other seven it honestly said it could not solve it."
+            },
+            {
+              "q": "What share of Hy4's 'complete' proofs had errors, according to Tencent?",
+              "a": "9.5%, compared with 14.6% for Kimi K3.1 Pro and 19.1% for GPT-5.6 Sol."
+            },
+            {
+              "q": "Who produced and graded these results?",
+              "a": "Tencent Hy ran the benchmark itself, graded by a judge model (GPT-6 Astra) plus human expert verification, so the numbers are self-reported."
+            }
+          ],
+          "source_name": "Tencent Hy",
+          "source_url": "https://hy.tencent.ai/research/hymath?langVersion=en",
+          "reading_time": 4,
+          "accent": "#F2C200",
+          "accents": [
+            "#F2C200",
+            "#2B4BE0"
+          ],
+          "image": "img/2026-12-07-1.jpg",
+          "image_alt": "Cut-paper grid of eight square black tiles with white shapes inside, the bottom-right tile in amber, one in eight.",
+          "image_caption": "Eight attempts, one amber tile: 1 of 8 runs delivered a complete proof; 7 of 8 honestly said the problem was unsolved (Tencent Hy)"
+        },
+        {
+          "id": "2026-12-07-2",
+          "kind": "AI TIP",
+          "headline": "Five Smells That Tell You an AI Built the UI",
+          "deck": "A viral gist catalogues the tells of AI-generated interfaces and the rule that kills them: every flourish must be motivated.",
+          "lead": "Developer figassis published 'LLM UI Smells', a guide to why AI-built interfaces all look alike and how to fix it. The core rule borrowed from film: an unmotivated camera move is just showing off, and so is an unmotivated gradient, glow or badge. If a flourish does not orient the user, show state or reduce friction, cut it.",
+          "ptrs": [
+            "Why models emit slop: they converge on the statistical mean of the Tailwind-and-Dribbble pages they were trained on (purple gradients, rounded cards, Inter, three-column grids); human raters reward output that looks flashy and complete at a glance; and prompt details leak into the copy, so 'make this run client-side' becomes a '100% client-side processing' banner.",
+            "Smell 1, eyebrows: tiny tracked monospace labels above every header, like a fake section code. Fix: if the header alone says it, delete the label. Smell 2, context leakage: the UI explains its own backend or the client brief. Fix: remove anything the user does not need to know.",
+            "Smell 3, fake telemetry: pulsing green dots and LIVE or SYNCED badges on static pages. Fix: badges are for exceptional states like ERROR or SYNCING (3 items left), and only animate when something is truly in flight. Smell 4, the aurora monoculture: default indigo or violet, diagonal gradients, blurry blobs. Fix: high-contrast neutrals with one deliberate accent, flat colour over gradient.",
+            "Smell 5, card inception: cards inside cards with notched tabs. Fix: separate with spacing, rules and type scale; make the main area large and asymmetric. Smell 6, emoji as icons: use one consistent icon set (Lucide, Phosphor, Heroicons) only where it adds clarity. Smell 7, marketing copy: 'Supercharge your team's velocity' becomes 'Assign bugs, track progress, and ship updates'.",
+            "Smell 8, the second-order trap: dodging purple by overcorrecting to oatmeal paper, editorial serif plus mono, terracotta and sage is also just the new average. Fix: match the design language to the actual product. The gist ends with an audit table (motivation, eyebrows, telemetry) to run before shipping any screen. This is one author's opinionated guide, not a study; it ranked high on Hacker News, where discussion is community reaction."
+          ],
+          "why": "You are building your own tools and soon client projects. Anyone can generate a page now, so taste is the differentiator, and this checklist is a fast way to look at your own AI-assisted screens and see what a stranger would see in two seconds.",
+          "body": "Developer figassis published 'LLM UI Smells', a guide to why AI-built interfaces all look alike and how to fix it. The core rule borrowed from film: an unmotivated camera move is just showing off, and so is an unmotivated gradient, glow or badge. If a flourish does not orient the user, show state or reduce friction, cut it. Why models emit slop: they converge on the statistical mean of the Tailwind-and-Dribbble pages they were trained on (purple gradients, rounded cards, Inter, three-column grids); human raters reward output that looks flashy and complete at a glance; and prompt details leak into the copy, so 'make this run client-side' becomes a '100% client-side processing' banner. Smell 1, eyebrows: tiny tracked monospace labels above every header, like a fake section code. Fix: if the header alone says it, delete the label. Smell 2, context leakage: the UI explains its own backend or the client brief. Fix: remove anything the user does not need to know. Smell 3, fake telemetry: pulsing green dots and LIVE or SYNCED badges on static pages. Fix: badges are for exceptional states like ERROR or SYNCING (3 items left), and only animate when something is truly in flight. Smell 4, the aurora monoculture: default indigo or violet, diagonal gradients, blurry blobs. Fix: high-contrast neutrals with one deliberate accent, flat colour over gradient. Smell 5, card inception: cards inside cards with notched tabs. Fix: separate with spacing, rules and type scale; make the main area large and asymmetric. Smell 6, emoji as icons: use one consistent icon set (Lucide, Phosphor, Heroicons) only where it adds clarity. Smell 7, marketing copy: 'Supercharge your team's velocity' becomes 'Assign bugs, track progress, and ship updates'. Smell 8, the second-order trap: dodging purple by overcorrecting to oatmeal paper, editorial serif plus mono, terracotta and sage is also just the new average. Fix: match the design language to the actual product. The gist ends with an audit table (motivation, eyebrows, telemetry) to run before shipping any screen. This is one author's opinionated guide, not a study; it ranked high on Hacker News, where discussion is community reaction.",
+          "plain": "AI tends to draw the most average version of a website, so lots of sites end up looking like cousins. The fix is to ask of every shiny detail, 'what is this telling the user?'. It's like a film camera swooping around for no reason: impressive, but it says nothing.",
+          "example": "Open your last AI-generated page and run three checks: any monospace label above a header, any pulsing badge on a static screen, any button hint that repeats the button. Delete them, then compare before and after side by side.",
+          "questions": [
+            {
+              "q": "What is the core rule of the LLM UI smells guide?",
+              "a": "Every animation, gradient, border and badge must be motivated: it should orient the user, communicate state or reduce friction, otherwise cut it."
+            },
+            {
+              "q": "When is a status badge justified?",
+              "a": "For exceptional or in-flight states like ERROR or SYNCING (3 items left); not for normal, permanent states."
+            },
+            {
+              "q": "Why is the 'oatmeal and serif' look still a smell?",
+              "a": "Because avoiding purple by overcorrecting to a predictable indie aesthetic is just a new statistical average; match the design to the real product instead."
+            }
+          ],
+          "source_name": "LLM UI Smells (gist by figassis)",
+          "source_url": "https://gist.github.com/figassis/4baa0d231396d86981b0d6406ca4e7b8",
+          "reading_time": 3,
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#F2C200",
+            "#E8480C"
+          ],
+          "image": "img/2026-12-07-2.jpg",
+          "image_alt": "Cut-paper cobalt browser window crowded with badges and cards, vermilion scissors cutting the clutter away.",
+          "info_image": "img/2026-12-07-2-schematic.jpg",
+          "info_alt": "Schematic of a cluttered screen with many badges and cards, a cobalt arrow, and a clean calm screen with one amber accent bar.",
+          "info_caption": "Diagram: before (badges, cards in cards, glow) to after (one clear hierarchy, one accent).",
+          "info_labels": [
+            {
+              "t": "cluttered, unmotivated",
+              "x": 12,
+              "y": 6,
+              "c": "#E8480C"
+            },
+            {
+              "t": "calm, one accent",
+              "x": 80,
+              "y": 6,
+              "c": "#2B4BE0"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-07-3",
+          "kind": "DESIGN",
+          "headline": "Don't Launch Another Typeface. Finish One That Already Works.",
+          "deck": "Weekend Type's Central Avenue Next redraws a 2009 exhibition font from scratch and adds the lowercase it never had.",
+          "lead": "Designer Hamish Makgill reissued Central Avenue, a typeface first made in 2009 for the Made In Birmingham exhibition, as Central Avenue Next from Weekend Type. It is a three-style family: lowercase, stencil and shadow. His argument is that with new typefaces launching constantly, improving a proven one beats adding to the pile.",
+          "ptrs": [
+            "The origin: Central Avenue came from the 2009 Made In Birmingham outdoor exhibition, designed with Studio Makgill, inspired by archive photos of the 1886 exhibition of Local Manufacturers and Natural History. He noticed the hand-painted wayfinding panels set in a workhorse grotesque, collected the 12 to 14 letters he could find and drew the font from them, keeping the human awkwardness while modernising it. It became popular for its underlined superiors but never had a lowercase.",
+            "The redraw: he first planned to extend it, then realised it needed rebuilding. The diacritics, symbols and punctuation were weaker than the main Latin glyphs, and the original's unusually open apertures on C, S and G caused spacing problems next to a new lowercase, so small fixes cascaded until everything was redrawn.",
+            "The stencil and shadow: the stencil existed because the 2009 show's agency Standard 8 built a circular steel bench to watercut words into, which needed stencil letters. The shadow, he says, felt like the obvious complement to both.",
+            "The philosophy: 'typefaces are a little like chairs, do we need any more chair designs? No, but they are interesting cultural artefacts.' He thought of designers overwhelmed by the volume of new releases and chose to invest in an existing project. He also likes releasing fonts like singles that become an album: a few weights first, then italics and more later.",
+            "The lesson: a constraint from the real world (signage, a steel bench) shaped the design, and later versions grew from real use, not from a blank canvas. Source is It's Nice That, 3 December 2026."
+          ],
+          "why": "You will make logos, thumbnails and templates for years. This is a permission slip to revisit and upgrade your own older work instead of always starting fresh, and a reminder that the best constraints come from where the design will actually live.",
+          "body": "Designer Hamish Makgill reissued Central Avenue, a typeface first made in 2009 for the Made In Birmingham exhibition, as Central Avenue Next from Weekend Type. It is a three-style family: lowercase, stencil and shadow. His argument is that with new typefaces launching constantly, improving a proven one beats adding to the pile. The origin: Central Avenue came from the 2009 Made In Birmingham outdoor exhibition, designed with Studio Makgill, inspired by archive photos of the 1886 exhibition of Local Manufacturers and Natural History. He noticed the hand-painted wayfinding panels set in a workhorse grotesque, collected the 12 to 14 letters he could find and drew the font from them, keeping the human awkwardness while modernising it. It became popular for its underlined superiors but never had a lowercase. The redraw: he first planned to extend it, then realised it needed rebuilding. The diacritics, symbols and punctuation were weaker than the main Latin glyphs, and the original's unusually open apertures on C, S and G caused spacing problems next to a new lowercase, so small fixes cascaded until everything was redrawn. The stencil and shadow: the stencil existed because the 2009 show's agency Standard 8 built a circular steel bench to watercut words into, which needed stencil letters. The shadow, he says, felt like the obvious complement to both. The philosophy: 'typefaces are a little like chairs, do we need any more chair designs? No, but they are interesting cultural artefacts.' He thought of designers overwhelmed by the volume of new releases and chose to invest in an existing project. He also likes releasing fonts like singles that become an album: a few weights first, then italics and more later. The lesson: a constraint from the real world (signage, a steel bench) shaped the design, and later versions grew from real use, not from a blank canvas. Source is It's Nice That, 3 December 2026.",
+          "plain": "A typeface is a set of letter shapes that work together. This one only had capitals that looked great, so its maker went back and drew the small letters, a stencil cut-out version and a shadow version. It's like finally adding the missing instrument parts to a song everyone already likes.",
+          "example": "Pick one of your own older designs (a logo, a poster, a reel template). Write down what it never had, like a dark version or a stencil variant, and make exactly that one missing piece this week.",
+          "questions": [
+            {
+              "q": "What did Central Avenue Next add to the original typeface?",
+              "a": "A lowercase, a stencil and a shadow, making a three-style family, with everything redrawn from the ground up."
+            },
+            {
+              "q": "Why does a stencil version exist?",
+              "a": "The 2009 show's designers built a circular steel bench they wanted to watercut words into, which required stencil letters."
+            },
+            {
+              "q": "What is the designer's argument for the reissue?",
+              "a": "There are already too many new typefaces, so improving an existing, proven one is more worthwhile than adding another."
+            }
+          ],
+          "source_name": "It's Nice That",
+          "source_url": "https://www.itsnicethat.com/articles/weekend-type-central-avenue-next-typography-graphic-design-project-031226",
+          "reading_time": 3,
+          "accent": "#E8480C",
+          "accents": [
+            "#E8480C",
+            "#F2C200",
+            "#2B4BE0"
+          ],
+          "image": "img/2026-12-07-3.jpg",
+          "image_alt": "Cut-paper vermilion stencil sheet with bold shapes punched through it and a cobalt brush lying across the corner.",
+          "info_image": "img/2026-12-07-3-schematic.jpg",
+          "info_alt": "Schematic of one cracked old ink panel, a cobalt arrow, and three fresh overlapping sheets in cobalt, amber and vermilion.",
+          "info_caption": "Diagram: one old, proven design becomes three new versions: lowercase, stencil, shadow.",
+          "info_labels": [
+            {
+              "t": "2009 original",
+              "x": 10,
+              "y": 6,
+              "c": "#141412"
+            },
+            {
+              "t": "lowercase, stencil, shadow",
+              "x": 72,
+              "y": 6,
+              "c": "#2B4BE0"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-07-4",
+          "kind": "ON SCREEN",
+          "headline": "Ray Gunn's City Is Art Deco Put in a Wind Tunnel",
+          "deck": "Brad Bird's Metropia asks what if 1930s design had never been interrupted by World War II, and builds class into the skyline.",
+          "lead": "Netflix's Tudum looks at the opening seven minutes of Brad Bird's animated Ray Gunn. Metropia grew from one question Bird has carried for more than three decades: what if the design movement of the late 1930s had not been interrupted by World War II? The film opened in select theaters, including limited 70mm, on December 4 and reaches Netflix on December 18.",
+          "ptrs": [
+            "The look: Bird describes streamlined Art Deco, 'almost like taking Art Deco but putting it in a wind tunnel so all the curves were smooth'. Flying cars weave between mile-high skyscrapers and humans and aliens share the streets, an idealistic vision of the future if you do not look too closely at how it works.",
+            "The hierarchy: height is status. 'There should still be a sense of class,' Bird says, 'the lower class closer to the ground, the upper class up in the clouds.' The skyline's vertical reach symbolises ambition and the social ladder at the same time.",
+            "The set piece: the sequence follows private detective Raymond Gunn and his one-eyed alien partner up an office tower to the lavish office of Vanzine Kaluta, a reptile who has gone to extreme lengths to assimilate, including hiding four of her six arms under professional clothes. Costume does the storytelling.",
+            "The graphics: even the laser fire has its own visual language. Art director Wendell Luebbe and his team made fireworks-like bursts, concentric rings of energy and graphic flashes that invert positive and negative shapes.",
+            "The sound: composer Michael Giacchino says the music cannot spend the whole opening saying 'look how incredible this world is'. It has to introduce Ray and show how he moves through the city. Design works best when it also tells you about a person."
+          ],
+          "why": "You make reels, so notice the transferable move: one 'what if' question decides every colour, curve and prop. Build your own what-if for a series or an agency identity and every later design choice gets easier.",
+          "body": "Netflix's Tudum looks at the opening seven minutes of Brad Bird's animated Ray Gunn. Metropia grew from one question Bird has carried for more than three decades: what if the design movement of the late 1930s had not been interrupted by World War II? The film opened in select theaters, including limited 70mm, on December 4 and reaches Netflix on December 18. The look: Bird describes streamlined Art Deco, 'almost like taking Art Deco but putting it in a wind tunnel so all the curves were smooth'. Flying cars weave between mile-high skyscrapers and humans and aliens share the streets, an idealistic vision of the future if you do not look too closely at how it works. The hierarchy: height is status. 'There should still be a sense of class,' Bird says, 'the lower class closer to the ground, the upper class up in the clouds.' The skyline's vertical reach symbolises ambition and the social ladder at the same time. The set piece: the sequence follows private detective Raymond Gunn and his one-eyed alien partner up an office tower to the lavish office of Vanzine Kaluta, a reptile who has gone to extreme lengths to assimilate, including hiding four of her six arms under professional clothes. Costume does the storytelling. The graphics: even the laser fire has its own visual language. Art director Wendell Luebbe and his team made fireworks-like bursts, concentric rings of energy and graphic flashes that invert positive and negative shapes. The sound: composer Michael Giacchino says the music cannot spend the whole opening saying 'look how incredible this world is'. It has to introduce Ray and show how he moves through the city. Design works best when it also tells you about a person.",
+          "plain": "This film imagines a world where the sleek, rounded 1930s style never stopped. In that city, poorer people live low and richer people live high, so you can read who has power just from where they stand. It's like a school where the best seats are always on the top floor.",
+          "example": "For your next reel or poster, write one 'what if' sentence first (for example, 'what if my feed looked like a 1939 newsreel'), then test three design choices against it and drop any that do not fit.",
+          "questions": [
+            {
+              "q": "What question produced the look of Metropia?",
+              "a": "What if the design movement of the late 1930s had not been interrupted by World War II?"
+            },
+            {
+              "q": "How does the skyline show class?",
+              "a": "The lower class lives closer to the ground and the upper class up in the clouds, so height signals status."
+            },
+            {
+              "q": "What is special about the laser-fire design?",
+              "a": "It has its own visual language: bursts, concentric energy rings and flashes that invert positive and negative shapes."
+            }
+          ],
+          "source_name": "Netflix Tudum",
+          "source_url": "https://www.netflix.com/tudum/articles/ray-gunn-first-look",
+          "reading_time": 3,
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#E8480C",
+            "#F2C200"
+          ],
+          "image": "img/2026-12-07-4.jpg",
+          "image_alt": "Cut-paper cobalt streamlined skyscraper with ink flying vehicles, an amber sun disc and stacked vermilion clouds.",
+          "info_image": "img/2026-12-07-4-schematic.jpg",
+          "info_alt": "Schematic cross-section of a tower with cramped dark shapes near the ground and grand cobalt shapes near the top under an amber sun, an arrow pointing upward.",
+          "info_caption": "Diagram: the higher in the tower, the higher the status.",
+          "info_labels": [
+            {
+              "t": "crowded ground, low status",
+              "x": 12,
+              "y": 92,
+              "c": "#141412"
+            },
+            {
+              "t": "sky, high status",
+              "x": 74,
+              "y": 6,
+              "c": "#F2C200"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-07-5",
+          "kind": "TRY THIS",
+          "headline": "Take an Enigma Apart in Your Browser Tonight",
+          "deck": "A free interactive walkthrough builds the Enigma from one battery and bulb up to rotors, so the cipher finally makes sense.",
+          "lead": "Raemond Bergstrom-Wood's Show HN project is an illustrated, interactive explainer of the German Enigma. It starts with a battery, a switch and a bulb, and adds one idea at a time until you have rotors, pawls and cables. A separate machine page lets you set up a working Enigma and send coded messages to a friend.",
+          "ptrs": [
+            "The first idea: each of 26 keys is a switch and each of 26 lamps a bulb. If every key lit its own letter there would be no cipher, but wires can be scrambled, which gives a substitution cipher. It is very old and very weak: letter frequencies let a patient person with a pencil untangle it, because the commonest ciphertext letter is probably the commonest letter of the language, usually E.",
+            "The fix: keep changing the scramble. Picture the wiring box as a rotating drum. When it turns one position before each key closes the circuit, every wire connects a different pair of contacts, so the same key lights a different lamp each press. That is a polyalphabetic cipher and the drum is called a rotor.",
+            "The real hardware: the page shows rotor I, one of five issued by the army, with 26 spring-loaded brass pins on one side and 26 flat plates on the other, joined inside by wires in a fixed, secret order. You can drag the 3D view and slide controls to turn the rotor and see inside the bakelite body.",
+            "The exercise: spend twenty minutes on the walkthrough, then use the machine page to set up an Enigma, encrypt a short message to a friend, and have them decrypt it with the same settings. Try pressing one letter repeatedly first and watch the output change every time.",
+            "Context: German forces used the machine from 1932 to the end of the Second World War. This is a learning toy, not secure encryption for anything today, and the source is a personal site shared on Hacker News, where discussion is community reaction."
+          ],
+          "why": "You are studying AI and ML, and cryptography is a clean way to feel how structure, state and attack interact. An afternoon with one rotor teaches state machines, and it makes this week's AI-versus-cryptography headlines easier to follow.",
+          "body": "Raemond Bergstrom-Wood's Show HN project is an illustrated, interactive explainer of the German Enigma. It starts with a battery, a switch and a bulb, and adds one idea at a time until you have rotors, pawls and cables. A separate machine page lets you set up a working Enigma and send coded messages to a friend. The first idea: each of 26 keys is a switch and each of 26 lamps a bulb. If every key lit its own letter there would be no cipher, but wires can be scrambled, which gives a substitution cipher. It is very old and very weak: letter frequencies let a patient person with a pencil untangle it, because the commonest ciphertext letter is probably the commonest letter of the language, usually E. The fix: keep changing the scramble. Picture the wiring box as a rotating drum. When it turns one position before each key closes the circuit, every wire connects a different pair of contacts, so the same key lights a different lamp each press. That is a polyalphabetic cipher and the drum is called a rotor. The real hardware: the page shows rotor I, one of five issued by the army, with 26 spring-loaded brass pins on one side and 26 flat plates on the other, joined inside by wires in a fixed, secret order. You can drag the 3D view and slide controls to turn the rotor and see inside the bakelite body. The exercise: spend twenty minutes on the walkthrough, then use the machine page to set up an Enigma, encrypt a short message to a friend, and have them decrypt it with the same settings. Try pressing one letter repeatedly first and watch the output change every time. Context: German forces used the machine from 1932 to the end of the Second World War. This is a learning toy, not secure encryption for anything today, and the source is a personal site shared on Hacker News, where discussion is community reaction.",
+          "plain": "Enigma scrambles each letter one way, then changes the scramble after every key press, so the same letter never keeps the same disguise. It's like a lock that rearranges its own teeth every time you touch it. The website lets you press the keys and watch the electricity take its route.",
+          "example": "Send your friend the first word of a message through the machine page: set the rotors to the same starting positions on both sides, type the word, and compare. Then change one rotor position and watch the whole output differ.",
+          "questions": [
+            {
+              "q": "Why is a plain substitution cipher weak?",
+              "a": "Each letter always maps to the same letter, so frequency counts, like E being most common, let someone rebuild the mapping."
+            },
+            {
+              "q": "What makes Enigma polyalphabetic?",
+              "a": "A rotor turns before each key closes its circuit, so the substitution changes after every letter."
+            },
+            {
+              "q": "What is inside an Enigma rotor?",
+              "a": "26 spring-loaded brass pins on one side, 26 flat plates on the other, and 26 internal wires connecting them in a fixed secret order."
+            }
+          ],
+          "source_name": "How Enigma Works (raemond.com)",
+          "source_url": "https://raemond.com/enigma/",
+          "reading_time": 3,
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#E8480C",
+            "#F2C200"
+          ],
+          "image": "img/2026-12-07-5.jpg",
+          "image_alt": "Cut-paper wooden box with a grid of amber lamp circles, three cobalt drum rotors and ink cables.",
+          "info_image": "img/2026-12-07-5-schematic.jpg",
+          "info_alt": "Schematic of a finger pressing a key, a vermilion zigzag path through three cobalt drums, ending at an amber lightbulb.",
+          "info_caption": "Diagram: key press, three rotors scramble the path, one lamp lights.",
+          "info_labels": [
+            {
+              "t": "key press",
+              "x": 8,
+              "y": 6,
+              "c": "#141412"
+            },
+            {
+              "t": "three rotors scramble",
+              "x": 44,
+              "y": 6,
+              "c": "#2B4BE0"
+            },
+            {
+              "t": "lamp lights",
+              "x": 86,
+              "y": 6,
+              "c": "#F2C200"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "number": 50,
       "date": "2026-12-06",
       "items": [
