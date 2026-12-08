@@ -26,7 +26,7 @@ function renderHome(){
   window.SETS.forEach(function(s){ var pr = setProgress(s); totalPrac += pr.total; donePrac += pr.done; });
   var pct = Math.round(100*donePrac/totalPrac);
   var h = "";
-  h += '<div class="card"><b>Your progress</b><div class="small">'+donePrac+' of '+totalPrac+' practicals marked learned</div><div class="pbar"><div style="width:'+pct+'%;background:#16a34a"></div></div></div>';
+  h += '<div class="card"><b>Your progress</b><div class="small">'+donePrac+' of '+totalPrac+' practicals marked learned</div><div class="pbar"><div style="width:'+pct+'%;background:#16a34a"></div></div><button class="btn" style="margin-top:10px;width:100%" id="rapidbtn">⚡ Rapid Revision - last-hour facts for every set</button></div>';
   h += "<h2>Practical sets</h2>";
   window.SETS.forEach(function(s){
     var pr = setProgress(s);
@@ -37,7 +37,7 @@ function renderHome(){
       + '<div class="pbar"><div style="width:'+pr.pct+'%;background:'+s.color+'"></div></div>'
       + '</div></div></a>';
   });
-  h += '<h2>Rapid revision (read last)</h2>';
+  h += '<h2 id="rapid">Rapid revision (read last)</h2>';
   window.SETS.forEach(function(s){
     h += '<details><summary><span class="badge" style="background:'+s.color+'">Set '+s.id+'</span> '+esc(s.title)+'</summary><div class="body">'
       + s.revision.map(function(r){ return '<div class="rev">'+r+'</div>'; }).join("")
@@ -146,3 +146,10 @@ document.addEventListener("change", function(e){
 });
 window.addEventListener("hashchange", route);
 route();
+
+document.addEventListener("click", function(e){
+  if(e.target && e.target.id === "rapidbtn"){
+    var r = document.getElementById("rapid");
+    if(r) r.scrollIntoView({behavior:"smooth"});
+  }
+});
