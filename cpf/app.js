@@ -72,8 +72,9 @@ function renderSet(id){
       + '<pre>'+codeHtml(p.code)+'</pre>'
       + '<details><summary>How it works, step by step</summary><div class="body"><ul class="learn">'
       + p.steps.map(function(st){ return "<li>"+st+"</li>"; }).join("") +'</ul></div></details>'
-      + '<div class="tag">Expected output</div>'
-      + '<pre class="out">'+esc(p.output)+'</pre>'
+      + '<div class="codetools"><button class="toolbtn" data-copy="'+s.id+'|'+p.id+'">Copy code</button><a class="toolbtn" href="https://onecompiler.com/c" target="_blank" rel="noopener">Run it online &#8599;</a></div>'
+      + '<div class="outwin"><div class="outbar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="outtitle">OUTPUT - actually compiled &amp; run with gcc</span></div>'
+      + '<pre class="out">'+esc(p.output)+'</pre></div>'
       + '<label class="markrow"><input type="checkbox" data-done="'+s.id+'|'+p.id+'"'+(done?" checked":"")+'> I can write this from memory</label>'
       + '</div>';
   });
@@ -148,6 +149,16 @@ window.addEventListener("hashchange", route);
 route();
 
 document.addEventListener("click", function(e){
+  var cb = e.target.closest("[data-copy]");
+  if(cb){
+    var parts = cb.dataset.copy.split("|");
+    var st = window.SETS.filter(function(x){ return x.id === parseInt(parts[0],10); })[0];
+    var pr = st.practicals.filter(function(x){ return x.id === parts[1]; })[0];
+    var done = function(){ cb.textContent = "Copied!"; setTimeout(function(){ cb.textContent = "Copy code"; }, 1500); };
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(pr.code).then(done, done); }
+    else { var ta = document.createElement("textarea"); ta.value = pr.code; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); }catch(err){} document.body.removeChild(ta); done(); }
+    return;
+  }
   if(e.target && e.target.id === "rapidbtn"){
     var r = document.getElementById("rapid");
     if(r) r.scrollIntoView({behavior:"smooth"});

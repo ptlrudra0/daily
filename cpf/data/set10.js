@@ -134,7 +134,7 @@ int main()
     printf("Integer : %d\n", d.i);
     d.f = 120.0;            // overwrites the SAME bytes
     printf("Float   : %.2f\n", d.f);
-    printf("Integer now : %d\n", d.i);   // garbage - it was overwritten!
+    printf("Integer now : %d\n", d.i);   // garbage! the float bits read as an int
     d.c = 'x';
     printf("Char    : %c\n", d.c);
     return 0;
@@ -144,12 +144,12 @@ Size of struct B : 8 bytes
 Size of union    : 4 bytes
 Integer : 120
 Float   : 120.00
-Integer now : 0
+Integer now : 1123024896
 Char    : x`,
 steps: [
 "Padding: the CPU likes int at addresses divisible by 4, so the compiler inserts hidden bytes after char c1. Same members, different order -> different total size.",
 "Rule of thumb: declare members largest-first to minimise padding.",
-"Union stores all members at the SAME address. Writing d.f overwrites d.i's bytes - only the most recently written member is meaningful.",
+"Union stores all members at the SAME address. Writing d.f overwrites d.i's bytes - only the most recently written member is meaningful. Reading d.i after that prints garbage (1123024896 on gcc - the float's bits read as an int; the exact number can differ on other compilers, that is fine).",
 "Trade-off table (learn it): struct = separate memory per member, all values valid together, bigger; union = shared memory, one value at a time, smallest possible, good for memory-critical/embedded uses."
 ]
 }

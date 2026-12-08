@@ -58,3 +58,13 @@ footer { color:var(--mut); font-size:.75rem; padding:14px 0 30px; text-align:cen
 table.mini { width:100%; border-collapse:collapse; font-size:.82rem; margin:8px 0; }
 table.mini th, table.mini td { border:1px solid var(--line); padding:6px 8px; text-align:left; }
 table.mini th { background:#eef0fb; }
+
+/* verified output window + code tools */
+.outwin { border-radius:12px; overflow:hidden; background:#0c2b1e; margin:8px 0; }
+.outwin .outbar { display:flex; align-items:center; gap:6px; background:#082015; padding:7px 10px; }
+.outwin .dot { width:10px; height:10px; border-radius:50%; flex:0 0 10px; }
+.outwin .dot.r { background:#ef4444; } .outwin .dot.y { background:#f59e0b; } .outwin .dot.g { background:#22c55e; }
+.outwin .outtitle { margin-left:6px; font-size:.62rem; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color:#7dd3a8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.outwin pre.out { margin:0; border-radius:0; }
+.codetools { display:flex; gap:8px; margin:6px 0 2px; }
+.toolbtn { display:inline-block; background:#eef0fb; color:#4f46e5; border:1.5px solid #c7cbf5; border-radius:9px; padding:6px 12px; font-size:.78rem; font-weight:700; cursor:pointer; }

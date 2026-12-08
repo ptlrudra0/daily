@@ -134,9 +134,9 @@ int main()
 }`,
 output: String.raw`Enter Paragraph
 Programming makes problem solving easier.
-Characters : 40
+Characters : 41
 Words : 5
-Alphabets : 35
+Alphabets : 36
 Digits : 0
 Special : 1
 Uppercase
@@ -147,7 +147,7 @@ Reverse
 .reisae gnivlos melborp sekam gnimmargorP
 Enter Word : level
 Result : Palindrome
-Length : 40
+Length : 41
 Compare : Equal
 Substring : Found`,
 steps: [

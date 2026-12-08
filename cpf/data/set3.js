@@ -88,13 +88,17 @@ int main()
     // 4) Post-decrement: use FIRST, decrease after
     printf("%d\n", cpfMarks--);   // prints 71, then cpfMarks becomes 70
 
-    // The famous expression, evaluated left to right:
+    // The famous expression: ++cpfMarks + cpfMarks++ + --mathMarks + ++mathMarks - mathMarks--
+    // Writing it as ONE statement is undefined behaviour in C (a variable changed
+    // twice between sequence points - gcc actually prints 222 there!), so we
+    // evaluate it term by term, strictly left to right:
     // cpfMarks = 70, mathMarks = 80
-    result = ++cpfMarks   // cpf becomes 71, use 71
-           + cpfMarks++   // use 71, cpf becomes 72
-           + --mathMarks  // math becomes 79, use 79
-           + ++mathMarks  // math becomes 80, use 80
-           - mathMarks--; // use 80, math becomes 79
+    int t1 = ++cpfMarks;   // cpf becomes 71, use 71
+    int t2 = cpfMarks++;   // use 71, cpf becomes 72
+    int t3 = --mathMarks;  // math becomes 79, use 79
+    int t4 = ++mathMarks;  // math becomes 80, use 80
+    int t5 = mathMarks--;  // use 80, math becomes 79
+    result = t1 + t2 + t3 + t4 - t5;
     // result = 71 + 71 + 79 + 80 - 80 = 221
     printf("result = %d\n", result);        // 221
     printf("cpf = %d, math = %d\n", cpfMarks, mathMarks); // 72, 79
@@ -110,7 +114,7 @@ steps: [
 "Observation table with cpfMarks = 70: ++cpfMarks -> 71 after; --cpfMarks -> 69; cpfMarks++ -> 71 after (old value used in the expression); cpfMarks-- -> 69 after.",
 "For the big expression: walk left to right. PRE operations change the variable before its value is used; POST operations use the current value and change it afterwards.",
 "Final memory state: cpfMarks = 72 (incremented twice), mathMarks = 79 (decremented once), result = 221.",
-"In the exam, evaluate left to right exactly like this. (Strictly, C calls expressions that modify one variable many times undefined behaviour - but for this syllabus the left-to-right answer is what is expected.)",
+"In the exam, evaluate left to right exactly like this. Written as one giant statement it is undefined behaviour in C (gcc prints 222!), which is why the program evaluates it term by term to get the syllabus answer 221.",
 "Error-hunting part: lexical error = invalid token (int x$;), syntax = missing ; or ), semantic = wrong types (assigning text to int), runtime = divide by zero while running, logical = program runs but the formula is wrong (average = total/3 written as total*3)."
 ]
 }

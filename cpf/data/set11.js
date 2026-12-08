@@ -126,7 +126,7 @@ int main()
 
     // ---- D: random access ----
     printf("Current File Position : %ld\n", ftell(fp));  // where are we?
-    fseek(fp, 39L, SEEK_SET);               // jump 39 bytes from start
+    fseek(fp, 36L, SEEK_SET);               // jump to byte 36 = start of line 2
     fgets(line, 100, fp);
     printf("After Repositioning : %s", line);
     rewind(fp);                             // reset to beginning
@@ -142,14 +142,14 @@ Student Record Management System
 File Handling Practical
 End of File Reached Successfully
 Contents Copied Successfully
-Current File Position : 78
+Current File Position : 93
 After Repositioning : Student Record Management System
 After rewind : Programming Fundamentals Laboratory`,
 steps: [
 "Pattern: fopen -> check NULL -> work -> fclose. Every file program in the exam is this skeleton.",
 "fgets returns NULL at end of file, which ends the while loop; feof(fp) then confirms WHY it ended.",
 "Copying is just read-from-one, write-to-other - but rewind first so you copy from the beginning.",
-"ftell reports the byte offset of the file pointer; fseek(fp, 39L, SEEK_SET) jumps to byte 39; rewind(fp) is fseek(fp, 0, SEEK_SET).",
+"ftell reports the byte offset of the file pointer - after reading all 3 lines it is 93, the file size in bytes. fseek(fp, 36L, SEEK_SET) jumps to byte 36: line 1 is 35 letters + newline = 36 bytes, so byte 36 is exactly the start of line 2. rewind(fp) is fseek(fp, 0, SEEK_SET).",
 "SEEK_SET = from start, SEEK_CUR = from current, SEEK_END = from end - know the three constants."
 ]
 },

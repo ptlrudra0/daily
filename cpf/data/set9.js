@@ -57,7 +57,8 @@ steps: [
 "int *p = &num; - p does not hold 25, it holds WHERE 25 lives.",
 "*p = 30 writes to the pointed location, so num changes without naming it - indirect referencing.",
 "*(a + i): adding i to an address moves forward i ELEMENTS (the compiler multiplies by the type size). Indexing is just sugar over this.",
-"Observation to write: both loops access the same memory locations - indexing and address arithmetic are equivalent."
+"Observation to write: both loops access the same memory locations - indexing and address arithmetic are equivalent.",
+"Addresses like 0x61FF08 in the output are EXAMPLES - your PC prints a different address every run. That is normal; write whatever your run shows."
 ]
 },
 {
