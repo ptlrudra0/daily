@@ -154,9 +154,13 @@ document.addEventListener("click", function(e){
     var parts = cb.dataset.copy.split("|");
     var st = window.SETS.filter(function(x){ return x.id === parseInt(parts[0],10); })[0];
     var pr = st.practicals.filter(function(x){ return x.id === parts[1]; })[0];
-    var done = function(){ cb.textContent = "Copied!"; setTimeout(function(){ cb.textContent = "Copy code"; }, 1500); };
-    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(pr.code).then(done, done); }
-    else { var ta = document.createElement("textarea"); ta.value = pr.code; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); }catch(err){} document.body.removeChild(ta); done(); }
+    var doneCalled = false;
+    var done = function(){ if(doneCalled) return; doneCalled = true; cb.textContent = "Copied!"; setTimeout(function(){ cb.textContent = "Copy code"; }, 1500); };
+    var legacy = function(){ var ta = document.createElement("textarea"); ta.value = pr.code; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); }catch(err){} document.body.removeChild(ta); done(); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(pr.code).then(done, legacy);
+      setTimeout(function(){ if(!doneCalled) legacy(); }, 1200);
+    } else legacy();
     return;
   }
   if(e.target && e.target.id === "rapidbtn"){

@@ -7,7 +7,7 @@ revision: [
 "for (i = 0; i < n; i++) - init once, check before each round, update after each round.",
 "do-while checks the condition AFTER the body, so the body always executes once.",
 "Patterns = nested loops: outer loop = rows, inner loop = what prints in that row.",
-"Printing a pyramid needs TWO inner loops: one for spaces, one for numbers."
+"Printing a pyramid needs THREE inner loops: spaces, numbers ascending, numbers descending."
 ],
 practicals: [
 {
@@ -122,7 +122,7 @@ aim: "Print number and alphabet patterns: half triangles and full pyramids.",
 learn: [
 "Outer loop = rows, inner loop = columns",
 "printf(\"%d\", j) without newline builds a row",
-"Pyramid = spaces loop + numbers loop",
+"Pyramid = spaces loop + ascending loop + descending loop",
 "'A' + j - 1 prints letters (characters are numbers inside)"
 ],
 code: String.raw`#include <stdio.h>
