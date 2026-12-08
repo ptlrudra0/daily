@@ -1,6 +1,4 @@
-/* CPF Exam Prep - single page app */
-window.SETS = [];
-function registerSet(s){ window.SETS.push(s); }
+/* CPF Exam Prep - single page app (registry lives in index.html head) */
 
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 /* highlight // comments in C code */
