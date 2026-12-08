@@ -2,6 +2,320 @@
   "paper": "The Daily Draft",
   "issues": [
     {
+      "number": 52,
+      "date": "2026-12-08",
+      "items": [
+        {
+          "id": "2026-12-08-1",
+          "kind": "AI NEWS",
+          "headline": "A Free 2B Speech Model Now Beats Whisper on the Leaderboard, and Its Little Sibling Is Under 500M",
+          "deck": "Cohere's Transcribe 2 and Transcribe 2 Nano are Apache 2.0, open-weight, and already plug into dictation apps like Handy.",
+          "lead": "Cohere released Transcribe 2 (2B parameters) and Transcribe 2 Nano (450M), two open-weight speech recognition models under the Apache 2.0 license. Cohere says Transcribe 2 has the lowest word error rate of any open model on the Hugging Face Open ASR Leaderboard, 4.39% on the seven English datasets. These are Cohere's own figures.",
+          "ptrs": [
+            "The English scoreboard (word error rate, lower is better): Transcribe 2 4.39%, Transcribe 2 Nano 5.22%, and OpenAI Whisper large-v3 about 7.84% (Cohere says Transcribe 2 is 3.45 points better). Nano is a quarter of the size of the original Cohere Transcribe and beats some paid APIs on English, per Cohere.",
+            "What is new: word-level timestamps at 10 ms resolution, automatic language detection, and a choice between verbatim (keeps fillers and repetitions) and clean transcripts. It is also usable as a forced aligner. It covers 14 languages, namely English, French, German, Italian, Spanish, Portuguese, Greek, Dutch, Polish, Mandarin, Japanese, Korean, Vietnamese and Arabic.",
+            "Limits Cohere states itself: no native streaming (it transcribes recorded audio), and on clips under about 4 seconds auto language detection gets worse, so pass the language when you know it. Audio over 35 seconds is split automatically at quiet points.",
+            "How to run it: the Hugging Face card shows a few lines of transformers code (Python 3.11+), plus CrispASR GGUF builds for local CPU and GPU, and fast-gpu-asr for batch work on NVIDIA cards. Handy, a free open-source dictation app for Windows, macOS and Linux, is on Cohere's list of apps that support it.",
+            "Fit for your PC: Cohere does not publish a laptop requirement. My own arithmetic, not a Cohere spec: 2B parameters at 16-bit is roughly 4GB of weights, and Nano roughly 1GB, so Nano should sit comfortably on your RTX 4050 6GB and the 2B is plausible but tight. Untested, and no 32GB upgrade is needed for Nano."
+          ],
+          "why": "Whisper has been the default free transcriber for years. A new open model that is both more accurate and smaller means better lecture notes, interview transcripts and voice typing without sending audio to anyone.",
+          "body": "Cohere released Transcribe 2 (2B parameters) and Transcribe 2 Nano (450M), two open-weight speech recognition models under the Apache 2.0 license. Cohere says Transcribe 2 has the lowest word error rate of any open model on the Hugging Face Open ASR Leaderboard, 4.39% on the seven English datasets. These are Cohere's own figures. The English scoreboard (word error rate, lower is better): Transcribe 2 4.39%, Transcribe 2 Nano 5.22%, and OpenAI Whisper large-v3 about 7.84% (Cohere says Transcribe 2 is 3.45 points better). Nano is a quarter of the size of the original Cohere Transcribe and beats some paid APIs on English, per Cohere. What is new: word-level timestamps at 10 ms resolution, automatic language detection, and a choice between verbatim (keeps fillers and repetitions) and clean transcripts. It is also usable as a forced aligner. It covers 14 languages, namely English, French, German, Italian, Spanish, Portuguese, Greek, Dutch, Polish, Mandarin, Japanese, Korean, Vietnamese and Arabic. Limits Cohere states itself: no native streaming (it transcribes recorded audio), and on clips under about 4 seconds auto language detection gets worse, so pass the language when you know it. Audio over 35 seconds is split automatically at quiet points. How to run it: the Hugging Face card shows a few lines of transformers code (Python 3.11+), plus CrispASR GGUF builds for local CPU and GPU, and fast-gpu-asr for batch work on NVIDIA cards. Handy, a free open-source dictation app for Windows, macOS and Linux, is on Cohere's list of apps that support it. Fit for your PC: Cohere does not publish a laptop requirement. My own arithmetic, not a Cohere spec: 2B parameters at 16-bit is roughly 4GB of weights, and Nano roughly 1GB, so Nano should sit comfortably on your RTX 4050 6GB and the 2B is plausible but tight. Untested, and no 32GB upgrade is needed for Nano.",
+          "plain": "Imagine a note-taker who sits at the back of a noisy hall and still writes down nearly every word. The score is the share of words they get wrong: 4.39 out of every 100 for Transcribe 2, about 7.8 for Whisper. Lower is better, and the whole thing is free to run yourself.",
+          "example": "Record a two-minute voice memo of yourself explaining a college topic. Run it through Transcribe 2 Nano (via Handy or the Hugging Face demo space), then read the transcript with your eyes and count the mistakes. You now have your own error rate.",
+          "questions": [
+            {
+              "q": "What is the difference between Transcribe 2 and Nano?",
+              "a": "Transcribe 2 has 2B parameters and the best accuracy; Nano has 450M parameters, runs faster on smaller hardware and scores 5.22% against 4.39% on English."
+            },
+            {
+              "q": "Can it transcribe live speech as you talk?",
+              "a": "Not natively. Cohere says it transcribes recorded audio rather than streaming word by word, although vLLM supports a segmented workaround."
+            },
+            {
+              "q": "Are these accuracy numbers independent?",
+              "a": "No. They are Cohere's own results, although the leaderboard is public and run by Hugging Face."
+            }
+          ],
+          "source_name": "Cohere",
+          "source_url": "https://cohere.com/blog/transcribe-2",
+          "reading_time": 4,
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#F2C200",
+            "#E8480C"
+          ],
+          "image": "img/2026-12-08-1.jpg",
+          "image_alt": "Three cut-paper bars from the same left edge: cobalt longest, amber in the middle, vermilion shortest.",
+          "image_caption": "English word error rate, lower is better: Whisper large-v3 about 7.84 (cobalt), Transcribe 2 Nano 5.22 (amber), Transcribe 2 4.39 (vermilion). Cohere's figures."
+        },
+        {
+          "id": "2026-12-08-2",
+          "kind": "AI TIP",
+          "headline": "Your Users Are Vibecoding Now, So Make Your Data Easy to Reach",
+          "deck": "At a coral reef conference, an engineer saw field scientists building their own tools with AI agents, and drew two lessons.",
+          "lead": "Engineer Fig (fig.blue) spent a day at Reef Futures, a coral conservation conference, and noticed field workers using AI agents to build their own software without ever having coded. His day job is helping ocean scientists see the ocean better. This is one person's observation, not a survey.",
+          "ptrs": [
+            "What he saw: custom tagging and annotation tools that track coral health over time, fundraising and merchandise sites, and glue code that used to need git and package-management skills. One example: an ecologist on a beach with a laptop and cell service asks an agent to run a published disease-classification model on that day's GoPro dive footage.",
+            "Lesson one: go to your users and check you are building the right thing, because otherwise they will ask an AI and get something that is good enough.",
+            "Lesson two: being the system of record with a good API matters more than ever. Everyone is building their own interface, but every interface needs data. Users will not ask for an API, they will say 'can you overlay weather data?' and the agent will find a cheap, accessible source.",
+            "His prediction, offered loosely: your mom will be vibecoding like a reef ecologist soon, building software for a problem only she understands.",
+            "For you: any project you share (a dataset, a small tool, a college resource list) becomes more useful if it has a clean, documented, free way for others' agents to read it."
+          ],
+          "why": "If people will build the interface themselves, the valuable part is the data underneath. That is a useful way to think about your own projects.",
+          "body": "Engineer Fig (fig.blue) spent a day at Reef Futures, a coral conservation conference, and noticed field workers using AI agents to build their own software without ever having coded. His day job is helping ocean scientists see the ocean better. This is one person's observation, not a survey. What he saw: custom tagging and annotation tools that track coral health over time, fundraising and merchandise sites, and glue code that used to need git and package-management skills. One example: an ecologist on a beach with a laptop and cell service asks an agent to run a published disease-classification model on that day's GoPro dive footage. Lesson one: go to your users and check you are building the right thing, because otherwise they will ask an AI and get something that is good enough. Lesson two: being the system of record with a good API matters more than ever. Everyone is building their own interface, but every interface needs data. Users will not ask for an API, they will say 'can you overlay weather data?' and the agent will find a cheap, accessible source. His prediction, offered loosely: your mom will be vibecoding like a reef ecologist soon, building software for a problem only she understands. For you: any project you share (a dataset, a small tool, a college resource list) becomes more useful if it has a clean, documented, free way for others' agents to read it.",
+          "plain": "Think of a library. Readers used to need a librarian to find things. Now every reader brings a robot assistant, and the library that wins is the one with the best catalogue the robot can read.",
+          "example": "Pick one thing you made (a repo, a CSV of results, a doc) and write a 10-line README saying where the data is and what each column means. Then ask an AI agent to build a small chart from it, using only the README. If it fails, fix the README.",
+          "questions": [
+            {
+              "q": "What are the two takeaways?",
+              "a": "Check you are building what users need, and be the system of record with a cheap, accessible API."
+            },
+            {
+              "q": "Is this proof that most people are vibecoding?",
+              "a": "No. It is one engineer's observation from one conference, so treat it as a signal, not a statistic."
+            },
+            {
+              "q": "What does 'system of record' mean here?",
+              "a": "The place where the trusted data lives, so that every custom interface has to pull from it."
+            }
+          ],
+          "source_name": "fig.blue",
+          "source_url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
+          "reading_time": 3,
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#E8480C",
+            "#F2C200"
+          ],
+          "image": "img/2026-12-08-2.jpg",
+          "image_alt": "Cut-paper coral reef in vermilion and cobalt with amber fish and a small laptop resting on a rock.",
+          "info_image": "img/2026-12-08-2-schematic.jpg",
+          "info_alt": "Schematic of cobalt user-need shapes, an arrow to an amber agent box, an arrow to a black database cylinder, and a vermilion arrow up to a custom tool panel.",
+          "info_caption": "Diagram: a user need goes to an agent, the agent pulls from the data source, and a custom tool appears.",
+          "info_labels": [
+            {
+              "t": "user need",
+              "x": 6,
+              "y": 6,
+              "c": "#2B4BE0"
+            },
+            {
+              "t": "agent",
+              "x": 44,
+              "y": 6,
+              "c": "#F2C200"
+            },
+            {
+              "t": "your data and API",
+              "x": 76,
+              "y": 92,
+              "c": "#141412"
+            },
+            {
+              "t": "custom tool",
+              "x": 74,
+              "y": 6,
+              "c": "#E8480C"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-08-3",
+          "kind": "DESIGN",
+          "headline": "The Man Who Wrote Middle-earth Had to Learn to Write Badly on Purpose",
+          "deck": "Daniel Reeve, the calligrapher and map-maker behind the Lord of the Rings lettering, explains how he makes things look 3,000 years old.",
+          "lead": "It's Nice That interviewed Daniel Reeve for the 25th anniversary of The Fellowship of the Ring. He was a computer programmer at a bank in Wellington in 1999 when he mailed Peter Jackson a sample of his Elvish script, and got the film's calligraphy job.",
+          "ptrs": [
+            "Each culture got its own hand. Hobbit writing is rustic, with diacritics above the vowels and a quill, because a fountain pen looked far too neat. Gondor's Roman letters are carved-stone shapes, and dwarf runes are angular because runes were cut into wood and stone. Elvish Tengwar is perfect, and orc writing is made with a primitive tool: 'write as badly as possible, legibility not required.'",
+            "To write the Red Book of Westmarch he took cues from Tolkien: Bilbo's handwriting is 'thin and spidery', Frodo's neater but more slanted. He taught Elijah Wood and Ian Holm to write in their characters' hands, down to the one mistake Bilbo always makes with the letter E.",
+            "His map method starts with one question: why does this map exist? He adds mountains, lakes and places irrelevant to the story, so it looks like a real, useful map, and he sticks to leagues, a medieval unit used by Tolkien.",
+            "Ageing is the last step: crease and crumple the paper, add many layers of watercolour, then scratches, stains and splatters. In his words, you give it a real beating and compress into a few hours what time would have done. Once, trying a burnt edge with a lighter, he nearly turned a map to cinders.",
+            "For your design practice: the trick is constraint. A style system comes from a clear reason (who wrote this, with what tool, and why), not decoration."
+          ],
+          "why": "Fake history only feels real when every detail has a reason. That works for posters, game assets and your own plates: ask who made the thing, with what, and what time did to it.",
+          "body": "It's Nice That interviewed Daniel Reeve for the 25th anniversary of The Fellowship of the Ring. He was a computer programmer at a bank in Wellington in 1999 when he mailed Peter Jackson a sample of his Elvish script, and got the film's calligraphy job. Each culture got its own hand. Hobbit writing is rustic, with diacritics above the vowels and a quill, because a fountain pen looked far too neat. Gondor's Roman letters are carved-stone shapes, and dwarf runes are angular because runes were cut into wood and stone. Elvish Tengwar is perfect, and orc writing is made with a primitive tool: 'write as badly as possible, legibility not required.' To write the Red Book of Westmarch he took cues from Tolkien: Bilbo's handwriting is 'thin and spidery', Frodo's neater but more slanted. He taught Elijah Wood and Ian Holm to write in their characters' hands, down to the one mistake Bilbo always makes with the letter E. His map method starts with one question: why does this map exist? He adds mountains, lakes and places irrelevant to the story, so it looks like a real, useful map, and he sticks to leagues, a medieval unit used by Tolkien. Ageing is the last step: crease and crumple the paper, add many layers of watercolour, then scratches, stains and splatters. In his words, you give it a real beating and compress into a few hours what time would have done. Once, trying a burnt edge with a lighter, he nearly turned a map to cinders. For your design practice: the trick is constraint. A style system comes from a clear reason (who wrote this, with what tool, and why), not decoration.",
+          "plain": "Imagine writing a diary for a pretend person from 3,000 years ago. You would choose their pen, their handwriting, their mistakes, and then crumple the page. That is the job, done so well that millions of people believe the map.",
+          "example": "Take a clean sheet of paper, write a short note with a quill-like tool (a cut bamboo stick and ink works), crumple it, stain it with tea, and scan it. Compare it to the same note in a clean font and notice how the story changes.",
+          "questions": [
+            {
+              "q": "How did Daniel Reeve get the job?",
+              "a": "He mocked up a sample of his Elvish script and sent it to Peter Jackson in late 1999, then interviewed with the art directors."
+            },
+            {
+              "q": "Why is orc writing so rough?",
+              "a": "It is written with a primitive tool and deliberately badly, because legibility was not required."
+            },
+            {
+              "q": "What is his first question when making a map?",
+              "a": "Why does this map exist? The answer decides which extra details to add."
+            }
+          ],
+          "source_name": "It's Nice That",
+          "source_url": "https://www.itsnicethat.com/features/daniel-reeve-lord-of-the-rings-calligrapher-cartographer-typography-graphic-design-illustration-071226",
+          "reading_time": 4,
+          "accent": "#E8480C",
+          "accents": [
+            "#E8480C",
+            "#2B4BE0",
+            "#F2C200"
+          ],
+          "image": "img/2026-12-08-3.jpg",
+          "image_alt": "Cobalt quill pen across a vermilion parchment scroll with burnt edges and an amber ink pot.",
+          "info_image": "img/2026-12-08-3-schematic.jpg",
+          "info_alt": "Schematic of a clean sheet, an arrow to a crumpled amber paper, an arrow to a stained aged parchment.",
+          "info_caption": "Diagram: clean paper, crease and crumple, then layered paint, stains and scratches.",
+          "info_labels": [
+            {
+              "t": "clean sheet",
+              "x": 6,
+              "y": 6,
+              "c": "#141412"
+            },
+            {
+              "t": "crease and crumple",
+              "x": 42,
+              "y": 6,
+              "c": "#F2C200"
+            },
+            {
+              "t": "aged",
+              "x": 84,
+              "y": 6,
+              "c": "#E8480C"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-08-4",
+          "kind": "ON SCREEN",
+          "headline": "Only Murders Moves to London, and the Title Sequence Took a Plane First",
+          "deck": "Season 6's new opening zooms from the Arconia across the sky to London and ends with a postage stamp on the logo.",
+          "lead": "Decider has an exclusive first look at the Season 6 title sequence of Only Murders in the Building, which begins at the Arconia in New York as usual and then pans up and flies across the Atlantic to a London skyline.",
+          "ptrs": [
+            "The new route: Howard walking his cat at the gate, the trio in their windows, then a zoom through the sky to London with the Eye, Big Ben and Tower Bridge. The sequence ends at Welwyn Manor, window by window, introducing this season's suspects as animated versions.",
+            "The theme by Siddhartha Khosla gets a distinctly British version with trumpets at full blast.",
+            "The last beat: the trio walks up to the manor door beside a police car and a red phone box, and a postage stamp reading London lands on the logo, turning the title into Only Murders in London.",
+            "The season follows the trio investigating the murder of Cinda Canning (Tina Fey), who fell dead at the Arconia gates in the Season 5 finale. It streams on Hulu across December and January, with the first two episodes out the day Decider published.",
+            "Guest cast named by Decider include Nicola Coughlan, Olivia Colman, David Tennant, Jim Broadbent and Martin Freeman. Decider reports few character details."
+          ],
+          "why": "A title sequence is a tiny film that sets the rules of the show. Changing one prop (a stamp) can retitle a whole season, which is a neat lesson in how little needs to change to feel new.",
+          "body": "Decider has an exclusive first look at the Season 6 title sequence of Only Murders in the Building, which begins at the Arconia in New York as usual and then pans up and flies across the Atlantic to a London skyline. The new route: Howard walking his cat at the gate, the trio in their windows, then a zoom through the sky to London with the Eye, Big Ben and Tower Bridge. The sequence ends at Welwyn Manor, window by window, introducing this season's suspects as animated versions. The theme by Siddhartha Khosla gets a distinctly British version with trumpets at full blast. The last beat: the trio walks up to the manor door beside a police car and a red phone box, and a postage stamp reading London lands on the logo, turning the title into Only Murders in London. The season follows the trio investigating the murder of Cinda Canning (Tina Fey), who fell dead at the Arconia gates in the Season 5 finale. It streams on Hulu across December and January, with the first two episodes out the day Decider published. Guest cast named by Decider include Nicola Coughlan, Olivia Colman, David Tennant, Jim Broadbent and Martin Freeman. Decider reports few character details.",
+          "plain": "Imagine your favourite show's opening, but in a new city. The same building, the same windows, the same tune with different instruments, and one final stamp to say where we are now.",
+          "example": "Watch the Season 5 opening, then the Season 6 one, and write down every element that stayed the same and every one that changed. That list is the recipe for a refresh without a reboot.",
+          "questions": [
+            {
+              "q": "What ties the new sequence to the old one?",
+              "a": "It starts at the Arconia, with Howard and his cat and the trio in their windows, before leaving New York."
+            },
+            {
+              "q": "What changes the show's title?",
+              "a": "A postage stamp reading London slapped over the logo."
+            },
+            {
+              "q": "Who is the victim at the centre of Season 6?",
+              "a": "Cinda Canning, played by Tina Fey, who died at the end of Season 5."
+            }
+          ],
+          "source_name": "Decider",
+          "source_url": "https://decider.com/2026/12/07/only-murders-in-the-building-season-6-title-sequence-see-the-new-intro/",
+          "reading_time": 3,
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#F2C200",
+            "#E8480C"
+          ],
+          "image": "img/2026-12-08-4.jpg",
+          "image_alt": "Cobalt townhouse with lit amber windows, a black cat at the gate, an amber sun and a vermilion postage stamp.",
+          "info_image": "img/2026-12-08-4-schematic.jpg",
+          "info_alt": "Schematic of a cobalt apartment block, an arching arrow over water to a skyline with a clock tower and a vermilion postage stamp.",
+          "info_caption": "Diagram: New York building, across the Atlantic, London skyline, then the stamp.",
+          "info_labels": [
+            {
+              "t": "the Arconia",
+              "x": 6,
+              "y": 6,
+              "c": "#2B4BE0"
+            },
+            {
+              "t": "across the Atlantic",
+              "x": 38,
+              "y": 6,
+              "c": "#141412"
+            },
+            {
+              "t": "London, stamped",
+              "x": 74,
+              "y": 6,
+              "c": "#E8480C"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-08-5",
+          "kind": "TRY THIS",
+          "headline": "Watch 136 Years of Streets and Find the Year the Horses Vanished",
+          "deck": "Sidewalk Archive coded 574 street films from 1888 to 2024 and charts when carts gave way to cars, and when people stopped staring at the camera.",
+          "lead": "Sidewalk Archive is a site that analyses 574 films of street life shot between 1888 and 2024 across 158 cities, using AI to count vehicles and pedestrians frame by frame. 424 films were usable. It is a rare dataset you can read like a picture book.",
+          "ptrs": [
+            "The horses: horse-drawn vehicles were 78.1% of coded traffic in 1888 to 1903 and fell to 0.9% in 1946 to 1954, then 0% after 1960. Cars overtook horses around 1917, which the site says matches US vehicle registrations.",
+            "The pedestrians: in films before 1912, about 83% of people on an ordinary street were in the roadway, among carts and streetcars. For 1912 to 1932 it was 51%. The site links this to the 1920s campaign to recast walking in the road as jaywalking, an argument from historian Peter Norton. The drop is sharpest in American films.",
+            "The stares: 37.3% of foreground faces looked straight into the lens in 1888 to 1903, falling to 19.2% in 1920 to 1932 and staying between 4% and 12% afterwards.",
+            "Method caveats from the site: the AI placed each person in the roadway or on the sidewalk twice, and the two passes agreed on 88%. A human blind check agreed on 76% before 1912 and 90% after, with the model slightly over-counting the roadway in both periods, so levels are a bit high but the change stands.",
+            "Fit for you: it is a website, nothing to install."
+          ],
+          "why": "Data like this shows how fast everyday life changes and how a rule (jaywalking) can look natural a century later. It is also a model of how to present a dataset: the story first, the method notes open to inspect.",
+          "body": "Sidewalk Archive is a site that analyses 574 films of street life shot between 1888 and 2024 across 158 cities, using AI to count vehicles and pedestrians frame by frame. 424 films were usable. It is a rare dataset you can read like a picture book. The horses: horse-drawn vehicles were 78.1% of coded traffic in 1888 to 1903 and fell to 0.9% in 1946 to 1954, then 0% after 1960. Cars overtook horses around 1917, which the site says matches US vehicle registrations. The pedestrians: in films before 1912, about 83% of people on an ordinary street were in the roadway, among carts and streetcars. For 1912 to 1932 it was 51%. The site links this to the 1920s campaign to recast walking in the road as jaywalking, an argument from historian Peter Norton. The drop is sharpest in American films. The stares: 37.3% of foreground faces looked straight into the lens in 1888 to 1903, falling to 19.2% in 1920 to 1932 and staying between 4% and 12% afterwards. Method caveats from the site: the AI placed each person in the roadway or on the sidewalk twice, and the two passes agreed on 88%. A human blind check agreed on 76% before 1912 and 90% after, with the model slightly over-counting the roadway in both periods, so levels are a bit high but the change stands. Fit for you: it is a website, nothing to install.",
+          "plain": "Picture a flip-book of the same street over 136 years. Early pages are full of horses and people strolling in the middle of the road. By the later pages it is cars and sidewalks, and nobody waves at the camera.",
+          "example": "Open sidewalkarchive.com, find the film nearest your birth city's era, and note one thing that looks different from today. Then check the method notes and write down one reason you might not trust a number.",
+          "questions": [
+            {
+              "q": "When did cars overtake horses in these films?",
+              "a": "Around 1917, which the site says matches US vehicle registrations."
+            },
+            {
+              "q": "What happened to pedestrians in the roadway?",
+              "a": "The share fell from about 83% before 1912 to about 51% in 1912 to 1932, on everyday streets."
+            },
+            {
+              "q": "How reliable is the AI coding?",
+              "a": "Two passes agreed on 88% of people, and a human check agreed on 76% to 90%, so levels are approximate but the trend holds."
+            }
+          ],
+          "source_name": "Sidewalk Archive",
+          "source_url": "https://sidewalkarchive.com",
+          "reading_time": 4,
+          "accent": "#F2C200",
+          "accents": [
+            "#F2C200",
+            "#2B4BE0",
+            "#E8480C"
+          ],
+          "image": "img/2026-12-08-5.jpg",
+          "image_alt": "Diagonal black film strip with cobalt horse carts changing to vermilion cars, one amber frame with both.",
+          "info_image": "img/2026-12-08-5-schematic.jpg",
+          "info_alt": "Schematic of two stacks of silhouettes, mostly cobalt horse carts on the left and mostly vermilion cars on the right, with an arrow and a time line.",
+          "info_caption": "Diagram: early films show mostly horse carts, later films mostly cars.",
+          "info_labels": [
+            {
+              "t": "early films, horses",
+              "x": 6,
+              "y": 6,
+              "c": "#2B4BE0"
+            },
+            {
+              "t": "later films, cars",
+              "x": 74,
+              "y": 6,
+              "c": "#E8480C"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "number": 51,
       "date": "2026-12-07",
       "items": [
