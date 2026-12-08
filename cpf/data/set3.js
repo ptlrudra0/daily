@@ -114,7 +114,7 @@ steps: [
 "Observation table with cpfMarks = 70: ++cpfMarks -> 71 after; --cpfMarks -> 69; cpfMarks++ -> 71 after (old value used in the expression); cpfMarks-- -> 69 after.",
 "For the big expression: walk left to right. PRE operations change the variable before its value is used; POST operations use the current value and change it afterwards.",
 "Final memory state: cpfMarks = 72 (incremented twice), mathMarks = 79 (decremented once), result = 221.",
-"In the exam, evaluate left to right exactly like this. Written as one giant statement it is undefined behaviour in C (gcc prints 222!), which is why the program evaluates it term by term to get the syllabus answer 221.",
+"In the exam, evaluate term by term, left to right: that gives 221, the expected answer. The original single expression is undefined behaviour in C, so compilers may differ (gcc gave 222 on one run) - the program above evaluates it term by term to get 221.",
 "Error-hunting part: lexical error = invalid token (int x$;), syntax = missing ; or ), semantic = wrong types (assigning text to int), runtime = divide by zero while running, logical = program runs but the formula is wrong (average = total/3 written as total*3)."
 ]
 }
@@ -131,7 +131,7 @@ viva: [
 quiz: [
 {q:"cpfMarks = 70. After ++cpfMarks the value is:", o:["70","71","69","Garbage"], a:1, w:"Pre-increment changes it before use -> 71."},
 {q:"cpfMarks = 70. printf(\"%d\", cpfMarks++) prints:", o:["71","70","69","Error"], a:1, w:"Post-increment uses the old value (70), then increments."},
-{q:"For result = ++cpfMarks + cpfMarks++ + --mathMarks + ++mathMarks - mathMarks-- with cpf=70, math=80, result is:", o:["220","221","219","223"], a:1, w:"71 + 71 + 79 + 80 - 80 = 221."},
+{q:"For result = ++cpfMarks + cpfMarks++ + --mathMarks + ++mathMarks - mathMarks-- with cpf=70, math=80, result is:", o:["220","221","219","223"], a:1, w:"Evaluated term by term, left to right: 71 + 71 + 79 + 80 - 80 = 221 - the exam answer. (Written as one single expression it is undefined behaviour in C, so compilers may differ: gcc printed 222 on one run. Answer 221 in the exam.)"},
 {q:"A missing semicolon is which error?", o:["Lexical","Syntax","Runtime","Logical"], a:1, w:"Grammar of the language violated = syntax error."},
 {q:"average = total / 3 (all ints) with total = 241 gives:", o:["80.33","80","81","Error"], a:1, w:"Integer division drops the fraction -> 80. Use 3.0 for the real answer."}
 ]
