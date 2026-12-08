@@ -113,7 +113,7 @@ document.addEventListener("click", function(e){
   if(f){ f.classList.toggle("open"); return; }
   var b = e.target.closest("button.opt");
   if(b){
-    var s = window.SETS.filter(function(x){ return x.id === b.dataset.set; })[0];
+    var s = window.SETS.filter(function(x){ return x.id === parseInt(b.dataset.set,10); })[0];
     var q = s.quiz[parseInt(b.dataset.q,10)];
     var box = b.parentElement;
     if(box.dataset.answered) return;
