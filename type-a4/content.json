@@ -2,6 +2,336 @@
   "paper": "The Daily Draft",
   "issues": [
     {
+      "number": 53,
+      "date": "2026-12-09",
+      "items": [
+        {
+          "id": "2026-12-09-1",
+          "kind": "AI NEWS",
+          "headline": "Nano Banana 3 Lets You Edit One Thing in an Image Without Wrecking the Rest",
+          "deck": "Google's new image model picks out objects, splits a flat picture into layers, recolors with exact hex codes and exports transparent backgrounds.",
+          "lead": "Suit up, Rudy. Google announced Nano Banana 3 on December 8 and calls it its most precise image model yet. The headline trick: it understands the separate objects inside a picture, so you can change one piece while the rest of the scene stays put. Everything here is Google's own description of its product.",
+          "ptrs": [
+            "Edit one thing: tap, doodle or describe an object and the model isolates its pixel boundaries, so only that object changes. Google's examples include swapping a poster headline without breaking the layout and moving a product while the lighting adjusts.",
+            "Layers: prompt a flat image into separate layers (background, objects, text) and the model fills in what was hidden behind each piece. In the API and Google Flow you can also ask for SVG output with live editable text and scene-aware effects such as shadows that shift and reflections that react to water.",
+            "Control: recolor an object with a specific hex code, restyle text by naming a font, make any background transparent for stickers and icons, and keep a style consistent across images using multiple reference images. Characters and products are meant to stay recognizable from scene to scene, and edits are meant to hold up over many turns.",
+            "Where to try it: the Gemini app, Google Search and Gemini Notebook for everyone; Google Flow with extra tools for AI Pro and Ultra subscribers; Adobe, Comfy, Figma Weave and Unreal Engine integrations are rolling out; builders get it through the paid Gemini API tier, Google AI Studio with a paid API key or a Pro or Ultra subscription, and Google Antigravity. Google does not state prices on this page, so check before you build anything on it.",
+            "Provenance: every image made or edited with it carries Google's SynthID watermark and C2PA Content Credentials, which you can check in the Gemini app, Google Search, Gemini in Chrome or the SynthID Detector. It runs in Google's cloud, so there is no hardware question for your 16GB RAM and 6GB VRAM PC."
+          ],
+          "why": "You make reels and thumbnails. Most of the pain in AI images is that one small fix re-rolls the whole picture. A model that edits one layer at a time is closer to how a real design file behaves, and that is the kind of control a content agency actually sells.",
+          "body": "Suit up, Rudy. Google announced Nano Banana 3 on December 8 and calls it its most precise image model yet. The headline trick: it understands the separate objects inside a picture, so you can change one piece while the rest of the scene stays put. Everything here is Google's own description of its product. Edit one thing: tap, doodle or describe an object and the model isolates its pixel boundaries, so only that object changes. Google's examples include swapping a poster headline without breaking the layout and moving a product while the lighting adjusts. Layers: prompt a flat image into separate layers (background, objects, text) and the model fills in what was hidden behind each piece. In the API and Google Flow you can also ask for SVG output with live editable text and scene-aware effects such as shadows that shift and reflections that react to water. Control: recolor an object with a specific hex code, restyle text by naming a font, make any background transparent for stickers and icons, and keep a style consistent across images using multiple reference images. Characters and products are meant to stay recognizable from scene to scene, and edits are meant to hold up over many turns. Where to try it: the Gemini app, Google Search and Gemini Notebook for everyone; Google Flow with extra tools for AI Pro and Ultra subscribers; Adobe, Comfy, Figma Weave and Unreal Engine integrations are rolling out; builders get it through the paid Gemini API tier, Google AI Studio with a paid API key or a Pro or Ultra subscription, and Google Antigravity. Google does not state prices on this page, so check before you build anything on it. Provenance: every image made or edited with it carries Google's SynthID watermark and C2PA Content Credentials, which you can check in the Gemini app, Google Search, Gemini in Chrome or the SynthID Detector. It runs in Google's cloud, so there is no hardware question for your 16GB RAM and 6GB VRAM PC.",
+          "plain": "Think of a normal AI image as a flattened pizza: change the toppings and you bake a whole new pizza. Layers are like keeping each topping on its own plate, so you swap the mushrooms and leave everything else alone. That is what Google says this model now does, though how well it works on your images is something to test.",
+          "example": "Make a simple thumbnail-style image in the Gemini app, then ask it to recolor only one object to #E8480C and leave everything else untouched. Compare the before and after, and note whether anything else drifted. That is your own test of 'precision', not Google's.",
+          "questions": [
+            {
+              "q": "What is the main new idea in Nano Banana 3?",
+              "a": "It recognizes the individual objects in an image, so you can edit one piece while the rest of the scene stays intact."
+            },
+            {
+              "q": "What does the layers feature do?",
+              "a": "It splits a flat image into background, objects and text, and fills in what was hidden behind each piece."
+            },
+            {
+              "q": "Is the 'most precise' claim independently tested?",
+              "a": "No. It is Google's own description in its launch post."
+            }
+          ],
+          "source_name": "Google (blog.google)",
+          "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+          "reading_time": 4,
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#F2C200",
+            "#E8480C"
+          ],
+          "image": "img/2026-12-09-1.jpg",
+          "image_alt": "Three offset cut-paper sheets in amber, vermilion and cobalt with a black sticker peeling off the top layer.",
+          "info_image": "img/2026-12-09-1-schematic.jpg",
+          "info_alt": "Schematic of one flat picture, an arrow to three separated layers with one recoloured, and an arrow to the recombined picture.",
+          "info_caption": "Diagram: one flat picture, split into layers, one layer edited, layers put back together.",
+          "info_labels": [
+            {
+              "t": "flat image",
+              "x": 6,
+              "y": 6,
+              "c": "#141412"
+            },
+            {
+              "t": "split into layers",
+              "x": 38,
+              "y": 6,
+              "c": "#2B4BE0"
+            },
+            {
+              "t": "edit one, recombine",
+              "x": 74,
+              "y": 6,
+              "c": "#E8480C"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-09-2",
+          "kind": "AI TIP",
+          "headline": "Plan With the Big Model, Build With the Free One",
+          "deck": "One developer ran the same feature through a local Qwen4 model and a hosted GPT model, and got a split-workflow idea out of it.",
+          "lead": "Mikael at Klabbet built the same work feature twice: once with Qwen4 35B A3B running locally on his laptop, once with a hosted GPT model picked by Copilot's auto mode. Planning took about the same time. Implementation took longer locally, mostly because the local model needed more corrections. His verdict is a neat trick: let the expensive model write the plan and the local model do the typing. This is one task by one developer, not a benchmark.",
+          "ptrs": [
+            "The numbers: planning took 4 min 30 s on Qwen4 and 5 min on GPT. Implementation took 89 minutes with 10 corrections on Qwen4, against 58 minutes with 4 corrections on GPT. Qwen4's plan was almost as good but missed some security parts.",
+            "The review: Copilot Review flagged 2 security issues in the Qwen4 code and none in the GPT code. The reviewer is itself a GPT-family tool, so it is not an independent check. He says the issues came from the missing security steps in Qwen4's plan.",
+            "The cost: the GPT run used 202 credits, about $2. The local run was 'free', with the author's own words being 'please ignore my $6000 laptop'.",
+            "His diagnosis: Qwen4 was not worse at generating code, it was worse at guessing what he really wanted. His requirements had holes, GPT filled them better, and he suspects a tighter prompt would make the gap smaller. Untested.",
+            "His suggestion: use GPT for planning and Qwen4 for implementation, which he reckons could cut token spend by about 80%. That figure is his estimate and he did not test the split.",
+            "Fit for your PC: the post does not give model memory needs. A 35B-parameter model is far larger than a 6GB GPU; my own rough arithmetic, not from the post, puts a 4-bit copy near 17 to 20GB of weights, so it would not run comfortably on your current 16GB RAM and 6GB VRAM, and may not even with a 32GB upgrade. Treat the workflow, not the exact model, as the takeaway."
+          ],
+          "why": "The expensive part of AI coding is usually the thinking, not the typing. If you learn to write a sharp plan once and hand it to something cheap, you stretch every free tier and budget you have.",
+          "body": "Mikael at Klabbet built the same work feature twice: once with Qwen4 35B A3B running locally on his laptop, once with a hosted GPT model picked by Copilot's auto mode. Planning took about the same time. Implementation took longer locally, mostly because the local model needed more corrections. His verdict is a neat trick: let the expensive model write the plan and the local model do the typing. This is one task by one developer, not a benchmark. The numbers: planning took 4 min 30 s on Qwen4 and 5 min on GPT. Implementation took 89 minutes with 10 corrections on Qwen4, against 58 minutes with 4 corrections on GPT. Qwen4's plan was almost as good but missed some security parts. The review: Copilot Review flagged 2 security issues in the Qwen4 code and none in the GPT code. The reviewer is itself a GPT-family tool, so it is not an independent check. He says the issues came from the missing security steps in Qwen4's plan. The cost: the GPT run used 202 credits, about $2. The local run was 'free', with the author's own words being 'please ignore my $6000 laptop'. His diagnosis: Qwen4 was not worse at generating code, it was worse at guessing what he really wanted. His requirements had holes, GPT filled them better, and he suspects a tighter prompt would make the gap smaller. Untested. His suggestion: use GPT for planning and Qwen4 for implementation, which he reckons could cut token spend by about 80%. That figure is his estimate and he did not test the split. Fit for your PC: the post does not give model memory needs. A 35B-parameter model is far larger than a 6GB GPU; my own rough arithmetic, not from the post, puts a 4-bit copy near 17 to 20GB of weights, so it would not run comfortably on your current 16GB RAM and 6GB VRAM, and may not even with a 32GB upgrade. Treat the workflow, not the exact model, as the takeaway.",
+          "plain": "It is like an architect and a bricklayer. The architect draws the plan carefully, once, and costs more. The bricklayer follows it for far less money, but only builds well if the plan leaves no gaps.",
+          "example": "Next project, write a half-page plan first: files to touch, edge cases, security checks, what 'done' means. Give that plan to whichever model you can run cheaply or free, and count how many corrections you needed. Then tighten the plan and try once more.",
+          "questions": [
+            {
+              "q": "What did the author suggest instead of replacing GPT completely?",
+              "a": "Use GPT for planning and Qwen4 for implementation."
+            },
+            {
+              "q": "Why did the local model take longer?",
+              "a": "It needed more corrections, because it was worse at guessing the unstated requirements, not slower at generating code."
+            },
+            {
+              "q": "Can you treat the 80% saving as proven?",
+              "a": "No. It is the author's estimate from one task, and he did not test the split."
+            }
+          ],
+          "source_name": "Klabbet (blog)",
+          "source_url": "https://blog.klabbet.com/",
+          "reading_time": 4,
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#F2C200"
+          ],
+          "image": "img/2026-12-09-2.jpg",
+          "image_alt": "Two groups of cut-paper bars from the same left edge: cobalt local model bars longer, amber hosted model bars shorter.",
+          "image_caption": "Top pair: implementation time, local Qwen4 89 min (cobalt) vs hosted GPT 58 min (amber). Bottom pair: corrections, 10 vs 4. Bars approximate.",
+          "info_image": "img/2026-12-09-2-schematic.jpg",
+          "info_alt": "Schematic of a large black cloud producing an amber checklist, an arrow to a small cobalt laptop that produces a vermilion stack of blocks.",
+          "info_caption": "Diagram: a hosted model writes the plan, a local model builds from it.",
+          "info_labels": [
+            {
+              "t": "big model plans",
+              "x": 4,
+              "y": 6,
+              "c": "#141412"
+            },
+            {
+              "t": "checklist",
+              "x": 34,
+              "y": 6,
+              "c": "#F2C200"
+            },
+            {
+              "t": "local model builds",
+              "x": 60,
+              "y": 6,
+              "c": "#2B4BE0"
+            },
+            {
+              "t": "finished code",
+              "x": 84,
+              "y": 6,
+              "c": "#E8480C"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-09-3",
+          "kind": "DESIGN",
+          "headline": "Arsenal Drew One Letter About 2,000 Times Before Calling It Done",
+          "deck": "A football club's new blackletter typeface took four years, and shows why a custom font is as strategic as a crest.",
+          "lead": "Arsenal unveiled Rocastle, a blackletter typeface built over four years by David Rudnick's studio Terrain with Léa Bruneau. It starts from the club's Gothic wordmark and its Victoria Concordia Crescit crest. The studio drew around 2,000 versions of a single letter G before settling on the final shape.",
+          "ptrs": [
+            "The family: a full type system with punctuation and several weights, which joins two existing typefaces, Northbank and Chapman, in a three-voice system.",
+            "The three voices separate team, community and culture, so each covers a different area of the club's communication without mixing registers.",
+            "The job of the font: it carries the identity into fashion, music and screens, places where a crest does not fit naturally. The source's reading is that custom typography is now as strategic a brand tool as the emblem itself.",
+            "Still open: Foro3D notes it remains to be seen how Rocastle is applied across the club's channels and how it sits next to the other two typefaces for fans in London, Dubai, Lagos, New York and Tokyo.",
+            "Source note: Foro3D's article is a translation from Spanish and I found no second report, so treat the details as that one outlet's account."
+          ],
+          "why": "A logo only works in one square. A typeface works everywhere. If you ever build a brand for a client or for your own reels, a distinctive lettering style does more than a logo.",
+          "body": "Arsenal unveiled Rocastle, a blackletter typeface built over four years by David Rudnick's studio Terrain with Léa Bruneau. It starts from the club's Gothic wordmark and its Victoria Concordia Crescit crest. The studio drew around 2,000 versions of a single letter G before settling on the final shape. The family: a full type system with punctuation and several weights, which joins two existing typefaces, Northbank and Chapman, in a three-voice system. The three voices separate team, community and culture, so each covers a different area of the club's communication without mixing registers. The job of the font: it carries the identity into fashion, music and screens, places where a crest does not fit naturally. The source's reading is that custom typography is now as strategic a brand tool as the emblem itself. Still open: Foro3D notes it remains to be seen how Rocastle is applied across the club's channels and how it sits next to the other two typefaces for fans in London, Dubai, Lagos, New York and Tokyo. Source note: Foro3D's article is a translation from Spanish and I found no second report, so treat the details as that one outlet's account.",
+          "plain": "Imagine a signature. A logo is a stamp you can only use on certain papers. A custom font is your handwriting, and it shows up on every page you write.",
+          "example": "Pick one letter of your own name or channel and sketch it 20 ways in ten minutes with a thick marker. Circle the one that feels most like you. You just did a tiny version of the 2,000-G process.",
+          "questions": [
+            {
+              "q": "Who made Rocastle?",
+              "a": "David Rudnick's studio Terrain together with Léa Bruneau, over four years."
+            },
+            {
+              "q": "Why a typeface instead of just the crest?",
+              "a": "The crest does not fit naturally in fashion, music and screens, so the type carries the identity there."
+            },
+            {
+              "q": "How many versions of the letter G were drawn?",
+              "a": "Around 2,000, according to the source."
+            }
+          ],
+          "source_name": "Foro3D",
+          "source_url": "https://foro3d.com/en/2026/diciembre/arsenal-presenta-rocastle-una-tipografia-blackletter-para-su-identidad.html",
+          "reading_time": 3,
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#E8480C",
+            "#F2C200"
+          ],
+          "image": "img/2026-12-09-3.jpg",
+          "image_alt": "A grid of near-identical black angular brush shapes with one chosen shape in vermilion and a small cobalt shield.",
+          "info_image": "img/2026-12-09-3-schematic.jpg",
+          "info_alt": "Schematic of a pile of sketches, an arrow into a funnel, one chosen vermilion shape, then three arrows fanning to three coloured shapes.",
+          "info_caption": "Diagram: many sketches narrowed to one form, then grown into a three-voice family.",
+          "info_labels": [
+            {
+              "t": "2,000 tries",
+              "x": 6,
+              "y": 6,
+              "c": "#141412"
+            },
+            {
+              "t": "one winner",
+              "x": 50,
+              "y": 6,
+              "c": "#E8480C"
+            },
+            {
+              "t": "three voices",
+              "x": 80,
+              "y": 6,
+              "c": "#2B4BE0"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-09-4",
+          "kind": "ON SCREEN",
+          "headline": "Frank Miller Turned a Comic Into a Film by Using Only Black and White",
+          "deck": "Miller, creator of Sin City, 300 and Dark Knight Returns, died at 69. His work shows what a hard limit does for a visual style.",
+          "lead": "Frank Miller, the comics creator behind Batman: The Dark Knight Returns, Sin City and 300, died on Sunday, December 6, at a New York hospital of atherosclerotic cardiovascular disease, according to his brother Steve Miller. He was 69. This one is for the visual craft, not the bro jokes.",
+          "ptrs": [
+            "The look: Miller returned to drawing in the 1990s with Sin City, a series of noir crime comics drawn in stark black and white. The Hollywood Reporter calls it influential and often imitated.",
+            "Earlier groundbreakers: his Daredevil run injected hard-boiled crime and martial arts into a second-tier Marvel title, and Dark Knight Returns (1986) and Batman: Year One (1987) brought a more pulpy, visceral, cinematic look to comics. The Reporter says these influenced the DC films Zack Snyder directed in the 2010s.",
+            "How he started: he cold-called his idol Neal Adams, who eviscerated his samples, and Miller redrew them again and again until Adams helped him land a first job. Miller told THR that Adams taught him more each time.",
+            "Late career: he published a memoir and creative manifesto, Push the Wall, in July, was inducted into the Harvey Awards Hall of Fame in October, and was working on a new Sin City comic. His own quote: 'I feel like I'm just now freely exploring where I want to take this medium.'",
+            "Source note: details are from The Hollywood Reporter's obituary; I checked AP and The Guardian for the date and cause, and they agree."
+          ],
+          "why": "A tight limit is a style. Two tones forced Miller to decide what really mattered in every frame. That is a lesson for reels: fewer colours and fewer elements often look stronger than more.",
+          "body": "Frank Miller, the comics creator behind Batman: The Dark Knight Returns, Sin City and 300, died on Sunday, December 6, at a New York hospital of atherosclerotic cardiovascular disease, according to his brother Steve Miller. He was 69. This one is for the visual craft, not the bro jokes. The look: Miller returned to drawing in the 1990s with Sin City, a series of noir crime comics drawn in stark black and white. The Hollywood Reporter calls it influential and often imitated. Earlier groundbreakers: his Daredevil run injected hard-boiled crime and martial arts into a second-tier Marvel title, and Dark Knight Returns (1986) and Batman: Year One (1987) brought a more pulpy, visceral, cinematic look to comics. The Reporter says these influenced the DC films Zack Snyder directed in the 2010s. How he started: he cold-called his idol Neal Adams, who eviscerated his samples, and Miller redrew them again and again until Adams helped him land a first job. Miller told THR that Adams taught him more each time. Late career: he published a memoir and creative manifesto, Push the Wall, in July, was inducted into the Harvey Awards Hall of Fame in October, and was working on a new Sin City comic. His own quote: 'I feel like I'm just now freely exploring where I want to take this medium.' Source note: details are from The Hollywood Reporter's obituary; I checked AP and The Guardian for the date and cause, and they agree.",
+          "plain": "Imagine drawing a street scene with only a black marker on white paper. You cannot hide behind shading, so every shape has to be decided. That constraint is the whole look.",
+          "example": "Take one frame from a reel and push it to pure black and white with a threshold filter. Note what disappears and what survives. The survivors are your real composition.",
+          "questions": [
+            {
+              "q": "What is Sin City's visual signature?",
+              "a": "Noir crime stories drawn in stark black and white."
+            },
+            {
+              "q": "How did Miller break in?",
+              "a": "He cold-called Neal Adams, was told his samples were terrible, redrew them repeatedly and eventually got his first job."
+            },
+            {
+              "q": "What was Miller working on when he died?",
+              "a": "A new Sin City comic, according to the Hollywood Reporter."
+            }
+          ],
+          "source_name": "The Hollywood Reporter",
+          "source_url": "https://www.hollywoodreporter.com/movies/movie-news/frank-miller-dead-batman-dark-knight-returns-sin-city-1236771716/",
+          "reading_time": 3,
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#F2C200"
+          ],
+          "image": "img/2026-12-09-4.jpg",
+          "image_alt": "A stark black skyline with a rain-slashed sky, one vermilion lit window and an amber moon.",
+          "info_image": "img/2026-12-09-4-schematic.jpg",
+          "info_alt": "Schematic of a many-toned grey skyline, an arrow, and the same skyline as solid black shapes with one vermilion window.",
+          "info_caption": "Diagram: many tones reduced to two, so only the strongest shapes remain.",
+          "info_labels": [
+            {
+              "t": "many tones",
+              "x": 6,
+              "y": 6,
+              "c": "#141412"
+            },
+            {
+              "t": "two tones, one accent",
+              "x": 60,
+              "y": 6,
+              "c": "#E8480C"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-09-5",
+          "kind": "TRY THIS",
+          "headline": "Spin a Butterfly That Shifts Colour as You Move",
+          "deck": "A Gaussian splat of a blue morpho built from 178 camera angles lets you orbit the wings in your browser.",
+          "lead": "Dany Bittel posted a 3D Gaussian splat of a Blue Morpho Didius butterfly on SuperSplat, and it was a Show HN hit. His note says it was shot from 178 perspectives, around 60 focus-stacked images each, and trained with spherical harmonics level four for better view-dependent colour. That is the whole trick: the wing colour changes depending on where you look from.",
+          "ptrs": [
+            "The capture: 178 angles with about 60 focus-stacked photos each, stacked in OpenFocus and trained in Spirula, per the creator's scene page. That is roughly 10,700 photos by my multiplication.",
+            "Why it matters: morpho wing colour is structural and iridescent, so it shifts with the viewing angle. The creator says the higher-order spherical harmonics are what capture that, and an HN commenter called it a strong demonstration of splats handling iridescence (community reaction, not verified fact).",
+            "The tradeoff: the creator says compressing for the web costs some of that colour fidelity, and that different viewers render splats slightly differently from how they were trained.",
+            "A fair doubt from the HN thread: one commenter argued a butterfly is mostly flat, so a shader could fake a similar effect, while another replied that the point is capturing a real object. Both are opinions.",
+            "Fit for you: it is a browser viewer, nothing to install. VR viewing is possible but the creator says it needs a lot of processing power."
+          ],
+          "why": "Splats are becoming a cheap way to turn a real object into a 3D asset. For a creator, a product or prop captured this way can become a spinning shot for reels.",
+          "body": "Dany Bittel posted a 3D Gaussian splat of a Blue Morpho Didius butterfly on SuperSplat, and it was a Show HN hit. His note says it was shot from 178 perspectives, around 60 focus-stacked images each, and trained with spherical harmonics level four for better view-dependent colour. That is the whole trick: the wing colour changes depending on where you look from. The capture: 178 angles with about 60 focus-stacked photos each, stacked in OpenFocus and trained in Spirula, per the creator's scene page. That is roughly 10,700 photos by my multiplication. Why it matters: morpho wing colour is structural and iridescent, so it shifts with the viewing angle. The creator says the higher-order spherical harmonics are what capture that, and an HN commenter called it a strong demonstration of splats handling iridescence (community reaction, not verified fact). The tradeoff: the creator says compressing for the web costs some of that colour fidelity, and that different viewers render splats slightly differently from how they were trained. A fair doubt from the HN thread: one commenter argued a butterfly is mostly flat, so a shader could fake a similar effect, while another replied that the point is capturing a real object. Both are opinions. Fit for you: it is a browser viewer, nothing to install. VR viewing is possible but the creator says it needs a lot of processing power.",
+          "plain": "A normal photo shows a thing from one angle. A splat is like holding the object in your hand and turning it. The colour of the wing changes as you turn, just like real iridescence.",
+          "example": "Open the scene on SuperSplat, drag around the wings and find the angle where the blue turns darkest. Then wonder how many angles you would need to capture a small object of your own.",
+          "questions": [
+            {
+              "q": "How many angles was it captured from?",
+              "a": "178 perspectives, with about 60 focus-stacked images each."
+            },
+            {
+              "q": "What does 'view-dependent colour' mean?",
+              "a": "The colour you see changes with the angle you look from, as with iridescent wings."
+            },
+            {
+              "q": "What is a tradeoff the creator mentions?",
+              "a": "Compressing for the web loses some of the colour detail, and viewers render splats slightly differently."
+            }
+          ],
+          "source_name": "SuperSplat (danylyon)",
+          "source_url": "https://superspl.at/scene/7c81b92b",
+          "reading_time": 3,
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#F2C200",
+            "#E8480C"
+          ],
+          "image": "img/2026-12-09-5.jpg",
+          "image_alt": "A cobalt blue morpho butterfly with amber and vermilion wing edges and pinned dots around it.",
+          "info_image": "img/2026-12-09-5-schematic.jpg",
+          "info_alt": "Schematic of a ring of cameras around a small butterfly, arrows into the middle and a cloud of dots forming a butterfly.",
+          "info_caption": "Diagram: many cameras around one object become a cloud of 3D dots you can orbit.",
+          "info_labels": [
+            {
+              "t": "178 angles",
+              "x": 4,
+              "y": 6,
+              "c": "#141412"
+            },
+            {
+              "t": "3D splat",
+              "x": 70,
+              "y": 6,
+              "c": "#2B4BE0"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "number": 52,
       "date": "2026-12-08",
       "items": [
