@@ -53,20 +53,20 @@
           "info_labels": [
             {
               "t": "identical pages",
-              "x": 4,
-              "y": 88,
+              "x": 16,
+              "y": 92,
               "c": "#141414"
             },
             {
-              "t": "one agent reads them",
-              "x": 36,
-              "y": 88,
+              "t": "one agent",
+              "x": 50,
+              "y": 92,
               "c": "#2B4BE0"
             },
             {
-              "t": "copies the repo out",
-              "x": 68,
-              "y": 88,
+              "t": "copies it out",
+              "x": 84,
+              "y": 92,
               "c": "#E8480C"
             }
           ]
@@ -120,27 +120,21 @@
           "info_labels": [
             {
               "t": "idea and data",
-              "x": 5,
-              "y": 88,
+              "x": 16,
+              "y": 92,
               "c": "#F2C200"
             },
             {
               "t": "code, now fast",
-              "x": 42,
-              "y": 88,
+              "x": 50,
+              "y": 92,
               "c": "#141412"
             },
             {
               "t": "writing gate",
-              "x": 70,
-              "y": 88,
+              "x": 84,
+              "y": 92,
               "c": "#141412"
-            },
-            {
-              "t": "the paper",
-              "x": 90,
-              "y": 88,
-              "c": "#E8480C"
             }
           ]
         },
@@ -191,27 +185,21 @@
           "info_labels": [
             {
               "t": "one long name",
-              "x": 4,
-              "y": 88,
+              "x": 16,
+              "y": 92,
               "c": "#141412"
             },
             {
-              "t": "split in two",
-              "x": 30,
-              "y": 88,
+              "t": "the gap",
+              "x": 50,
+              "y": 92,
               "c": "#141412"
-            },
-            {
-              "t": "gap holds the city",
-              "x": 58,
-              "y": 88,
-              "c": "#2B4BE0"
             },
             {
               "t": "three posters",
               "x": 84,
-              "y": 88,
-              "c": "#E8480C"
+              "y": 92,
+              "c": "#2B4BE0"
             }
           ]
         },
@@ -262,15 +250,15 @@
           "info_caption": "Diagram: the same busy frame before and after, with the crowd pushed into a dark band so one shape stays readable.",
           "info_labels": [
             {
-              "t": "before: everything shouts",
-              "x": 6,
-              "y": 88,
+              "t": "before: all noise",
+              "x": 26,
+              "y": 92,
               "c": "#141412"
             },
             {
-              "t": "after: the background steps back",
-              "x": 56,
-              "y": 88,
+              "t": "after: one shape",
+              "x": 72,
+              "y": 92,
               "c": "#2B4BE0"
             }
           ]
@@ -322,27 +310,21 @@
           "info_labels": [
             {
               "t": "your questions",
-              "x": 4,
-              "y": 88,
+              "x": 16,
+              "y": 92,
               "c": "#F2C200"
             },
             {
-              "t": "run the model",
-              "x": 30,
-              "y": 88,
+              "t": "score by hand",
+              "x": 50,
+              "y": 92,
               "c": "#2B4BE0"
             },
             {
-              "t": "score by hand",
-              "x": 56,
-              "y": 88,
+              "t": "rerun next time",
+              "x": 84,
+              "y": 92,
               "c": "#E8480C"
-            },
-            {
-              "t": "rerun next release",
-              "x": 78,
-              "y": 88,
-              "c": "#141412"
             }
           ]
         }
