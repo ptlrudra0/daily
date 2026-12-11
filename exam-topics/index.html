@@ -80,6 +80,9 @@ li a:active .arw{color:var(--acc);transform:translate(1px,-1px)}
   li a:hover .arw{color:var(--acc);transform:translate(1px,-1px)}
 }
 
+/* materials */
+.mats{padding-top:26px;scroll-margin-top:64px}
+.mats li a .t small{display:block;margin-top:2px;font-size:.78rem;font-weight:500;color:var(--ink-3);letter-spacing:.01em}
 footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--hair);
   color:var(--ink-3);font-size:.8rem;line-height:1.5}
 </style>
@@ -91,6 +94,22 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--hair);
     <h1>Every topic on your <em>list</em>, one tap from a video.</h1>
     <p class="lede">82 topics across three subjects. Tap any line to search it on YouTube.</p>
   </header>
+
+  <section class="mats" id="materials">
+    <header class="shead">
+      <h2>Materials</h2>
+      <span class="code">7 files &middot; PDF</span>
+    </header>
+    <ul>
+        <li><a href="files/pyq-all-36-papers-maths-cpf-beee.pdf" target="_blank" rel="noopener"><span class="t">All 36 past papers, one PDF<small>Maths, CPF and BEEE &middot; 136 pages</small></span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v10"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg></a></li>
+        <li><a href="files/pyq-topics-v2-mapped-to-syllabus.pdf" target="_blank" rel="noopener"><span class="t">Past-paper topics, mapped to the syllabus<small>All three subjects &middot; v2 &middot; 3 pages</small></span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v10"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg></a></li>
+        <li><a href="files/msud103-mock-units-1-2.pdf" target="_blank" rel="noopener"><span class="t">Maths mock: Units 1-2<small>MSUD103 &middot; 50 marks, with key &middot; 5 pages</small></span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v10"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg></a></li>
+        <li><a href="files/msud103-mock-units-3-4.pdf" target="_blank" rel="noopener"><span class="t">Maths mock: Units 3-4<small>MSUD103 &middot; 50 marks, with key &middot; 5 pages</small></span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v10"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg></a></li>
+        <li><a href="files/msud103-mock-unit-5.pdf" target="_blank" rel="noopener"><span class="t">Maths mock: Unit 5<small>MSUD103 &middot; 50 marks, with key &middot; 6 pages</small></span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v10"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg></a></li>
+        <li><a href="files/ceuc103-mock-all-units.pdf" target="_blank" rel="noopener"><span class="t">CPF mock: all seven units<small>CEUC103 &middot; 50 marks, with key &middot; 7 pages</small></span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v10"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg></a></li>
+        <li><a href="files/eeud101-mock-units-3-7.pdf" target="_blank" rel="noopener"><span class="t">BEEE mock: Units 3-7<small>EEUD101 &middot; 50 marks, with key &middot; 6 pages</small></span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v10"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg></a></li>
+    </ul>
+  </section>
 
   <nav class="pills" aria-label="Subjects">
       <a href="#maths" data-t="maths">Maths</a>
@@ -275,9 +294,12 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--hair);
   function set(id){
     links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('data-t') === id); });
   }
+  var mats = document.getElementById('materials');
+  function top(el){ return el ? el.getBoundingClientRect().top + window.scrollY : 0; }
   function pick(){
     var mark = window.scrollY + 120, id = secs[0] ? secs[0].id : 'maths';
-    secs.forEach(function(s){ if (s && s.getBoundingClientRect().top + window.scrollY <= mark) id = s.id; });
+    secs.forEach(function(s){ if (s && top(s) <= mark) id = s.id; });
+    if (mats && top(mats) <= mark && secs[0] && top(secs[0]) > mark) { set(''); return; }
     set(id);
   }
   links.forEach(function(a){ a.addEventListener('click', function(){ set(a.getAttribute('data-t')); }); });
