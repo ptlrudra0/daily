@@ -3,251 +3,140 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B0B0B">
+<meta name="theme-color" content="#000000">
 <title>Exam topics &middot; first semester</title>
 <meta name="description" content="Every topic for MSUD103, CEUC103 and EEUD101, each one a tap from a video, plus every paper and mock in one place.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=55181346">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nixa.css?v=3">
 </head>
 <body data-page="home">
-<div class="wrap">
+<div class="shell">
 
-  <header class="topbar2">
+  <header class="bar">
     <span class="tlabel">Exam &nbsp;/&nbsp; Sem 1 &middot; Dec 2026</span>
-    <a class="brand" href="index.html">Exam topics</a>
-    <button class="menubtn" id="menubtn" aria-expanded="false" aria-controls="menu">Menu <span class="mdot"></span></button>
-    <nav class="navlinks" id="menu" aria-label="Pages">
-      <a href="index.html">Home</a>
+    <a class="brand" href="index.html"><span class="dot"></span>Exam topics</a>
+    <nav class="nav" id="menu" aria-label="Pages">
+      <a href="index.html" class="on">Home</a>
       <a href="maths.html">Maths</a>
       <a href="cpf.html">CPF</a>
       <a href="beee.html">BEEE</a>
       <a href="materials.html">Materials</a>
+      <a href="links.html">Links</a>
     </nav>
-    <form class="searchwrap" role="search" id="searchform">
-      <input id="q" class="q" type="search" placeholder="Search every topic" aria-label="Search topics"
-             autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search">
-      <button id="qclear" class="qclear" type="button" aria-label="Clear search"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <form class="search" id="searchform" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+      <input id="q" type="search" placeholder="Search every topic" aria-label="Search topics" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search">
+      <button id="qclear" class="qclear" type="button" aria-label="Clear search"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <div id="results" class="results" role="listbox" aria-label="Search results"></div>
     </form>
-    <p id="qnote" class="qnote" role="status" aria-live="polite"></p>
   </header>
+  <p id="qnote" class="qnote" role="status" aria-live="polite"></p>
 
   <section class="hero">
-      <img class="heroimg" src="assets/ref-hero.jpg" width="804" height="400" alt="A single figure standing on a dark horizon under vertical light">
-    <div class="hero-in">
+    <div>
+      <span class="pill pill--lilac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5.5 8.5l13 7M18.5 8.5l-13 7"/></svg>Sem 1 &middot; Dec 2026</span>
       <h1>Three papers.<br><em>One place</em> to revise.</h1>
-      <aside class="heronote">
-        <span class="circ">03</span>
-        <p>Three papers in six days, 102 topics mapped to the syllabus, every paper with a key.</p>
-        <a class="ulink" href="#papers">Open the papers</a>
-      </aside>
+      <p class="lede">Every topic for MSUD103, CEUC103 and EEUD101, each one a tap from a video, plus every paper and mock in one place.</p>
+      <div class="btns">
+        <a class="btn" href="#papers">Open the papers<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></a>
+        <a class="btn btn--ghost" href="materials.html">Every file<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      </div>
+    </div>
+    <div class="hero__art">
+      <img src="assets/hat.png" width="2000" height="903" alt="A straw hat with a red band, drawn as a cut-paper riso plate">
     </div>
   </section>
 
-  <main class="body">
+  <section class="stats" aria-label="Counts">
+    <div class="stat"><b>42</b><span>Maths topics</span></div>
+    <div class="stat stat--lav"><b>48</b><span>CPF topics</span></div>
+    <div class="stat"><b>12</b><span>BEEE topics</span></div>
+    <div class="stat stat--straw"><b>102</b><span>Topics in all</span></div>
+  </section>
 
-    <section class="row" id="about">
-      <div class="rail"><span>[ About ]</span></div>
-      <div class="col">
-        <p class="pull">[ 102 topics across three papers &middot; the first exam is Monday 14 December ]</p>
-      </div>
-    </section>
-
-    <section class="row" id="gives">
-      <div class="rail"><span>[ What this is ]</span></div>
-      <div class="col">
-        <ul class="feat">
-          <li><span class="fn">[1]</span><h3>Topics mapped to the syllabus</h3><p>Every unit of all three papers, each topic a tap from a video. Nothing on the list is outside the syllabus.</p></li>
-          <li><span class="fn">[2]</span><h3>Papers with worked keys</h3><p>50 marks, 135 minutes, ten MCQs then two sections, every answer worked out and checked.</p></li>
-          <li><span class="fn">[3]</span><h3>Coverage addenda</h3><p>The syllabus lines the mocks do not test, with answers, so no unit is left half-covered.</p></li>
-          <li><span class="fn">[4]</span><h3>Most-likely sheets</h3><p>The questions with the best odds, reasoned from unit hours and what keeps repeating. A best guess, not a prediction.</p></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="row" id="papers">
-      <div class="rail"><span>[ Papers ]</span></div>
-      <div class="col">
-        <h2 class="sechead">[ Papers ]</h2>
-        <div class="acc">
+  <section class="row" id="papers">
+    <div class="rail"><span>[ 01 ] Papers</span></div>
+    <div>
+      <h2>Three papers in six days</h2>
+      <p class="intro">Each one opens to its unit-by-unit topic list. Every topic is a tap from a video, and nothing on the list is outside the official syllabus.</p>
+      <div class="acc">
         <div class="accrow">
           <button class="acchead" aria-expanded="false">
             <span class="mk">[M]</span>
-            <span class="an">Maths<small>MSUD103 &middot; Monday 14 December 2026 &middot; 42 topics</small></span>
-            <img class="rowmark" src="assets/ill-beee.png" width="1200" height="360" alt="" aria-hidden="true"><span class="plus" aria-hidden="true"></span>
+            <span class="an"><b>Maths</b><small>MSUD103 &middot; Monday 14 December &middot; 42 topics</small></span>
+            <span class="plus" aria-hidden="true"></span>
           </button>
           <div class="accbody" hidden>
             <ul class="unitlist"><li><span>Unit 1</span><em>5 topics</em></li><li><span>Unit 2</span><em>10 topics</em></li><li><span>Unit 3</span><em>8 topics</em></li><li><span>Unit 4</span><em>8 topics</em></li><li><span>Unit 5</span><em>11 topics</em></li></ul>
-            <a class="ulink" href="maths.html">Open the Maths page</a>
+            <a class="ulink" href="maths.html">Open the Maths page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
           </div>
         </div>
         <div class="accrow">
           <button class="acchead" aria-expanded="false">
             <span class="mk">[C]</span>
-            <span class="an">CPF<small>CEUC103 &middot; Wednesday 16 December 2026 &middot; 48 topics</small></span>
-            <img class="rowmark" src="assets/ill-cpf.png" width="1200" height="360" alt="" aria-hidden="true"><span class="plus" aria-hidden="true"></span>
+            <span class="an"><b>CPF</b><small>CEUC103 &middot; Wednesday 16 December &middot; 48 topics</small></span>
+            <span class="plus" aria-hidden="true"></span>
           </button>
           <div class="accbody" hidden>
             <ul class="unitlist"><li><span>Unit 1</span><em>7 topics</em></li><li><span>Unit 2</span><em>9 topics</em></li><li><span>Unit 3</span><em>9 topics</em></li><li><span>Unit 4</span><em>6 topics</em></li><li><span>Unit 5</span><em>5 topics</em></li><li><span>Unit 6</span><em>5 topics</em></li><li><span>Unit 7</span><em>7 topics</em></li></ul>
-            <a class="ulink" href="cpf.html">Open the CPF page</a>
+            <a class="ulink" href="cpf.html">Open the CPF page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
           </div>
         </div>
         <div class="accrow">
           <button class="acchead" aria-expanded="false">
             <span class="mk">[B]</span>
-            <span class="an">BEEE<small>EEUD101 &middot; Friday 18 December 2026 &middot; 12 topics</small></span>
-            <img class="rowmark" src="assets/ill-maths.png" width="1200" height="360" alt="" aria-hidden="true"><span class="plus" aria-hidden="true"></span>
+            <span class="an"><b>BEEE</b><small>EEUD101 &middot; Friday 18 December &middot; 12 topics</small></span>
+            <span class="plus" aria-hidden="true"></span>
           </button>
           <div class="accbody" hidden>
             <ul class="unitlist"><li><span>Topics</span><em>12 topics</em></li></ul>
-            <a class="ulink" href="beee.html">Open the BEEE page</a>
+            <a class="ulink" href="beee.html">Open the BEEE page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
           </div>
         </div>
-        </div>
       </div>
-    </section>
-
-  </main>
-
-  <section class="darkband">
-    <div class="orb"></div>
-    <p>The first paper is Monday morning.</p>
+    </div>
   </section>
 
-  <main class="body">
+  <section class="row" id="inside">
+    <div class="rail"><span>[ 02 ] What is here</span></div>
+    <div>
+      <h2>What is on the site</h2>
+      <ul class="feat">
+        <li><span class="fn">[1]</span><div><h3>Topics mapped to the syllabus</h3><p>Every unit of all three papers, each topic a tap from a video. Nothing on the list is outside the syllabus.</p></div></li>
+        <li><span class="fn">[2]</span><div><h3>Papers with worked keys</h3><p>50 marks, 135 minutes, ten MCQs then two sections, every answer worked out and checked.</p></div></li>
+        <li><span class="fn">[3]</span><div><h3>Coverage addenda</h3><p>The syllabus lines the mocks do not test, with answers, so no unit is left half-covered.</p></div></li>
+        <li><span class="fn">[4]</span><div><h3>Most-likely sheets</h3><p>The questions with the best odds, reasoned from unit hours and what keeps repeating. A best guess, not a prediction.</p></div></li>
+      </ul>
+    </div>
+  </section>
 
-    <section class="row" id="results">
-      <div class="rail"><span>[ Inside a paper ]</span></div>
-      <div class="col">
-        <h2 class="cent">Every paper is the same shape</h2>
-        <div class="stag">
-          <article><span class="fn">[1]</span><h3>Ten MCQs</h3><p>One mark each, option letter only, ten marks in the first twenty minutes.</p></article>
-          <article><span class="fn">[2]</span><h3>Section I</h3><p>Answer four of five at three marks, then two of three at four marks.</p></article>
-          <article><span class="fn">[3]</span><h3>Section II</h3><p>The same choice again on the second half of the syllabus.</p></article>
-          <article><span class="fn">[4]</span><h3>Fifty marks</h3><p>135 minutes, a non-programmable calculator, marks printed against every question.</p></article>
-        </div>
+  <section class="band">
+    <p>The first paper is Monday morning.</p>
+    <small>Maths on Monday 14 December, CPF on Wednesday, BEEE on Friday.</small>
+    <div class="fan" aria-hidden="true"><span></span><span></span><span></span></div>
+  </section>
+
+  <section class="row" id="files">
+    <div class="rail"><span>[ 03 ] Files</span></div>
+    <div>
+      <h2>Every file, one tap</h2>
+      <p class="intro">Eighteen PDFs: the official syllabi, the mock papers with worked keys, the coverage addenda and the past-paper packs.</p>
+      <div class="lgrid">
+        <a class="lcard" href="materials.html">
+          <span class="pill pill--yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H7a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V8l-4-4Z"/><path d="M14 4v4h4"/></svg>18 files &middot; PDF</span>
+          <h2>Materials</h2>
+          <p class="intro" style="margin:0">Every paper, key, addendum and past-paper pack, with its version, marks, size and page count on the row.</p>
+        </a>
+        <a class="lcard" href="links.html">
+          <span class="pill pill--blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3L11.5 7"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7L12.5 17"/></svg>102 links</span>
+          <h2>Links</h2>
+          <p class="intro" style="margin:0">All 102 topics on one page, each line opening a video search for that topic in a new tab.</p>
+        </a>
       </div>
-    </section>
-
-    <section class="row" id="process">
-      <div class="rail"><span>[ Plan ]</span></div>
-      <div class="col">
-        <h2 class="cent">How the six days run</h2>
-      <svg class="script" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M8 78 q 28 -34 54 -6 t 46 -22 t 40 26 t 52 -34 t 46 30 t 44 -18 t 58 22 t 40 -28 t 50 18 t 46 -12" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.4"/>
-        <path d="M20 100 q 40 -18 78 2 t 84 -6 t 76 10 t 88 -8 t 82 6" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1.2"/>
-      </svg>
-        <div class="stag">
-          <article><span class="fn">[1]</span><h3>Sweep the unit</h3><p>Read the unit's topic list, watch the two you cannot explain, tick the rest.</p></article>
-          <article><span class="fn">[2]</span><h3>Sit the mock</h3><p>Full 135 minutes, no notes, the paper for that unit.</p></article>
-          <article><span class="fn">[3]</span><h3>Mark with the key</h3><p>Every answer is worked in the key. Mark honestly, keep the working.</p></article>
-          <article><span class="fn">[4]</span><h3>Close the gaps</h3><p>Whatever the key exposed goes on the addendum sheet that night.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="row" id="materials">
-      <div class="rail"><span>[ Materials ]</span></div>
-      <div class="col">
-        <h2 class="sechead">Every file, one tap</h2>
-        <div class="fgrid">
-        <a class="fcard" href="files/msud103-syllabus-official.pdf" target="_blank" rel="noopener">
-          <span class="ftag">Maths</span>
-          <span class="fname">Official syllabus: Maths</span>
-          <span class="fmeta">MSUD103, the teacher's own file &middot; PDF &middot; 384 KB &middot; 3 pages</span>
-        </a>
-        <a class="fcard" href="files/msud103-mock-units-1-2.pdf" target="_blank" rel="noopener">
-          <span class="ftag">Maths</span>
-          <span class="fname">Mock paper: Units 1-2</span>
-          <span class="fmeta">v3, 50 marks, with key &middot; PDF &middot; 66 KB &middot; 4 pages</span>
-        </a>
-        <a class="fcard" href="files/msud103-mock-units-3-4.pdf" target="_blank" rel="noopener">
-          <span class="ftag">Maths</span>
-          <span class="fname">Mock paper: Units 3-4</span>
-          <span class="fmeta">v2, 50 marks, with key &middot; PDF &middot; 63 KB &middot; 4 pages</span>
-        </a>
-        <a class="fcard" href="files/msud103-mock-unit-5.pdf" target="_blank" rel="noopener">
-          <span class="ftag">Maths</span>
-          <span class="fname">Mock paper: Unit 5</span>
-          <span class="fmeta">v2, 50 marks, with key &middot; PDF &middot; 110 KB &middot; 4 pages</span>
-        </a>
-        <a class="fcard" href="files/msud103-most-likely-questions.pdf" target="_blank" rel="noopener">
-          <span class="ftag">Maths</span>
-          <span class="fname">Most likely questions</span>
-          <span class="fmeta">top picks, a best guess &middot; PDF &middot; 46 KB &middot; 1 page</span>
-        </a>
-        <a class="fcard" href="files/msud103-coverage-addendum.pdf" target="_blank" rel="noopener">
-          <span class="ftag">Maths</span>
-          <span class="fname">Coverage addendum</span>
-          <span class="fmeta">syllabus lines the mocks miss, answers &middot; PDF &middot; 31 KB &middot; 1 page</span>
-        </a>
-        <a class="fcard" href="files/ceuc103-mock-all-units.pdf" target="_blank" rel="noopener">
-          <span class="ftag">CPF</span>
-          <span class="fname">Mock paper: all seven units</span>
-          <span class="fmeta">v2, 50 marks, with key &middot; PDF &middot; 77 KB &middot; 5 pages</span>
-        </a>
-        <a class="fcard" href="files/ceuc103-question-bank-50-marks.pdf" target="_blank" rel="noopener">
-          <span class="ftag">CPF</span>
-          <span class="fname">Question bank: 50 marks</span>
-          <span class="fmeta">the full 50-mark paper, all seven units &middot; PDF &middot; 44 KB &middot; 6 pages</span>
-        </a>
-        <a class="fcard" href="files/ceuc103-revision-notes-units-1-7.pdf" target="_blank" rel="noopener">
-          <span class="ftag">CPF</span>
-          <span class="fname">Revision notes: Units 1-7</span>
-          <span class="fmeta">one section per unit &middot; PDF &middot; 46 KB &middot; 7 pages</span>
-        </a>
-        <a class="fcard" href="files/ceuc103-most-likely-questions.pdf" target="_blank" rel="noopener">
-          <span class="ftag">CPF</span>
-          <span class="fname">Most likely questions</span>
-          <span class="fmeta">top picks, a best guess &middot; PDF &middot; 52 KB &middot; 1 page</span>
-        </a>
-        <a class="fcard" href="files/ceuc103-coverage-addendum.pdf" target="_blank" rel="noopener">
-          <span class="ftag">CPF</span>
-          <span class="fname">Coverage addendum</span>
-          <span class="fmeta">syllabus lines the mocks miss, answers &middot; PDF &middot; 45 KB &middot; 2 pages</span>
-        </a>
-        <a class="fcard" href="files/eeud101-mock-units-3-7.pdf" target="_blank" rel="noopener">
-          <span class="ftag">BEEE</span>
-          <span class="fname">Mock paper: Units 3-7</span>
-          <span class="fmeta">50 marks, with key &middot; PDF &middot; 118 KB &middot; 6 pages</span>
-        </a>
-        <a class="fcard" href="files/eeud101-most-likely-questions.pdf" target="_blank" rel="noopener">
-          <span class="ftag">BEEE</span>
-          <span class="fname">Most likely questions</span>
-          <span class="fmeta">top picks, a best guess &middot; PDF &middot; 46 KB &middot; 1 page</span>
-        </a>
-        <a class="fcard" href="files/eeud101-coverage-addendum.pdf" target="_blank" rel="noopener">
-          <span class="ftag">BEEE</span>
-          <span class="fname">Coverage addendum</span>
-          <span class="fmeta">syllabus lines the mocks miss, answers &middot; PDF &middot; 30 KB &middot; 1 page</span>
-        </a>
-        <a class="fcard" href="files/charusat-sem1-12-paper-pack.pdf" target="_blank" rel="noopener">
-          <span class="ftag">All</span>
-          <span class="fname">Sem 1 papers: 12-paper pack</span>
-          <span class="fmeta">mid-terms for your codes + older-code papers &middot; PDF &middot; 2.4 MB &middot; 53 pages</span>
-        </a>
-        <a class="fcard" href="files/pyq-all-36-papers-maths-cpf-beee.pdf" target="_blank" rel="noopener">
-          <span class="ftag">All</span>
-          <span class="fname">All 36 past papers</span>
-          <span class="fmeta">no MSUD103 or CEUC103 paper: older codes only &middot; PDF &middot; 6.9 MB &middot; 136 pages</span>
-        </a>
-        <a class="fcard" href="files/pyq-topics-v2-mapped-to-syllabus.pdf" target="_blank" rel="noopener">
-          <span class="ftag">All</span>
-          <span class="fname">Past-paper topics, mapped to the syllabus</span>
-          <span class="fmeta">all three subjects, v2 &middot; PDF &middot; 70 KB &middot; 3 pages</span>
-        </a>
-        <a class="fcard" href="files/syllabus-copy-official.pdf" target="_blank" rel="noopener">
-          <span class="ftag">All</span>
-          <span class="fname">Official syllabus: CPF and BEEE</span>
-          <span class="fmeta">covers the other two subjects &middot; PDF &middot; 154 KB &middot; 5 pages</span>
-        </a>
-        </div>
-      </div>
-    </section>
-
-  </main>
+    </div>
+  </section>
 
   <footer>Topic lines open a YouTube search in a new tab. The mocks are practice papers with worked keys, not official university papers.</footer>
 </div>
