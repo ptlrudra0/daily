@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
 <title>Exam topics</title>
-<meta name="description" content="Every topic for MSUD103, CEUC103 and EEUD101, each one a tap away from a video.">
+<meta name="description" content="Every topic for MSUD103, CEUC103 and EEUD101, each one a tap away from a video, plus every paper and mock in one place.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
@@ -20,12 +20,12 @@ body{
   background:var(--paper); color:var(--ink);
   font-family:"Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   font-size:17px; line-height:1.45; -webkit-font-smoothing:antialiased;
-  padding:0 22px calc(64px + env(safe-area-inset-bottom));
+  padding:0 22px calc(76px + env(safe-area-inset-bottom));
 }
 .wrap{max-width:600px;margin:0 auto}
 
 /* header */
-header.top{padding:calc(30px + env(safe-area-inset-top)) 0 20px}
+header.top{padding:calc(46px + env(safe-area-inset-top)) 0 4px}
 .kicker{
   font-size:.66rem;font-weight:600;letter-spacing:.19em;text-transform:uppercase;
   color:var(--ink-3);
@@ -33,7 +33,7 @@ header.top{padding:calc(30px + env(safe-area-inset-top)) 0 20px}
 h1{
   font-family:"Fraunces",Georgia,serif;font-weight:400;
   font-size:clamp(2rem,8.6vw,2.85rem);line-height:1.03;letter-spacing:-.022em;
-  margin:.42em 0 .38em;
+  margin:.46em 0 .42em;
 }
 h1 em{font-style:italic}
 .lede{color:var(--ink-2);font-size:.95rem;max-width:34ch}
@@ -52,21 +52,22 @@ nav.pills a{
 nav.pills a.on{background:var(--ink);color:#fff}
 
 /* subject */
-.subject{padding-top:26px;scroll-margin-top:64px}
+.subject{padding-top:58px;scroll-margin-top:64px}
 .shead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
   padding-bottom:12px;border-bottom:2px solid var(--ink)}
 .shead h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.6rem;letter-spacing:-.015em}
 .shead .code{font-size:.7rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
 
-.unit{padding-top:22px}
+.unit{padding-top:34px}
 .unit h3{display:flex;align-items:baseline;gap:10px;padding-bottom:6px;border-bottom:1px solid var(--hair)}
+.dot{flex:none;width:5px;height:5px;border-radius:50%;background:var(--acc);align-self:center;transform:translateY(-1px)}
 .un{font-size:.7rem;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--acc)}
 .n{font-size:.7rem;font-weight:500;letter-spacing:.06em;color:var(--ink-3);margin-left:auto}
 
 ul{list-style:none}
 li a{
   display:flex;align-items:center;gap:14px;
-  min-height:52px;padding:13px 2px;
+  min-height:52px;padding:14px 2px;
   text-decoration:none;color:var(--ink);
   border-bottom:1px solid var(--hair);
   transition:background .15s ease,color .15s ease;
@@ -81,10 +82,18 @@ li a:active .arw{color:var(--acc);transform:translate(1px,-1px)}
 }
 
 /* materials */
-.mats{padding-top:26px;scroll-margin-top:64px}
-.mats li a .t small{display:block;margin-top:2px;font-size:.78rem;font-weight:500;color:var(--ink-3);letter-spacing:.01em}
-footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--hair);
-  color:var(--ink-3);font-size:.8rem;line-height:1.5}
+.files li a{padding:17px 2px;min-height:62px}
+.ic{
+  flex:none;width:30px;height:30px;border:1px solid var(--hair);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:var(--ink-2);
+  transition:border-color .18s ease,color .18s ease;
+}
+.ic svg{width:13px;height:13px}
+.files .t small{display:block;margin-top:3px;font-size:.76rem;font-weight:500;color:var(--ink-3);letter-spacing:.01em}
+li a:active .ic{border-color:var(--ink-2);color:var(--ink)}
+
+footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--hair);
+  color:var(--ink-3);font-size:.8rem;line-height:1.5;max-width:36ch}
 </style>
 </head>
 <body>
@@ -92,22 +101,22 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--hair);
   <header class="top">
     <p class="kicker">MSUD103 &middot; CEUC103 &middot; EEUD101</p>
     <h1>Every topic on your <em>list</em>, one tap from a video.</h1>
-    <p class="lede">82 topics across three subjects. Tap any line to search it on YouTube.</p>
+    <p class="lede">82 topics across three subjects, and every paper and mock in one place.</p>
   </header>
 
-  <section class="mats" id="materials">
+  <section class="subject" id="materials" style="--acc:#141414">
     <header class="shead">
       <h2>Materials</h2>
       <span class="code">7 files &middot; PDF</span>
     </header>
-    <ul>
-        <li><a href="files/pyq-all-36-papers-maths-cpf-beee.pdf" target="_blank" rel="noopener"><span class="t">All 36 past papers, one PDF<small>Maths, CPF and BEEE &middot; 136 pages</small></span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v10"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg></a></li>
-        <li><a href="files/pyq-topics-v2-mapped-to-syllabus.pdf" target="_blank" rel="noopener"><span class="t">Past-paper topics, mapped to the syllabus<small>All three subjects &middot; v2 &middot; 3 pages</small></span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v10"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg></a></li>
-        <li><a href="files/msud103-mock-units-1-2.pdf" target="_blank" rel="noopener"><span class="t">Maths mock: Units 1-2<small>MSUD103 &middot; 50 marks, with key &middot; 5 pages</small></span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v10"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg></a></li>
-        <li><a href="files/msud103-mock-units-3-4.pdf" target="_blank" rel="noopener"><span class="t">Maths mock: Units 3-4<small>MSUD103 &middot; 50 marks, with key &middot; 5 pages</small></span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v10"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg></a></li>
-        <li><a href="files/msud103-mock-unit-5.pdf" target="_blank" rel="noopener"><span class="t">Maths mock: Unit 5<small>MSUD103 &middot; 50 marks, with key &middot; 6 pages</small></span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v10"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg></a></li>
-        <li><a href="files/ceuc103-mock-all-units.pdf" target="_blank" rel="noopener"><span class="t">CPF mock: all seven units<small>CEUC103 &middot; 50 marks, with key &middot; 7 pages</small></span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v10"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg></a></li>
-        <li><a href="files/eeud101-mock-units-3-7.pdf" target="_blank" rel="noopener"><span class="t">BEEE mock: Units 3-7<small>EEUD101 &middot; 50 marks, with key &middot; 6 pages</small></span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v10"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg></a></li>
+    <ul class="files">
+        <li><a href="files/pyq-all-36-papers-maths-cpf-beee.pdf" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.6v9.8"/><path d="m7.8 10.2 4.2 4.2 4.2-4.2"/><path d="M5.6 19.4h12.8"/></svg></span><span class="t">All 36 past papers, one PDF<small>Maths, CPF and BEEE &middot; 136 pages</small></span></a></li>
+        <li><a href="files/pyq-topics-v2-mapped-to-syllabus.pdf" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.6v9.8"/><path d="m7.8 10.2 4.2 4.2 4.2-4.2"/><path d="M5.6 19.4h12.8"/></svg></span><span class="t">Past-paper topics, mapped to the syllabus<small>All three subjects &middot; v2 &middot; 3 pages</small></span></a></li>
+        <li><a href="files/msud103-mock-units-1-2.pdf" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.6v9.8"/><path d="m7.8 10.2 4.2 4.2 4.2-4.2"/><path d="M5.6 19.4h12.8"/></svg></span><span class="t">Maths mock: Units 1-2<small>MSUD103 &middot; 50 marks, with key &middot; 5 pages</small></span></a></li>
+        <li><a href="files/msud103-mock-units-3-4.pdf" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.6v9.8"/><path d="m7.8 10.2 4.2 4.2 4.2-4.2"/><path d="M5.6 19.4h12.8"/></svg></span><span class="t">Maths mock: Units 3-4<small>MSUD103 &middot; 50 marks, with key &middot; 5 pages</small></span></a></li>
+        <li><a href="files/msud103-mock-unit-5.pdf" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.6v9.8"/><path d="m7.8 10.2 4.2 4.2 4.2-4.2"/><path d="M5.6 19.4h12.8"/></svg></span><span class="t">Maths mock: Unit 5<small>MSUD103 &middot; 50 marks, with key &middot; 6 pages</small></span></a></li>
+        <li><a href="files/ceuc103-mock-all-units.pdf" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.6v9.8"/><path d="m7.8 10.2 4.2 4.2 4.2-4.2"/><path d="M5.6 19.4h12.8"/></svg></span><span class="t">CPF mock: all seven units<small>CEUC103 &middot; 50 marks, with key &middot; 7 pages</small></span></a></li>
+        <li><a href="files/eeud101-mock-units-3-7.pdf" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.6v9.8"/><path d="m7.8 10.2 4.2 4.2 4.2-4.2"/><path d="M5.6 19.4h12.8"/></svg></span><span class="t">BEEE mock: Units 3-7<small>EEUD101 &middot; 50 marks, with key &middot; 6 pages</small></span></a></li>
     </ul>
   </section>
 
@@ -120,10 +129,10 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--hair);
   <section class="subject" id="maths" style="--acc:#C2410C">
     <header class="shead">
       <h2>Maths</h2>
-      <span class="code">MSUD103 &middot; 36 topics</span>
+      <span class="code">MSUD103 · 36 topics &middot; 36 topics</span>
     </header>
     <section class="unit">
-      <h3><span class="un">Unit 1</span><span class="n">5</span></h3>
+      <h3><span class="dot"></span><span class="un">Unit 1</span><span class="n">5</span></h3>
       <ul>
         <li><a href="https://www.youtube.com/results?search_query=successive+differentiation" target="_blank" rel="noopener"><span class="t">successive differentiation</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
         <li><a href="https://www.youtube.com/results?search_query=nth+derivative+of+standard+functions" target="_blank" rel="noopener"><span class="t">nth derivative of standard functions</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
@@ -133,7 +142,7 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--hair);
       </ul>
     </section>
     <section class="unit">
-      <h3><span class="un">Unit 2</span><span class="n">9</span></h3>
+      <h3><span class="dot"></span><span class="un">Unit 2</span><span class="n">9</span></h3>
       <ul>
         <li><a href="https://www.youtube.com/results?search_query=partial+differentiation" target="_blank" rel="noopener"><span class="t">partial differentiation</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
         <li><a href="https://www.youtube.com/results?search_query=Euler&#x27;s+theorem+homogeneous+functions" target="_blank" rel="noopener"><span class="t">Euler theorem, homogeneous functions</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
@@ -147,7 +156,7 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--hair);
       </ul>
     </section>
     <section class="unit">
-      <h3><span class="un">Unit 3</span><span class="n">7</span></h3>
+      <h3><span class="dot"></span><span class="un">Unit 3</span><span class="n">7</span></h3>
       <ul>
         <li><a href="https://www.youtube.com/results?search_query=formation+of+differential+equation" target="_blank" rel="noopener"><span class="t">formation of ODE</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
         <li><a href="https://www.youtube.com/results?search_query=order+and+degree+of+differential+equation" target="_blank" rel="noopener"><span class="t">order and degree</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
@@ -159,7 +168,7 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--hair);
       </ul>
     </section>
     <section class="unit">
-      <h3><span class="un">Unit 4</span><span class="n">6</span></h3>
+      <h3><span class="dot"></span><span class="un">Unit 4</span><span class="n">6</span></h3>
       <ul>
         <li><a href="https://www.youtube.com/results?search_query=higher+order+linear+differential+equation" target="_blank" rel="noopener"><span class="t">higher order linear ODE</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
         <li><a href="https://www.youtube.com/results?search_query=complementary+function+differential+equation" target="_blank" rel="noopener"><span class="t">complementary function</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
@@ -170,7 +179,7 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--hair);
       </ul>
     </section>
     <section class="unit">
-      <h3><span class="un">Unit 5</span><span class="n">9</span></h3>
+      <h3><span class="dot"></span><span class="un">Unit 5</span><span class="n">9</span></h3>
       <ul>
         <li><a href="https://www.youtube.com/results?search_query=relational+algebra+DBMS" target="_blank" rel="noopener"><span class="t">relational algebra</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
         <li><a href="https://www.youtube.com/results?search_query=selection+projection+join+relational+algebra" target="_blank" rel="noopener"><span class="t">selection, projection, join</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
@@ -188,10 +197,10 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--hair);
   <section class="subject" id="cpf" style="--acc:#1F4FD8">
     <header class="shead">
       <h2>CPF</h2>
-      <span class="code">CEUC103 &middot; 34 topics</span>
+      <span class="code">CEUC103 · 34 topics &middot; 34 topics</span>
     </header>
     <section class="unit">
-      <h3><span class="un">Unit 1</span><span class="n">5</span></h3>
+      <h3><span class="dot"></span><span class="un">Unit 1</span><span class="n">5</span></h3>
       <ul>
         <li><a href="https://www.youtube.com/results?search_query=problem+solving+techniques+in+programming" target="_blank" rel="noopener"><span class="t">problem solving</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
         <li><a href="https://www.youtube.com/results?search_query=algorithm+flowchart+pseudocode" target="_blank" rel="noopener"><span class="t">algorithm, flowchart, pseudocode</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
@@ -201,7 +210,7 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--hair);
       </ul>
     </section>
     <section class="unit">
-      <h3><span class="un">Unit 2</span><span class="n">5</span></h3>
+      <h3><span class="dot"></span><span class="un">Unit 2</span><span class="n">5</span></h3>
       <ul>
         <li><a href="https://www.youtube.com/results?search_query=programming+paradigms" target="_blank" rel="noopener"><span class="t">programming paradigms</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
         <li><a href="https://www.youtube.com/results?search_query=language+processors+compiler+interpreter+assembler" target="_blank" rel="noopener"><span class="t">language processors</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
@@ -211,7 +220,7 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--hair);
       </ul>
     </section>
     <section class="unit">
-      <h3><span class="un">Unit 3</span><span class="n">8</span></h3>
+      <h3><span class="dot"></span><span class="un">Unit 3</span><span class="n">8</span></h3>
       <ul>
         <li><a href="https://www.youtube.com/results?search_query=data+types+in+C" target="_blank" rel="noopener"><span class="t">data types</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
         <li><a href="https://www.youtube.com/results?search_query=operators+and+expressions+in+C" target="_blank" rel="noopener"><span class="t">operators and expressions</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
@@ -224,7 +233,7 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--hair);
       </ul>
     </section>
     <section class="unit">
-      <h3><span class="un">Unit 4</span><span class="n">4</span></h3>
+      <h3><span class="dot"></span><span class="un">Unit 4</span><span class="n">4</span></h3>
       <ul>
         <li><a href="https://www.youtube.com/results?search_query=functions+in+C" target="_blank" rel="noopener"><span class="t">functions in C</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
         <li><a href="https://www.youtube.com/results?search_query=scope+of+variables+in+C" target="_blank" rel="noopener"><span class="t">scope</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
@@ -233,7 +242,7 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--hair);
       </ul>
     </section>
     <section class="unit">
-      <h3><span class="un">Unit 5</span><span class="n">4</span></h3>
+      <h3><span class="dot"></span><span class="un">Unit 5</span><span class="n">4</span></h3>
       <ul>
         <li><a href="https://www.youtube.com/results?search_query=pointer+arithmetic+in+C" target="_blank" rel="noopener"><span class="t">pointer arithmetic</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
         <li><a href="https://www.youtube.com/results?search_query=stack+vs+heap+memory" target="_blank" rel="noopener"><span class="t">stack vs heap</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
@@ -242,7 +251,7 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--hair);
       </ul>
     </section>
     <section class="unit">
-      <h3><span class="un">Unit 6</span><span class="n">4</span></h3>
+      <h3><span class="dot"></span><span class="un">Unit 6</span><span class="n">4</span></h3>
       <ul>
         <li><a href="https://www.youtube.com/results?search_query=structures+in+C" target="_blank" rel="noopener"><span class="t">structures in C</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
         <li><a href="https://www.youtube.com/results?search_query=structure+padding+and+alignment+in+C" target="_blank" rel="noopener"><span class="t">padding and alignment</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
@@ -251,7 +260,7 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--hair);
       </ul>
     </section>
     <section class="unit">
-      <h3><span class="un">Unit 7</span><span class="n">4</span></h3>
+      <h3><span class="dot"></span><span class="un">Unit 7</span><span class="n">4</span></h3>
       <ul>
         <li><a href="https://www.youtube.com/results?search_query=file+handling+in+C" target="_blank" rel="noopener"><span class="t">file handling in C</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
         <li><a href="https://www.youtube.com/results?search_query=fopen+fread+fwrite+in+C" target="_blank" rel="noopener"><span class="t">fopen, fread, fwrite</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
@@ -264,12 +273,12 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--hair);
   <section class="subject" id="beee" style="--acc:#8A2C6B">
     <header class="shead">
       <h2>BEEE</h2>
-      <span class="code">EEUD101 &middot; 12 topics</span>
+      <span class="code">EEUD101 · 12 topics &middot; 12 topics</span>
     </header>
     <section class="unit">
-      <h3><span class="un">Topics</span><span class="n">12</span></h3>
+      <h3><span class="dot"></span><span class="un">Topics</span><span class="n">12</span></h3>
       <ul>
-        <li><a href="https://www.youtube.com/results?search_query=Ohm&#x27;s+law" target="_blank" rel="noopener"><span class="t">Ohm&#x27;s law</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=Ohm&#x27;s+law" target="_blank" rel="noopener"><span class="t">Ohm's law</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
         <li><a href="https://www.youtube.com/results?search_query=KVL+and+KCL+network+theorems" target="_blank" rel="noopener"><span class="t">network theorems, KVL KCL</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
         <li><a href="https://www.youtube.com/results?search_query=electrostatics+and+capacitors" target="_blank" rel="noopener"><span class="t">electrostatics and capacitors</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
         <li><a href="https://www.youtube.com/results?search_query=magnetic+circuits+and+reluctance" target="_blank" rel="noopener"><span class="t">magnetic circuits and reluctance</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
@@ -285,7 +294,7 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--hair);
     </section>
   </section>
 
-  <footer>Links open a YouTube search in a new tab. Nothing is saved here.</footer>
+  <footer>Topic lines open a YouTube search in a new tab. The mocks are practice papers with worked keys, not official university papers.</footer>
 </div>
 <script>
 (function(){
@@ -294,12 +303,9 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--hair);
   function set(id){
     links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('data-t') === id); });
   }
-  var mats = document.getElementById('materials');
-  function top(el){ return el ? el.getBoundingClientRect().top + window.scrollY : 0; }
   function pick(){
     var mark = window.scrollY + 120, id = secs[0] ? secs[0].id : 'maths';
-    secs.forEach(function(s){ if (s && top(s) <= mark) id = s.id; });
-    if (mats && top(mats) <= mark && secs[0] && top(secs[0]) > mark) { set(''); return; }
+    secs.forEach(function(s){ if (s && s.getBoundingClientRect().top + window.scrollY <= mark) id = s.id; });
     set(id);
   }
   links.forEach(function(a){ a.addEventListener('click', function(){ set(a.getAttribute('data-t')); }); });
