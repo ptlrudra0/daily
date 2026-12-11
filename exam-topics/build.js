@@ -17,7 +17,7 @@ function head(title,desc,current){
 <meta name="description" content="${esc(desc)}">
 <link rel="preload" href="assets/fonts/space.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="sky.css?v=1">
+<link rel="stylesheet" href="sky.css?v=2">
 </head>
 <body>
 <div class="site">
@@ -36,7 +36,7 @@ const foot=(extra='')=>`
   <p class="micro">${extra||'MSUD103 · CEUC103 · EEUD101'}</p>
 </footer>
 </div>
-<script src="sky.js?v=1"></script>
+<script src="sky.js?v=2"></script>
 </body>
 </html>
 `;
