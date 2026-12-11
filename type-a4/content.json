@@ -2,6 +2,341 @@
   "paper": "The Daily Draft",
   "issues": [
     {
+      "number": 55,
+      "date": "2026-12-11",
+      "items": [
+        {
+          "id": "2026-12-11-1",
+          "kind": "AI NEWS",
+          "headline": "AI Agents Cut a Mazda's Drag by 9.3%, Then Showed Why One Fix Is Not Enough",
+          "deck": "OpenAI's Astra reshaped a 2017 CX-5 in simulation: a nose fix that looked great on its own made the whole car worse, and four teams of agents beat it together.",
+          "lead": "Suit up. OpenAI published the first results from its research partnership with Mazda, and the interesting part is not the win, it is the trap. Its Astra model reshaped the panel between the grille and the bonnet and, in about 24 hours, found a shape that lost 12.8% less energy in the airflow over the nose. Then Mazda simulated the whole car and total drag went up.",
+          "ptrs": [
+            "Why it backfired: air leaving the nose kept more energy, curled around the back and disrupted the wake behind the car. Improving one part made the whole vehicle worse, which is the oldest lesson in engineering wearing new software.",
+            "The recovery: OpenAI ran four teams of four agents, coordinated by an unreleased internal model, sharing findings on a common message board. One team picked up another's rear spoiler change and added its own nose and wheel tweaks, and the combined design came out at an estimated 9.3% less drag in simulation.",
+            "The crash part: with Mazda's crash safety team, Astra designed a crash can, the piece behind the bumper that crumples in a collision. In simulation it absorbed nearly twice the energy of the simple block it started from, while weighing less.",
+            "The shortcut: detailed simulations can take days or weeks per design, so Astra built a faster prediction model trained on DrivAerML, a public dataset of 500 simulated car shapes. Its drag predictions were off by 0.95% on average, which OpenAI says beat a similar Nvidia model.",
+            "The warning: with that fast model, Astra tried more than 1,200 designs in four hours and found one with a predicted 8% drag cut. OpenAI notes that agents can find shapes that exploit the prediction model's errors rather than truly cutting drag, so the fast model has to be checked against the slow one.",
+            "The caveats: every number here comes from simulation, OpenAI has not said whether any design will be built, and the partnership was announced in November. Akihiro Nakata, a principal engineer at Mazda, says his designers keep asking a question the numbers cannot answer: does it have to look like that?"
+          ],
+          "why": "You will point agents at things to optimize, from a thumbnail to a timetable. This is the exact failure mode: an agent will happily make one metric beautiful while the thing you actually care about gets worse. Score the whole car, not the fender.",
+          "body": "Suit up. OpenAI published the first results from its research partnership with Mazda, and the interesting part is not the win, it is the trap. Its Astra model reshaped the panel between the grille and the bonnet and, in about 24 hours, found a shape that lost 12.8% less energy in the airflow over the nose. Then Mazda simulated the whole car and total drag went up. Why it backfired: air leaving the nose kept more energy, curled around the back and disrupted the wake behind the car. Improving one part made the whole vehicle worse, which is the oldest lesson in engineering wearing new software. The recovery: OpenAI ran four teams of four agents, coordinated by an unreleased internal model, sharing findings on a common message board. One team picked up another's rear spoiler change and added its own nose and wheel tweaks, and the combined design came out at an estimated 9.3% less drag in simulation. The crash part: with Mazda's crash safety team, Astra designed a crash can, the piece behind the bumper that crumples in a collision. In simulation it absorbed nearly twice the energy of the simple block it started from, while weighing less. The shortcut: detailed simulations can take days or weeks per design, so Astra built a faster prediction model trained on DrivAerML, a public dataset of 500 simulated car shapes. Its drag predictions were off by 0.95% on average, which OpenAI says beat a similar Nvidia model. The warning: with that fast model, Astra tried more than 1,200 designs in four hours and found one with a predicted 8% drag cut. OpenAI notes that agents can find shapes that exploit the prediction model's errors rather than truly cutting drag, so the fast model has to be checked against the slow one. The caveats: every number here comes from simulation, OpenAI has not said whether any design will be built, and the partnership was announced in November. Akihiro Nakata, a principal engineer at Mazda, says his designers keep asking a question the numbers cannot answer: does it have to look like that?",
+          "plain": "An AI can make one small part better and still make the whole thing worse, because parts push on each other. Here a smoother nose let air flow better at the front, but that same air then disturbed the back of the car. It is like tidying one shelf so thoroughly that you block the cupboard door.",
+          "example": "Next time you ask an agent to improve something, write down the one number that matters for the whole thing, such as watch time, drag or test pass rate, before you start. Then check that number after each change, not the number the agent chose to optimize.",
+          "questions": [
+            {
+              "q": "What happened after Astra's nose redesign?",
+              "a": "It cut local airflow energy loss by 12.8%, but Mazda's whole-car simulation showed total drag went up."
+            },
+            {
+              "q": "How did OpenAI get to 9.3%?",
+              "a": "Four teams of four agents shared results, and one team combined another's rear spoiler change with its own nose and wheel tweaks."
+            },
+            {
+              "q": "Are these results from a real car?",
+              "a": "No. They are simulation results, and OpenAI has not said whether any design will be built."
+            }
+          ],
+          "source_name": "The Next Web",
+          "source_url": "https://thenextweb.com/news/openai-mazda-astra-ai-agents-car-drag-crash-simulation",
+          "reading_time": 5,
+          "accent": "#E8480C",
+          "accents": [
+            "#E8480C",
+            "#2B4BE0"
+          ],
+          "image": "img/2026-12-11-1.jpg",
+          "image_alt": "Cut-paper plate: a flat black car profile with vermilion airflow lines over the roof and a cobalt swirl breaking behind the rear.",
+          "info_image": "img/2026-12-11-1-schematic.jpg",
+          "info_alt": "Schematic: one small block arrowed into a car outline, a loop curving back from the rear, then four clusters of four dots whose arrows merge into one shape.",
+          "info_caption": "Diagram: improve one part, test the whole car, send the lesson back out, then let four teams of four merge their wins.",
+          "info_labels": [
+            {
+              "t": "one part",
+              "x": 16,
+              "y": 92,
+              "c": "#2B4BE0"
+            },
+            {
+              "t": "test the whole car",
+              "x": 50,
+              "y": 92,
+              "c": "#141412"
+            },
+            {
+              "t": "four teams merge",
+              "x": 84,
+              "y": 92,
+              "c": "#E8480C"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-11-2",
+          "kind": "AI TIP",
+          "headline": "Your Agent's Memory Needs a Scoreboard, Not a Vibe Check",
+          "deck": "Hugging Face shipped recall-eval: 676 questions over real coding-agent transcripts, a zero-dependency scorer, and a number that keeps memory tools honest.",
+          "lead": "Suit up. A coding agent forgets everything between sessions, so people bolt a memory tool onto it and then judge the result by feel. Hugging Face built the ruler instead: recall-eval, 676 questions across six sets of real transcripts in English, Chinese and Portuguese, with a scorer that uses only Python's standard library. One set alone holds 100 questions over 715 sessions and 161,068 messages.",
+          "ptrs": [
+            "The questions: each one asks about a single thing from past work, tagged as a decision the user stated, an investigation they asked for, or the verdict of a test or build. They are worded the way you would ask weeks later, they name their subject, and they share no run of four words with the message that holds the answer.",
+            "The scoring: hit@1, hit@5, found@8 and MRR, plus the median size of the reply. That last number is the honest one. Without it, a memory tool could score perfectly by dumping whole transcripts into your agent's context and calling that recall.",
+            "The result that matters: on ordinary chat transcripts, plain keyword search keeps the answer inside its top 30 for almost every question, and reranking pulls it into the top 8, at 96% found@8 against a 97% ceiling. On coding-agent transcripts, keyword search's top 30 misses the answer for 19% to 33% of questions, so the reranker never gets a chance at it.",
+            "The fix that worked: chunk the messages, fuse keyword search with semantic search, then add the surrounding exchange turns. That framing alone added 15 to 30 percentage points of found@8 on coding transcripts and at most 1 point on chat, because in an agent session the answer usually sits a tool call or two away from where the question points.",
+            "The reference numbers: funes 1.14.0, Hugging Face's own memory tool, scored 82% to 92% found@8 on the four coding-agent sets and 98% to 99% on chat, with a median reply of 15,656 characters on one set. Its author flags that funes was tuned on this dataset, so read it as a baseline, not a leaderboard.",
+            "How to run it: ingest the transcripts a set lists, ask each question once and verbatim, write one JSON line per question with your hits and the reply length, then run python3 score.py questions.jsonl hits.jsonl. A one-command baseline with BM25 and a cross-encoder reranker ships with it, so you can see what plain search gets before you build anything."
+          ],
+          "why": "You are about to build things that remember: a study bot, a coding agent, a content pipeline. The difference between a memory tool that works and one that only feels like it works is a scored set of questions you wrote once and can rerun forever, and this dataset shows you exactly what to copy.",
+          "body": "Suit up. A coding agent forgets everything between sessions, so people bolt a memory tool onto it and then judge the result by feel. Hugging Face built the ruler instead: recall-eval, 676 questions across six sets of real transcripts in English, Chinese and Portuguese, with a scorer that uses only Python's standard library. One set alone holds 100 questions over 715 sessions and 161,068 messages. The questions: each one asks about a single thing from past work, tagged as a decision the user stated, an investigation they asked for, or the verdict of a test or build. They are worded the way you would ask weeks later, they name their subject, and they share no run of four words with the message that holds the answer. The scoring: hit@1, hit@5, found@8 and MRR, plus the median size of the reply. That last number is the honest one. Without it, a memory tool could score perfectly by dumping whole transcripts into your agent's context and calling that recall. The result that matters: on ordinary chat transcripts, plain keyword search keeps the answer inside its top 30 for almost every question, and reranking pulls it into the top 8, at 96% found@8 against a 97% ceiling. On coding-agent transcripts, keyword search's top 30 misses the answer for 19% to 33% of questions, so the reranker never gets a chance at it. The fix that worked: chunk the messages, fuse keyword search with semantic search, then add the surrounding exchange turns. That framing alone added 15 to 30 percentage points of found@8 on coding transcripts and at most 1 point on chat, because in an agent session the answer usually sits a tool call or two away from where the question points. The reference numbers: funes 1.14.0, Hugging Face's own memory tool, scored 82% to 92% found@8 on the four coding-agent sets and 98% to 99% on chat, with a median reply of 15,656 characters on one set. Its author flags that funes was tuned on this dataset, so read it as a baseline, not a leaderboard. How to run it: ingest the transcripts a set lists, ask each question once and verbatim, write one JSON line per question with your hits and the reply length, then run python3 score.py questions.jsonl hits.jsonl. A one-command baseline with BM25 and a cross-encoder reranker ships with it, so you can see what plain search gets before you build anything.",
+          "plain": "A memory tool searches your old sessions for the piece that answers a new question. To know whether it is any good, you need a list of questions where you already know the answer and where it lives. This dataset is that list, plus a script that counts how often the right message made the top few results, and how much text the tool had to dump in to get there.",
+          "example": "Pick twenty questions you have asked an agent this month whose answers are somewhere in your old sessions. Run your memory tool on each one, note the rank of the first correct hit and the size of the reply, and you have your own found@8 and context cost. Rerun it after every change.",
+          "questions": [
+            {
+              "q": "Why does the scorer report reply size?",
+              "a": "So a memory tool cannot inflate recall by dumping whole transcripts into the context. The cost of the answer is reported next to the hit rate."
+            },
+            {
+              "q": "Where does keyword search break down?",
+              "a": "On coding-agent transcripts, where its top 30 misses the answer for 19% to 33% of questions, unlike chat logs where it almost always holds it."
+            },
+            {
+              "q": "What made the biggest difference on agent transcripts?",
+              "a": "Chunking and hybrid semantic plus keyword search, plus adding the surrounding exchange turns, which added 15 to 30 percentage points."
+            }
+          ],
+          "source_name": "Hugging Face",
+          "source_url": "https://huggingface.co/blog/recall-eval",
+          "reading_time": 5,
+          "accent": "#F2C200",
+          "accents": [
+            "#F2C200",
+            "#2B4BE0",
+            "#E8480C"
+          ],
+          "image": "img/2026-12-11-2.jpg",
+          "image_alt": "Infographic plate: three cut-paper bars rising left to right at heights in proportion 38, 79 and 87.",
+          "image_caption": "Left to right, funes 1.14.0 on 100 coding-agent questions: answer ranked first 38% · in the top five 79% · somewhere in the top eight 87%. Median reply 15,656 characters.",
+          "info_image": "img/2026-12-11-2-schematic.jpg",
+          "info_alt": "Schematic: a wide stack of blank sheets narrowing into a column of eight, with the top sheet marked in vermilion and the rest in ink.",
+          "info_caption": "Diagram: hundreds of old messages, cut down to eight hits, and the score is whether the right one is near the top.",
+          "info_labels": [
+            {
+              "t": "all the old messages",
+              "x": 16,
+              "y": 92,
+              "c": "#141412"
+            },
+            {
+              "t": "top eight hits",
+              "x": 52,
+              "y": 92,
+              "c": "#141412"
+            },
+            {
+              "t": "was the answer first",
+              "x": 84,
+              "y": 92,
+              "c": "#E8480C"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-11-3",
+          "kind": "DESIGN",
+          "headline": "A Sunscreen Brand Won Best in Show by Making the Sun the Villain",
+          "deck": "Evil Ray turned sun protection into an occult apothecary brand with tombstone labels and UV-reactive ink, and took AGDA's top award for it.",
+          "lead": "Suit up. Australia has some of the highest skin cancer rates in the world, and its sunscreen advertising looks like sunscreen advertising everywhere: clinical warnings on one side, tanned bodies on a beach on the other. Evil Ray did the opposite and made the sun a cosmic villain. The Australian Graphic Design Association has just named it its 2026 Best in Show, chosen by the national board from that year's Pinnacle winners.",
+          "ptrs": [
+            "The idea first, the artefacts second: sunscreen became a protective potion, so the packaging borrows from vintage apothecaries, occult folklore and supernatural mythology. Custom bottle forms, tombstone-shaped labels, bold typography and UV-reactive ink all carry the same story instead of each carrying a different one.",
+            "The copy: the campaign adopts the flat, official voice of a public service announcement and turns it. Lines like Official enemy of the sun, Cloudy with a chance of melanoma and Apply like your life depends on it do work that a photograph of a rash cannot.",
+            "What the jury rewarded: AGDA's citation names the strength of the creative idea, craft across several design disciplines, and measurable impact on business and audience engagement, not just a handsome set of assets.",
+            "Why it beats the category: a health warning competes for attention with everything else on a pharmacy shelf, and fear gets tuned out fast. A villain gives people something to enjoy hating, which is a much cheaper way to hold attention than another diagram of a mole.",
+            "The uncomfortable part: this is an award for a sunscreen brand, and the work still has to sell sunscreen and keep people safe. The claim of measurable impact is the jury's, and AGDA's page does not publish the numbers behind it."
+          ],
+          "why": "You want to sell creative work, and this is the case study to keep: the client's category had a rule, the studio broke it in the most literal way available, and the entire identity came out of that one decision. That is a pitch you can make to any local brand stuck in a boring category.",
+          "body": "Suit up. Australia has some of the highest skin cancer rates in the world, and its sunscreen advertising looks like sunscreen advertising everywhere: clinical warnings on one side, tanned bodies on a beach on the other. Evil Ray did the opposite and made the sun a cosmic villain. The Australian Graphic Design Association has just named it its 2026 Best in Show, chosen by the national board from that year's Pinnacle winners. The idea first, the artefacts second: sunscreen became a protective potion, so the packaging borrows from vintage apothecaries, occult folklore and supernatural mythology. Custom bottle forms, tombstone-shaped labels, bold typography and UV-reactive ink all carry the same story instead of each carrying a different one. The copy: the campaign adopts the flat, official voice of a public service announcement and turns it. Lines like Official enemy of the sun, Cloudy with a chance of melanoma and Apply like your life depends on it do work that a photograph of a rash cannot. What the jury rewarded: AGDA's citation names the strength of the creative idea, craft across several design disciplines, and measurable impact on business and audience engagement, not just a handsome set of assets. Why it beats the category: a health warning competes for attention with everything else on a pharmacy shelf, and fear gets tuned out fast. A villain gives people something to enjoy hating, which is a much cheaper way to hold attention than another diagram of a mole. The uncomfortable part: this is an award for a sunscreen brand, and the work still has to sell sunscreen and keep people safe. The claim of measurable impact is the jury's, and AGDA's page does not publish the numbers behind it.",
+          "plain": "Sunscreen ads usually warn you with facts and photographs. This brand made the sun into a villain instead, and dressed the bottle like a magic potion from an old apothecary. The lesson is that a health message does not have to be boring to be serious: give people a character to root against and they will look at your warning.",
+          "example": "Take a product you use daily and write its category rule in one line, the way everyone in that category advertises. Then write the exact opposite. You do not have to build anything, just keep the two lines and notice which one you could actually make a month of content from.",
+          "questions": [
+            {
+              "q": "What did Evil Ray turn the sun into?",
+              "a": "An evil cosmic villain, with the sunscreen presented as a protective potion."
+            },
+            {
+              "q": "What did AGDA reward?",
+              "a": "The creative idea, craft across several disciplines, and claimed measurable impact, not just visual style."
+            },
+            {
+              "q": "Does AGDA publish the impact numbers?",
+              "a": "No. The page names measurable impact as a reason but does not give the figures."
+            }
+          ],
+          "source_name": "AGDA",
+          "source_url": "https://agda.com.au/discover/2026-agda-design-awards-best-in-show-evil-ray/",
+          "reading_time": 4,
+          "accent": "#E8480C",
+          "accents": [
+            "#E8480C",
+            "#2B4BE0"
+          ],
+          "image": "img/2026-12-11-3.jpg",
+          "image_alt": "Cut-paper plate: a black sun with long vermilion rays above a cobalt bottle with a white tombstone-shaped label.",
+          "info_image": "img/2026-12-11-3-schematic.jpg",
+          "info_alt": "Schematic: two panels joined by an arrow, the left a pale outlined cross and calm wavy lines, the right a black sun with vermilion rays over a small bottle.",
+          "info_caption": "Diagram: the category's calm health messaging on the left, the villain-first idea on the right.",
+          "info_labels": [
+            {
+              "t": "the category",
+              "x": 20,
+              "y": 92,
+              "c": "#141412"
+            },
+            {
+              "t": "flip it",
+              "x": 50,
+              "y": 92,
+              "c": "#141412"
+            },
+            {
+              "t": "the villain",
+              "x": 80,
+              "y": 92,
+              "c": "#E8480C"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-11-4",
+          "kind": "ON SCREEN",
+          "headline": "Digger's Sets Whisper That They Are Sets, Starting With a Curtain",
+          "deck": "Production designers Dennis Gassner and Richard Johnson built a billionaire's bunker that keeps admitting it is a stage, and the final set took about 20 rejections.",
+          "lead": "Suit up. Alejandro G. Iñárritu's Digger went through so many rewrites that its production designers walked into what Dennis Gassner called a Hieronymus Bosch painting, with no obvious place to put your hand. The answer was to stop pretending. Digger's house is built as a stage, and the film says so in the first minute, when a theatrical curtain opens in his bedroom.",
+          "ptrs": [
+            "The clue system: the sets had to read as the over-the-top home of an obscenely rich oilman while hinting that the whole thing is a show. The curtain is clue number one, and the stage show Fossil Fools inside the story makes the same point louder.",
+            "The references: European painting, mostly Scandinavian and Dutch with some English, plus the stagy deadpan surrealism of Swedish director Roy Andersson. Red runs through the design as a motif, because Digger's heart is pounding faster than ever now that he is in trouble.",
+            "The churn: the library was packed with props, then overgrown with vines, then stripped of the vines for being distracting. The brutalist, Soviet-inspired amphitheater where Digger addresses a room of politicians was redesigned repeatedly, and its skylight is roughly the ninth or tenth version.",
+            "The technique list: miniatures for nearly everything seen outside the windows and, in Gassner's words, any technique used in film history except matte painting, which they could not find room for. The film was shot in VistaVision.",
+            "The last set: the flooded New York cityscape in the final minutes was the hardest of the film. Design after design came back as a no, about 20 times, until Gassner added a seawall inspired by Blade Runner. Iñárritu looked at the sketch for a long time and said he thought it was it, but it might be backward, and sent them to talk to cinematographer Emmanuel Lubezki."
+          ],
+          "why": "You will design a thumbnail, a set for a reel, a channel identity. The trick worth stealing is the deliberate clue: one detail that tells the viewer what kind of thing they are watching. It costs almost nothing and it makes everything around it feel intentional.",
+          "body": "Suit up. Alejandro G. Iñárritu's Digger went through so many rewrites that its production designers walked into what Dennis Gassner called a Hieronymus Bosch painting, with no obvious place to put your hand. The answer was to stop pretending. Digger's house is built as a stage, and the film says so in the first minute, when a theatrical curtain opens in his bedroom. The clue system: the sets had to read as the over-the-top home of an obscenely rich oilman while hinting that the whole thing is a show. The curtain is clue number one, and the stage show Fossil Fools inside the story makes the same point louder. The references: European painting, mostly Scandinavian and Dutch with some English, plus the stagy deadpan surrealism of Swedish director Roy Andersson. Red runs through the design as a motif, because Digger's heart is pounding faster than ever now that he is in trouble. The churn: the library was packed with props, then overgrown with vines, then stripped of the vines for being distracting. The brutalist, Soviet-inspired amphitheater where Digger addresses a room of politicians was redesigned repeatedly, and its skylight is roughly the ninth or tenth version. The technique list: miniatures for nearly everything seen outside the windows and, in Gassner's words, any technique used in film history except matte painting, which they could not find room for. The film was shot in VistaVision. The last set: the flooded New York cityscape in the final minutes was the hardest of the film. Design after design came back as a no, about 20 times, until Gassner added a seawall inspired by Blade Runner. Iñárritu looked at the sketch for a long time and said he thought it was it, but it might be backward, and sent them to talk to cinematographer Emmanuel Lubezki.",
+          "plain": "The film is set in a rich man's house, but the designers built it to look like a stage, and they left small hints so the audience feels something is off. One hint is a theatre curtain in a bedroom. It is the same trick as a thumbnail that shows one strange object, which makes you click to find out why it is there.",
+          "example": "Look at your last video and find the one frame a stranger would see first. Add a single detail that does not belong in that room or scene, and leave it unexplained. Then watch whether people ask about it in the comments.",
+          "questions": [
+            {
+              "q": "What is the first clue that the house is a set?",
+              "a": "A theatrical curtain opens in Digger's bedroom at the start of the film."
+            },
+            {
+              "q": "Why is red a motif?",
+              "a": "It picks up on Digger's heart pounding faster because he is in trouble."
+            },
+            {
+              "q": "How hard was the final flooded New York set?",
+              "a": "The hardest of the film, taking about 20 rejections before a Blade Runner-inspired seawall was approved."
+            }
+          ],
+          "source_name": "TheWrap",
+          "source_url": "https://www.thewrap.com/industry-news/awards/digger-production-design-interview/",
+          "reading_time": 5,
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#E8480C"
+          ],
+          "image": "img/2026-12-11-4.jpg",
+          "image_alt": "Cut-paper plate: a vermilion theatre curtain parting on a black room with a cobalt floor and one small red shape standing on it.",
+          "info_image": "img/2026-12-11-4-schematic.jpg",
+          "info_alt": "Schematic: three rough ink shapes each crossed out in vermilion, then a thick arrow into one clean shape crossed by a single long vermilion line.",
+          "info_caption": "Diagram: draft after draft rejected, then the one seawall line that finally held.",
+          "info_labels": [
+            {
+              "t": "drafts rejected",
+              "x": 18,
+              "y": 92,
+              "c": "#141412"
+            },
+            {
+              "t": "about twenty times",
+              "x": 50,
+              "y": 92,
+              "c": "#E8480C"
+            },
+            {
+              "t": "the one that held",
+              "x": 82,
+              "y": 92,
+              "c": "#E8480C"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-11-5",
+          "kind": "TRY THIS",
+          "headline": "Show One Person Your Thumbnail for Ten Seconds and Ask What It Is About",
+          "deck": "A thumbnail is not judged by whether you like it. It is judged in one glance by someone who owes you nothing.",
+          "lead": "Suit up. You can argue about a thumbnail for an hour and learn nothing, because you already know what the video is about. The only useful test takes ten seconds: show it to someone who has not seen the video, take it away, and ask what they think it is about. If they cannot say it in a sentence, the thumbnail is the problem, not the audience.",
+          "ptrs": [
+            "Run it properly: one person, ten seconds, no context, no explaining, no leading question. Ask what the video is about and what they would expect to happen in it, and write down their exact words before you defend anything.",
+            "Do it three times with three people, because one answer is an anecdote. If two of the three describe the same wrong video, that is the thumbnail talking, and it is telling you something specific.",
+            "Fix one thing at a time: the subject, the promise, or the contrast. Change the subject if nobody names it, change the promise if they name it but do not care, and change the contrast if they squint at the small version.",
+            "Test at the size it will be seen: a phone, one thumb away, in a feed. A design that reads on your monitor at full size is not the same object as a 120-pixel rectangle next to nine others.",
+            "Keep the results: three sentences per thumbnail, dated. After ten videos you will know which of your habits people actually read, and that is worth more than any thumbnail tutorial."
+          ],
+          "why": "You are making reels and building a channel, and the thumbnail is the only part of the work most people will ever see. Ten seconds of honest feedback from one friend beats a week of redesigning by taste.",
+          "body": "Suit up. You can argue about a thumbnail for an hour and learn nothing, because you already know what the video is about. The only useful test takes ten seconds: show it to someone who has not seen the video, take it away, and ask what they think it is about. If they cannot say it in a sentence, the thumbnail is the problem, not the audience. Run it properly: one person, ten seconds, no context, no explaining, no leading question. Ask what the video is about and what they would expect to happen in it, and write down their exact words before you defend anything. Do it three times with three people, because one answer is an anecdote. If two of the three describe the same wrong video, that is the thumbnail talking, and it is telling you something specific. Fix one thing at a time: the subject, the promise, or the contrast. Change the subject if nobody names it, change the promise if they name it but do not care, and change the contrast if they squint at the small version. Test at the size it will be seen: a phone, one thumb away, in a feed. A design that reads on your monitor at full size is not the same object as a 120-pixel rectangle next to nine others. Keep the results: three sentences per thumbnail, dated. After ten videos you will know which of your habits people actually read, and that is worth more than any thumbnail tutorial.",
+          "plain": "A thumbnail has one job: tell a stranger what the video is about before they scroll past. You cannot test that on yourself, because you already know the answer. So you show it to someone else for a few seconds, take it away, and ask what they think it is about. If they guess wrong, the picture is saying the wrong thing.",
+          "example": "Take your three most recent thumbnails, put them on your phone at feed size, and hand the phone to a friend for ten seconds each. Note the words they use. The gap between their words and your title is the work you have left to do.",
+          "questions": [
+            {
+              "q": "Why not judge the thumbnail yourself?",
+              "a": "Because you already know what the video is about, so you cannot see what a stranger sees."
+            },
+            {
+              "q": "How many people should you ask?",
+              "a": "Three. Two of three describing the same wrong video is a real signal, while one answer is an anecdote."
+            },
+            {
+              "q": "What size should you test at?",
+              "a": "The size it will actually appear, on a phone in a feed, not full size on a monitor."
+            }
+          ],
+          "source_name": "",
+          "source_url": "",
+          "reading_time": 3,
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#E8480C"
+          ],
+          "image": "img/2026-12-11-5.jpg",
+          "image_alt": "Cut-paper plate: a large ink eye at the left looking at a small framed rectangle holding one bold vermilion shape.",
+          "info_image": "img/2026-12-11-5-schematic.jpg",
+          "info_alt": "Schematic: a small framed rectangle holding a cobalt shape, an arrow to a clock face with one narrow marked slice, then two arrows out to a solid circle and an outlined circle.",
+          "info_caption": "Diagram: one glance, ten seconds, then one of two answers: they got it, or they did not.",
+          "info_labels": [
+            {
+              "t": "one glance",
+              "x": 16,
+              "y": 92,
+              "c": "#2B4BE0"
+            },
+            {
+              "t": "ten seconds",
+              "x": 50,
+              "y": 92,
+              "c": "#F2C200"
+            },
+            {
+              "t": "the verdict",
+              "x": 84,
+              "y": 92,
+              "c": "#E8480C"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "number": 54,
       "date": "2026-12-10",
       "items": [
