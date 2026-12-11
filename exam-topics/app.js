@@ -67,3 +67,19 @@
   q.addEventListener('keydown',function(e){ if(e.key==='Escape'){ q.value=''; run(); } });
   if(clr) clr.addEventListener('click',function(){ q.value=''; run(); q.focus(); });
 })();
+
+(function(){
+  var mb=document.getElementById('menubtn'), menu=document.getElementById('menu');
+  if(mb&&menu){ mb.addEventListener('click',function(){
+    var open=menu.classList.toggle('open'); mb.setAttribute('aria-expanded',open?'true':'false');
+  }); }
+  [].slice.call(document.querySelectorAll('.accrow')).forEach(function(row){
+    var btn=row.querySelector('.acchead'), body=row.querySelector('.accbody');
+    if(!btn||!body) return;
+    btn.addEventListener('click',function(){
+      var open=row.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open?'true':'false');
+      body.hidden=!open;
+    });
+  });
+})();
