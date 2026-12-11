@@ -248,7 +248,7 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--hair);
       <span class="code">EEUD101 &middot; 12 topics</span>
     </header>
     <section class="unit">
-      <h3><span class="un">All units</span><span class="n">12</span></h3>
+      <h3><span class="un">Topics</span><span class="n">12</span></h3>
       <ul>
         <li><a href="https://www.youtube.com/results?search_query=Ohm&#x27;s+law" target="_blank" rel="noopener"><span class="t">Ohm&#x27;s law</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
         <li><a href="https://www.youtube.com/results?search_query=KVL+and+KCL+network+theorems" target="_blank" rel="noopener"><span class="t">network theorems, KVL KCL</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
@@ -275,18 +275,15 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--hair);
   function set(id){
     links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('data-t') === id); });
   }
-  links.forEach(function(a){
-    a.addEventListener('click', function(){ set(a.getAttribute('data-t')); });
-  });
-  if ('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting){ set(e.target.id); }
-      });
-    }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
-    secs.forEach(function(s){ if (s) io.observe(s); });
+  function pick(){
+    var mark = window.scrollY + 120, id = secs[0] ? secs[0].id : 'maths';
+    secs.forEach(function(s){ if (s && s.getBoundingClientRect().top + window.scrollY <= mark) id = s.id; });
+    set(id);
   }
-  set('maths');
+  links.forEach(function(a){ a.addEventListener('click', function(){ set(a.getAttribute('data-t')); }); });
+  var t = null;
+  window.addEventListener('scroll', function(){ if (t) return; t = setTimeout(function(){ t = null; pick(); }, 60); }, {passive:true});
+  pick();
 })();
 </script>
 </body>
