@@ -83,3 +83,38 @@
     });
   });
 })();
+
+
+/* Lightweight revision checklist. Existing study text and source links stay untouched. */
+(function(){
+  var links=[].slice.call(document.querySelectorAll('section.unit li a'));
+  if(!links.length)return;
+  var page=document.body.getAttribute('data-page')||'subject';
+  var key='exam-topics-progress-v1:'+page,done={};
+  try{done=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){done={};}
+  var main=document.querySelector('main'),bar=document.createElement('div');
+  bar.className='topic-progress';
+  bar.innerHTML='<span class="tp-label">Revision progress</span><span class="tp-track"><span class="tp-fill"></span></span><span class="tp-count" aria-live="polite"></span>';
+  if(main)main.insertBefore(bar,main.firstChild);
+  var fill=bar.querySelector('.tp-fill'),count=bar.querySelector('.tp-count');
+  links.forEach(function(a,i){
+    var label=a.querySelector('.t'),id=a.getAttribute('href')+'|'+(label?label.textContent.trim():i);
+    var b=document.createElement('button');b.type='button';b.className='topic-done';
+    b.setAttribute('aria-label','Mark topic as completed');b.setAttribute('aria-pressed',done[id]?'true':'false');
+    a.parentNode.insertBefore(b,a);
+    b.addEventListener('click',function(ev){
+      ev.preventDefault();ev.stopPropagation();
+      var yes=b.getAttribute('aria-pressed')!=='true';
+      b.setAttribute('aria-pressed',yes?'true':'false');
+      b.setAttribute('aria-label',yes?'Mark topic as not completed':'Mark topic as completed');
+      if(yes)done[id]=1;else delete done[id];
+      try{localStorage.setItem(key,JSON.stringify(done));}catch(e){}
+      update();
+    });
+  });
+  function update(){
+    var n=links.filter(function(a){return a.parentNode.querySelector('.topic-done').getAttribute('aria-pressed')==='true';}).length;
+    var pct=Math.round(n/links.length*100);fill.style.width=pct+'%';count.textContent=n+' / '+links.length+' done · '+pct+'%';
+  }
+  update();
+})();
