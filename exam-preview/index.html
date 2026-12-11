@@ -36,7 +36,7 @@
   .bar nav a.live{color:#fff}
 
   /* ---------- the composition, straight on the page ---------- */
-  .stage{position:relative;min-height:74svh;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  .stage{position:relative;min-height:min(74svh,700px);overflow:hidden;display:flex;align-items:center;justify-content:center;
          padding:20px 0 0}
   .word{font-size:37vw;line-height:.78;letter-spacing:-.055em;font-weight:600;color:#fff;white-space:nowrap;
         margin:0;position:relative;z-index:1;text-align:center}
@@ -60,7 +60,7 @@
   .pcard .pt{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em}
   .pcard .ps{display:block;margin-top:4px;font-size:12.5px;line-height:1.4;color:#a9a9a9}
   .pcard .pm{display:block;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px}
-  .pcard .pm b{color:var(--red);font-weight:600}
+  .pcard .pm b{color:var(--straw);font-weight:600}
 
   /* ---------- black continuation ---------- */
   .hero{padding:62px 0 40px}
@@ -68,7 +68,7 @@
   .hero .sub{max-width:46ch;margin:24px 0 0;font-size:clamp(15px,2.4vw,19px);line-height:1.5;color:#cfcfcf}
   .hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
   .tag{font-size:12px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:#d6d6d6}
-  .tag.red{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+  .tag.red{background:var(--straw);border-color:var(--straw);color:#191204;font-weight:600}
 
   .light{background:var(--paper);color:#0a0a0a;padding:64px 0 70px}
   .light .eyebrow{color:#7a736a}
@@ -105,9 +105,9 @@
   @media(min-width:760px){
     .wrap{padding:0 40px}
     .lede{padding:44px 0 10px}
-    .lede .row{grid-template-columns:1fr auto;align-items:end;gap:40px}
+    .lede .row{grid-template-columns:1fr auto;align-items:start;gap:40px}
     .pcard{width:300px}
-    .stage{min-height:86svh}
+    .stage{min-height:min(86svh,860px)}
     .hero{padding:88px 0 60px}
     .stats{grid-template-columns:repeat(4,1fr);gap:26px}
     .cards{grid-template-columns:repeat(4,1fr);align-items:start;gap:18px}
