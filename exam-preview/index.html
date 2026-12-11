@@ -102,6 +102,9 @@
   footer a{color:#fff;text-decoration:none;border-bottom:1px solid var(--straw)}
   footer .fl{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px}
 
+  @media(min-width:1000px){
+    .cards{grid-template-columns:repeat(4,1fr)}
+  }
   @media(min-width:760px){
     .wrap{padding:0 40px}
     .lede{padding:44px 0 10px}
@@ -110,7 +113,7 @@
     .stage{min-height:min(86svh,860px)}
     .hero{padding:88px 0 60px}
     .stats{grid-template-columns:repeat(4,1fr);gap:26px}
-    .cards{grid-template-columns:repeat(4,1fr);align-items:start;gap:18px}
+    .cards{grid-template-columns:repeat(2,1fr);align-items:start;gap:18px}
     .card:nth-child(1){margin-top:34px}
     .card:nth-child(3){margin-top:52px}
     .card:nth-child(4){margin-top:14px}
