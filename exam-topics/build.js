@@ -1,6 +1,6 @@
 const fs=require('fs');
 const P=JSON.parse(fs.readFileSync('topics.json','utf8'));
-const NAV=[['topics.html','Topics'],['materials.html','Materials'],['links.html','Links']];
+const NAV=[['topics.html','Topics'],['materials.html','Materials']];
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const total=P.reduce((a,p)=>a+p.units.reduce((b,u)=>b+u.items.length,0),0);
 const counts=P.map(p=>p.units.reduce((b,u)=>b+u.items.length,0));
@@ -47,24 +47,16 @@ const sky = `
       <div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div>
       <p class="sky-caption">Room to revise.</p>
       <button class="motion-control" id="motion" aria-pressed="false">Pause motion</button>
-    </div>
-    <div class="index-cell">
-      <p class="lead">Three papers, ${total} topics, eighteen files. Nothing on the list is outside the official syllabus.</p>
-      <a class="c" href="topics.html#msud103"><b class="num">${counts[0]}</b><span>Maths topics</span></a>
-      <a class="c" href="topics.html#ceuc103"><b class="num">${counts[1]}</b><span>CPF topics</span></a>
-      <a class="c" href="topics.html#eeud101"><b class="num">${counts[2]}</b><span>BEEE topics</span></a>
-      <a class="c" href="materials.html"><b class="num">18</b><span>Files</span></a>
     </div>`;
 
-const home = head('Exam topics · semester 1','Every topic for MSUD103, CEUC103 and EEUD101, each one a tap from a video, with every paper, mock and key in one place.','Home') + `
+const home = head('Exam topics \u00b7 semester 1','Every topic for MSUD103, CEUC103 and EEUD101, each one a tap from a video, with every paper, mock and key in one place.','Home') + `
   <section class="hero" aria-label="Semester overview">
     <div class="name-cell">
-      <p class="identity">Rudy / Semester 1 · December 2026</p>
+      <p class="identity">Rudy / Semester 1 \u00b7 December 2026</p>
       <h1 class="count">${total}<span>topics mapped to the syllabus</span></h1>
     </div>
     <div class="statement-cell">
       <p>Maths on Monday.<br>CPF on Wednesday.<br>BEEE on Friday.</p>
-      <a class="text-link" href="topics.html">Open the topic index <span aria-hidden="true">↓</span></a>
     </div>${sky}
   </section>
 
@@ -74,19 +66,10 @@ ${P.map((p,i)=>`    <a class="paper" href="topics.html#${p.slug}">
       <span class="code">${esc(p.code)}</span>
       <span class="date">${esc(p.date)}</span>
       <span class="figures"><span>${counts[i]} topics</span><span>${p.units.length} ${p.units.length===1?'unit':'units'}</span></span>
-      <span class="go">Open <span aria-hidden="true">↗</span></span>
+      <span class="go">Open <span aria-hidden="true">\u2197</span></span>
     </a>`).join('\n')}
   </section>
-
-  <div class="section-heading">
-    <h2>The index is the site.</h2>
-    <p>One searchable list of all ${total} topics, tick off what you have covered, every row a tap from a video.</p>
-  </div>
-  <div class="toolbar">
-    <a class="text-link" href="topics.html">Go to all ${total} topics <span aria-hidden="true">↗</span></a>
-    <a class="text-link" href="materials.html">Eighteen files <span aria-hidden="true">↗</span></a>
-  </div>
-` + foot('MSUD103 · CEUC103 · EEUD101');
+` + foot('MSUD103 \u00b7 CEUC103 \u00b7 EEUD101');
 
 /* ---------------- topics index ---------------- */
 let n=0;
@@ -116,7 +99,7 @@ ${rows}
 const topics = head('All 102 topics · exam','All 102 topics for MSUD103, CEUC103 and EEUD101, grouped by paper and unit. Each row opens a video search; tick what you have covered.','Topics') + `
   <div class="section-heading">
     <h2>All ${total} topics.</h2>
-    <p>By paper, then by unit. Tap a line to open a video search, tap the box to mark it done.</p>
+    <p>By paper, then by unit. Tap a topic to open a YouTube search for it; tap the box to mark it done.</p>
   </div>
   <div class="toolbar">
     <label class="search">
@@ -171,28 +154,23 @@ ${FILES.filter(f=>f[0]===g).map(f=>`      <a class="file" href="files/${f[3]}" t
   </div>
 ` + foot('18 files · all PDF');
 
-/* ---------------- links ---------------- */
-const linksFor=(slug,name)=>FILES.filter(f=>f[0]===name).map(f=>({t:f[1],m:f[2].split(' · ').slice(0,2).join(' · '),h:'files/'+f[3]}));
-const links = head('Links · every paper, one page','Quick links for each paper: the topic index, the official syllabus, the mock papers, the most-likely sheet and the coverage addendum.','Links') + `
-  <div class="section-heading">
-    <h2>Every paper, one page.</h2>
-    <p>The index and the files for each paper, and the past-paper packs underneath.</p>
-  </div>
-  <div class="sheet">
-${P.map(p=>`    <section class="paper-block">
-      <div class="unit-head"><span>${esc(p.name)} · ${esc(p.code)}</span><em>${esc(p.date)}</em></div>
-      <a class="linkrow" href="topics.html#${p.slug}"><span>Topic index, all ${p.units.reduce((b,u)=>b+u.items.length,0)} topics</span><em>on this site</em></a>
-${linksFor(p.slug,p.name).map(l=>`      <a class="linkrow" href="${l.h}" target="_blank" rel="noopener"><span>${esc(l.t)}</span><em>${esc(l.m)}</em></a>`).join('\n')}
-    </section>`).join('\n')}
-    <section class="paper-block">
-      <div class="unit-head"><span>All three papers</span><em>packs</em></div>
-${FILES.filter(f=>f[0]==='All').map(f=>`      <a class="linkrow" href="files/${f[3]}" target="_blank" rel="noopener"><span>${esc(f[1])}</span><em>PDF</em></a>`).join('\n')}
-    </section>
-  </div>
-` + foot('102 topics · 18 files');
-
+/* ---------------- links (retired: redirects to materials) ---------------- */
+const links = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Links moved to Materials</title>
+<link rel="canonical" href="materials.html">
+<meta http-equiv="refresh" content="0; url=materials.html">
+<meta name="robots" content="noindex">
+<style>body{margin:0;padding:24px;background:#E6F1FA;color:#78351D;font:16px/1.5 system-ui,sans-serif}a{color:inherit}</style>
+</head>
+<body><p>Everything on this page now lives on <a href="materials.html">Materials</a>.</p></body>
+</html>
+`;
 fs.writeFileSync('index.html',home);
 fs.writeFileSync('topics.html',topics);
 fs.writeFileSync('materials.html',materials);
 fs.writeFileSync('links.html',links);
-console.log('built', ['index','topics','materials','links'].map(f=>f+' '+fs.statSync(f+'.html').size).join(' | '));
+console.log('built', ['index','topics','materials'].map(f=>f+' '+fs.statSync(f+'.html').size).join(' | '));

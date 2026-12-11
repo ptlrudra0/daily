@@ -52,14 +52,14 @@ nav a:hover::after,nav a[aria-current]::after{transform:scaleX(1)}
   font-variant-numeric:tabular-nums}
 .count span{display:block;font-size:13px;font-weight:400;letter-spacing:.09em;
   text-transform:uppercase;line-height:1.4;margin-top:18px}
-.statement-cell{padding:12px 20px 28px;border-top:1px solid var(--ink);
-  display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.statement-cell{padding:22px 20px 28px;border-top:1px solid var(--ink);
+  display:flex;flex-direction:column;justify-content:flex-start;gap:24px}
 .statement-cell>p{font-size:27px;line-height:1.15;letter-spacing:-.03em}
 .text-link{display:inline-flex;gap:22px;justify-content:space-between;align-items:center;
   min-height:48px;border-bottom:1px solid currentColor;font-size:15px}
 
 /* ---------- sky band ---------- */
-.sky-cell{position:relative;min-height:300px;overflow:hidden;
+.sky-cell{position:relative;min-height:300px;overflow:hidden;border-top:1px solid var(--ink);
   background:linear-gradient(180deg,var(--sky-top),var(--sky-bottom))}
 .clouds{position:absolute;inset:0;overflow:hidden}
 .clouds i{position:absolute;top:0;bottom:0;left:0;width:300%;
@@ -80,16 +80,6 @@ body.paused .clouds i{animation-play-state:paused}
   .clouds i{animation:none}
 }
 
-
-/* ---------- hero index cell ---------- */
-.index-cell{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink);background:var(--ground)}
-.index-cell .lead{grid-column:1/-1;padding:20px;font-size:17px;line-height:1.25;letter-spacing:-.02em;
-  border-bottom:1px solid var(--ink)}
-.index-cell .c{display:flex;flex-direction:column;gap:2px;padding:14px 20px;border-top:1px solid rgba(120,53,29,.22)}
-.index-cell .c:nth-of-type(odd){border-right:1px solid rgba(120,53,29,.22)}
-.index-cell .c b{font-size:26px;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
-.index-cell .c span{font-size:11px;letter-spacing:.09em;text-transform:uppercase}
-.index-cell .c:hover{background:var(--paper)}
 
 /* ---------- papers (home) ---------- */
 .papers{border-top:1px solid var(--ink);background:var(--paper)}
@@ -190,16 +180,10 @@ footer p{max-width:46ch}
   .name-cell{grid-column:1/8;min-height:330px;border-right:1px solid var(--ink);
     padding:28px 36px 30px;display:flex;flex-direction:column;justify-content:space-between}
   .identity{margin-bottom:40px}
-  .statement-cell{grid-column:8/-1;border-top:0;padding:44px 30px 32px}
+  .statement-cell{grid-column:8/-1;border-top:0;padding:44px 30px 32px;justify-content:flex-start}
   .statement-cell>p{font-size:clamp(25px,2.5vw,34px)}
-  .sky-cell{grid-column:1/8;min-height:360px;border-top:1px solid var(--ink)}
+  .sky-cell{grid-column:1/-1;min-height:340px;border-top:1px solid var(--ink)}
   .sky-caption{font-size:clamp(34px,3.6vw,56px);left:13%;top:40%}
-  .index-cell{grid-column:8/-1;grid-template-columns:1fr;border-top:0;border-left:1px solid var(--ink);
-    align-content:start}
-  .index-cell .lead{padding:32px 30px;font-size:21px;flex:1;border-bottom:0}
-  .index-cell .c{padding:18px 30px;border-top:1px solid var(--ink);border-right:0;
-    flex-direction:row;justify-content:space-between;align-items:baseline}
-  .index-cell .c b{font-size:22px}
   .row a.t span.x{display:inline}
   .papers{display:grid;grid-template-columns:1fr 1fr 1fr}
   .paper{grid-template-columns:1fr;border-bottom:0;border-right:1px solid var(--ink);
