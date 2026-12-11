@@ -354,3 +354,11 @@ nav.jump{padding:14px 0 6px}
 
 /* full-bleed hero */
 .hero{width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+
+/* subject pages: reference top bar + hero */
+.subhero .hero-in{padding-bottom:26px}
+.subhero .kicker{margin:0 0 4px;font:500 11px/1 ui-monospace,SFMono-Regular,monospace;letter-spacing:.16em;text-transform:uppercase;opacity:.55}
+.subhero .hero-in h1{font-size:clamp(40px,9.4vw,88px);line-height:.94;letter-spacing:-.04em;margin:0}
+.band{margin:0}
+.subhero .hero-in{display:block}
+.subhero .kicker{opacity:.78}

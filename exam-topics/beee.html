@@ -13,9 +13,11 @@
 </head>
 <body data-page="beee">
 <div class="wrap">
-  <header class="topbar">
+  <header class="topbar2">
+    <span class="tlabel">Exam &nbsp;/&nbsp; Sem 1 &middot; Dec 2026</span>
     <a class="brand" href="index.html">Exam topics</a>
-    <nav class="navlinks" aria-label="Pages">
+    <button class="menubtn" id="menubtn" aria-expanded="false" aria-controls="menu">Menu <span class="mdot"></span></button>
+    <nav class="navlinks" id="menu" aria-label="Pages">
       <a href="index.html">Home</a>
       <a href="maths.html">Maths</a>
       <a href="cpf.html">CPF</a>
@@ -30,14 +32,17 @@
     </form>
     <p id="qnote" class="qnote" role="status" aria-live="polite"></p>
   </header>
-  <header class="pagehead">
-    <p class="kicker">EEUD101 &middot; 12 topics</p>
-    <h1>BEEE</h1>
-    <div class="band" aria-hidden="true">
-      <span class="bandcode">EEUD101 &middot; 12 topics</span>
-      <img class="illus" src="assets/ill-beee.png" width="1200" height="360" alt="Figure: a series circuit with an AC source, a resistor R and an inductor L">
+  <header class="hero subhero">
+    <img class="heroimg" src="assets/ref-hero.jpg" width="804" height="400" alt="A single figure standing on a dark horizon under vertical light">
+    <div class="hero-in">
+      <p class="kicker">EEUD101 &middot; 12 topics</p>
+      <h1>BEEE</h1>
     </div>
   </header>
+  <section class="band">
+    <span class="bandcode">EEUD101 &middot; 12 topics</span>
+      <img class="illus" src="assets/ill-beee.png" width="1200" height="360" alt="Figure: a series circuit with an AC source, a resistor R and an inductor L">
+  </section>
   <nav class="jump" aria-label="Jump to a unit">
       <a href="#beee-topics" data-u="beee-topics" aria-label="BEEE Topics">Topics</a>
   </nav>

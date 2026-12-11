@@ -13,9 +13,11 @@
 </head>
 <body data-page="maths">
 <div class="wrap">
-  <header class="topbar">
+  <header class="topbar2">
+    <span class="tlabel">Exam &nbsp;/&nbsp; Sem 1 &middot; Dec 2026</span>
     <a class="brand" href="index.html">Exam topics</a>
-    <nav class="navlinks" aria-label="Pages">
+    <button class="menubtn" id="menubtn" aria-expanded="false" aria-controls="menu">Menu <span class="mdot"></span></button>
+    <nav class="navlinks" id="menu" aria-label="Pages">
       <a href="index.html">Home</a>
       <a href="maths.html">Maths</a>
       <a href="cpf.html">CPF</a>
@@ -30,14 +32,17 @@
     </form>
     <p id="qnote" class="qnote" role="status" aria-live="polite"></p>
   </header>
-  <header class="pagehead">
-    <p class="kicker">MSUD103 &middot; 42 topics</p>
-    <h1>Maths</h1>
-    <div class="band" aria-hidden="true">
-      <span class="bandcode">MSUD103 &middot; 42 topics &middot; y = 3 + 2 sin x</span>
-      <img class="illus" src="assets/ill-maths.png" width="1200" height="360" alt="Figure: the curve y = 3 + 2 sin x, the area between x = 2.5 and x = 6.5 shaded, and the tangent at x = 5">
+  <header class="hero subhero">
+    <img class="heroimg" src="assets/ref-hero.jpg" width="804" height="400" alt="A single figure standing on a dark horizon under vertical light">
+    <div class="hero-in">
+      <p class="kicker">MSUD103 &middot; 42 topics</p>
+      <h1>Maths</h1>
     </div>
   </header>
+  <section class="band">
+    <span class="bandcode">MSUD103 &middot; 42 topics &middot; y = 3 + 2 sin x</span>
+      <img class="illus" src="assets/ill-maths.png" width="1200" height="360" alt="Figure: the curve y = 3 + 2 sin x, the area between x = 2.5 and x = 6.5 shaded, and the tangent at x = 5">
+  </section>
   <nav class="jump" aria-label="Jump to a unit">
       <a href="#maths-u1" data-u="maths-u1" aria-label="Maths Unit 1">U1</a>
       <a href="#maths-u2" data-u="maths-u2" aria-label="Maths Unit 2">U2</a>
