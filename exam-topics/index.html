@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>Exam topics</title>
+<meta name="description" content="Every topic for MSUD103, CEUC103 and EEUD101, each one a tap away from a video.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFFFFF; --ink:#141414; --ink-2:#5B5B57; --ink-3:#8C8C86;
+  --hair:rgba(20,20,20,.10); --wash:#F4F3F0;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:"Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:17px; line-height:1.45; -webkit-font-smoothing:antialiased;
+  padding:0 22px calc(64px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:600px;margin:0 auto}
+
+/* header */
+header.top{padding:calc(30px + env(safe-area-inset-top)) 0 20px}
+.kicker{
+  font-size:.66rem;font-weight:600;letter-spacing:.19em;text-transform:uppercase;
+  color:var(--ink-3);
+}
+h1{
+  font-family:"Fraunces",Georgia,serif;font-weight:400;
+  font-size:clamp(2rem,8.6vw,2.85rem);line-height:1.03;letter-spacing:-.022em;
+  margin:.42em 0 .38em;
+}
+h1 em{font-style:italic}
+.lede{color:var(--ink-2);font-size:.95rem;max-width:34ch}
+
+/* pills */
+nav.pills{
+  position:sticky;top:0;z-index:5;display:flex;gap:6px;
+  padding:10px 0 12px;margin:6px 0 4px;background:var(--paper);
+}
+nav.pills a{
+  flex:1;text-align:center;text-decoration:none;
+  font-size:.82rem;font-weight:600;letter-spacing:.01em;
+  color:var(--ink-2);background:var(--wash);border-radius:999px;
+  padding:11px 6px;transition:background .18s ease,color .18s ease;
+}
+nav.pills a.on{background:var(--ink);color:#fff}
+
+/* subject */
+.subject{padding-top:26px;scroll-margin-top:64px}
+.shead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.shead h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.6rem;letter-spacing:-.015em}
+.shead .code{font-size:.7rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+
+.unit{padding-top:22px}
+.unit h3{display:flex;align-items:baseline;gap:10px;padding-bottom:6px;border-bottom:1px solid var(--hair)}
+.un{font-size:.7rem;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--acc)}
+.n{font-size:.7rem;font-weight:500;letter-spacing:.06em;color:var(--ink-3);margin-left:auto}
+
+ul{list-style:none}
+li a{
+  display:flex;align-items:center;gap:14px;
+  min-height:52px;padding:13px 2px;
+  text-decoration:none;color:var(--ink);
+  border-bottom:1px solid var(--hair);
+  transition:background .15s ease,color .15s ease;
+}
+li:last-child a{border-bottom:0}
+li a .t{flex:1;font-size:1rem;line-height:1.32}
+.arw{flex:none;width:17px;height:17px;color:var(--ink-3);transition:transform .18s ease,color .18s ease}
+li a:active{background:var(--wash)}
+li a:active .arw{color:var(--acc);transform:translate(1px,-1px)}
+@media(hover:hover){
+  li a:hover .arw{color:var(--acc);transform:translate(1px,-1px)}
+}
+
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--hair);
+  color:var(--ink-3);font-size:.8rem;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <p class="kicker">MSUD103 &middot; CEUC103 &middot; EEUD101</p>
+    <h1>Every topic on your <em>list</em>, one tap from a video.</h1>
+    <p class="lede">82 topics across three subjects. Tap any line to search it on YouTube.</p>
+  </header>
+
+  <nav class="pills" aria-label="Subjects">
+      <a href="#maths" data-t="maths">Maths</a>
+      <a href="#cpf" data-t="cpf">CPF</a>
+      <a href="#beee" data-t="beee">BEEE</a>
+  </nav>
+
+  <section class="subject" id="maths" style="--acc:#C2410C">
+    <header class="shead">
+      <h2>Maths</h2>
+      <span class="code">MSUD103 &middot; 36 topics</span>
+    </header>
+    <section class="unit">
+      <h3><span class="un">Unit 1</span><span class="n">5</span></h3>
+      <ul>
+        <li><a href="https://www.youtube.com/results?search_query=successive+differentiation" target="_blank" rel="noopener"><span class="t">successive differentiation</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=nth+derivative+of+standard+functions" target="_blank" rel="noopener"><span class="t">nth derivative of standard functions</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=Leibnitz+theorem" target="_blank" rel="noopener"><span class="t">Leibnitz theorem</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=Taylor+series+engineering+mathematics" target="_blank" rel="noopener"><span class="t">Taylor series</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=Maclaurin+series+engineering+mathematics" target="_blank" rel="noopener"><span class="t">Maclaurin series</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+      </ul>
+    </section>
+    <section class="unit">
+      <h3><span class="un">Unit 2</span><span class="n">9</span></h3>
+      <ul>
+        <li><a href="https://www.youtube.com/results?search_query=partial+differentiation" target="_blank" rel="noopener"><span class="t">partial differentiation</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=Euler&#x27;s+theorem+homogeneous+functions" target="_blank" rel="noopener"><span class="t">Euler theorem, homogeneous functions</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=modified+Euler+theorem" target="_blank" rel="noopener"><span class="t">modified Euler theorem</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=chain+rule+implicit+differentiation" target="_blank" rel="noopener"><span class="t">chain rule, implicit functions</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=total+differential+engineering+mathematics" target="_blank" rel="noopener"><span class="t">total differential</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=tangent+plane+and+normal+line" target="_blank" rel="noopener"><span class="t">tangent plane and normal</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=errors+and+approximations+differentiation" target="_blank" rel="noopener"><span class="t">errors and approximation</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=maxima+and+minima+of+two+variables" target="_blank" rel="noopener"><span class="t">maxima minima, two variables</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=Lagrange+multipliers" target="_blank" rel="noopener"><span class="t">Lagrange multipliers</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+      </ul>
+    </section>
+    <section class="unit">
+      <h3><span class="un">Unit 3</span><span class="n">7</span></h3>
+      <ul>
+        <li><a href="https://www.youtube.com/results?search_query=formation+of+differential+equation" target="_blank" rel="noopener"><span class="t">formation of ODE</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=order+and+degree+of+differential+equation" target="_blank" rel="noopener"><span class="t">order and degree</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=first+order+first+degree+differential+equation" target="_blank" rel="noopener"><span class="t">first order first degree</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=linear+differential+equation" target="_blank" rel="noopener"><span class="t">linear differential equation</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=Bernoulli+differential+equation" target="_blank" rel="noopener"><span class="t">Bernoulli equation</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=exact+differential+equation" target="_blank" rel="noopener"><span class="t">exact differential equation</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=integrating+factor+differential+equation" target="_blank" rel="noopener"><span class="t">integrating factor</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+      </ul>
+    </section>
+    <section class="unit">
+      <h3><span class="un">Unit 4</span><span class="n">6</span></h3>
+      <ul>
+        <li><a href="https://www.youtube.com/results?search_query=higher+order+linear+differential+equation" target="_blank" rel="noopener"><span class="t">higher order linear ODE</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=complementary+function+differential+equation" target="_blank" rel="noopener"><span class="t">complementary function</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=particular+integral+differential+equation" target="_blank" rel="noopener"><span class="t">particular integral</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=variation+of+parameters" target="_blank" rel="noopener"><span class="t">variation of parameters</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=method+of+undetermined+coefficients" target="_blank" rel="noopener"><span class="t">undetermined coefficients</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=Cauchy+Euler+equation" target="_blank" rel="noopener"><span class="t">Cauchy-Euler equation</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+      </ul>
+    </section>
+    <section class="unit">
+      <h3><span class="un">Unit 5</span><span class="n">9</span></h3>
+      <ul>
+        <li><a href="https://www.youtube.com/results?search_query=relational+algebra+DBMS" target="_blank" rel="noopener"><span class="t">relational algebra</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=selection+projection+join+relational+algebra" target="_blank" rel="noopener"><span class="t">selection, projection, join</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=division+operator+relational+algebra" target="_blank" rel="noopener"><span class="t">division</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=query+optimization+in+DBMS" target="_blank" rel="noopener"><span class="t">query optimization</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=propositional+logic" target="_blank" rel="noopener"><span class="t">propositional logic</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=predicate+logic" target="_blank" rel="noopener"><span class="t">predicate logic</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=rules+of+inference+discrete+mathematics" target="_blank" rel="noopener"><span class="t">rules of inference</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=graph+theory+basics" target="_blank" rel="noopener"><span class="t">graph theory basics</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=control+flow+graph" target="_blank" rel="noopener"><span class="t">control flow graph</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+      </ul>
+    </section>
+  </section>
+
+  <section class="subject" id="cpf" style="--acc:#1F4FD8">
+    <header class="shead">
+      <h2>CPF</h2>
+      <span class="code">CEUC103 &middot; 34 topics</span>
+    </header>
+    <section class="unit">
+      <h3><span class="un">Unit 1</span><span class="n">5</span></h3>
+      <ul>
+        <li><a href="https://www.youtube.com/results?search_query=problem+solving+techniques+in+programming" target="_blank" rel="noopener"><span class="t">problem solving</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=algorithm+flowchart+pseudocode" target="_blank" rel="noopener"><span class="t">algorithm, flowchart, pseudocode</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=test+cases+in+software+testing" target="_blank" rel="noopener"><span class="t">test cases</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=debugging+in+C" target="_blank" rel="noopener"><span class="t">debugging</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=dry+run+in+programming" target="_blank" rel="noopener"><span class="t">dry run</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+      </ul>
+    </section>
+    <section class="unit">
+      <h3><span class="un">Unit 2</span><span class="n">5</span></h3>
+      <ul>
+        <li><a href="https://www.youtube.com/results?search_query=programming+paradigms" target="_blank" rel="noopener"><span class="t">programming paradigms</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=language+processors+compiler+interpreter+assembler" target="_blank" rel="noopener"><span class="t">language processors</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=phases+of+compiler" target="_blank" rel="noopener"><span class="t">compiler phases</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=linker+and+loader" target="_blank" rel="noopener"><span class="t">linker, loader</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=types+of+errors+in+C+programming" target="_blank" rel="noopener"><span class="t">types of errors</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+      </ul>
+    </section>
+    <section class="unit">
+      <h3><span class="un">Unit 3</span><span class="n">8</span></h3>
+      <ul>
+        <li><a href="https://www.youtube.com/results?search_query=data+types+in+C" target="_blank" rel="noopener"><span class="t">data types</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=operators+and+expressions+in+C" target="_blank" rel="noopener"><span class="t">operators and expressions</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=if+else+in+C" target="_blank" rel="noopener"><span class="t">if else</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=loops+in+C" target="_blank" rel="noopener"><span class="t">loops</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=arrays+in+C" target="_blank" rel="noopener"><span class="t">arrays</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=row+major+and+column+major+order" target="_blank" rel="noopener"><span class="t">row major, column major</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=pointers+in+C" target="_blank" rel="noopener"><span class="t">pointers basics</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=strings+in+C" target="_blank" rel="noopener"><span class="t">strings in C</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+      </ul>
+    </section>
+    <section class="unit">
+      <h3><span class="un">Unit 4</span><span class="n">4</span></h3>
+      <ul>
+        <li><a href="https://www.youtube.com/results?search_query=functions+in+C" target="_blank" rel="noopener"><span class="t">functions in C</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=scope+of+variables+in+C" target="_blank" rel="noopener"><span class="t">scope</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=call+by+value+and+call+by+reference+in+C" target="_blank" rel="noopener"><span class="t">call by value vs call by reference</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=recursion+in+C" target="_blank" rel="noopener"><span class="t">recursion</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+      </ul>
+    </section>
+    <section class="unit">
+      <h3><span class="un">Unit 5</span><span class="n">4</span></h3>
+      <ul>
+        <li><a href="https://www.youtube.com/results?search_query=pointer+arithmetic+in+C" target="_blank" rel="noopener"><span class="t">pointer arithmetic</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=stack+vs+heap+memory" target="_blank" rel="noopener"><span class="t">stack vs heap</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=double+pointer+and+triple+pointer+in+C" target="_blank" rel="noopener"><span class="t">double and triple pointers</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=dynamic+memory+allocation+malloc+calloc+realloc" target="_blank" rel="noopener"><span class="t">dynamic memory, malloc calloc</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+      </ul>
+    </section>
+    <section class="unit">
+      <h3><span class="un">Unit 6</span><span class="n">4</span></h3>
+      <ul>
+        <li><a href="https://www.youtube.com/results?search_query=structures+in+C" target="_blank" rel="noopener"><span class="t">structures in C</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=structure+padding+and+alignment+in+C" target="_blank" rel="noopener"><span class="t">padding and alignment</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=array+of+structures+in+C" target="_blank" rel="noopener"><span class="t">array of structures</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=union+and+enum+in+C" target="_blank" rel="noopener"><span class="t">union and enum</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+      </ul>
+    </section>
+    <section class="unit">
+      <h3><span class="un">Unit 7</span><span class="n">4</span></h3>
+      <ul>
+        <li><a href="https://www.youtube.com/results?search_query=file+handling+in+C" target="_blank" rel="noopener"><span class="t">file handling in C</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=fopen+fread+fwrite+in+C" target="_blank" rel="noopener"><span class="t">fopen, fread, fwrite</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=error+handling+in+C+file+operations" target="_blank" rel="noopener"><span class="t">error handling</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=compile+time+vs+run+time+memory+allocation" target="_blank" rel="noopener"><span class="t">compile time vs run time memory</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+      </ul>
+    </section>
+  </section>
+
+  <section class="subject" id="beee" style="--acc:#8A2C6B">
+    <header class="shead">
+      <h2>BEEE</h2>
+      <span class="code">EEUD101 &middot; 12 topics</span>
+    </header>
+    <section class="unit">
+      <h3><span class="un">All units</span><span class="n">12</span></h3>
+      <ul>
+        <li><a href="https://www.youtube.com/results?search_query=Ohm&#x27;s+law" target="_blank" rel="noopener"><span class="t">Ohm&#x27;s law</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=KVL+and+KCL+network+theorems" target="_blank" rel="noopener"><span class="t">network theorems, KVL KCL</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=electrostatics+and+capacitors" target="_blank" rel="noopener"><span class="t">electrostatics and capacitors</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=magnetic+circuits+and+reluctance" target="_blank" rel="noopener"><span class="t">magnetic circuits and reluctance</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=electromagnetic+induction" target="_blank" rel="noopener"><span class="t">electromagnetic induction</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=RMS+average+value+form+factor+AC+fundamentals" target="_blank" rel="noopener"><span class="t">AC fundamentals: RMS, average, form factor</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=single+phase+RLC+series+circuit" target="_blank" rel="noopener"><span class="t">single phase RLC series circuits</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=resonance+in+series+RLC+circuit" target="_blank" rel="noopener"><span class="t">resonance</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=three+phase+star+delta+connection" target="_blank" rel="noopener"><span class="t">three phase star delta</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=diodes+basics" target="_blank" rel="noopener"><span class="t">diodes</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=transistors+basics" target="_blank" rel="noopener"><span class="t">transistors</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.youtube.com/results?search_query=DC+machines" target="_blank" rel="noopener"><span class="t">DC machines</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+      </ul>
+    </section>
+  </section>
+
+  <footer>Links open a YouTube search in a new tab. Nothing is saved here.</footer>
+</div>
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.pills a'));
+  var secs  = links.map(function(a){ return document.getElementById(a.getAttribute('data-t')); });
+  function set(id){
+    links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('data-t') === id); });
+  }
+  links.forEach(function(a){
+    a.addEventListener('click', function(){ set(a.getAttribute('data-t')); });
+  });
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ set(e.target.id); }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+    secs.forEach(function(s){ if (s) io.observe(s); });
+  }
+  set('maths');
+})();
+</script>
+</body>
+</html>
