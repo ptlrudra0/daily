@@ -251,19 +251,19 @@
           "info_labels": [
             {
               "t": "drafts rejected",
-              "x": 18,
+              "x": 16,
               "y": 92,
               "c": "#141412"
             },
             {
-              "t": "about twenty times",
+              "t": "twenty rejections",
               "x": 50,
               "y": 92,
               "c": "#E8480C"
             },
             {
               "t": "the one that held",
-              "x": 82,
+              "x": 84,
               "y": 92,
               "c": "#E8480C"
             }
