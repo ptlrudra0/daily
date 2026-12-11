@@ -152,7 +152,7 @@ footer{margin-top:72px;padding-top:18px;border-top:1px solid var(--hair);
   text-transform:uppercase;letter-spacing:.1em;white-space:nowrap}
 .pagehead{padding:calc(34px + env(safe-area-inset-top)) 0 0}
 .pagehead h1{font-size:clamp(2rem,8.4vw,2.9rem);margin:.34em 0 .2em}
-.band{margin:22px -22px 0;height:148px;position:relative;overflow:hidden;
+.band{margin:22px -22px 0;height:152px;position:relative;overflow:hidden;justify-content:flex-start;
   border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);
   background:radial-gradient(120% 150% at 50% 118%,rgba(255,255,255,.22),rgba(255,255,255,.05) 44%,rgba(11,11,11,0) 72%),#0E0E0E;
   display:flex;align-items:flex-end;justify-content:center}
@@ -182,3 +182,25 @@ nav.jump{padding:14px 0 6px}
   .brand{font-size:1rem}
   h1{font-size:clamp(2.4rem,4.6vw,3.4rem)}
 }
+
+/* subject bands: monochrome motif, falloff, vignette, grain */
+.band{background:#0E0E0E;isolation:isolate}
+.band::before{content:"";position:absolute;inset:0;z-index:0;
+  background:radial-gradient(130% 160% at 46% 128%,rgba(255,255,255,.15),rgba(255,255,255,.04) 40%,rgba(11,11,11,0) 68%)}
+.band::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(115% 115% at 50% 40%,rgba(0,0,0,0) 34%,rgba(0,0,0,.5) 72%,rgba(0,0,0,.88) 100%),
+             url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='120' height='120' filter='url(%23g)' opacity='0.14'/></svg>");
+  background-size:auto,120px 120px; opacity:1}
+.band .motif{position:absolute;right:-18%;top:-14%;width:68%;height:128%;z-index:1;opacity:.8;pointer-events:none}
+.bandcode{position:relative;z-index:3;color:var(--ink-2);text-shadow:0 1px 14px rgba(0,0,0,.85)}
+
+/* small accent on the paper cards */
+.card .cmark{position:absolute;left:0;right:0;bottom:0;height:30px;opacity:.5;pointer-events:none}
+.card .cmark svg{width:100%;height:100%;display:block}
+
+/* final band alignment override */
+.band{justify-content:flex-start}
+.band .bandcode{padding-left:0}
+
+.card{padding-bottom:38px}
+.card .cmark svg{preserve-aspect-ratio:none}
