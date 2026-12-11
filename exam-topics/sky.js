@@ -1,6 +1,5 @@
 (function(){
-  var reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var paused = reduce;
+  var paused = false;
   var motion = document.getElementById('motion');
   function paintMotion(){
     document.body.classList.toggle('paused', paused);
