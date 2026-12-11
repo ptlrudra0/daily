@@ -62,6 +62,7 @@ nav a:hover::after,nav a[aria-current]::after{transform:scaleX(1)}
 .statement-cell{padding:22px 20px 28px;border-top:1px solid var(--ink);
   display:flex;flex-direction:column;justify-content:flex-start;gap:24px}
 .statement-cell>p{font-size:27px;line-height:1.15;letter-spacing:-.03em}
+.statement-cell>p.next{font-size:12px;letter-spacing:.09em;text-transform:uppercase;line-height:1.4}
 .text-link{display:inline-flex;gap:22px;justify-content:space-between;align-items:center;
   min-height:48px;border-bottom:1px solid currentColor;font-size:15px}
 
@@ -219,4 +220,47 @@ footer p{max-width:46ch}
 @media(min-width:1100px){
   .row a.t{font-size:16.5px}
   .sheet{display:grid;grid-template-columns:1fr}
+}
+
+/* ---------- ambient motion: slow loops, transform and opacity only ---------- */
+@keyframes floatNum{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-7px,0)}}
+@keyframes breathe{0%,100%{transform:translate3d(0,0,0);opacity:.97}50%{transform:translate3d(0,-3px,0);opacity:1}}
+@keyframes paperLift{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-3px,0)}}
+.count{animation:floatNum 17s ease-in-out infinite}
+.sky-caption{animation:breathe 13s ease-in-out infinite}
+.paper{animation:paperLift 21s ease-in-out infinite}
+.paper:nth-child(2){animation-delay:-7s}
+.paper:nth-child(3){animation-delay:-14s}
+
+/* ---------- interaction ---------- */
+a,button,.row,.paper,.file,.linkrow{-webkit-tap-highlight-color:transparent}
+.paper{transition:background .22s var(--ease),transform .22s var(--ease)}
+.paper:active{transform:scale(.995)}
+.paper .go{transition:transform .25s var(--ease)}
+.paper:hover .go{transform:translate3d(3px,-3px,0)}
+.row{transition:background .2s var(--ease),transform .18s var(--ease)}
+.row:active{transform:scale(.997);background:rgba(120,53,29,.05)}
+.tick{transition:transform .16s var(--ease)}
+.tick:active{transform:scale(.9)}
+.tick svg{transition:transform .26s cubic-bezier(.2,1.6,.35,1),opacity .16s var(--ease);
+  transform:scale(.4)}
+.tick[aria-pressed="true"] svg{transform:scale(1)}
+.tick::before{transition:background .18s var(--ease),border-color .18s var(--ease)}
+nav a:active{opacity:.55}
+#readout.bump{animation:bump .34s var(--ease)}
+@keyframes bump{from{transform:translate3d(0,3px,0);opacity:.45}to{transform:none;opacity:1}}
+.clouds{will-change:transform}
+@view-transition{navigation:auto}
+main{view-transition-name:content}
+::view-transition-old(content){animation:fadeOut .18s var(--ease) both}
+::view-transition-new(content){animation:fadeIn .26s var(--ease) both}
+@keyframes fadeOut{to{opacity:0}}
+@keyframes fadeIn{from{opacity:0;transform:translate3d(0,6px,0)}}
+@media(prefers-reduced-motion:reduce){
+  .count{animation-duration:30s}
+  .sky-caption{animation-duration:26s}
+  .paper{animation-duration:40s}
+  .paper .go,.row,.tick,.tick svg,.tick::before{transition:none!important}
+  .paper:active,.row:active,.tick:active,.paper:hover .go{transform:none!important}
+  ::view-transition-old(content),::view-transition-new(content){animation-duration:.001s}
 }

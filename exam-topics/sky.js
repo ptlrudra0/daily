@@ -25,7 +25,11 @@
   function updateReadout(shown){
     if(!readout) return;
     var done = rows.filter(function(r){ return r.querySelector('.tick').getAttribute('aria-pressed') === 'true'; }).length;
-    readout.textContent = (shown === undefined ? rows.length : shown) + ' of ' + rows.length + ' topics' + (done ? ' · ' + done + ' done' : '');
+    var next = (shown === undefined ? rows.length : shown) + ' of ' + rows.length + ' topics' + (done ? ' · ' + done + ' done' : '');
+    if(readout.textContent && readout.textContent !== next){
+      readout.classList.remove('bump'); void readout.offsetWidth; readout.classList.add('bump');
+    }
+    readout.textContent = next;
   }
   rows.forEach(function(r){
     var tick = r.querySelector('.tick');
@@ -65,4 +69,19 @@
     input.addEventListener('search', run);
     input.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ input.value=''; run(); } });
   }
+})();
+
+/* ---------- next paper, recomputed on load ---------- */
+(function(){
+  var el = document.getElementById('next');
+  if(!el) return;
+  var dates = (el.getAttribute('data-dates')||'').split(',').filter(Boolean).map(function(s){
+    var p = s.split(':'); return {name:p[1], d:new Date(p[0]+'T09:00:00')};
+  });
+  var now = new Date();
+  var next = null;
+  for(var i=0;i<dates.length;i++){ if(dates[i].d >= new Date(now.getFullYear(),now.getMonth(),now.getDate())){ next = dates[i]; break; } }
+  if(!next) return;
+  var days = Math.round((new Date(next.d.getFullYear(),next.d.getMonth(),next.d.getDate()) - new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);
+  el.textContent = days === 0 ? next.name + ' is today' : days === 1 ? next.name + ' is tomorrow' : next.name + ' in ' + days + ' days';
 })();

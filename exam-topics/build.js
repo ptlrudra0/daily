@@ -13,11 +13,12 @@ function head(title,desc,current){
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#E6F1FA">
+<script>document.documentElement.classList.add("js")</script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="preload" href="assets/fonts/space.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="sky.css?v=2">
+<link rel="stylesheet" href="sky.css?v=4">
 </head>
 <body>
 <div class="site">
@@ -36,7 +37,7 @@ const foot=(extra='')=>`
   <p class="micro">${extra||'MSUD103 · CEUC103 · EEUD101'}</p>
 </footer>
 </div>
-<script src="sky.js?v=2"></script>
+<script src="sky.js?v=4"></script>
 </body>
 </html>
 `;
@@ -57,6 +58,7 @@ const home = head('Exam topics \u00b7 semester 1','Every topic for MSUD103, CEUC
     </div>
     <div class="statement-cell">
       <p>Maths on Monday.<br>CPF on Wednesday.<br>BEEE on Friday.</p>
+      <p class="next" id="next" data-dates="2026-12-14:Maths,2026-12-16:CPF,2026-12-18:BEEE">Next paper</p>
     </div>${sky}
   </section>
 
