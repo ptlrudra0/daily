@@ -206,9 +206,10 @@ const FILES=[
  ['All','Official syllabus: CPF and BEEE','covers the other two subjects · PDF · 154 KB · 5 pages','syllabus-copy-official.pdf']
 ];
 const groups=['Maths','CPF','BEEE','All'];
-const materials = head('Materials · 18 files','The official syllabi, the mock papers with worked keys, the coverage addenda and the past-paper packs, 18 PDFs in one place.','Materials') + `
+const NW = {18:'Eighteen',19:'Nineteen',20:'Twenty'};
+const materials = head('Materials · ' + FILES.length + ' files','The official syllabi, the mock papers with worked keys, the coverage addenda and the past-paper packs, ' + FILES.length + ' PDFs in one place.','Materials') + `
   <div class="section-heading">
-    <h2>Eighteen files.</h2>
+    <h2>${NW[FILES.length] || FILES.length} files.</h2>
     <p>The official syllabi, the mocks with worked keys, the addenda and the past-paper packs.</p>
   </div>
   <div class="sheet">
@@ -222,7 +223,7 @@ ${FILES.filter(f=>f[0]===g).map(f=>`      <a class="file" href="files/${f[3]}" t
       </a>`).join('\n')}
     </section>`).join('\n')}
   </div>
-` + foot('18 files · all PDF');
+` + foot(FILES.length + ' files · all PDF');
 
 /* ---------------- links (retired: redirects to materials) ---------------- */
 const links = `<!DOCTYPE html>
