@@ -186,6 +186,7 @@ ${q.o.map((o,j)=>`        <button class="opt" type="button" data-i="${j}"><span 
 /* ---------------- materials ---------------- */
 const FILES=[
  ['Maths','Official syllabus: Maths','MSUD103, the teacher\'s own file · PDF · 384 KB · 3 pages','msud103-syllabus-official.pdf'],
+ ['Maths','Mock paper: full pattern','v1, the real 50-mark shape, with key · PDF · 59 KB · 4 pages','msud103-full-pattern-mock.pdf'],
  ['Maths','Mock paper: Units 1-2','v3, 50 marks, with key · PDF · 110 KB · 4 pages','msud103-mock-units-1-2.pdf'],
  ['Maths','Mock paper: Units 3-4','v2, 50 marks, with key · PDF · 107 KB · 4 pages','msud103-mock-units-3-4.pdf'],
  ['Maths','Mock paper: Unit 5','v2, 50 marks, with key · PDF · 154 KB · 5 pages','msud103-mock-unit-5.pdf'],
