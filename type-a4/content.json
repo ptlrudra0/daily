@@ -2,6 +2,405 @@
   "paper": "The Daily Draft",
   "issues": [
     {
+      "number": 56,
+      "date": "2026-12-12",
+      "items": [
+        {
+          "id": "2026-12-12-1",
+          "kind": "AI NEWS",
+          "headline": "Radiologists and AI Got Better at Knowing When They Were Wrong",
+          "deck": "A UCL study ran the collaboration both ways: 11 radiologists on 564 brain tumour scans, and the AI reading their answers too. Both improved, and the confidence shift is the story.",
+          "lead": "Suit up. Most AI studies test one direction: does the model help the doctor? A UCL-led team tested both, letting expert radiologists guide the AI as well. Eleven consultant radiologists from six London hospitals read 564 brain tumour MRI scans from 10 datasets across the UK, US, the Netherlands and Nigeria. With AI support, eight of the 11 became more accurate and review time fell by a third. Given the radiologists' answers, the AI's accuracy rose too.",
+          "ptrs": [
+            "The task: judge from an ordinary MRI alone whether a tumour would light up if the patient were given a contrast injection. A separate earlier paper had already verified the deep learning tool could make that prediction, which could let some patients skip the injection and the dye.",
+            "The design: radiologists worked alone or with an AI overlay on the image, and the AI worked alone or after being told the radiologist's yes or no plus their confidence. So the test was genuinely two-way, not just model-as-assistant.",
+            "The calibration finding, which is the real headline: working alone, the AI was highly confident in every mistake. With the radiologists' input it became appropriately more cautious. Radiologists supported by the AI became more confident when right and less confident when wrong. Only two of the 11 were well calibrated alone; with AI support, eight were.",
+            "The agreement effect: radiologists agreed with each other, and with the AI, more often when they worked together.",
+            "The quotes: lead author Dr James Ruffle of the UCL Queen Square Institute of Neurology says the question is not whether AI replaces people but how they should work together. Senior author Professor Parashkev Nachev says clinical decisions stay with the accountable human experts, guided by the best available intelligence, human, machine or both.",
+            "The limits: one imaging task, 11 radiologists, and a model already validated for this prediction in an earlier paper. The study is published in Nature Communications and funded by the Medical Research Council, the British Society of Neuroradiologists, the European Society of Radiology with EIBIR, the National Brain Appeal, Wellcome and the NIHR Biomedical Research Centre at UCLH."
+          ],
+          "why": "Your exams reward being right. Real work rewards knowing when you might be wrong, because that decides what you go back and check. The habit worth stealing here is the one the study measured: state your confidence before you see the answer, then compare.",
+          "body": "Suit up. Most AI studies test one direction: does the model help the doctor? A UCL-led team tested both, letting expert radiologists guide the AI as well. Eleven consultant radiologists from six London hospitals read 564 brain tumour MRI scans from 10 datasets across the UK, US, the Netherlands and Nigeria. With AI support, eight of the 11 became more accurate and review time fell by a third. Given the radiologists' answers, the AI's accuracy rose too. The task: judge from an ordinary MRI alone whether a tumour would light up if the patient were given a contrast injection. A separate earlier paper had already verified the deep learning tool could make that prediction, which could let some patients skip the injection and the dye. The design: radiologists worked alone or with an AI overlay on the image, and the AI worked alone or after being told the radiologist's yes or no plus their confidence. So the test was genuinely two-way, not just model-as-assistant. The calibration finding, which is the real headline: working alone, the AI was highly confident in every mistake. With the radiologists' input it became appropriately more cautious. Radiologists supported by the AI became more confident when right and less confident when wrong. Only two of the 11 were well calibrated alone; with AI support, eight were. The agreement effect: radiologists agreed with each other, and with the AI, more often when they worked together. The quotes: lead author Dr James Ruffle of the UCL Queen Square Institute of Neurology says the question is not whether AI replaces people but how they should work together. Senior author Professor Parashkev Nachev says clinical decisions stay with the accountable human experts, guided by the best available intelligence, human, machine or both. The limits: one imaging task, 11 radiologists, and a model already validated for this prediction in an earlier paper. The study is published in Nature Communications and funded by the Medical Research Council, the British Society of Neuroradiologists, the European Society of Radiology with EIBIR, the National Brain Appeal, Wellcome and the NIHR Biomedical Research Centre at UCLH.",
+          "plain": "Doctors and an AI each read the same brain scans, sometimes alone and sometimes with the other's opinion. Both got more accurate, but the bigger change was in how sure they felt: the AI stopped being confident about its mistakes, and the doctors got better at feeling unsure when they were wrong. It is like a second pair of eyes that also tells you when you look unsure.",
+          "example": "Before you check an answer key, write a number from 1 to 5 for how sure you are. Then mark it right or wrong. After twenty questions you will see whether your 5s are actually right, which is the same calibration the study measured in radiologists.",
+          "questions": [
+            {
+              "q": "What did the study test that most AI studies do not?",
+              "a": "Both directions: AI supporting radiologists, and the radiologists' answers guiding the AI."
+            },
+            {
+              "q": "What was the most striking change?",
+              "a": "Confidence calibration. The AI was highly confident in every mistake alone, and radiologists went from 2 of 11 well calibrated to 8 with AI support."
+            },
+            {
+              "q": "How many radiologists and scans?",
+              "a": "11 consultant radiologists from six London hospitals, and 564 brain tumour MRI scans from 10 datasets in four countries."
+            }
+          ],
+          "source_name": "UCL News",
+          "source_url": "https://www.ucl.ac.uk/news/2026/dec/ai-and-radiologists-do-best-when-each-helps-other",
+          "reading_time": 5,
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0"
+          ],
+          "image": "img/2026-12-12-1.jpg",
+          "image_alt": "Cut-paper plate: a large ink scanner ring with a cobalt arc across its lower half and one vermilion dot at the centre, with a thin arrow curving in.",
+          "info_image": "img/2026-12-12-1-schematic.jpg",
+          "info_alt": "Schematic: a black rectangle and a circle with arrows pointing at each other, two small shapes to the right, and a dial below with its needle swung toward the middle.",
+          "info_caption": "Diagram: the scan and the model read each other in both directions, and the needle of confidence moves off the top of the dial.",
+          "info_labels": [
+            {
+              "t": "the scan",
+              "x": 16,
+              "y": 92,
+              "c": "#141412"
+            },
+            {
+              "t": "both ways",
+              "x": 50,
+              "y": 92,
+              "c": "#2B4BE0"
+            },
+            {
+              "t": "how sure",
+              "x": 82,
+              "y": 92,
+              "c": "#E8480C"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-12-2",
+          "kind": "AI NEWS",
+          "headline": "Midjourney V9 Shows You the Picture While You Are Still Typing",
+          "deck": "V9 is now the default: live previews in the prompt bar, prompts four times longer, a 4K upscaler, and an edit model that still hands back V8.2 images.",
+          "lead": "Suit up. Midjourney made V9 the default for every user on December 9, and the change you will feel first is in the prompt bar: the website now renders a rough preview of your composition while you type, instead of making you generate blind. Prompts can run about four times longer than V8.2, and a new Thinking mode handles the complicated ones.",
+          "ptrs": [
+            "The upscaler: the 4K upscaler replaces the Subtle and Creative 2K versions, taking standard images up four times and HD images twice, both to 4,096 pixels.",
+            "The edit trap: the launch post promises a smarter edit model for keeping faces and characters consistent, but the docs say edits, pan and zoom-out on V9 images run through the V8.2 Edit Model and come back as V8.2 images. V9 also has no Omni Reference, so character continuity means generating in V9 and then passing frames through that edit model.",
+            "The cost: Midjourney sells GPU time, and V9 uses more of it. An HD prompt costs 2 GPU minutes against 1.3 on V8.2, and a 4K upscale costs 2.5. On the Basic plan's 200 fast minutes that is about 100 HD prompts, down from about 153, or roughly 13 cents per HD prompt and 17 cents per 4K upscale at Midjourney's $4 an hour rate. Turbo does not run on V9.",
+            "What carries over: image prompts, Remix, native --hd, personalization, sref codes and moodboards should all still work. New --tile x and --tile y make patterns repeat in one direction only.",
+            "The escape hatches: you can switch back to V8.2 at any time, and the old interface stays up at legacy.midjourney.com. The website has been rebuilt around one create-and-organize view with shared folders and workspaces.",
+            "The open question: the face and character consistency claim is Midjourney's own, and the reporting notes nobody has published a side-by-side test of the same character across scenes. The GPU cost of Thinking and of live preview is not published either."
+          ],
+          "why": "You build thumbnails and storyboards, and GPU minutes are your real budget. Knowing that an HD prompt on V9 costs about 54% more than on V8.2, and that a 4K upscale costs 2.5 minutes, is the difference between a session that finishes and one that dies halfway.",
+          "body": "Suit up. Midjourney made V9 the default for every user on December 9, and the change you will feel first is in the prompt bar: the website now renders a rough preview of your composition while you type, instead of making you generate blind. Prompts can run about four times longer than V8.2, and a new Thinking mode handles the complicated ones. The upscaler: the 4K upscaler replaces the Subtle and Creative 2K versions, taking standard images up four times and HD images twice, both to 4,096 pixels. The edit trap: the launch post promises a smarter edit model for keeping faces and characters consistent, but the docs say edits, pan and zoom-out on V9 images run through the V8.2 Edit Model and come back as V8.2 images. V9 also has no Omni Reference, so character continuity means generating in V9 and then passing frames through that edit model. The cost: Midjourney sells GPU time, and V9 uses more of it. An HD prompt costs 2 GPU minutes against 1.3 on V8.2, and a 4K upscale costs 2.5. On the Basic plan's 200 fast minutes that is about 100 HD prompts, down from about 153, or roughly 13 cents per HD prompt and 17 cents per 4K upscale at Midjourney's $4 an hour rate. Turbo does not run on V9. What carries over: image prompts, Remix, native --hd, personalization, sref codes and moodboards should all still work. New --tile x and --tile y make patterns repeat in one direction only. The escape hatches: you can switch back to V8.2 at any time, and the old interface stays up at legacy.midjourney.com. The website has been rebuilt around one create-and-organize view with shared folders and workspaces. The open question: the face and character consistency claim is Midjourney's own, and the reporting notes nobody has published a side-by-side test of the same character across scenes. The GPU cost of Thinking and of live preview is not published either.",
+          "plain": "Midjourney charges by the minute of computer time, not by the picture, and the new version takes longer per picture. You also now see a rough sketch of the image while you type the prompt. The catch is that edits to a V9 image are still made by the older V8.2 model, so a fixed character can slip.",
+          "example": "Before your next session, decide how many HD images you actually need and multiply by 2 GPU minutes. If that is more than your plan's fast minutes, generate in V8.2 or work in Relax mode, and save V9 for the frames that need the longer prompt.",
+          "questions": [
+            {
+              "q": "What is the new preview?",
+              "a": "A rough rendering of your composition inside the website prompt bar while you type, instead of generating blind."
+            },
+            {
+              "q": "Why do edited V9 images come back as V8.2?",
+              "a": "Midjourney's docs say edits, pan and zoom-out on V9 images use the V8.2 Edit Model."
+            },
+            {
+              "q": "How much more GPU time does an HD prompt take on V9?",
+              "a": "2 minutes against 1.3 on V8.2, about 54% more."
+            }
+          ],
+          "source_name": "The Generated",
+          "source_url": "https://thegenerated.com/stories/midjourney-v9-live-preview-4k-upscaler-20261210",
+          "reading_time": 5,
+          "accent": "#F2C200",
+          "accents": [
+            "#F2C200",
+            "#E8480C",
+            "#2B4BE0"
+          ],
+          "image": "img/2026-12-12-2.jpg",
+          "image_alt": "Infographic plate: three cut-paper bars rising left to right at heights in proportion 13, 20 and 25.",
+          "image_caption": "Left to right, GPU minutes: an HD prompt on V8.2 costs 1.3 · the same prompt on V9 costs 2.0 · a 4K upscale costs 2.5. Bar heights to scale.",
+          "info_image": "img/2026-12-12-2-schematic.jpg",
+          "info_alt": "Schematic: a long black bar, arrows into a small frame then a larger frame, and a lower branch running back to a small frame with a short vermilion bar across it.",
+          "info_caption": "Diagram: type the prompt, watch the preview, upscale to 4K, and remember that edits route back through the older model.",
+          "info_labels": [
+            {
+              "t": "prompt",
+              "x": 14,
+              "y": 92,
+              "c": "#141412"
+            },
+            {
+              "t": "live preview",
+              "x": 46,
+              "y": 92,
+              "c": "#2B4BE0"
+            },
+            {
+              "t": "4K upscale",
+              "x": 78,
+              "y": 92,
+              "c": "#E8480C"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-12-3",
+          "kind": "AI TIP",
+          "headline": "A 431 MB Model Transcribes 25 Languages With No Internet and No Bill",
+          "deck": "Tether's TranscribePsy2 runs speech to text on your phone or laptop, keeps the audio on the device, and beats Nvidia's Parakeet on errors at the same size.",
+          "lead": "Suit up. Tether's QVAC team shipped TranscribePsy2, an open speech recognition model that runs locally in 8, 5 and 4-bit builds, so a recording never leaves the machine that made it. The 0.6B version covers 25 European languages and, at the same size and speed, makes 19% fewer errors than Nvidia's Parakeet-TDT-0.6B-v3 in English and 17% fewer on the multilingual track.",
+          "ptrs": [
+            "The numbers: on the Open ASR Leaderboard's seven ranked English sets it averages 5.28 word errors per 100 words against 6.54 for Parakeet, and 4.39 against 5.27 on the multilingual track. On Common Voice it beats Parakeet in 21 of the 24 languages tested, with 20% fewer errors on average.",
+            "The small one: TranscribePsy2-250M-EU-sub has 254M parameters, covers Dutch, English, French, German, Italian, Polish, Portuguese and Spanish, and cuts English errors from 9.98 to 7.26 against the first generation. Tether calls it the most accurate open model under 400M parameters on the multilingual test sets.",
+            "The sizes: the 4-bit build is a 431 MB download for 25 languages and 188 MB for 8, running in the qvac-fabric-speech.cpp engine on CPU or GPU. The 8-bit 0.6B is 750 MB and matches the full model to within 0.03 points of error rate.",
+            "The speed claim: in Tether's release video, a 5-year-old iPhone in airplane mode transcribes a 17-minute audiobook chapter in 42 seconds with the 0.6B, 24 times faster than real time, and in 23 seconds with the 250M model.",
+            "The tradeoffs: it is batch, not streaming, so it transcribes a finished recording rather than live speech. Only those 25 European languages are supported, the clean mode that drops filler words is off by default, the licence is Apache 2.0 for research and educational use, and it does not work inside the QVAC SDK yet.",
+            "For your PC: a 431 MB 4-bit model is nothing next to 16GB of RAM and 6GB of VRAM, so this runs comfortably on your current setup with no upgrade needed, and on your phone too."
+          ],
+          "why": "You record voice notes, lectures and reel voiceovers, and cloud transcription bills by the minute. A 431 MB local model that runs offline means you can transcribe a semester of lectures for free, and nothing you record leaves your laptop.",
+          "body": "Suit up. Tether's QVAC team shipped TranscribePsy2, an open speech recognition model that runs locally in 8, 5 and 4-bit builds, so a recording never leaves the machine that made it. The 0.6B version covers 25 European languages and, at the same size and speed, makes 19% fewer errors than Nvidia's Parakeet-TDT-0.6B-v3 in English and 17% fewer on the multilingual track. The numbers: on the Open ASR Leaderboard's seven ranked English sets it averages 5.28 word errors per 100 words against 6.54 for Parakeet, and 4.39 against 5.27 on the multilingual track. On Common Voice it beats Parakeet in 21 of the 24 languages tested, with 20% fewer errors on average. The small one: TranscribePsy2-250M-EU-sub has 254M parameters, covers Dutch, English, French, German, Italian, Polish, Portuguese and Spanish, and cuts English errors from 9.98 to 7.26 against the first generation. Tether calls it the most accurate open model under 400M parameters on the multilingual test sets. The sizes: the 4-bit build is a 431 MB download for 25 languages and 188 MB for 8, running in the qvac-fabric-speech.cpp engine on CPU or GPU. The 8-bit 0.6B is 750 MB and matches the full model to within 0.03 points of error rate. The speed claim: in Tether's release video, a 5-year-old iPhone in airplane mode transcribes a 17-minute audiobook chapter in 42 seconds with the 0.6B, 24 times faster than real time, and in 23 seconds with the 250M model. The tradeoffs: it is batch, not streaming, so it transcribes a finished recording rather than live speech. Only those 25 European languages are supported, the clean mode that drops filler words is off by default, the licence is Apache 2.0 for research and educational use, and it does not work inside the QVAC SDK yet. For your PC: a 431 MB 4-bit model is nothing next to 16GB of RAM and 6GB of VRAM, so this runs comfortably on your current setup with no upgrade needed, and on your phone too.",
+          "plain": "Speech recognition turns audio into text. This one is small enough to run on a phone or a laptop, so the audio never goes to a company's server, and there is no charge per minute. It works on a finished recording rather than while you are still talking, and it only knows 25 European languages.",
+          "example": "Download the 431 MB 4-bit build, transcribe a two-minute voice memo from your phone, and count the words it gets wrong. Divide the errors by the total words and you have your own word error rate, which is exactly the number the leaderboard compares.",
+          "questions": [
+            {
+              "q": "What makes this different from a cloud transcription service?",
+              "a": "It runs on your own device, so the audio stays there and there is no per-minute fee."
+            },
+            {
+              "q": "How does it compare with Nvidia's Parakeet?",
+              "a": "19% fewer English errors and 17% fewer on the multilingual track at the same size and speed, according to Tether."
+            },
+            {
+              "q": "Can it transcribe live speech?",
+              "a": "No. It handles finished recordings, not streaming audio."
+            }
+          ],
+          "source_name": "QVAC (Tether)",
+          "source_url": "https://qvac.tether.io/blog/on-device-speech-recognition-transcribepsy2",
+          "reading_time": 5,
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#E8480C"
+          ],
+          "image": "img/2026-12-12-3.jpg",
+          "image_alt": "Cut-paper plate: a vermilion waveform flowing into a stack of blank white sheets, both inside a thick cobalt frame.",
+          "info_image": "img/2026-12-12-3-schematic.jpg",
+          "info_alt": "Schematic: a cobalt boundary box holding a waveform and two blank sheets, with an outlined cloud outside the box crossed by a vermilion line.",
+          "info_caption": "Diagram: the audio and the transcript stay inside one device, and nothing is sent to a cloud.",
+          "info_labels": [
+            {
+              "t": "your audio",
+              "x": 16,
+              "y": 92,
+              "c": "#E8480C"
+            },
+            {
+              "t": "stays on the device",
+              "x": 50,
+              "y": 92,
+              "c": "#2B4BE0"
+            },
+            {
+              "t": "no cloud",
+              "x": 82,
+              "y": 92,
+              "c": "#141412"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-12-4",
+          "kind": "DESIGN",
+          "headline": "A Magazine Rebuilt Its App Around a Lens, So Focus Became the Reading Order",
+          "deck": "Plus X turned the editorial idea of perspective into a physical one: glass over the cards, and text that sharpens as you reach it.",
+          "lead": "Suit up. Eyes started as a fashion and lifestyle web magazine in 2013 and is now a family of brands, and Plus X rebuilt the whole identity out of the one word in the name. The team likened an editor choosing what to show, and from which angle, to a lens. So the app lays a transparent, glass-like layer over the content cards, tabs, menus and search bar, and the photos behind it bend as you move.",
+          "ptrs": [
+            "The reading behaviour: open an article and focus follows the refraction. The paragraph you are on sharpens while the text before and after stays blurred, so your eye stays put and you can still feel how much is left.",
+            "The type: a custom face called eyes sans, drawn for both Korean and English in six weights, holding the same letterforms from app to web to print.",
+            "The logos: the new mark keeps the recognisable parts of the old one while losing ornament, and the same design is applied to eyesmag, eyesshop and by eyes so the family reads as one system.",
+            "The lesson in it: the metaphor is not decoration on top of the product, it is the interaction model. Refraction guides the eye, focus controls the reading order, and the name predicts both.",
+            "The tradeoff worth naming: blurred text above and below is a deliberate readability bet, and it only works if the sharp passage is genuinely comfortable to read. The source publishes no performance or accessibility testing, so treat the reading claim as design intent."
+          ],
+          "why": "You will design app screens and a channel identity one day, and this is the strongest move available: find the physical behaviour hiding inside the brand name and make the interface do it. It also gives you a reusable rule, that one metaphor should govern the look and the interaction together.",
+          "body": "Suit up. Eyes started as a fashion and lifestyle web magazine in 2013 and is now a family of brands, and Plus X rebuilt the whole identity out of the one word in the name. The team likened an editor choosing what to show, and from which angle, to a lens. So the app lays a transparent, glass-like layer over the content cards, tabs, menus and search bar, and the photos behind it bend as you move. The reading behaviour: open an article and focus follows the refraction. The paragraph you are on sharpens while the text before and after stays blurred, so your eye stays put and you can still feel how much is left. The type: a custom face called eyes sans, drawn for both Korean and English in six weights, holding the same letterforms from app to web to print. The logos: the new mark keeps the recognisable parts of the old one while losing ornament, and the same design is applied to eyesmag, eyesshop and by eyes so the family reads as one system. The lesson in it: the metaphor is not decoration on top of the product, it is the interaction model. Refraction guides the eye, focus controls the reading order, and the name predicts both. The tradeoff worth naming: blurred text above and below is a deliberate readability bet, and it only works if the sharp passage is genuinely comfortable to read. The source publishes no performance or accessibility testing, so treat the reading claim as design intent.",
+          "plain": "The magazine's name is Eyes, so the designers made the app behave like an eye. A glass layer bends the pictures behind it, and as you read, the paragraph you are on comes into focus while the rest stays soft. It is the same thing your eye does when you look at one word on a page.",
+          "example": "Take a screen you have built, write its name in the middle of a page, and list three physical behaviours that word implies. Pick one and apply it to a single element, such as a card or a button, rather than the whole screen. That is the same move Plus X made, at a size you can finish tonight.",
+          "questions": [
+            {
+              "q": "What does the glass layer do?",
+              "a": "It sits over content cards, tabs, menus and the search bar, and refracts the photos behind it so the screen shifts like a lens."
+            },
+            {
+              "q": "How does focus guide reading?",
+              "a": "The current paragraph sharpens while the text before and after stays blurred, showing how much is left."
+            },
+            {
+              "q": "What was built for both Korean and English?",
+              "a": "A custom typeface called eyes sans, in six weights, used across app, web and print."
+            }
+          ],
+          "source_name": "Design Compass",
+          "source_url": "https://designcompass.org/en/2026/12/10/plus-x-eyes-rebrand/",
+          "reading_time": 4,
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#E8480C"
+          ],
+          "image": "img/2026-12-12-4.jpg",
+          "image_alt": "Cut-paper plate: a cobalt glass disc over a grid of squares, the squares inside the disc swollen and bent, one of them vermilion.",
+          "info_image": "img/2026-12-12-4-schematic.jpg",
+          "info_alt": "Schematic: three rectangles in a row behind a cobalt disc, the middle one solid and crisp, the outer two pale and soft-edged.",
+          "info_caption": "Diagram: the same row of cards seen through a lens, with only the one you are reading in focus.",
+          "info_labels": [
+            {
+              "t": "cards",
+              "x": 16,
+              "y": 92,
+              "c": "#141412"
+            },
+            {
+              "t": "the lens",
+              "x": 50,
+              "y": 92,
+              "c": "#2B4BE0"
+            },
+            {
+              "t": "only one in focus",
+              "x": 80,
+              "y": 92,
+              "c": "#E8480C"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-12-5",
+          "kind": "ON SCREEN",
+          "headline": "Whalefall Built the Whale's Stomach for Real, Then Filmed It in Infrared",
+          "deck": "Weta Workshop fabricated contracting, fleshy stomach chambers, robotics cameras filmed inside them, and ILM extended what the camera could not reach.",
+          "lead": "Suit up. In Brian Duffield's Whalefall, a diver with about an hour of air left in his tank ends up inside a sperm whale, and the production answered that with practical anatomy rather than a green screen. Weta Workshop built the stomach and esophagus interiors with muscular walls, viscous liquids and rigs that could simulate the whale's contractions, rolling and diving. Special effects supervisor Mark Hawker's rigs pushed the movement further.",
+          "ptrs": [
+            "How they filmed inside it: every stomach-interior shot was captured with stereo robotics cameras in infrared, using a set of practical contraptions built to hold the actor, Austin Abrams, inside the whale.",
+            "The team: production designer Ramsey Avery, visual effects supervisor Guillaume Rocheron and producer Annemarie Griggs led the effort, with ILM as principal VFX vendor (supervisors David Seager, Gabriel Reichle and Florian Witzel), The Yard contributing key elements and Spinwill handling visualization.",
+            "Why build it first: the CG work was an extension of a real object with real lighting and real movement, so the digital layer had something specific to match instead of inventing anatomy.",
+            "The story's clock: Jay Gardiner is played by Austin Abrams, his father Mitt by Josh Brolin, and the premise gives the character roughly one hour of air inside the whale.",
+            "The underwater side: the film also used a dedicated water tank for its underwater views, with digital effects extending what the tank could show.",
+            "The source note: this comes from befores and afters magazine issue 75, which interviews the VFX and practical teams, so the details are the crew's own account."
+          ],
+          "why": "You will make a reel with a shot you cannot afford to shoot. The move here is the cheap version: build a small physical thing, light it, film it badly on purpose, then let the edit carry the rest. Real texture sells the fake part.",
+          "body": "Suit up. In Brian Duffield's Whalefall, a diver with about an hour of air left in his tank ends up inside a sperm whale, and the production answered that with practical anatomy rather than a green screen. Weta Workshop built the stomach and esophagus interiors with muscular walls, viscous liquids and rigs that could simulate the whale's contractions, rolling and diving. Special effects supervisor Mark Hawker's rigs pushed the movement further. How they filmed inside it: every stomach-interior shot was captured with stereo robotics cameras in infrared, using a set of practical contraptions built to hold the actor, Austin Abrams, inside the whale. The team: production designer Ramsey Avery, visual effects supervisor Guillaume Rocheron and producer Annemarie Griggs led the effort, with ILM as principal VFX vendor (supervisors David Seager, Gabriel Reichle and Florian Witzel), The Yard contributing key elements and Spinwill handling visualization. Why build it first: the CG work was an extension of a real object with real lighting and real movement, so the digital layer had something specific to match instead of inventing anatomy. The story's clock: Jay Gardiner is played by Austin Abrams, his father Mitt by Josh Brolin, and the premise gives the character roughly one hour of air inside the whale. The underwater side: the film also used a dedicated water tank for its underwater views, with digital effects extending what the tank could show. The source note: this comes from befores and afters magazine issue 75, which interviews the VFX and practical teams, so the details are the crew's own account.",
+          "plain": "Instead of faking the inside of a whale entirely on a computer, the crew built a physical whale stomach you could put an actor inside, then filmed it with special cameras. The computer effects were added on top of something real, which is why the walls and liquids look and move like they weigh something. It is like painting over a real pencil sketch instead of starting from a blank page.",
+          "example": "Pick one shot in your next video that needs a place you do not have. Build a crude physical version out of paper, cloth or a cardboard box, light it with one lamp, and film it close. Then see whether the imperfection reads as texture instead of as a mistake.",
+          "questions": [
+            {
+              "q": "Who built the whale interiors?",
+              "a": "Weta Workshop, with practical rigs extended by special effects supervisor Mark Hawker."
+            },
+            {
+              "q": "How were the interior shots captured?",
+              "a": "With stereo robotics cameras in infrared, using practical contraptions built to hold the actor inside the whale."
+            },
+            {
+              "q": "Who did the digital effects?",
+              "a": "ILM as principal vendor, with The Yard contributing key elements."
+            }
+          ],
+          "source_name": "befores and afters",
+          "source_url": "https://beforesandafters.com/2026/12/11/building-practical-whale-stomachs-scanning-them-with-stereo-robotics-cameras-and-crafting-digital-vfx/",
+          "reading_time": 4,
+          "accent": "#E8480C",
+          "accents": [
+            "#E8480C"
+          ],
+          "image": "img/2026-12-12-5.jpg",
+          "image_alt": "Cut-paper plate: a large ink whale silhouette with a vermilion cavity cut inside and one tiny cobalt triangle inside the cavity.",
+          "info_image": "img/2026-12-12-5-schematic.jpg",
+          "info_alt": "Schematic: a lumpy ink shape, two small cobalt camera boxes aimed at it, then an arrow into a smooth version of the same shape with a vermilion glow.",
+          "info_caption": "Diagram: build it rough, shoot it with two cameras, then let the digital layer smooth what the camera could not reach.",
+          "info_labels": [
+            {
+              "t": "the build",
+              "x": 16,
+              "y": 92,
+              "c": "#141412"
+            },
+            {
+              "t": "cameras",
+              "x": 50,
+              "y": 92,
+              "c": "#2B4BE0"
+            },
+            {
+              "t": "digital extension",
+              "x": 80,
+              "y": 92,
+              "c": "#E8480C"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-12-6",
+          "kind": "TRY THIS",
+          "headline": "Write Your Confidence Before You Check the Answer",
+          "deck": "The radiologists in today's study got better at knowing when they might be wrong. You can train the same muscle with a pen.",
+          "lead": "Suit up. In the UCL study, only two of 11 radiologists were well calibrated on their own, and with AI support eight were. Calibration is the gap between how sure you feel and how often you are right, and unlike knowledge it improves fast, because you can measure it yourself with a pen and a page of questions.",
+          "ptrs": [
+            "The drill: take twenty questions you have not answered yet. Before checking each answer, write a number from 1 to 5 for how sure you are. Then mark it right or wrong. Nothing else, no re-reading.",
+            "The read: group your answers by confidence. If your 5s are right 90% of the time, you are well calibrated at the top. If your 3s are right half the time, that is what a 3 should mean. What matters is whether the number predicts the outcome.",
+            "The expensive column: the questions you were sure about and got wrong. Those cost marks silently, because you never went back to check them. Write down what made them feel easy.",
+            "The second pass: redo the same set a day later. Calibration improves with feedback, and that improvement shows up faster than raw accuracy does.",
+            "Why twenty minutes is worth it during exams: knowing which answers to spend your last ten minutes checking is worth more than another hour of reading, and the check is free."
+          ],
+          "why": "You are in the middle of exams, and the marks you lose are usually the ones you were confident about. This drill turns that from a feeling into a number you can act on, and it takes one page and one sitting.",
+          "body": "Suit up. In the UCL study, only two of 11 radiologists were well calibrated on their own, and with AI support eight were. Calibration is the gap between how sure you feel and how often you are right, and unlike knowledge it improves fast, because you can measure it yourself with a pen and a page of questions. The drill: take twenty questions you have not answered yet. Before checking each answer, write a number from 1 to 5 for how sure you are. Then mark it right or wrong. Nothing else, no re-reading. The read: group your answers by confidence. If your 5s are right 90% of the time, you are well calibrated at the top. If your 3s are right half the time, that is what a 3 should mean. What matters is whether the number predicts the outcome. The expensive column: the questions you were sure about and got wrong. Those cost marks silently, because you never went back to check them. Write down what made them feel easy. The second pass: redo the same set a day later. Calibration improves with feedback, and that improvement shows up faster than raw accuracy does. Why twenty minutes is worth it during exams: knowing which answers to spend your last ten minutes checking is worth more than another hour of reading, and the check is free.",
+          "plain": "Being calibrated means your confidence matches reality: when you feel 90% sure, you are right about 90% of the time. Most people are overconfident on the questions they find easy, which is exactly where they stop checking. Writing a number before you look at the answer turns that into something you can see.",
+          "example": "Take the last practice paper you did and cover the answers. For each question, write 1 to 5 for confidence, then check. Count how many of your 5s were wrong. That count is your most expensive habit, and it is usually small enough to fix in one revision session.",
+          "questions": [
+            {
+              "q": "What does calibration mean here?",
+              "a": "How closely your stated confidence matches how often you are actually right."
+            },
+            {
+              "q": "Why do the confident-and-wrong questions matter most?",
+              "a": "They are the ones you never go back to check, so they cost marks silently."
+            },
+            {
+              "q": "How many radiologists were well calibrated alone, and with AI?",
+              "a": "Two of 11 alone, eight with AI support."
+            }
+          ],
+          "source_name": "",
+          "source_url": "",
+          "reading_time": 3,
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0"
+          ],
+          "image": "img/2026-12-12-6.jpg",
+          "image_alt": "Cut-paper plate: a target of three ink rings with five small dots clustered off centre, one of them vermilion.",
+          "info_image": "img/2026-12-12-6-schematic.jpg",
+          "info_alt": "Schematic: a blank card, an arrow to a row of five squares with the last one ringed, then an arrow to a solid circle and an outlined circle.",
+          "info_caption": "Diagram: answer, rate how sure you are, then find out whether the rating predicted the result.",
+          "info_labels": [
+            {
+              "t": "answer it",
+              "x": 14,
+              "y": 92,
+              "c": "#141412"
+            },
+            {
+              "t": "rate your sureness",
+              "x": 46,
+              "y": 92,
+              "c": "#E8480C"
+            },
+            {
+              "t": "check it",
+              "x": 80,
+              "y": 92,
+              "c": "#2B4BE0"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "number": 55,
       "date": "2026-12-11",
       "items": [
