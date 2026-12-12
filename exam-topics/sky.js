@@ -85,3 +85,62 @@
   var days = Math.round((new Date(next.d.getFullYear(),next.d.getMonth(),next.d.getDate()) - new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);
   el.textContent = days === 0 ? next.name + ' is today' : days === 1 ? next.name + ' is tomorrow' : next.name + ' in ' + days + ' days';
 })();
+
+/* ---------- section 1 practice ---------- */
+(function(){
+  var quiz = document.getElementById('quiz');
+  if(!quiz) return;
+  var qs = [].slice.call(quiz.querySelectorAll('.q'));
+  var readout = document.getElementById('qscore');
+  var final = document.getElementById('qfinal');
+  var total = qs.length;
+
+  function paint(){
+    var done = 0, right = 0;
+    qs.forEach(function(q){
+      var picked = q.getAttribute('data-picked');
+      if(picked !== null){ done++; if(+picked === +q.getAttribute('data-a')) right++; }
+    });
+    if(readout) readout.textContent = done + ' of ' + total + ' answered' + (done ? ' \u00b7 ' + right + ' right' : '');
+    if(final){
+      if(done === total) final.textContent = right + ' of ' + total + ' right.' + (right === total ? ' Every one.' : right >= 7 ? ' Section 1 is in good shape.' : ' Worth another pass over the reasons.');
+      else final.textContent = 'Score appears when you have answered all ten.';
+    }
+  }
+
+  qs.forEach(function(q){
+    var opts = [].slice.call(q.querySelectorAll('.opt'));
+    var why = q.querySelector('.why');
+    var ans = +q.getAttribute('data-a');
+    opts.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(q.hasAttribute('data-picked')) return;
+        var pick = +btn.getAttribute('data-i');
+        q.setAttribute('data-picked', String(pick));
+        opts.forEach(function(b){
+          var i = +b.getAttribute('data-i');
+          if(i === ans) b.classList.add('correct');
+          else if(i === pick) b.classList.add('wrong');
+          b.disabled = true;
+        });
+        if(why) why.hidden = false;
+        paint();
+      });
+    });
+  });
+
+  function reset(){
+    qs.forEach(function(q){
+      q.removeAttribute('data-picked');
+      [].slice.call(q.querySelectorAll('.opt')).forEach(function(b){ b.disabled = false; b.classList.remove('correct','wrong'); });
+      var why = q.querySelector('.why'); if(why) why.hidden = true;
+    });
+    paint();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  ['qreset','qagain'].forEach(function(id){
+    var b = document.getElementById(id);
+    if(b) b.addEventListener('click', reset);
+  });
+  paint();
+})();

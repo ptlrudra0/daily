@@ -1,6 +1,6 @@
 const fs=require('fs');
 const P=JSON.parse(fs.readFileSync('topics.json','utf8'));
-const NAV=[['topics.html','Topics'],['materials.html','Materials']];
+const NAV=[['topics.html','Topics'],['practice.html','Practice'],['materials.html','Materials']];
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const total=P.reduce((a,p)=>a+p.units.reduce((b,u)=>b+u.items.length,0),0);
 const counts=P.map(p=>p.units.reduce((b,u)=>b+u.items.length,0));
@@ -18,7 +18,7 @@ function head(title,desc,current){
 <meta name="description" content="${esc(desc)}">
 <link rel="preload" href="assets/fonts/space.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="sky.css?v=4">
+<link rel="stylesheet" href="sky.css?v=5">
 </head>
 <body>
 <div class="site">
@@ -37,7 +37,7 @@ const foot=(extra='')=>`
   <p class="micro">${extra||'MSUD103 · CEUC103 · EEUD101'}</p>
 </footer>
 </div>
-<script src="sky.js?v=4"></script>
+<script src="sky.js?v=5"></script>
 </body>
 </html>
 `;
@@ -116,6 +116,73 @@ ${topicsBody}
   <p class="empty hidden" id="empty">No topic matches that. Try a shorter word.</p>
 ` + foot('102 topics · 3 papers');
 
+
+/* ---------------- section 1 practice ---------------- */
+const QS = [
+ {u:'Unit 1', q:'If y = e<sup>2x</sup> sin 3x, what is dy/dx?',
+  o:['e<sup>2x</sup>(2 sin 3x + 3 cos 3x)','e<sup>2x</sup>(2 sin 3x \u2212 3 cos 3x)','3e<sup>2x</sup> cos 3x','e<sup>2x</sup>(3 sin 3x + 2 cos 3x)'],
+  a:0, why:'Product rule: 2e<sup>2x</sup> sin 3x + 3e<sup>2x</sup> cos 3x. The 2 comes from differentiating the exponential, the 3 from differentiating sin 3x.'},
+ {u:'Unit 1', q:'The Maclaurin expansion of log(1 + x), up to the term in x\u00b3, is',
+  o:['x \u2212 x\u00b2/2 + x\u00b3/3','x + x\u00b2/2 + x\u00b3/3','x \u2212 x\u00b2 + x\u00b3','x \u2212 x\u00b2/2 \u2212 x\u00b3/3'],
+  a:0, why:'f(0) = 0, f\u2032(0) = 1, f\u2033(0) = \u22121, f\u2034(0) = 2, so the series is x \u2212 x\u00b2/2 + x\u00b3/3. The signs alternate.'},
+ {u:'Unit 2', q:'If u = (x\u00b2 + y\u00b2)/(x + y), then x \u2202u/\u2202x + y \u2202u/\u2202y equals',
+  o:['u','2u','u/2','0'],
+  a:0, why:'u is homogeneous of degree 1, so Euler\u2019s theorem gives x u<sub>x</sub> + y u<sub>y</sub> = 1\u00b7u. No differentiation needed.'},
+ {u:'Unit 2', q:'The function f(x, y) = x\u00b2 + y\u00b2 \u2212 4x \u2212 6y + 13 has',
+  o:['a minimum at (2, 3)','a maximum at (2, 3)','a saddle point at (2, 3)','no stationary point'],
+  a:0, why:'f<sub>x</sub> = 2x \u2212 4 = 0 and f<sub>y</sub> = 2y \u2212 6 = 0 give (2, 3). Then rt \u2212 s\u00b2 = 2\u00d72 \u2212 0 = 4 > 0 with r = 2 > 0, so it is a minimum.'},
+ {u:'Unit 3', q:'An integrating factor for dy/dx + y cot x = 2 cos x is',
+  o:['sin x','cos x','tan x','e<sup>cos x</sup>'],
+  a:0, why:'P = cot x, so the factor is e<sup>\u222bcot x dx</sup> = e<sup>ln sin x</sup> = sin x.'},
+ {u:'Unit 3', q:'The equation (2xy + y\u00b2) dx + (x\u00b2 + 2xy) dy = 0 is',
+  o:['exact','not exact, but made exact by 1/x\u00b2','linear in y','homogeneous of degree 2'],
+  a:0, why:'With M = 2xy + y\u00b2 and N = x\u00b2 + 2xy, \u2202M/\u2202y = 2x + 2y and \u2202N/\u2202x = 2x + 2y. They match, so it is exact.'},
+ {u:'Unit 4', q:'For y\u2033 + 4y = sin 2x, the correct form of the particular integral is',
+  o:['x(A cos 2x + B sin 2x)','A cos 2x + B sin 2x','A sin 2x','x\u00b2(A cos 2x + B sin 2x)'],
+  a:0, why:'sin 2x already solves the homogeneous equation (roots \u00b12i), so the trial solution is multiplied by x once. A second x would be wrong.'},
+ {u:'Unit 4', q:'The general solution of x\u00b2y\u2033 + xy\u2032 \u2212 y = 0, for x > 0, is',
+  o:['y = c\u2081x + c\u2082/x','y = c\u2081 cos(ln x) + c\u2082 sin(ln x)','y = c\u2081 + c\u2082 ln x','y = c\u2081x + c\u2082x ln x'],
+  a:0, why:'Put x = e<sup>t</sup>: the auxiliary equation is m(m \u2212 1) + m \u2212 1 = m\u00b2 \u2212 1 = 0, so m = \u00b11 and y = c\u2081e<sup>t</sup> + c\u2082e<sup>\u2212t</sup> = c\u2081x + c\u2082/x.'},
+ {u:'Unit 5', q:'In relational algebra, the operation that keeps only chosen columns of a relation is',
+  o:['projection','selection','union','natural join'],
+  a:0, why:'Projection picks columns; selection picks rows that satisfy a condition.'},
+ {u:'Unit 5', q:'A set A has 4 elements. How many subsets does A have, including the empty set and A itself?',
+  o:['16','8','4','15'],
+  a:0, why:'Each of the 4 elements is either in or out, so there are 2\u2074 = 16 subsets. 15 is the count of proper subsets.'}
+];
+
+const TARGET = [2,0,3,1,3,1,2,0,1,3];
+function spread(q,i){
+  var t = TARGET[i % TARGET.length], a = q.a, n = q.o.length, out = [], shift = (t - a + n) % n;
+  for(var j=0;j<n;j++) out.push(q.o[(j - shift + n) % n]);
+  return {u:q.u, q:q.q, o:out, a:t, why:q.why};
+}
+
+const practice = head('Section 1 practice \u00b7 MSUD103','Ten multiple-choice questions on the MSUD103 syllabus, the kind that fill the first twenty minutes of the paper. Tap an answer and read the reason.','Practice') + `
+  <div class="section-heading">
+    <h2>Section 1 practice.</h2>
+    <p>Ten MCQs, one mark each, the kind that fill the first twenty minutes of the paper. Tap an answer and the reason follows.</p>
+  </div>
+  <div class="toolbar">
+    <span class="readout" id="qscore" aria-live="polite">0 of ${QS.length} answered</span>
+    <button class="text-link plain" id="qreset" type="button">Start again</button>
+  </div>
+  <div class="sheet" id="quiz">
+${QS.map((q0,i)=>((q)=>`    <section class="q" data-a="${q.a}">
+      <div class="q-head"><span class="q-n">${pad(i+1)}</span><span class="q-u">${esc(q.u)}</span></div>
+      <p class="q-t">${q.q}</p>
+      <div class="opts" role="group" aria-label="Answer options">
+${q.o.map((o,j)=>`        <button class="opt" type="button" data-i="${j}"><span class="k">${'ABCD'[j]}</span><span class="v">${o}</span></button>`).join('\n')}
+      </div>
+      <p class="why" hidden>${q.why}</p>
+    </section>`)(spread(q0,i))).join('\n')}
+  </div>
+  <div class="score-block">
+    <p class="score" id="qfinal" aria-live="polite">Score appears when you have answered all ten.</p>
+    <button class="btn" id="qagain" type="button">Start again</button>
+  </div>
+` + foot('MSUD103 \u00b7 Section 1 practice');
+
 /* ---------------- materials ---------------- */
 const FILES=[
  ['Maths','Official syllabus: Maths','MSUD103, the teacher\'s own file · PDF · 384 KB · 3 pages','msud103-syllabus-official.pdf'],
@@ -124,6 +191,7 @@ const FILES=[
  ['Maths','Mock paper: Unit 5','v2, 50 marks, with key · PDF · 110 KB · 4 pages','msud103-mock-unit-5.pdf'],
  ['Maths','Most likely questions','top picks, a best guess · PDF · 46 KB · 1 page','msud103-most-likely-questions.pdf'],
  ['Maths','Coverage addendum','syllabus lines the mocks miss, answers · PDF · 31 KB · 1 page','msud103-coverage-addendum.pdf'],
+ ['Maths','Formula and cases sheet (Hetarth)','Hetarth’s own file, built on the Classroom material · 40 methods, two worked examples each · 00-MSUD103_Formula_and_Cases_Sheet-13940f91.pdf · PDF · 1.3 MB · 52 pages','00-MSUD103_Formula_and_Cases_Sheet-13940f91.pdf'],
  ['CPF','Mock paper: all seven units','v2, 50 marks, with key · PDF · 77 KB · 5 pages','ceuc103-mock-all-units.pdf'],
  ['CPF','Question bank: 50 marks','the full 50-mark paper, all seven units · PDF · 44 KB · 6 pages','ceuc103-question-bank-50-marks.pdf'],
  ['CPF','Revision notes: Units 1-7','one section per unit · PDF · 46 KB · 7 pages','ceuc103-revision-notes-units-1-7.pdf'],
@@ -174,5 +242,6 @@ const links = `<!DOCTYPE html>
 fs.writeFileSync('index.html',home);
 fs.writeFileSync('topics.html',topics);
 fs.writeFileSync('materials.html',materials);
+fs.writeFileSync('practice.html',practice);
 fs.writeFileSync('links.html',links);
-console.log('built', ['index','topics','materials'].map(f=>f+' '+fs.statSync(f+'.html').size).join(' | '));
+console.log('built', ['index','topics','practice','materials'].map(f=>f+' '+fs.statSync(f+'.html').size).join(' | '));

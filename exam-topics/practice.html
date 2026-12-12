@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E6F1FA">
+<script>document.documentElement.classList.add("js")</script>
+<title>Section 1 practice · MSUD103</title>
+<meta name="description" content="Ten multiple-choice questions on the MSUD103 syllabus, the kind that fill the first twenty minutes of the paper. Tap an answer and read the reason.">
+<link rel="preload" href="assets/fonts/space.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="sky.css?v=5">
+</head>
+<body>
+<div class="site">
+<header>
+  <a class="wordmark" href="index.html" aria-label="Exam topics, home">exam.</a>
+  <nav aria-label="Main">
+    <a href="topics.html">Topics</a>
+    <a href="practice.html" aria-current="page">Practice</a>
+    <a href="materials.html">Materials</a>
+  </nav>
+</header>
+<main id="main">
+  <div class="section-heading">
+    <h2>Section 1 practice.</h2>
+    <p>Ten MCQs, one mark each, the kind that fill the first twenty minutes of the paper. Tap an answer and the reason follows.</p>
+  </div>
+  <div class="toolbar">
+    <span class="readout" id="qscore" aria-live="polite">0 of 10 answered</span>
+    <button class="text-link plain" id="qreset" type="button">Start again</button>
+  </div>
+  <div class="sheet" id="quiz">
+    <section class="q" data-a="2">
+      <div class="q-head"><span class="q-n">01</span><span class="q-u">Unit 1</span></div>
+      <p class="q-t">If y = e<sup>2x</sup> sin 3x, what is dy/dx?</p>
+      <div class="opts" role="group" aria-label="Answer options">
+        <button class="opt" type="button" data-i="0"><span class="k">A</span><span class="v">3e<sup>2x</sup> cos 3x</span></button>
+        <button class="opt" type="button" data-i="1"><span class="k">B</span><span class="v">e<sup>2x</sup>(3 sin 3x + 2 cos 3x)</span></button>
+        <button class="opt" type="button" data-i="2"><span class="k">C</span><span class="v">e<sup>2x</sup>(2 sin 3x + 3 cos 3x)</span></button>
+        <button class="opt" type="button" data-i="3"><span class="k">D</span><span class="v">e<sup>2x</sup>(2 sin 3x − 3 cos 3x)</span></button>
+      </div>
+      <p class="why" hidden>Product rule: 2e<sup>2x</sup> sin 3x + 3e<sup>2x</sup> cos 3x. The 2 comes from differentiating the exponential, the 3 from differentiating sin 3x.</p>
+    </section>
+    <section class="q" data-a="0">
+      <div class="q-head"><span class="q-n">02</span><span class="q-u">Unit 1</span></div>
+      <p class="q-t">The Maclaurin expansion of log(1 + x), up to the term in x³, is</p>
+      <div class="opts" role="group" aria-label="Answer options">
+        <button class="opt" type="button" data-i="0"><span class="k">A</span><span class="v">x − x²/2 + x³/3</span></button>
+        <button class="opt" type="button" data-i="1"><span class="k">B</span><span class="v">x + x²/2 + x³/3</span></button>
+        <button class="opt" type="button" data-i="2"><span class="k">C</span><span class="v">x − x² + x³</span></button>
+        <button class="opt" type="button" data-i="3"><span class="k">D</span><span class="v">x − x²/2 − x³/3</span></button>
+      </div>
+      <p class="why" hidden>f(0) = 0, f′(0) = 1, f″(0) = −1, f‴(0) = 2, so the series is x − x²/2 + x³/3. The signs alternate.</p>
+    </section>
+    <section class="q" data-a="3">
+      <div class="q-head"><span class="q-n">03</span><span class="q-u">Unit 2</span></div>
+      <p class="q-t">If u = (x² + y²)/(x + y), then x ∂u/∂x + y ∂u/∂y equals</p>
+      <div class="opts" role="group" aria-label="Answer options">
+        <button class="opt" type="button" data-i="0"><span class="k">A</span><span class="v">2u</span></button>
+        <button class="opt" type="button" data-i="1"><span class="k">B</span><span class="v">u/2</span></button>
+        <button class="opt" type="button" data-i="2"><span class="k">C</span><span class="v">0</span></button>
+        <button class="opt" type="button" data-i="3"><span class="k">D</span><span class="v">u</span></button>
+      </div>
+      <p class="why" hidden>u is homogeneous of degree 1, so Euler’s theorem gives x u<sub>x</sub> + y u<sub>y</sub> = 1·u. No differentiation needed.</p>
+    </section>
+    <section class="q" data-a="1">
+      <div class="q-head"><span class="q-n">04</span><span class="q-u">Unit 2</span></div>
+      <p class="q-t">The function f(x, y) = x² + y² − 4x − 6y + 13 has</p>
+      <div class="opts" role="group" aria-label="Answer options">
+        <button class="opt" type="button" data-i="0"><span class="k">A</span><span class="v">no stationary point</span></button>
+        <button class="opt" type="button" data-i="1"><span class="k">B</span><span class="v">a minimum at (2, 3)</span></button>
+        <button class="opt" type="button" data-i="2"><span class="k">C</span><span class="v">a maximum at (2, 3)</span></button>
+        <button class="opt" type="button" data-i="3"><span class="k">D</span><span class="v">a saddle point at (2, 3)</span></button>
+      </div>
+      <p class="why" hidden>f<sub>x</sub> = 2x − 4 = 0 and f<sub>y</sub> = 2y − 6 = 0 give (2, 3). Then rt − s² = 2×2 − 0 = 4 > 0 with r = 2 > 0, so it is a minimum.</p>
+    </section>
+    <section class="q" data-a="3">
+      <div class="q-head"><span class="q-n">05</span><span class="q-u">Unit 3</span></div>
+      <p class="q-t">An integrating factor for dy/dx + y cot x = 2 cos x is</p>
+      <div class="opts" role="group" aria-label="Answer options">
+        <button class="opt" type="button" data-i="0"><span class="k">A</span><span class="v">cos x</span></button>
+        <button class="opt" type="button" data-i="1"><span class="k">B</span><span class="v">tan x</span></button>
+        <button class="opt" type="button" data-i="2"><span class="k">C</span><span class="v">e<sup>cos x</sup></span></button>
+        <button class="opt" type="button" data-i="3"><span class="k">D</span><span class="v">sin x</span></button>
+      </div>
+      <p class="why" hidden>P = cot x, so the factor is e<sup>∫cot x dx</sup> = e<sup>ln sin x</sup> = sin x.</p>
+    </section>
+    <section class="q" data-a="1">
+      <div class="q-head"><span class="q-n">06</span><span class="q-u">Unit 3</span></div>
+      <p class="q-t">The equation (2xy + y²) dx + (x² + 2xy) dy = 0 is</p>
+      <div class="opts" role="group" aria-label="Answer options">
+        <button class="opt" type="button" data-i="0"><span class="k">A</span><span class="v">homogeneous of degree 2</span></button>
+        <button class="opt" type="button" data-i="1"><span class="k">B</span><span class="v">exact</span></button>
+        <button class="opt" type="button" data-i="2"><span class="k">C</span><span class="v">not exact, but made exact by 1/x²</span></button>
+        <button class="opt" type="button" data-i="3"><span class="k">D</span><span class="v">linear in y</span></button>
+      </div>
+      <p class="why" hidden>With M = 2xy + y² and N = x² + 2xy, ∂M/∂y = 2x + 2y and ∂N/∂x = 2x + 2y. They match, so it is exact.</p>
+    </section>
+    <section class="q" data-a="2">
+      <div class="q-head"><span class="q-n">07</span><span class="q-u">Unit 4</span></div>
+      <p class="q-t">For y″ + 4y = sin 2x, the correct form of the particular integral is</p>
+      <div class="opts" role="group" aria-label="Answer options">
+        <button class="opt" type="button" data-i="0"><span class="k">A</span><span class="v">A sin 2x</span></button>
+        <button class="opt" type="button" data-i="1"><span class="k">B</span><span class="v">x²(A cos 2x + B sin 2x)</span></button>
+        <button class="opt" type="button" data-i="2"><span class="k">C</span><span class="v">x(A cos 2x + B sin 2x)</span></button>
+        <button class="opt" type="button" data-i="3"><span class="k">D</span><span class="v">A cos 2x + B sin 2x</span></button>
+      </div>
+      <p class="why" hidden>sin 2x already solves the homogeneous equation (roots ±2i), so the trial solution is multiplied by x once. A second x would be wrong.</p>
+    </section>
+    <section class="q" data-a="0">
+      <div class="q-head"><span class="q-n">08</span><span class="q-u">Unit 4</span></div>
+      <p class="q-t">The general solution of x²y″ + xy′ − y = 0, for x > 0, is</p>
+      <div class="opts" role="group" aria-label="Answer options">
+        <button class="opt" type="button" data-i="0"><span class="k">A</span><span class="v">y = c₁x + c₂/x</span></button>
+        <button class="opt" type="button" data-i="1"><span class="k">B</span><span class="v">y = c₁ cos(ln x) + c₂ sin(ln x)</span></button>
+        <button class="opt" type="button" data-i="2"><span class="k">C</span><span class="v">y = c₁ + c₂ ln x</span></button>
+        <button class="opt" type="button" data-i="3"><span class="k">D</span><span class="v">y = c₁x + c₂x ln x</span></button>
+      </div>
+      <p class="why" hidden>Put x = e<sup>t</sup>: the auxiliary equation is m(m − 1) + m − 1 = m² − 1 = 0, so m = ±1 and y = c₁e<sup>t</sup> + c₂e<sup>−t</sup> = c₁x + c₂/x.</p>
+    </section>
+    <section class="q" data-a="1">
+      <div class="q-head"><span class="q-n">09</span><span class="q-u">Unit 5</span></div>
+      <p class="q-t">In relational algebra, the operation that keeps only chosen columns of a relation is</p>
+      <div class="opts" role="group" aria-label="Answer options">
+        <button class="opt" type="button" data-i="0"><span class="k">A</span><span class="v">natural join</span></button>
+        <button class="opt" type="button" data-i="1"><span class="k">B</span><span class="v">projection</span></button>
+        <button class="opt" type="button" data-i="2"><span class="k">C</span><span class="v">selection</span></button>
+        <button class="opt" type="button" data-i="3"><span class="k">D</span><span class="v">union</span></button>
+      </div>
+      <p class="why" hidden>Projection picks columns; selection picks rows that satisfy a condition.</p>
+    </section>
+    <section class="q" data-a="3">
+      <div class="q-head"><span class="q-n">10</span><span class="q-u">Unit 5</span></div>
+      <p class="q-t">A set A has 4 elements. How many subsets does A have, including the empty set and A itself?</p>
+      <div class="opts" role="group" aria-label="Answer options">
+        <button class="opt" type="button" data-i="0"><span class="k">A</span><span class="v">8</span></button>
+        <button class="opt" type="button" data-i="1"><span class="k">B</span><span class="v">4</span></button>
+        <button class="opt" type="button" data-i="2"><span class="k">C</span><span class="v">15</span></button>
+        <button class="opt" type="button" data-i="3"><span class="k">D</span><span class="v">16</span></button>
+      </div>
+      <p class="why" hidden>Each of the 4 elements is either in or out, so there are 2⁴ = 16 subsets. 15 is the count of proper subsets.</p>
+    </section>
+  </div>
+  <div class="score-block">
+    <p class="score" id="qfinal" aria-live="polite">Score appears when you have answered all ten.</p>
+    <button class="btn" id="qagain" type="button">Start again</button>
+  </div>
+
+</main>
+<footer>
+  <p>Topic lines open a YouTube search in a new tab. The mocks are practice papers with worked keys, not official university papers.</p>
+  <p class="micro">MSUD103 · Section 1 practice</p>
+</footer>
+</div>
+<script src="sky.js?v=5"></script>
+</body>
+</html>

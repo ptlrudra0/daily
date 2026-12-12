@@ -176,6 +176,35 @@ body.paused .clouds i{animation-play-state:paused}
 .linkrow:first-child{border-top:0}
 .linkrow em{font-style:normal;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;opacity:.7}
 
+/* ---------- section 1 practice ---------- */
+.q{padding:22px 20px;border-top:1px solid var(--ink)}
+.q:first-child{border-top:0}
+.q-head{display:flex;gap:14px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;opacity:.72;margin-bottom:12px}
+.q-t{font-size:17px;line-height:1.4;margin-bottom:16px;max-width:52ch}
+.opts{display:grid;gap:8px;max-width:56ch}
+.opt{display:flex;gap:12px;align-items:baseline;text-align:left;width:100%;padding:13px 14px;
+  border:1px solid rgba(120,53,29,.28);background:transparent;font:inherit;font-size:15.5px;
+  line-height:1.35;color:inherit;cursor:pointer;min-height:48px;
+  transition:background .18s var(--ease),border-color .18s var(--ease),transform .12s var(--ease)}
+.opt .k{font-size:11px;letter-spacing:.09em;opacity:.6;min-width:1.1em}
+.opt:hover:not(:disabled){background:rgba(120,53,29,.05)}
+.opt:active:not(:disabled){transform:scale(.996)}
+.opt.correct{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.opt.correct .k{opacity:.85}
+.opt.wrong{border-color:var(--ink);opacity:.7;text-decoration:line-through;text-decoration-thickness:1px}
+.opt:disabled{cursor:default}
+.why{margin-top:14px;font-size:14px;line-height:1.5;max-width:52ch;opacity:.9}
+.why[hidden]{display:none}
+.score-block{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;
+  padding:22px 20px;border-top:1px solid var(--ink);background:var(--ground)}
+.score{font-size:15px}
+.btn{background:var(--paper);border:1px solid var(--ink);padding:12px 18px;min-height:48px;
+  font:inherit;font-size:14px;letter-spacing:.02em;cursor:pointer;transition:background .18s var(--ease),transform .12s var(--ease)}
+.btn:hover{background:var(--ground)}
+.btn:active{transform:scale(.98)}
+button.text-link.plain{background:none;border:0;border-bottom:1px solid currentColor;
+  padding:10px 0;min-height:44px;font:inherit;font-size:14px;cursor:pointer}
+
 /* ---------- footer ---------- */
 footer{display:flex;flex-wrap:wrap;gap:18px;align-items:baseline;justify-content:space-between;
   border-top:1px solid var(--ink);padding:24px 20px;background:var(--ground);font-size:12.5px}
@@ -213,9 +242,16 @@ footer p{max-width:46ch}
   .section-heading p{text-align:right}
   .toolbar{padding:16px 36px}
   .paper-head{padding:30px 36px 14px}
-  .unit-head,.row,.file,.linkrow,.empty{padding-left:36px;padding-right:36px}
+  .unit-head,.row,.file,.linkrow,.empty,.q,.score-block{padding-left:36px;padding-right:36px}
   .row a.t{font-size:16px}
   footer{padding:26px 36px}
+}
+@media(min-width:900px){
+  #quiz{display:grid;grid-template-columns:1fr 1fr}
+  #quiz .q{border-top:1px solid var(--ink)}
+  #quiz .q:nth-child(-n+2){border-top:0}
+  #quiz .q:nth-child(odd){border-right:1px solid var(--ink)}
+  #quiz .q-t,#quiz .opts,#quiz .why{max-width:46ch}
 }
 @media(min-width:1100px){
   .row a.t{font-size:16.5px}
