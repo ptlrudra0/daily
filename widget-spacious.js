@@ -63,6 +63,32 @@ function firstUnreadIdx(issue, state) {
   return i === -1 ? issue.items.length : i;
 }
 
+// ---------- widget face: art + three-word title ----------
+// Plates live at the site root, not under /type-a4/.
+const ASSET = "https://ptlrudra0.github.io/daily/";
+
+// The widget shows a three-word title; the full headline stays in the reader.
+// content.json carries it as "short". Older issues without it fall back to the
+// first three words of the headline, so the face never breaks.
+function shortTitle(it) {
+  const s = String(it.short || "").trim();
+  if (s) return s;
+  const words = String(it.headline || "")
+    .replace(/[\u2014\u2013:\u00b7]/g, " ")
+    .split(/\s+/)
+    .filter(Boolean);
+  return words.slice(0, 3).join(" ");
+}
+
+async function storyImage(it) {
+  if (!it.image) return null;
+  try {
+    return await new Request(ASSET + it.image).loadImage();
+  } catch (e) {
+    return null;
+  }
+}
+
 // ---------- wallpaper-slice geometry ----------
 // Home-screen widget rects per screenshot pixel height.
 // Technique and base table: the community "no-background"
@@ -429,27 +455,58 @@ async function buildWidget(issue, state, family, remList) {
   const acc = new Color((it.accents && it.accents[0]) || it.accent || "#E8480C");
 
   if (family === "small") {
-    w.setPadding(14, 16, 12, 16);
+    w.setPadding(12, 14, 10, 14);
     masthead(w, issue, true);
-    w.addSpacer();
+    w.addSpacer(3);
+    const pic = await storyImage(it);
+    if (pic) {
+      const im = w.addImage(pic);
+      im.imageSize = new Size(54, 36);
+      im.leftAlignImage();
+    }
+    w.addSpacer(4);
     const num = w.addText(String(idx + 1));
-    num.font = new Font("Impact", 44);
+    num.font = new Font("Impact", 16);
     num.textColor = acc;
-    const kind = w.addText(it.kind.toUpperCase());
-    kind.font = new Font("Menlo", 7);
-    kind.textColor = SOFT;
-    w.addSpacer(6);
+    const head = w.addText(shortTitle(it).toUpperCase());
+    head.font = new Font("Impact", 13);
+    head.textColor = INK;
+    head.lineLimit = 2;
+    head.minimumScaleFactor = 0.8;
+    w.addSpacer(3);
     addReminderRows(w, rems, acc, true);
-    w.addSpacer(5);
+    w.addSpacer(4);
     dashRow(w.addStack(), total, idx);
   } else if (family === "medium") {
     w.setPadding(14, 20, 12, 20);
     masthead(w, issue, false);
-    w.addSpacer();
-    const head = w.addText(it.headline.toUpperCase());
-    head.font = new Font("Impact", 17);
+    w.addSpacer(4);
+    const row = w.addStack();
+    row.layoutHorizontally();
+    row.centerAlignContent();
+    const col = row.addStack();
+    col.layoutVertically();
+    const kick = col.addStack();
+    kick.layoutHorizontally();
+    kick.bottomAlignContent();
+    const num = kick.addText(String(idx + 1));
+    num.font = new Font("Impact", 26);
+    num.textColor = acc;
+    const kind = kick.addText("  " + it.kind.toUpperCase());
+    kind.font = new Font("Menlo", 6.5);
+    kind.textColor = SOFT;
+    const head = col.addText(shortTitle(it).toUpperCase());
+    head.font = new Font("Impact", 16);
     head.textColor = INK;
     head.lineLimit = 2;
+    head.minimumScaleFactor = 0.8;
+    row.addSpacer(8);
+    const pic = await storyImage(it);
+    if (pic) {
+      const im = row.addImage(pic);
+      im.imageSize = new Size(96, 64);
+      im.rightAlignImage();
+    }
     w.addSpacer(6);
     addReminderRows(w, rems, acc, true);
     w.addSpacer(2);
@@ -467,8 +524,15 @@ async function buildWidget(issue, state, family, remList) {
     suffix.font = new Font("Menlo", 8);
     suffix.textColor = SOFT;
     w.addSpacer();
-    const head = w.addText(it.headline.toUpperCase());
-    head.font = new Font("Impact", 20);
+    const pic = await storyImage(it);
+    if (pic) {
+      const im = w.addImage(pic);
+      im.imageSize = new Size(140, 93);
+      im.leftAlignImage();
+    }
+    w.addSpacer(10);
+    const head = w.addText(shortTitle(it).toUpperCase());
+    head.font = new Font("Impact", 22);
     head.textColor = INK;
     head.lineLimit = 2;
     w.addSpacer(8);

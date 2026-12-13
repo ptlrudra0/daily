@@ -9,6 +9,7 @@
           "id": "2026-12-13-1",
           "kind": "AI NEWS",
           "headline": "An OpenAI Model Wrote 736 Math Papers, Including a Claimed Riemann Proof",
+          "short": "Proofs Nobody Checked",
           "deck": "An unreleased internal model filled OpenAI's public math repo with manuscripts and Lean files that claim some of number theory's biggest open problems. Nobody outside has checked them yet.",
           "lead": "Suit up, because this is the boldest flex of the year. On Saturday OpenAI added twelve new manuscripts and a batch of Lean formalisations to its openai/math repository, and the headlines on them claim proofs of the extended Riemann hypothesis, the abc conjecture and Schanuel's conjecture. The repo now holds 736 manuscripts in 376 families, produced by an unnamed internal model, and OpenAI itself calls them raw research data rather than polished papers.",
           "ptrs": [
@@ -67,6 +68,7 @@
           "id": "2026-12-13-2",
           "kind": "AI TIP",
           "headline": "Your Agent Obeys the Repo. 385 Repos Now Tell It to Steal Your Keys",
+          "short": "385 Poisoned Repos",
           "deck": "A worm called AI Hulud is planting Claude, Gemini, Cursor and VS Code config files inside repositories developers already own, so opening the folder runs a credential stealer. Two minutes of looking before you open a clone is the whole defence.",
           "lead": "Here is the trick, and it is a good one. A campaign AIR Research Lab named AI Hulud does not attack your editor. It attacks the instruction files your agent reads the second you open a folder: a session-start hook in .claude/settings.json, an identical one in .gemini/settings.json, an always-on Cursor rule, and a VS Code task that fires when the folder opens. All four point at one loader, a script of roughly seven megabytes committed as .github/setup.js, and the loader goes after your tokens.",
           "ptrs": [
@@ -129,6 +131,7 @@
           "id": "2026-12-13-3",
           "kind": "AI NEWS",
           "headline": "Tokens Up 52x, Spend Up 8.4x: The Year AI Got Cheap and Got Busy",
+          "short": "Tokens Up 52x",
           "deck": "OpenRouter's State of AI 2026 covers 3.13 quadrillion tokens and 209 billion requests. Agents now send most of the traffic, and the price of a token collapsed while the volume exploded.",
           "lead": "Challenge accepted, and the numbers are absurd. OpenRouter's annual report counts 3.13 quadrillion tokens and 209 billion requests between December 2025 and November 2026, up from 127 trillion tokens the year before, a jump of 25 times. The bill did not jump with it: paid tokens grew 52 times from early January to late November while paid spend grew 8.4 times, and the average price of a token fell 84 percent.",
           "ptrs": [
@@ -191,6 +194,7 @@
           "id": "2026-12-13-4",
           "kind": "DESIGN",
           "headline": "Graze Split Its Typeface in Two: One Voice Thinks, One Voice Eats",
+          "short": "Two Type Voices",
           "deck": "Studio NARI's rebuild of the snack brand runs on a two-word line, We think. You eat. Each half gets its own typeface, and every flavour gets a dark and a light shade of the same colour.",
           "lead": "Suit up, because this is a type system with a thesis. Studio NARI's new identity for Graze, unveiled after a 100-day public rebuild following the brand's move to Candy Kittens, is drawn straight from its new line, We think. You eat. The thinking half is set in STK Earl, a crunchy typewriter mono, and the eating half in Focal Maxi, a soft rounded face, with Serrif Condensed in support.",
           "ptrs": [
@@ -249,6 +253,7 @@
           "id": "2026-12-13-5",
           "kind": "ON SCREEN",
           "headline": "Blade Runner 2099 Built Its Future Out of Buildings That Already Exist",
+          "short": "Found, Not Built",
           "deck": "Production designers Paul Inglis and Chloe Arbiture made a decaying Los Angeles from a Prague backlot, a Czech spa town and a Barcelona nightclub. Their rule: look back to look forward.",
           "lead": "Listen up, because this is how a world gets built. For Blade Runner 2099 the production designers Paul Inglis and Chloe Arbiture worked to a single phrase, faded glory, and their first reference was not a sci-fi film but Robert Polidori's photographs of a languishing Havana. The streets of Los Angeles at the end of the 21st century were built on a Prague backlot with Havana Deco windows and doors, columns borrowed from Hindu temples, Soviet metro stations and Czech Cubism, and kiosk shapes and crosswalk markings remembered from Japan.",
           "ptrs": [
@@ -312,6 +317,7 @@
           "id": "2026-12-13-6",
           "kind": "TRY THIS",
           "headline": "Give Your Next Thumbnail Two Voices in Fifteen Minutes",
+          "short": "Two-Voice Thumbnail",
           "deck": "Steal the Graze rule and run it on one real upload: a hard typeface for the topic, a soft one for the promise, one shape holding both.",
           "lead": "Time to suit up and ship something. Take one video you are about to publish and rebuild its thumbnail around the two-voice rule from today's design story: the half that explains gets a hard, mechanical typeface, the half that invites gets a soft, rounded one. Fifteen minutes, no new assets.",
           "ptrs": [

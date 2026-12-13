@@ -40,6 +40,19 @@ function isRead(state, date, id) { return (state[date] || []).includes(id); }
 function firstUnread(issue, state) {
   return issue.items.find(it => !isRead(state, issue.date, it.id));
 }
+
+// The widget face shows a three-word title; the full headline stays in the reader.
+// content.json carries it as "short"; older issues fall back to the first three words.
+function shortTitle(it) {
+  const s = String(it.short || "").trim();
+  if (s) return s;
+  return String(it.headline || "")
+    .replace(/[\u2014\u2013:\u00b7]/g, " ")
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 3)
+    .join(" ");
+}
 function markRead(issue, id) {
   const s = loadState();
   const set = new Set(s[issue.date] || []);
@@ -113,10 +126,10 @@ async function buildWidget(issue, state) {
   mid.centerAlignContent();
   const left = mid.addStack();
   left.layoutVertically();
-  const head = left.addText(lead.headline);
+  const head = left.addText(shortTitle(lead));
   head.font = Font.semiboldSystemFont(19);
   head.textColor = INK;
-  head.lineLimit = 3;
+  head.lineLimit = 2;
   head.minimumScaleFactor = 0.8;
   mid.addSpacer(6);
   if (lead.image) {
