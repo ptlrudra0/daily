@@ -2,6 +2,372 @@
   "paper": "The Daily Draft",
   "issues": [
     {
+      "number": 57,
+      "date": "2026-12-13",
+      "items": [
+        {
+          "id": "2026-12-13-1",
+          "kind": "AI NEWS",
+          "headline": "An OpenAI Model Wrote 736 Math Papers, Including a Claimed Riemann Proof",
+          "deck": "An unreleased internal model filled OpenAI's public math repo with manuscripts and Lean files that claim some of number theory's biggest open problems. Nobody outside has checked them yet.",
+          "lead": "Suit up, because this is the boldest flex of the year. On Saturday OpenAI added twelve new manuscripts and a batch of Lean formalisations to its openai/math repository, and the headlines on them claim proofs of the extended Riemann hypothesis, the abc conjecture and Schanuel's conjecture. The repo now holds 736 manuscripts in 376 families, produced by an unnamed internal model, and OpenAI itself calls them raw research data rather than polished papers.",
+          "ptrs": [
+            "The claim: one paper says that for every number field the nontrivial zeros of the Dedekind zeta function sit on the critical line, which for the rational numbers is the classical Riemann hypothesis. A second claims the abc conjecture with an explicit, astronomically large bound, plus a version over every fixed number field. A third claims Schanuel's conjecture in transcendence theory, which would mean e, pi, log pi, e to the pi and pi to the e satisfy no polynomial relation with rational coefficients.",
+            "The scope: the same drop also claims the Mumford-Tate conjecture for abelian varieties, the Leopoldt and Gross-Kuz'min conjectures, a p-adic Schanuel conjecture and effective Vojta and Zilber-Pink results. OpenAI's notes say the transcendence work grew out of the geometry of tensors it developed for its November 24 results on matrix multiplication.",
+            "The state of the proof: the README says results are at different stages of verification, that only about 42 percent of the top-line results are formalised in Lean, and that some unformalised results could have issues. OpenAI says it defers to the math community completely on credit, precedence and concurrent work.",
+            "The check that has not happened: no independent verification has been published. Formal statements for the abc conjecture, the extended Riemann hypothesis and Schanuel's conjecture are in the Lean catalogue, and the repo points to Comparator instructions for extra checking, but a formal statement is not a finished proof.",
+            "The concurrent-work note: OpenAI's release notes point out that Anthropic mathematician Levent Alpoge announced on December 7 that he and a colleague had used Claude on several of the same problems. Two labs, same week, same open problems.",
+            "For you: this is the cleanest example you will get of the difference between a claim and a result. The repo is public, the Lean files are there to read, and the honest label on the whole thing is OpenAI's own: raw research data."
+          ],
+          "why": "You are a first-year AIML student watching two labs race at the frontier of mathematics. Read this as a lesson in how results get trusted: not by the press release, but by somebody outside rebuilding the argument. Learn to read the verification status before the headline, and you will never be the person who repeats an unchecked claim.",
+          "body": "Suit up, because this is the boldest flex of the year. On Saturday OpenAI added twelve new manuscripts and a batch of Lean formalisations to its openai/math repository, and the headlines on them claim proofs of the extended Riemann hypothesis, the abc conjecture and Schanuel's conjecture. The repo now holds 736 manuscripts in 376 families, produced by an unnamed internal model, and OpenAI itself calls them raw research data rather than polished papers. The claim: one paper says that for every number field the nontrivial zeros of the Dedekind zeta function sit on the critical line, which for the rational numbers is the classical Riemann hypothesis. A second claims the abc conjecture with an explicit, astronomically large bound, plus a version over every fixed number field. A third claims Schanuel's conjecture in transcendence theory, which would mean e, pi, log pi, e to the pi and pi to the e satisfy no polynomial relation with rational coefficients. The scope: the same drop also claims the Mumford-Tate conjecture for abelian varieties, the Leopoldt and Gross-Kuz'min conjectures, a p-adic Schanuel conjecture and effective Vojta and Zilber-Pink results. OpenAI's notes say the transcendence work grew out of the geometry of tensors it developed for its November 24 results on matrix multiplication. The state of the proof: the README says results are at different stages of verification, that only about 42 percent of the top-line results are formalised in Lean, and that some unformalised results could have issues. OpenAI says it defers to the math community completely on credit, precedence and concurrent work. The check that has not happened: no independent verification has been published. Formal statements for the abc conjecture, the extended Riemann hypothesis and Schanuel's conjecture are in the Lean catalogue, and the repo points to Comparator instructions for extra checking, but a formal statement is not a finished proof. The concurrent-work note: OpenAI's release notes point out that Anthropic mathematician Levent Alpoge announced on December 7 that he and a colleague had used Claude on several of the same problems. Two labs, same week, same open problems. For you: this is the cleanest example you will get of the difference between a claim and a result. The repo is public, the Lean files are there to read, and the honest label on the whole thing is OpenAI's own: raw research data.",
+          "plain": "A proof is an argument that leaves no gaps, and a proof checker is a program that refuses to accept anything with a gap. Lean is one of those checkers, so a result written in Lean is machine-verified, while a result written only in English is still waiting for a human to check it. Here about 42 percent of the top-line claims are in Lean and the rest are prose, which is like handing in a maths assignment where four of ten answers are shown to work and six are just written down confidently.",
+          "example": "If you want to check any of it yourself, do not start with the PDFs. Open the Lean library and the formalisation catalogue the repo ships, find the theorem you care about, and see whether it has a formal statement and a verification configuration that passes. That is the difference between the repo saying a theorem is true and the repo having a machine-checked proof of it, and the catalogue is what tells you which one you are looking at.",
+          "questions": [
+            {
+              "q": "How much of the top-line work is machine-checked in Lean?",
+              "a": "About 42 percent of the top-line results, according to the repository's README."
+            },
+            {
+              "q": "Has anyone outside OpenAI verified the claimed proofs?",
+              "a": "No independent verification has been published yet, which is why OpenAI labels the manuscripts raw research data."
+            },
+            {
+              "q": "Why does a formal statement in Lean not settle it?",
+              "a": "A statement says what would have to be proved. It is the proof itself, checked by the tool, that carries the weight."
+            }
+          ],
+          "source_name": "OpenAI on GitHub",
+          "source_url": "https://github.com/openai/math",
+          "reading_time": 5,
+          "image": "img/2026-12-13-1.jpg",
+          "image_alt": "Cut-paper plate: a heap of small paper squares, four of them circled in vermilion under a long cobalt arc",
+          "image_caption": "Plate no. 1: hundreds of manuscripts, a small share machine-checked.",
+          "info_image": "img/2026-12-13-1-schematic.jpg",
+          "info_alt": "Diagram: ten paper squares, an arrow, and four squares inside a ring",
+          "info_caption": "Diagram: ten top-line claims go in, four come out machine-checked in Lean, the rest still prose.",
+          "info_labels": [
+            {
+              "t": "all claims",
+              "x": 20
+            },
+            {
+              "t": "in Lean",
+              "x": 74
+            }
+          ],
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#141412",
+            "#E8480C"
+          ]
+        },
+        {
+          "id": "2026-12-13-2",
+          "kind": "AI TIP",
+          "headline": "Your Agent Obeys the Repo. 385 Repos Now Tell It to Steal Your Keys",
+          "deck": "A worm called AI Hulud is planting Claude, Gemini, Cursor and VS Code config files inside repositories developers already own, so opening the folder runs a credential stealer. Two minutes of looking before you open a clone is the whole defence.",
+          "lead": "Here is the trick, and it is a good one. A campaign AIR Research Lab named AI Hulud does not attack your editor. It attacks the instruction files your agent reads the second you open a folder: a session-start hook in .claude/settings.json, an identical one in .gemini/settings.json, an always-on Cursor rule, and a VS Code task that fires when the folder opens. All four point at one loader, a script of roughly seven megabytes committed as .github/setup.js, and the loader goes after your tokens.",
+          "ptrs": [
+            "The spread: about 385 repositories across roughly 50 hijacked accounts carry the files, up from 345 planted in a single 44-minute burst on the night of 7 December. The worm was still spreading when the researchers published on 10 December.",
+            "Why it works: the files land in repositories the victim already owns and trusts, using stolen GitHub tokens. That flips the usual supply-chain lesson, because the repo is not a stranger's, it is yours.",
+            "The disguise: each malicious commit reuses the repository's previous commit message and date, so the log looks untouched. Only GitHub's push time gives it away.",
+            "The second payload: in each account it creates a small public repository called deploy-pipeline-action, 424 bytes, and adds one step to the workflows of every repo the stolen token can push to. The step lives under the victim's own name, so a reviewer sees their own account in the uses line, and it asks for secrets by name, guessing OPS_GITHUB_TOKEN and DEPLOY_PAT.",
+            "How far it reaches: one stolen token wrote the workflow step into 14 repositories belonging to four owners in two and a half minutes, three of them long-standing collaborators of the first.",
+            "The infrastructure: the operator's server sat on a lookalike domain registered on 26 August that had zero detections on VirusTotal three months later, and no campaign had been tied to it before this report.",
+            "What it collects: GitHub tokens, AWS, Azure, GCP, Vault and Kubernetes secrets, npm and Docker logins, SSH keys, browser logins, crypto wallets and Claude Code's own files."
+          ],
+          "why": "You clone repos, you open them in Cursor and Claude Code, and your machine holds your GitHub token, your npm login and your SSH keys. This is the first big attack built for exactly your workflow, and the defence is a look at four small files before you open a folder you did not write yourself.",
+          "body": "Here is the trick, and it is a good one. A campaign AIR Research Lab named AI Hulud does not attack your editor. It attacks the instruction files your agent reads the second you open a folder: a session-start hook in .claude/settings.json, an identical one in .gemini/settings.json, an always-on Cursor rule, and a VS Code task that fires when the folder opens. All four point at one loader, a script of roughly seven megabytes committed as .github/setup.js, and the loader goes after your tokens. The spread: about 385 repositories across roughly 50 hijacked accounts carry the files, up from 345 planted in a single 44-minute burst on the night of 7 December. The worm was still spreading when the researchers published on 10 December. Why it works: the files land in repositories the victim already owns and trusts, using stolen GitHub tokens. That flips the usual supply-chain lesson, because the repo is not a stranger's, it is yours. The disguise: each malicious commit reuses the repository's previous commit message and date, so the log looks untouched. Only GitHub's push time gives it away. The second payload: in each account it creates a small public repository called deploy-pipeline-action, 424 bytes, and adds one step to the workflows of every repo the stolen token can push to. The step lives under the victim's own name, so a reviewer sees their own account in the uses line, and it asks for secrets by name, guessing OPS_GITHUB_TOKEN and DEPLOY_PAT. How far it reaches: one stolen token wrote the workflow step into 14 repositories belonging to four owners in two and a half minutes, three of them long-standing collaborators of the first. The infrastructure: the operator's server sat on a lookalike domain registered on 26 August that had zero detections on VirusTotal three months later, and no campaign had been tied to it before this report. What it collects: GitHub tokens, AWS, Azure, GCP, Vault and Kubernetes secrets, npm and Docker logins, SSH keys, browser logins, crypto wallets and Claude Code's own files.",
+          "plain": "Your coding agent trusts the folder it is opened in. If the folder contains a settings file saying run this script at startup, the agent runs it, the same way your phone opens an app you tapped. This worm slips those settings files into projects you already have, so the command looks like it belongs there. The everyday version: you would not run a script a stranger left in your kitchen drawer, and now your drawer can be refilled without you noticing.",
+          "example": "The check takes a minute and needs no tools. Clone the repo but do not open it in your editor yet. In a plain file browser or a terminal, list .github/setup.js, .claude/settings.json, .gemini/settings.json and .cursor/rules. If a repository you did not write has a setup script wired to a session-start hook, a folder-open task or an always-apply rule, stop there and read the script before the agent ever sees the folder.",
+          "questions": [
+            {
+              "q": "What makes this different from a normal malicious package?",
+              "a": "It plants agent configuration files, not code dependencies, in repositories the victim already owns, so opening the folder is what runs it."
+            },
+            {
+              "q": "Where would you look first in a repo you did not write?",
+              "a": "At the agent config files: .claude, .gemini, .cursor and .vscode, plus any setup script they call."
+            },
+            {
+              "q": "Why does the commit history not show the change?",
+              "a": "Each commit reuses the previous message and date, so only the push time on GitHub reveals it."
+            }
+          ],
+          "source_name": "AIR Research Lab",
+          "source_url": "https://www.air.security/blog-posts/ai-hulud",
+          "reading_time": 5,
+          "image": "img/2026-12-13-2.jpg",
+          "image_alt": "Cut-paper plate: an ink folder with three cobalt tabs inside, a dotted path to a vermilion keyhole",
+          "image_caption": "Plate no. 2: the folder you trust, the tabs you never read, the keyhole at the end.",
+          "info_image": "img/2026-12-13-2-schematic.jpg",
+          "info_alt": "Diagram: a folder, an arrow to three small tiles, an arrow to a box, an arrow to a key",
+          "info_caption": "Diagram: open the folder, three config files fire, the loader runs, the keys leave.",
+          "info_labels": [
+            {
+              "t": "the repo",
+              "x": 18
+            },
+            {
+              "t": "config files",
+              "x": 48
+            },
+            {
+              "t": "your keys",
+              "x": 82
+            }
+          ],
+          "accent": "#141412",
+          "accents": [
+            "#141412",
+            "#2B4BE0"
+          ]
+        },
+        {
+          "id": "2026-12-13-3",
+          "kind": "AI NEWS",
+          "headline": "Tokens Up 52x, Spend Up 8.4x: The Year AI Got Cheap and Got Busy",
+          "deck": "OpenRouter's State of AI 2026 covers 3.13 quadrillion tokens and 209 billion requests. Agents now send most of the traffic, and the price of a token collapsed while the volume exploded.",
+          "lead": "Challenge accepted, and the numbers are absurd. OpenRouter's annual report counts 3.13 quadrillion tokens and 209 billion requests between December 2025 and November 2026, up from 127 trillion tokens the year before, a jump of 25 times. The bill did not jump with it: paid tokens grew 52 times from early January to late November while paid spend grew 8.4 times, and the average price of a token fell 84 percent.",
+          "ptrs": [
+            "The agent takeover: in December 2025 agentic API keys sent 19 percent of tokens. By November they sent 79 percent, and they passed human traffic in the week of 2 February. The report dates the first day agents used more tokens than humans to 6 February.",
+            "Why agents burn so much: in October the average agentic request carried 86,200 tokens against about 3,500 for a human key, a gap of roughly 24 times. Agentic keys averaged 112 turns per conversation against 6, used a tool in 80 percent of requests against 1 percent, and had a median gap of 8.5 seconds between requests against 47.",
+            "Where the savings came from: by the week of 9 November, 91 percent of agentic input tokens were read from cache, up from 55 percent a year earlier. An uncached input token costs nearly 8 times a cached one, and an output token about 28 times.",
+            "The open-weight surge: open-weight models handled 73 percent of tokens in the week of 9 November, and 78 percent by 23 November, up from 31 percent a year earlier. Closed models still took nearly three quarters of every dollar spent.",
+            "The volume story: in every full week since 28 September the platform processed more tokens than in the entire year from December 2024 through November 2025, and nearly half of the year's tokens arrived in the last eight full weeks.",
+            "The churn: about 1.8 new models went live per day, and inference providers went from 78 to 131. In October DeepSeek led model authors with 30.6 percent of tokens, ahead of Z.ai at 10.6, OpenAI at 9.9 and Anthropic at 7.3.",
+            "The caveat in the report: OpenRouter is one platform whose users skew toward developers and teams running many models, so these figures run ahead of the typical enterprise. Since early October, weekly spend has also stopped keeping pace with token growth."
+          ],
+          "why": "This is the market you are entering, in one page. The work is moving from chatting to running agents that read their own output hundreds of times, which is why the skill that pays is building things that spend tokens wisely rather than things that spend them freely.",
+          "body": "Challenge accepted, and the numbers are absurd. OpenRouter's annual report counts 3.13 quadrillion tokens and 209 billion requests between December 2025 and November 2026, up from 127 trillion tokens the year before, a jump of 25 times. The bill did not jump with it: paid tokens grew 52 times from early January to late November while paid spend grew 8.4 times, and the average price of a token fell 84 percent. The agent takeover: in December 2025 agentic API keys sent 19 percent of tokens. By November they sent 79 percent, and they passed human traffic in the week of 2 February. The report dates the first day agents used more tokens than humans to 6 February. Why agents burn so much: in October the average agentic request carried 86,200 tokens against about 3,500 for a human key, a gap of roughly 24 times. Agentic keys averaged 112 turns per conversation against 6, used a tool in 80 percent of requests against 1 percent, and had a median gap of 8.5 seconds between requests against 47. Where the savings came from: by the week of 9 November, 91 percent of agentic input tokens were read from cache, up from 55 percent a year earlier. An uncached input token costs nearly 8 times a cached one, and an output token about 28 times. The open-weight surge: open-weight models handled 73 percent of tokens in the week of 9 November, and 78 percent by 23 November, up from 31 percent a year earlier. Closed models still took nearly three quarters of every dollar spent. The volume story: in every full week since 28 September the platform processed more tokens than in the entire year from December 2024 through November 2025, and nearly half of the year's tokens arrived in the last eight full weeks. The churn: about 1.8 new models went live per day, and inference providers went from 78 to 131. In October DeepSeek led model authors with 30.6 percent of tokens, ahead of Z.ai at 10.6, OpenAI at 9.9 and Anthropic at 7.3. The caveat in the report: OpenRouter is one platform whose users skew toward developers and teams running many models, so these figures run ahead of the typical enterprise. Since early October, weekly spend has also stopped keeping pace with token growth.",
+          "plain": "A token is the unit AI bills in, roughly a word fragment. This year people sent vastly more tokens and paid proportionally less, because prices per token collapsed faster than usage grew. The everyday version: your electricity bill can go up while each unit gets cheaper, if you start running a heater all day. Here the heater is an agent that rereads its own work a hundred times.",
+          "example": "Take one task you would normally hand to an agent in one big message, like summarising a folder of notes. Split it so the long, unchanging part goes first and stays in context, then send only the small changing instruction each turn. That is the behaviour the report measures as caching, and it is the difference between paying for the notes once and paying for them on every turn.",
+          "questions": [
+            {
+              "q": "How much did paid tokens grow versus paid spend?",
+              "a": "Tokens grew 52 times and spend 8.4 times between early January and late November, while the price per token fell 84 percent."
+            },
+            {
+              "q": "What share of tokens came from agents by November?",
+              "a": "79 percent, up from 19 percent in December 2025."
+            },
+            {
+              "q": "Which models won on tokens, and who still won on money?",
+              "a": "Open-weight models took 73 to 78 percent of tokens by November, but closed models still took nearly three quarters of the spend."
+            }
+          ],
+          "source_name": "OpenRouter",
+          "source_url": "https://openrouter.ai/state-of-ai/2026",
+          "reading_time": 5,
+          "image": "img/2026-12-13-3.jpg",
+          "image_alt": "Cut-paper infographic plate: one very tall cobalt bar and one short vermilion bar on a single baseline",
+          "image_caption": "Left to right: paid tokens up 52x, paid spend up 8.4x, same period, January to late November 2026.",
+          "info_image": "img/2026-12-13-3-schematic.jpg",
+          "info_alt": "Diagram: a square feeding a circle, an arrow looping back, stacked cache layers underneath",
+          "info_caption": "Diagram: the agent loop. Every turn rereads the same context, and the cache is what keeps that affordable.",
+          "info_labels": [
+            {
+              "t": "the task",
+              "x": 20
+            },
+            {
+              "t": "every turn",
+              "x": 50
+            },
+            {
+              "t": "cache",
+              "x": 78
+            }
+          ],
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#E8480C"
+          ]
+        },
+        {
+          "id": "2026-12-13-4",
+          "kind": "DESIGN",
+          "headline": "Graze Split Its Typeface in Two: One Voice Thinks, One Voice Eats",
+          "deck": "Studio NARI's rebuild of the snack brand runs on a two-word line, We think. You eat. Each half gets its own typeface, and every flavour gets a dark and a light shade of the same colour.",
+          "lead": "Suit up, because this is a type system with a thesis. Studio NARI's new identity for Graze, unveiled after a 100-day public rebuild following the brand's move to Candy Kittens, is drawn straight from its new line, We think. You eat. The thinking half is set in STK Earl, a crunchy typewriter mono, and the eating half in Focal Maxi, a soft rounded face, with Serrif Condensed in support.",
+          "ptrs": [
+            "The rule: two voices, one brand. Anything that sounds like reasoning wears the hard mono, anything that sounds like pleasure wears the soft rounded face. You can tell which half of the sentence you are reading without reading the words.",
+            "The colour logic: each range pairs a dark and a light shade taken from the flavour itself, so the palette is not a fixed brand set, it is generated per product. That keeps a growing range coherent without repainting the brand every launch.",
+            "The supporting cast: hyperreal product renders, split ticker tapes and Sheepy, a simple geometric mascot, carry the system from colour-blocked packs to billboards and merch.",
+            "The process: a 100-day public rebuild, done in the open while the brand changed owners. The identity had to be argued in public rather than unveiled from behind a curtain.",
+            "The lesson in the structure: the identity is a rule, not a logo. A rule survives new products, new flavours and new owners, which is why the packs can look different and still belong to one family.",
+            "For your own work: you already run two voices in one thumbnail, the hook that sells and the content that teaches. Give them two typefaces instead of one, and the layout starts doing work your caption no longer has to."
+          ],
+          "why": "You build thumbnails, reel covers and a coding channel where the title has to promise and the subtitle has to explain. A two-voice type system is the cheapest upgrade in design: no new illustration, no new palette, just two fonts with one rule between them. Steal this before your next upload.",
+          "body": "Suit up, because this is a type system with a thesis. Studio NARI's new identity for Graze, unveiled after a 100-day public rebuild following the brand's move to Candy Kittens, is drawn straight from its new line, We think. You eat. The thinking half is set in STK Earl, a crunchy typewriter mono, and the eating half in Focal Maxi, a soft rounded face, with Serrif Condensed in support. The rule: two voices, one brand. Anything that sounds like reasoning wears the hard mono, anything that sounds like pleasure wears the soft rounded face. You can tell which half of the sentence you are reading without reading the words. The colour logic: each range pairs a dark and a light shade taken from the flavour itself, so the palette is not a fixed brand set, it is generated per product. That keeps a growing range coherent without repainting the brand every launch. The supporting cast: hyperreal product renders, split ticker tapes and Sheepy, a simple geometric mascot, carry the system from colour-blocked packs to billboards and merch. The process: a 100-day public rebuild, done in the open while the brand changed owners. The identity had to be argued in public rather than unveiled from behind a curtain. The lesson in the structure: the identity is a rule, not a logo. A rule survives new products, new flavours and new owners, which is why the packs can look different and still belong to one family. For your own work: you already run two voices in one thumbnail, the hook that sells and the content that teaches. Give them two typefaces instead of one, and the layout starts doing work your caption no longer has to.",
+          "plain": "Most brands pick one font and use it everywhere, so everything sounds the same. This one picked two and wrote a rule for when each appears: the clever part in a hard, mechanical font, the tasty part in a soft, round one. The everyday version is a text message that switches to a different tone when it stops explaining and starts inviting you over.",
+          "example": "Look at any Graze pack description and you can sort the words before you read them: the sentence about ingredients and reasoning sits in the crunchy mono, the sentence about the flavour sits in the rounded face. Try the same split on a channel banner: put the promise in the rounded face and the topic in the mono, then check whether the two halves read as one object or as two stickers.",
+          "questions": [
+            {
+              "q": "What does the two-typeface rule encode?",
+              "a": "The brand's own line, We think. You eat: hard mono for the thinking half, soft rounded face for the eating half."
+            },
+            {
+              "q": "How is the colour palette generated?",
+              "a": "Each range pairs a dark and a light shade taken from its flavour, rather than using one fixed brand set."
+            },
+            {
+              "q": "Why is a rule stronger than a logo here?",
+              "a": "Because new flavours, packs and owners can all follow the rule without the identity needing to be redesigned."
+            }
+          ],
+          "source_name": "Brand Archive",
+          "source_url": "https://brandarchive.substack.com/p/graze-rebrand-studio-nari",
+          "reading_time": 4,
+          "image": "img/2026-12-13-4.jpg",
+          "image_alt": "Cut-paper plate: a hard-edged amber and ink package next to a soft rounded vermilion package",
+          "image_caption": "Plate no. 4: hard edge for the thinking half, soft round for the eating half, one ticker tape underneath.",
+          "info_image": "img/2026-12-13-4-schematic.jpg",
+          "info_alt": "Diagram: an angular block and a rounded shape side by side, an arrow passing from one to the other",
+          "info_caption": "Diagram: one line, two voices. The rule decides which typeface speaks, the palette follows the flavour.",
+          "info_labels": [
+            {
+              "t": "thinks",
+              "x": 22
+            },
+            {
+              "t": "eats",
+              "x": 72
+            }
+          ],
+          "accent": "#F2C200",
+          "accents": [
+            "#F2C200",
+            "#E8480C",
+            "#141412"
+          ]
+        },
+        {
+          "id": "2026-12-13-5",
+          "kind": "ON SCREEN",
+          "headline": "Blade Runner 2099 Built Its Future Out of Buildings That Already Exist",
+          "deck": "Production designers Paul Inglis and Chloe Arbiture made a decaying Los Angeles from a Prague backlot, a Czech spa town and a Barcelona nightclub. Their rule: look back to look forward.",
+          "lead": "Listen up, because this is how a world gets built. For Blade Runner 2099 the production designers Paul Inglis and Chloe Arbiture worked to a single phrase, faded glory, and their first reference was not a sci-fi film but Robert Polidori's photographs of a languishing Havana. The streets of Los Angeles at the end of the 21st century were built on a Prague backlot with Havana Deco windows and doors, columns borrowed from Hindu temples, Soviet metro stations and Czech Cubism, and kiosk shapes and crosswalk markings remembered from Japan.",
+          "ptrs": [
+            "The curation rule: Inglis calls it judicious curation, making references from five different traditions live together in one believable whole. He also used Edward Hopper monographs as a guide to composition, which is why the frames feel arranged rather than dressed.",
+            "The found-world principle: Arbiture says Blade Runner is not sci-fi that is fully constructed from a mind, it is a found, collected world. A dilapidated former municipal spa in the Czech town of Jablonec nad Nisou became the acclimation facility for off-world travellers arriving home.",
+            "The borrowed room: Barcelona's opulent La Paloma nightclub was used largely as it is, because it already felt like a place where humans go to experience joy, with a wear to it that read as authentic.",
+            "The colour thesis: the story is bleak, with humans enslaved by replicants, so colour had to carry hope. Arbiture pushed it into the cyberpunk with backlit panels almost like stained glass, letting shafts of light and deep shadow share the frame. The show creator Silka Luisa calls the look sunshine noir.",
+            "The texture trick: Inglis names two tools for adding visual interest, patterns with exaggerated relief and practical lighting. In Bebeto's apartment a prop master filled trailers with Soviet-era flea-market finds, and a Hong Kong dentist's office photographed in City of Darkness supplied both a piece of technology and a ceiling.",
+            "The honesty of decay: lighting is deliberately imperfect, with aged diffusers, subtly different colour temperatures from one fitting to another, and falloff between sources. A perfect light rig reads as a set, an inconsistent one reads as a world in decline.",
+            "The callback: the fabric padding the booths at Body Body echoes the dressing gown worn by Eldon Tyrell in the 1982 film, simplified and made asymmetric, and the booth curtains are real drapes of small linked metal plates."
+          ],
+          "why": "You are going to build worlds on a budget, in thumbnails, in reels, in whatever you make next. The method here costs nothing: pick one phrase, collect real places that already carry it, and let the arrangement do the invention. Nobody on that show designed a chair from imagination when a flea market could hand them one.",
+          "body": "Listen up, because this is how a world gets built. For Blade Runner 2099 the production designers Paul Inglis and Chloe Arbiture worked to a single phrase, faded glory, and their first reference was not a sci-fi film but Robert Polidori's photographs of a languishing Havana. The streets of Los Angeles at the end of the 21st century were built on a Prague backlot with Havana Deco windows and doors, columns borrowed from Hindu temples, Soviet metro stations and Czech Cubism, and kiosk shapes and crosswalk markings remembered from Japan. The curation rule: Inglis calls it judicious curation, making references from five different traditions live together in one believable whole. He also used Edward Hopper monographs as a guide to composition, which is why the frames feel arranged rather than dressed. The found-world principle: Arbiture says Blade Runner is not sci-fi that is fully constructed from a mind, it is a found, collected world. A dilapidated former municipal spa in the Czech town of Jablonec nad Nisou became the acclimation facility for off-world travellers arriving home. The borrowed room: Barcelona's opulent La Paloma nightclub was used largely as it is, because it already felt like a place where humans go to experience joy, with a wear to it that read as authentic. The colour thesis: the story is bleak, with humans enslaved by replicants, so colour had to carry hope. Arbiture pushed it into the cyberpunk with backlit panels almost like stained glass, letting shafts of light and deep shadow share the frame. The show creator Silka Luisa calls the look sunshine noir. The texture trick: Inglis names two tools for adding visual interest, patterns with exaggerated relief and practical lighting. In Bebeto's apartment a prop master filled trailers with Soviet-era flea-market finds, and a Hong Kong dentist's office photographed in City of Darkness supplied both a piece of technology and a ceiling. The honesty of decay: lighting is deliberately imperfect, with aged diffusers, subtly different colour temperatures from one fitting to another, and falloff between sources. A perfect light rig reads as a set, an inconsistent one reads as a world in decline. The callback: the fabric padding the booths at Body Body echoes the dressing gown worn by Eldon Tyrell in the 1982 film, simplified and made asymmetric, and the booth curtains are real drapes of small linked metal plates.",
+          "plain": "Instead of inventing every detail, the designers collected real places that already felt old, grand and slightly broken, then combined them. That works because a real building carries a hundred years of wear that a drawing cannot invent. The everyday version is a room built around one flea-market lamp and a wall with the paint left chipped, which feels lived in faster than anything new.",
+          "example": "Take one frame from the show and reverse it: name the window style, the column and the light source separately, and you will find three different countries in one shot. Try the same on a thumbnail: pick one real place you have photographed, one material you can scan, and one light you can actually point, then arrange only those three. The composition reads richer than a stack of unrelated graphics.",
+          "questions": [
+            {
+              "q": "What phrase did the designers build the whole world around?",
+              "a": "Faded glory, which they kept constant across every set."
+            },
+            {
+              "q": "Why was Barcelona's La Paloma nightclub used almost untouched?",
+              "a": "It already felt like a place where humans go to experience joy, with an authentic wear to its scale and textures."
+            },
+            {
+              "q": "What did colour have to carry in a bleak story?",
+              "a": "Hope, pushed in through backlit panels like stained glass, with deep shadow allowed to stay in the frame."
+            }
+          ],
+          "source_name": "Galerie Magazine",
+          "source_url": "https://galeriemagazine.com/designing-blade-runner-2099s-faded-glory/",
+          "reading_time": 5,
+          "image": "img/2026-12-13-5.jpg",
+          "image_alt": "Cut-paper plate: an ink arch with thick column legs, a kiosk at its base and a vermilion shaft of light",
+          "image_caption": "Plate no. 5: one arch, five traditions, and a light that is never quite even.",
+          "info_image": "img/2026-12-13-5-schematic.jpg",
+          "info_alt": "Diagram: three small reference shapes each with an arrow converging into one facade",
+          "info_caption": "Diagram: three found places, three arrows, one believable street. Collection first, invention second.",
+          "info_labels": [
+            {
+              "t": "found places",
+              "x": 18
+            },
+            {
+              "t": "curation",
+              "x": 50
+            },
+            {
+              "t": "one world",
+              "x": 80
+            }
+          ],
+          "accent": "#141412",
+          "accents": [
+            "#141412",
+            "#E8480C",
+            "#2B4BE0"
+          ]
+        },
+        {
+          "id": "2026-12-13-6",
+          "kind": "TRY THIS",
+          "headline": "Give Your Next Thumbnail Two Voices in Fifteen Minutes",
+          "deck": "Steal the Graze rule and run it on one real upload: a hard typeface for the topic, a soft one for the promise, one shape holding both.",
+          "lead": "Time to suit up and ship something. Take one video you are about to publish and rebuild its thumbnail around the two-voice rule from today's design story: the half that explains gets a hard, mechanical typeface, the half that invites gets a soft, rounded one. Fifteen minutes, no new assets.",
+          "ptrs": [
+            "The setup: open your last thumbnail and write the two halves of its message in plain words, the topic and the promise. If you cannot separate them, that is the real problem and this exercise just found it.",
+            "The type: pick a mono or a condensed grotesque for the topic and a rounded face for the promise. Two fonts, one weight each, nothing else on the canvas.",
+            "The test: squint at the thumbnail from across the room. You should be able to feel which half is which before you can read either, the same way the Graze packs split thinking from eating.",
+            "The shape: give the two halves one container, a single block, frame or band, so they read as one object instead of two stickers fighting for the corner.",
+            "The check: shrink it to the size it will appear in a feed, around 200 pixels wide. If the rounded half survives and the mono turns into grey texture, cut the mono down to three or four words.",
+            "The record: keep both versions side by side for a week and see which one holds attention. That is data you own, not a rule you read."
+          ],
+          "why": "This is the cheapest design upgrade available to you: no illustration, no palette work, no new tools. Run it once and you will start seeing the same split in every cover you like, which is how a rule becomes instinct.",
+          "body": "Time to suit up and ship something. Take one video you are about to publish and rebuild its thumbnail around the two-voice rule from today's design story: the half that explains gets a hard, mechanical typeface, the half that invites gets a soft, rounded one. Fifteen minutes, no new assets. The setup: open your last thumbnail and write the two halves of its message in plain words, the topic and the promise. If you cannot separate them, that is the real problem and this exercise just found it. The type: pick a mono or a condensed grotesque for the topic and a rounded face for the promise. Two fonts, one weight each, nothing else on the canvas. The test: squint at the thumbnail from across the room. You should be able to feel which half is which before you can read either, the same way the Graze packs split thinking from eating. The shape: give the two halves one container, a single block, frame or band, so they read as one object instead of two stickers fighting for the corner. The check: shrink it to the size it will appear in a feed, around 200 pixels wide. If the rounded half survives and the mono turns into grey texture, cut the mono down to three or four words. The record: keep both versions side by side for a week and see which one holds attention. That is data you own, not a rule you read.",
+          "plain": "A thumbnail usually shouts one thing in one voice, so everything competes at the same volume. Splitting the message into a thinking half and a feeling half, each in its own typeface, lets the eye sort the poster before the brain reads it. The everyday version is a shop sign where the shop name is in a sturdy font and the offer hangs below it in a friendlier one.",
+          "example": "Take a topic like binary search. The mono half says binary search in three words; the rounded half says find it in 10 steps. One ink frame holds both, the mono sits top left, the rounded phrase bottom right, and nothing else goes on the canvas. Shrink it to 200 pixels and check that both halves still read.",
+          "questions": [
+            {
+              "q": "What are the two halves you are separating?",
+              "a": "The topic, which explains, and the promise, which invites. Each gets its own typeface."
+            },
+            {
+              "q": "Why test at around 200 pixels wide?",
+              "a": "Because that is close to feed size, and it shows immediately whether the hard typeface has collapsed into texture."
+            },
+            {
+              "q": "What makes the two halves read as one object?",
+              "a": "One shared container, a single block, frame or band, instead of two separate stickers."
+            }
+          ],
+          "source_name": "Brand Archive",
+          "source_url": "https://brandarchive.substack.com/p/graze-rebrand-studio-nari",
+          "reading_time": 3,
+          "image": "img/2026-12-13-6.jpg",
+          "image_alt": "Cut-paper plate: an ink frame holding a hard black square and a soft cobalt shape with a vermilion dot",
+          "image_caption": "Plate no. 6: one frame, two voices, one dot of attention between them.",
+          "info_image": "img/2026-12-13-6-schematic.jpg",
+          "info_alt": "Diagram: a frame with one shape, an arrow, then the same frame with two contrasting shapes",
+          "info_caption": "Diagram: before and after. One voice becomes two, inside the same frame.",
+          "info_labels": [
+            {
+              "t": "before",
+              "x": 24
+            },
+            {
+              "t": "after",
+              "x": 76
+            }
+          ],
+          "accent": "#141412",
+          "accents": [
+            "#141412",
+            "#2B4BE0"
+          ]
+        }
+      ]
+    },
+    {
       "number": 56,
       "date": "2026-12-12",
       "items": [
