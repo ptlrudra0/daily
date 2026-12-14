@@ -2,6 +2,350 @@
   "paper": "The Daily Draft",
   "issues": [
     {
+      "number": 58,
+      "date": "2026-12-14",
+      "items": [
+        {
+          "id": "2026-12-14-1",
+          "kind": "AI NEWS",
+          "headline": "GitHub Says a Router Beats the Best Coding Agents at a Third of the Cost",
+          "short": "Route, Don't Pick",
+          "deck": "Copilot Fusion picks a model, a workflow and a reasoning effort for every single turn. GitHub says that combination tops an independent coding-agent index while spending far less.",
+          "lead": "Here is the pitch, and it is a good one: stop choosing a model. Copilot Fusion looks at each turn of a coding task, decides whether it is routine or decisive, and routes it to a plan, a model and an effort level that fit. GitHub says the result ranks first on the independent Artificial Analysis Coding Agent Index at about a third of the cost per task of Claude Code running Claude Opus 5.5 at max.",
+          "ptrs": [
+            "The benchmark GitHub cites: on Terminal-Bench 4.1, Copilot Fusion Max resolved 71.2 percent of tasks, 5.4 percentage points ahead of Opus 5.5 and Fable 5.2, while costing 88 percent less than Fable 5.2 and 57 percent less than Opus 5.5.",
+            "Three workflow shapes per turn. Single, where one model does the turn and most turns end there. Cascade, where a cheap model drafts and a read-only judge scores it 1 to 5, with 3 or better accepted and anything lower sent to a stronger model to repair. Critique, where one model drafts, up to three critics from a different model family review it, and the drafter revises.",
+            "Three effort levels, Standard, High and Max. Standard allows a handful of efficient plans, Max opens more than 150 including the strongest models at their highest reasoning effort, and GitHub's advice is Standard for small edits, High for feature work, Max for long refactors and migrations.",
+            "The surprise was the prompt cache. Providers bill cached reads at about a tenth of the fresh price, and early telemetry showed only about one in ten same-model turns started with a full cache hit, against nearly nine in ten when that model ran alone, because work hopping between roles kept rewriting the conversation prefix.",
+            "The fix: one root model owns the conversation while judges and critics only read and return notes, and the router keeps the current root unless a switch genuinely pays. In an online test, keeping the root by default cut root-model changes from 52 percent to 37 percent of turns, and Fusion Max held a 95 percent cache hit rate on the index, tied for best of the top five agents.",
+            "Re-checking the task against the conversation rather than the last message cut user churn by 10.5 percent against routing once per session, at 7 percent higher cost. Policies are versioned data, every routing decision is labelled, and a model that goes unhealthy mid-plan is swapped for a healthy one instead of failing the task.",
+            "Caveat worth keeping: these are GitHub's own numbers about its own product, the index is third-party, and the cost figures are per task on specific benchmarks, not your monthly bill."
+          ],
+          "why": "You will build agents that make hundreds of calls a day, and the difference between a good build and a wasteful one is rarely the smartest model, it is where you spend it. Routing is that skill, and you can copy its shape into your own scripts this week.",
+          "body": "Here is the pitch, and it is a good one: stop choosing a model. Copilot Fusion looks at each turn of a coding task, decides whether it is routine or decisive, and routes it to a plan, a model and an effort level that fit. GitHub says the result ranks first on the independent Artificial Analysis Coding Agent Index at about a third of the cost per task of Claude Code running Claude Opus 5.5 at max, and on Terminal-Bench 4.1 it resolved 71.2 percent of tasks, 5.4 points ahead of Opus 5.5 and Fable 5.2, while costing 88 percent less than Fable 5.2 and 57 percent less than Opus 5.5.\n\nThe mechanism is a small set of workflow shapes chosen turn by turn. Single sends one model. Cascade lets a cheap model draft and a judge score it from 1 to 5, escalating only the weak attempts. Critique has one model draft, up to three critics from another model family review it, and the drafter revise. Three effort levels cap how expensive the allowed plans can get. The part that surprised the team was the prompt cache: moving work between models re-bills the whole history, so the router now keeps one root model in charge unless a switch genuinely pays, which took root-model changes from 52 percent of turns to 37 percent and held a 95 percent cache hit rate on the index. GitHub is measuring its own product here, so treat the ranking as its claim rather than settled fact.",
+          "plain": "A coding agent is like a kitchen during a dinner rush: a few orders need the head chef and most just need a line cook. Fusion reads each ticket and sends it to the right station instead of pushing every plate through the most expensive person in the building. The everyday version of the same idea is a manager who knows which job needs which person, rather than one expert doing everything slowly.",
+          "example": "Copy the idea into your own script: have the cheap model write the first pass, then make a second call grade that pass against your test output, and escalate to the strong model only when the grade comes back low. Two extra branches, and your token bill drops while your failure rate stays put.",
+          "questions": [
+            {
+              "q": "Why does switching models mid-session cost so much?",
+              "a": "Providers bill cached reads at roughly a tenth of the fresh price, and moving to a different model re-bills the whole conversation history at full price."
+            },
+            {
+              "q": "What separates the Cascade and Critique workflows?",
+              "a": "Cascade has a cheap model attempt the turn and a judge score it, escalating low scores to a stronger model. Critique has one model draft, up to three critics from another model family review it, and the original model revise."
+            },
+            {
+              "q": "Is this a price cut on a Copilot bill?",
+              "a": "No. It is a cost-per-task claim on specific coding benchmarks, made by GitHub about its own product."
+            }
+          ],
+          "source_name": "The GitHub Blog",
+          "source_url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "reading_time": 4,
+          "image": "img/2026-12-14-1.jpg",
+          "image_alt": "Cut-paper bar chart on white: a short cobalt bar, a vermilion bar a little more than twice its height, and a tall ink bar with an amber torn-paper top that nearly reaches the top of the frame.",
+          "image_caption": "Bars, left to right, cost per task in relative units on Terminal-Bench 4.1: Copilot Fusion Max 1, Claude Opus 5.5 about 2.3, Fable 5.2 about 7.3. GitHub's claim is 57 percent cheaper than Opus and 88 percent cheaper than Fable.",
+          "info_image": "",
+          "info_alt": "",
+          "info_caption": "",
+          "info_labels": [],
+          "accent": "#141412",
+          "accents": [
+            "#141412",
+            "#E8480C",
+            "#2B4BE0"
+          ]
+        },
+        {
+          "id": "2026-12-14-2",
+          "kind": "AI NEWS",
+          "headline": "Anthropic Locked Cryptanalysis Out of Claude. Cryptographers Say That Is Backwards",
+          "short": "Locking The Lock",
+          "deck": "Claude's usage policy now bans work on new ways to break widely used encryption, and it applies to everyone. Hundreds of cryptography researchers signed a statement this week asking the labs to reverse it.",
+          "lead": "On 8 December Anthropic changed its Usage Policy to prohibit using Claude to develop new or improved methods for breaking widely used cryptography, or to solve the mathematical problems its security relies on, and switched on safeguards in Opus 5.5, Fable 5.2 and Mythos 5.2. Three days later a statement from cryptography researchers, signed by names including Turing laureate Martin Hellman, Dan Boneh and Nadia Heninger, asked Anthropic and OpenAI to change course and give the research community access under narrow safeguards against misuse.",
+          "ptrs": [
+            "Anthropic's stated scope: the safeguards cover research aimed at finding new ways to break widely used cryptography, including attacks on today's standard algorithms, their post-quantum replacements and the design of secure communication protocols, and they apply to all customers, including those in its Cyber Verification Program.",
+            "What it says it is not blocking: adding encryption to an app, non-cryptographic quantum algorithms, and finding bugs in cryptography code. Customers should still be able to fix outdated cipher suites and weak random seeds.",
+            "What it admits it may block anyway: some non-violative work, including the design of new cryptography and math research that overlaps it, such as number theory and computational complexity theory, plus permitted work flagged by mistake. Anthropic expects the changes to affect less than 0.006 percent of sessions on Opus.",
+            "The researchers' argument, from their 11 December statement: looking for vulnerabilities is essential both to designing secure cryptography and to protecting the systems that rely on it, and because adversaries can use other models to hunt the same flaws, restrictions that slow defenders can hand attackers the advantage.",
+            "The backdrop, in Paul Grubbs' essay of 8 December: the NSA called on 2 December for an immediate move to post-quantum cryptography citing undisclosed discoveries by frontier AI companies, with a joint statement from the White House, NSA and CISA the same day, and restrictions on model use followed within days. That timeline is his account of the reporting, not something this paper verified independently.",
+            "Grubbs argues the danger is not one blocked prompt but who ends up with access, with large labs negotiating their own exceptions while smaller companies, startups and academic researchers are shut out. That is an argument, not an established outcome.",
+            "Both sides agree on the premise that matters to you: frontier models have become genuinely useful at advanced mathematics, which is exactly why a fence went up around one narrow use of them."
+          ],
+          "why": "Every capability you get to use is the part of the model nobody decided to fence off, and the fence line moves while you are still learning. This is the clearest live example: the tool got better at real mathematics, and the policy response arrived inside a week.",
+          "body": "On 8 December Anthropic changed its Usage Policy to prohibit using Claude to develop new or improved methods for breaking widely used cryptography, or to solve the mathematical problems its security relies on, and switched the safeguards on in Opus 5.5, Fable 5.2 and Mythos 5.2. The company says the change is aimed at preventing new ways to break the cryptography deployed in real systems, that it covers all customers including those in its Cyber Verification Program, and that it expects it to affect less than 0.006 percent of sessions on Opus. It also concedes the safeguards may block some non-violative work, including the design of new cryptography and overlapping math research in number theory and computational complexity theory.\n\nThree days later hundreds of cryptography researchers published a statement asking Anthropic and OpenAI to change course and give the community access under narrow safeguards, arguing that finding weaknesses is how secure cryptography gets designed and how the systems relying on it get protected, and that attackers can run the same search on other models. Paul Grubbs' essay the same week laid out the timeline, the NSA's 2 December call for post-quantum migration and the restrictions that followed, and argued the lasting damage would be to who gets to do cryptographic research at all. That last part is his argument. The premise both sides share is the interesting one: the models got good enough at mathematics that a fence went up.",
+          "plain": "Encryption is a lock, and cryptanalysis is the study of locks to find the ones that open too easily. That study is how bad locks get replaced, so it is normally work done by defenders for everyone's benefit. This month two big AI labs decided their models were getting too good at the picking half and stopped helping with it, which is why the lock-pickers are upset: people who want to break in do not need the lab's permission.",
+          "example": "Think about your own access. Asking a model to explain how an old cipher was broken, or why a weak random number generator sinks a scheme, is the education half and it is still there. Asking it to hunt for a new weakness in a standard that protects real traffic is the half now barred.",
+          "questions": [
+            {
+              "q": "Who signed the researchers' statement?",
+              "a": "Hundreds of academic faculty and research scientists, listed on the statement, including Martin Hellman, Dan Boneh, Nadia Heninger, Matthew Green, Cynthia Dwork and Yael Kalai."
+            },
+            {
+              "q": "Did Anthropic say the change affects a lot of people?",
+              "a": "It said the safeguards are expected to affect less than 0.006 percent of sessions on Opus."
+            },
+            {
+              "q": "What is the strongest argument against the ban?",
+              "a": "That attackers can run the same search on other models, so blocking the defenders only widens the gap in the attackers' favour."
+            }
+          ],
+          "source_name": "Anthropic",
+          "source_url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+          "reading_time": 4,
+          "image": "img/2026-12-14-2.jpg",
+          "image_alt": "Cut-paper collage: a large cobalt padlock with an ink shackle, and a small vermilion padlock hanging from that shackle as if locking the lock.",
+          "image_caption": "Plate no. 2: one padlock, then a second padlock on its shackle. The lock on the lock.",
+          "info_image": "img/2026-12-14-2-schematic.jpg",
+          "info_alt": "Schematic: three cobalt circles, an arrow into a vermilion square crossed out with a bold X, and a second arrow arcing over the block to an amber triangle.",
+          "info_caption": "Diagram: the work goes in, the direct route is blocked, the second route around it stays open.",
+          "info_labels": [
+            {
+              "t": "the request",
+              "x": 18
+            },
+            {
+              "t": "blocked",
+              "x": 50
+            },
+            {
+              "t": "another model",
+              "x": 80
+            }
+          ],
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#141412",
+            "#E8480C"
+          ]
+        },
+        {
+          "id": "2026-12-14-3",
+          "kind": "AI TIP",
+          "headline": "The Claude Code Team's Number One Tip: Give the Agent a Way to Check Itself",
+          "short": "Let It Check",
+          "deck": "Anthropic's own engineers published their power-user habits this week. Verification came first, and the habit that compounds is making the agent write down every correction.",
+          "lead": "Anthropic's Claude Code team put its everyday patterns into a public guide this week, and it names one habit above all others: give the agent a way to verify its own work. The second habit is the one that compounds, because after every correction you have the agent write the rule into the project's CLAUDE.md so the same mistake cannot come back.",
+          "ptrs": [
+            "Verification in practice means something the agent can run and read: a test suite, a command whose output it sees, a page it screenshots and inspects. The guide's own framing is that if the agent can close that loop, the quality of the result changes markedly.",
+            "The compounding habit: whenever the agent gets something wrong, add it to CLAUDE.md, and end the correction with a direct instruction to write the rule down. The file is checked into git, so the whole team inherits every lesson.",
+            "Corrections can come from review too: install the GitHub app and tag the agent in a pull request comment with the rule you want remembered, and it lands in CLAUDE.md as part of the review.",
+            "Plan before building: cycle into plan mode, spend your effort on the plan, then let it execute. The team's patterns include having a second agent review the plan like a staff engineer, and going back to plan mode the moment work goes sideways instead of steering mid-stream.",
+            "Effort is a dial, not a default: low, medium, high, xhigh, max or auto. Max burns through usage limits fastest, so the advice is to spend it per session on hard debugging and architecture calls rather than leaving it on.",
+            "Cheap wins in the same guide: a side-question command that answers without interrupting the running task, parallel sessions in isolated git worktrees, and bundled skills such as /simplify that ship with the tool. Your own skills are SKILL.md files under .claude/skills/.",
+            "One caveat: these are Claude Code specific commands from one team's habits, so treat the two principles, verification and written-down corrections, as the portable part."
+          ],
+          "why": "You already run agents on your own projects, and the gap between a session that works and one that argues with you is usually not the model. It is whether you gave it a check, and whether you wrote the last mistake down.",
+          "body": "Anthropic's Claude Code team put its everyday patterns into a public guide this week, and it names one habit above all others: give the agent a way to verify its own work. In practice that means something the agent can run and read, a test suite, a command whose output it sees, a page it screenshots and inspects. The guide's own framing is that if the agent can close that loop, the quality of the result changes markedly.\n\nThe second habit is the one that compounds. Whenever the agent gets something wrong, add it to CLAUDE.md, and end the correction with a direct instruction to write the rule down, because the file is checked into git and the whole team inherits every lesson. The guide calls the pattern compounding engineering: each correction makes every future session better. Around those two sit the supporting habits, planning in plan mode before building, re-planning the moment work goes sideways, spending reasoning effort per session instead of leaving it on max, and running parallel sessions in isolated worktrees when the work splits cleanly.",
+          "plain": "An agent with no way to check its work is guessing out loud, and it sounds just as confident when it is wrong. A check is any door it can knock on and get a real answer from, like running the tests or opening the page it just built. Once it can check, your job shrinks to writing down the rules it keeps forgetting, so the same correction never has to happen twice.",
+          "example": "Next time you ask for a fix, add one sentence: run the tests and show me the failing case before you tell me it is fixed. Then, when it still gets something wrong, tell it to add that rule to CLAUDE.md, and watch the same mistake stop appearing in later sessions.",
+          "questions": [
+            {
+              "q": "What makes a good check?",
+              "a": "Anything the agent can run and read the result of on its own: a test suite, a build command, a script that prints output, or a screenshot it can inspect."
+            },
+            {
+              "q": "Why does CLAUDE.md help more than correcting in chat?",
+              "a": "The file is checked into the repository, so the rule survives the session and applies to every future one, for you and for anyone else on the project."
+            }
+          ],
+          "source_name": "Claude Help Center",
+          "source_url": "https://support.claude.com/en/articles/14554000-claude-code-power-user-tips",
+          "reading_time": 4,
+          "image": "img/2026-12-14-3.jpg",
+          "image_alt": "Cut-paper collage: a torn sheet of paper with a bold ink magnifying glass over it and a thick vermilion check mark stamped across the page.",
+          "image_caption": "Plate no. 3: the page, the lens, the tick. A check the agent can run is worth more than a better prompt.",
+          "info_image": "img/2026-12-14-3-schematic.jpg",
+          "info_alt": "Schematic: a loop of arrows connecting a torn-paper sheet, a cobalt magnifying glass and a vermilion check mark, with a growing stack of sheets and a dotted return arrow.",
+          "info_caption": "Diagram: write, check, tick, then write the rule down, and the stack of finished work grows.",
+          "info_labels": [
+            {
+              "t": "agent writes",
+              "x": 18
+            },
+            {
+              "t": "check runs",
+              "x": 50
+            },
+            {
+              "t": "rule added",
+              "x": 82
+            }
+          ],
+          "accent": "#E8480C",
+          "accents": [
+            "#E8480C",
+            "#141412",
+            "#2B4BE0"
+          ]
+        },
+        {
+          "id": "2026-12-14-4",
+          "kind": "DESIGN",
+          "headline": "2026 Was the Year Brands Tweaked Instead of Rebooting",
+          "short": "Year Of Tweaks",
+          "deck": "Instagram's wordmark, KFC's neck and Apple Music's watery icon were the year's rebrand stories. Everything else was a sharpening of what already existed.",
+          "lead": "Creative Bloq's design editor looked back at 2026 and found a conspicuously lean year for rebrands. Instagram's new wordmark in August was the big one, KFC's refresh was billed as one of its biggest ever and mostly produced a Colonel Sanders with a neck, Coca-Cola's design refresh amounted to typeface tweaking, and Apple Music shipped a watery identity built from a water-based process.",
+          "ptrs": [
+            "The industry already has a name for it: the brand tweak era. A repositioning piece, a sharpening of the brand expression, a cleaner design system, squeezing more value out of what is already there instead of building a new identity.",
+            "Why brands went quiet: the backlash cycle is now fully predictable. A logo drops, everyone plays graphic designer for 48 hours, last week's logo is retroactively declared a masterpiece, and the memes arrive on schedule.",
+            "The writer's read is that the Jaguar fight in 2025 and the arguments about a car logo being woke in 2024 left design leads jumpy about pitching anything radical to a heritage brand's board.",
+            "The exceptions still did real work: Instagram's identity is a whole system of type, icons and layout rather than one wordmark, and Apple Music's icon came out of a water-based design process the writer calls delightful.",
+            "The verdict: a tweak is a strategy, not a cop-out, and most brands genuinely needed one. But a year of nothing but tweaks leaves the field open for whoever sticks their neck out next.",
+            "One caveat: this is one editor's read on the year, not a measured survey of how many identities changed."
+          ],
+          "why": "Your thumbnails and reels are small identities, and you will face the same call: sharpen the thing that already works, or rebuild it. Knowing which one you are doing, and why, is the difference between a system and a mood.",
+          "body": "Creative Bloq's design editor looked back at 2026 and found a conspicuously lean year for rebrands. Instagram's new wordmark in August was the big one, KFC's refresh was billed as one of its biggest ever and mostly produced a Colonel Sanders with a neck, Coca-Cola's design refresh amounted to typeface tweaking, and Apple Music shipped a watery identity built from a water-based process.\n\nThe industry already has a name for the pattern: the brand tweak era, where a repositioning and a cleaner design system squeeze more value out of what exists instead of commissioning something new. The writer's explanation for the quiet is the backlash cycle, now so predictable that a logo drop, a 48-hour pile-on of instant expertise, a retroactive coronation of the old logo and a wave of memes all arrive on schedule. He reads the Jaguar fight and the woke-logo arguments of the previous two years as the reason design leads stopped pitching radical work to heritage boards. The exceptions still did real work: Instagram's identity is a whole system of type, icons and layout, and Apple Music's icon came out of a water-based design process. His wish for 2027 is simply that a few more brands stick their neck out.",
+          "plain": "A rebrand is when a company replaces its logo, colours and type to change how it looks. A tweak is when it keeps the same idea and sharpens the edges instead. 2026 was mostly tweaks, which is like repainting a room rather than moving house. That is sensible, but a whole year of it makes the bold ones stand out even more.",
+          "example": "Apply it to your channel: instead of redesigning your thumbnail template every month, pick one element, the type, the frame or the colour band, and sharpen only that for a few uploads. You keep recognition and still look like you are moving.",
+          "questions": [
+            {
+              "q": "What is the brand tweak era?",
+              "a": "The current habit of repositioning and sharpening an existing identity, a cleaner system and expression, rather than commissioning a whole new one."
+            },
+            {
+              "q": "Why does the writer think brands played it safe?",
+              "a": "Because the online backlash to bold rebrands has become so predictable, and recent fights over Jaguar and other logos made boards wary of anything radical."
+            }
+          ],
+          "source_name": "Creative Bloq",
+          "source_url": "https://www.creativebloq.com/news/why-was-2026-such-a-disappointing-year-for-rebrands",
+          "reading_time": 3,
+          "image": "img/2026-12-14-4.jpg",
+          "image_alt": "Cut-paper collage: a row of identical dark ink squares on a baseline, and one large vermilion shape bursting out of the middle of the row inside a cobalt ring.",
+          "image_caption": "Plate no. 4: a row of safe, identical marks, and the one that broke the row.",
+          "info_image": "img/2026-12-14-4-schematic.jpg",
+          "info_alt": "Schematic: a column of five identical dark squares, an arrow to a single vermilion square inside concentric cobalt rings, with one thin arrow leaving the rings.",
+          "info_caption": "Diagram: five safe tweaks go in, one bold bet comes out wearing a system around it.",
+          "info_labels": [
+            {
+              "t": "safe tweaks",
+              "x": 22
+            },
+            {
+              "t": "one bold bet",
+              "x": 68
+            }
+          ],
+          "accent": "#141412",
+          "accents": [
+            "#141412",
+            "#E8480C",
+            "#2B4BE0"
+          ]
+        },
+        {
+          "id": "2026-12-14-5",
+          "kind": "ON SCREEN",
+          "headline": "Cape Fear Hid the Whole Plot in the Furniture",
+          "short": "Furniture As Foreshadow",
+          "deck": "The Bowden house is full of objects that mean something: a birdcage that reads as entrapment, big cats on the bedroom wallpaper, and a daughter's mural that is monochrome on purpose.",
+          "lead": "Production designer Jamie Walker McCall built the Bowden family's Savannah house so the decor does half the storytelling. A vintage birdcage in the dining room suggests being trapped, the marital bedroom wallpaper is prowling big cats, and the daughter's tree mural is deliberately monochrome because she sees the world in black and white.",
+          "ptrs": [
+            "The house is an Italian Renaissance Revival home in Savannah, and the design leans on the city's architecture, landscape, folklore and darker histories, with set decorator Laura Harper sourcing the vintage pieces.",
+            "Each child's room was built from character rather than taste. Natalie got soft fabrics and a mid-tone purple the designer reads as strength with femininity, plus a custom tree mural arranged so the trees land exactly where he wanted. Zack got an exposed brick wall, darker colours and an orange paint with a copper overglaze that reads as constant movement.",
+            "Tom's spaces stay neat and organised from his military background, and the set borrowed Patrick Wilson's own race medals for above the dresser, plus the weights he actually trains with.",
+            "The obsession wall in Amy Broncato's trailer was mocked up in the art department first to work out the layering, and three identical replicas were built so the wall could slide out for the gunshot and blood-splatter takes.",
+            "Max Cady's prison gym is an exaggerated triangle pointing at a large T that reads as both a cross and Tarwater State Prison, religious imagery built into the architecture without a line of explanation.",
+            "The clutter was a decision: children's artwork, book bags, mail, sunscreen, cat trees and food dishes went in so the house felt lived in rather than styled."
+          ],
+          "why": "This is the same trick as a good thumbnail. One object chosen to mean something beats a frame full of decoration, and you can steal the method for a set, a reel or a poster this week.",
+          "body": "Production designer Jamie Walker McCall built the Bowden family's Savannah house so the decor does half the storytelling. A vintage birdcage in the dining room suggests being trapped, the marital bedroom wallpaper is prowling big cats, and the daughter's tree mural is deliberately monochrome because she sees the world in black and white. The house is an Italian Renaissance Revival home in Savannah, and the design leans on the city's architecture, landscape, folklore and darker histories, with set decorator Laura Harper sourcing the vintage pieces.\n\nEach child's room was built from character rather than taste. Natalie got soft fabrics and a mid-tone purple that the designer reads as strength with femininity, plus a custom tree mural arranged so the trees land exactly where he wanted. Zack got an exposed brick wall, darker colours and an orange paint with a copper overglaze that reads as constant movement. Tom's spaces stay neat and organised from his military background, and the set borrowed Patrick Wilson's own race medals and the weights he actually trains with. Elsewhere the obsession wall in Amy Broncato's trailer was mocked up in the art department first, and three identical replicas were built so the wall could slide out for the blood-splatter takes. Max Cady's prison gym is an exaggerated triangle pointing at a large T that reads as both a cross and Tarwater State Prison, and the everyday clutter in the family rooms was deliberate, so the house felt lived in rather than styled.",
+          "plain": "Production design is the job of choosing everything a character lives among: furniture, wallpaper, art, the mug on the counter. Good designers pick objects that say something about the person or the story without anyone announcing it, like a birdcage in a house where a family is about to feel trapped. Nothing in the shot is random, and that is the lesson.",
+          "example": "In your next thumbnail or short, put one object in frame that hints at the ending instead of decorating the middle: a locked door, an empty chair, a packed bag. Let the viewer find it on the second look.",
+          "questions": [
+            {
+              "q": "What did the birdcage in the dining room mean?",
+              "a": "It fitted a historic Savannah home and its bird theme, and it also suggested being trapped or confined, which matched what was happening to the family."
+            },
+            {
+              "q": "Why is Natalie's tree mural monochrome?",
+              "a": "Because she initially sees the world in black and white, and the story moves her toward seeing grey areas."
+            },
+            {
+              "q": "What is hidden in Cady's prison gym?",
+              "a": "The room's triangular shape points at a large T that reads as both a cross and Tarwater State Prison."
+            }
+          ],
+          "source_name": "Film and Furniture",
+          "source_url": "https://filmandfurniture.com/2026/12/predator-and-prey-the-furniture-wallpaper-and-interiors-of-cape-fear/",
+          "reading_time": 4,
+          "image": "img/2026-12-14-5.jpg",
+          "image_alt": "Cut-paper collage: a tall vintage birdcage with vermilion bars, a large cobalt cat prowling behind it, and amber torn-paper leaves in one corner.",
+          "image_caption": "Plate no. 5: the cage, the cat behind it, the leaves. The room is telling you what is coming.",
+          "info_image": "img/2026-12-14-5-schematic.jpg",
+          "info_alt": "Schematic: a house cut into three rooms holding a vermilion birdcage, a cobalt cat and a tree with amber leaves, with three arrows converging on one amber eye.",
+          "info_caption": "Diagram: three ordinary objects in one house, all pointing at the same idea.",
+          "info_labels": [
+            {
+              "t": "the cage",
+              "x": 18
+            },
+            {
+              "t": "the cat",
+              "x": 50
+            },
+            {
+              "t": "what it means",
+              "x": 80
+            }
+          ],
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#F2C200",
+            "#141412"
+          ]
+        },
+        {
+          "id": "2026-12-14-6",
+          "kind": "TRY THIS",
+          "headline": "Give One Object a Secret in Fifteen Minutes",
+          "short": "Prop Foreshadows Ending",
+          "deck": "Run the Cape Fear method on something you are about to publish: choose one prop that quietly gives away where the story goes, and cut everything else that is only decoration.",
+          "lead": "Time to suit up. Take the video you are publishing next and give it the Cape Fear treatment: instead of filling the frame with stuff, choose one object that hints at what the video is really about, and let everything else go. Fifteen minutes, no new gear.",
+          "ptrs": [
+            "Step one, write the ending: one sentence on what the viewer should understand by the last frame. If you cannot write it, the video has a story problem and this drill just found it.",
+            "Step two, pick the object: something that belongs in the scene and also means the thing you wrote down. A closed notebook, a half-packed bag, a second chair pulled out, one wrong-coloured cable.",
+            "Step three, place it where a second look finds it: not centred, not announced, sitting in the scene the way the birdcage sat in the dining room.",
+            "Step four, subtract: remove every other object in frame that is not doing that job. The Cape Fear sets work because the clutter that stayed was chosen.",
+            "Step five, the test: show it to one person and ask what they think happens next, without explaining. If they name your ending, the prop worked. If they name nothing, swap the object rather than adding another one."
+          ],
+          "why": "Thumbnails and shorts are judged in under a second, and a single meaningful object gives the eye something to land on that the caption never has to say out loud.",
+          "body": "Time to suit up. Take the video you are publishing next and give it the Cape Fear treatment: instead of filling the frame with stuff, choose one object that hints at what the video is really about, and let everything else go. Start by writing the ending in one sentence, what the viewer should understand by the last frame. Then pick an object that belongs in the scene and also means that thing, a closed notebook, a half-packed bag, a second chair pulled out, one wrong-coloured cable. Place it where a second look finds it, never centred and never announced. Subtract every other object that is not doing that job, because the Cape Fear sets work precisely because the clutter that stayed was chosen. Finish with the test: show the frame to one person, ask what they think happens next, and if they name your ending the prop worked. If they name nothing, swap the object rather than adding another.",
+          "plain": "Foreshadowing is leaving a clue that only makes sense later. In design it is cheap: one object in the frame that quietly points at the ending. The trick is restraint, because a frame with ten clever objects reads as noise, while one clever object reads as intent.",
+          "example": "A cooking short about a dish that fails: put the smoke alarm on the wall in the first frame, small and unmentioned. Nobody notices until the pan burns, and then the frame looks deliberate instead of accidental.",
+          "questions": [
+            {
+              "q": "How do you know the prop is working?",
+              "a": "Show the frame to one person and ask what they think happens next. If they name the ending you wrote, it works."
+            },
+            {
+              "q": "Why remove the other objects?",
+              "a": "Because the clue only reads as intentional when it is the one thing in the frame carrying meaning, and the rest should stay quiet."
+            }
+          ],
+          "source_name": "-",
+          "source_url": "-",
+          "reading_time": 3,
+          "image": "img/2026-12-14-6.jpg",
+          "image_alt": "Cut-paper collage: a small cobalt vase on an ink plinth under an amber spotlight, with its shadow on the floor drawn as a prowling vermilion cat.",
+          "image_caption": "Plate no. 6: one ordinary prop, and a shadow that gives away the ending.",
+          "info_image": "",
+          "info_alt": "",
+          "info_caption": "",
+          "info_labels": [],
+          "accent": "#F2C200",
+          "accents": [
+            "#F2C200",
+            "#E8480C",
+            "#141412"
+          ]
+        }
+      ]
+    },
+    {
       "number": 57,
       "date": "2026-12-13",
       "items": [
