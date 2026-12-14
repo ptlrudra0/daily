@@ -102,15 +102,18 @@
           "info_labels": [
             {
               "t": "the request",
-              "x": 18
+              "x": 18,
+              "y": 22
             },
             {
               "t": "blocked",
-              "x": 50
+              "x": 50,
+              "y": 48
             },
             {
               "t": "another model",
-              "x": 80
+              "x": 80,
+              "y": 78
             }
           ],
           "accent": "#2B4BE0",
@@ -162,15 +165,18 @@
           "info_labels": [
             {
               "t": "agent writes",
-              "x": 18
+              "x": 18,
+              "y": 22
             },
             {
               "t": "check runs",
-              "x": 50
+              "x": 50,
+              "y": 45
             },
             {
               "t": "rule added",
-              "x": 82
+              "x": 82,
+              "y": 78
             }
           ],
           "accent": "#E8480C",
@@ -221,11 +227,13 @@
           "info_labels": [
             {
               "t": "safe tweaks",
-              "x": 22
+              "x": 22,
+              "y": 28
             },
             {
               "t": "one bold bet",
-              "x": 68
+              "x": 68,
+              "y": 52
             }
           ],
           "accent": "#141412",
@@ -280,15 +288,18 @@
           "info_labels": [
             {
               "t": "the cage",
-              "x": 18
+              "x": 18,
+              "y": 30
             },
             {
               "t": "the cat",
-              "x": 50
+              "x": 50,
+              "y": 34
             },
             {
               "t": "what it means",
-              "x": 80
+              "x": 80,
+              "y": 82
             }
           ],
           "accent": "#2B4BE0",
