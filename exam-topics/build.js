@@ -239,6 +239,7 @@ const FILES=[
  ['CPF','Syntax and snippets bank','every construct the syllabus names, with the trap that costs marks · PDF · 229 KB · 8 pages','ceuc103-syntax-and-snippets.pdf'],
  ['CPF','What the question bank asks','counts from the 292-question bank: per-unit questions, marks and shapes. Not a prediction, not the paper format · PDF · 85 KB · 2 pages','ceuc103-question-bank-counts.pdf'],
  ['CPF','Mock paper: all seven units','v2, 50 marks, with key · PDF · 129 KB · 5 pages','ceuc103-mock-all-units.pdf'],
+ ['CPF','Written practice: 100 questions with marking schemes','questions first, worked answers after · PDF · 317 KB · 21 pages','ceuc103-written-practice.pdf'],
  ['CPF','Mock paper B: 1, 2, 3 and 5-mark sections','v3, scenario Section A, corrected key, 50 marks, practice structure (not official) · PDF · 121 KB · 5 pages','ceuc103-mock-paper-b.pdf'],
  ['CPF','Question bank: 50 marks','the full 50-mark paper, all seven units · PDF · 44 KB · 6 pages','ceuc103-question-bank-50-marks.pdf'],
  ['CPF','Revision notes: Units 1-7','one section per unit · PDF · 46 KB · 7 pages','ceuc103-revision-notes-units-1-7.pdf'],

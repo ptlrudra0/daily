@@ -29,12 +29,14 @@
       "unit_title": "Problem solving and algorithmic reasoning",
       "syllabus_ref": "1.1",
       "marks": 2,
-      "question": "A program converts a temperature from Celsius to Fahrenheit. Identify the input, the process and the output.",
-      "solution": "Input: the temperature in Celsius. Process: multiply by 9, divide by 5 and add 32. Output: the temperature in Fahrenheit, printed.",
+      "question": "A weather app shows the temperature in Celsius and, next to it, the same reading in Fahrenheit. The programmer is writing the part that produces the Fahrenheit figure. Identify the input, the process and the output of that part, naming the actual value in each role.",
+      "solution": "Input: the Celsius reading entered or fetched. Process: multiply by 9, divide by 5 and add 32. Output: the Fahrenheit reading displayed next to the Celsius one.",
       "marking_points": [
-        "1 mark for naming the input and the output",
-        "1 mark for stating the process as a calculation"
-      ]
+        "1 mark for naming the Celsius reading as input and the Fahrenheit reading as output",
+        "1 mark for the conversion stated as the process"
+      ],
+      "scenario": "A weather app shows the temperature in Celsius and, next to it, the same reading in Fahrenheit. The programmer is writing the part that produces the Fahrenheit figure.",
+      "task": "Identify the input, the process and the output of that part, naming the actual value in each role."
     },
     {
       "id": "wq-002",
@@ -42,12 +44,15 @@
       "unit_title": "Problem solving and algorithmic reasoning",
       "syllabus_ref": "1.2",
       "marks": 3,
-      "question": "Explain decomposition using a student-result program as the example. List four sub-processes.",
-      "solution": "Decomposition breaks one large process into smaller sub-processes, each with its own input and output, so each can be written and tested separately. For a student-result program: read the marks, compute the total, compute the percentage, assign the grade, and display the result.",
+      "question": "A college builds a result portal. The single requirement reads: read a student's marks, work out the total and percentage, decide the grade and show the result. Break this into at least four sub-processes, and state the input and output of each one.",
+      "solution": "Sub-processes: read the marks (input: typed marks; output: marks held in memory); compute the total (input: the marks; output: the total); compute the percentage (input: total and number of subjects; output: percentage); assign the grade (input: percentage; output: grade); display the result (input: total, percentage and grade; output: the result shown on screen). Each has its own input and output, which is what makes them separable.",
       "marking_points": [
-        "1 mark for the definition of decomposition",
-        "2 marks for four correct sub-processes in a sensible order"
-      ]
+        "1 mark for four or more sub-processes",
+        "1 mark for each sub-process having its own input and output",
+        "1 mark for keeping them in a sensible order"
+      ],
+      "scenario": "A college builds a result portal. The single requirement reads: read a student's marks, work out the total and percentage, decide the grade and show the result.",
+      "task": "Break this into at least four sub-processes, and state the input and output of each one."
     },
     {
       "id": "wq-003",
@@ -55,12 +60,14 @@
       "unit_title": "Problem solving and algorithmic reasoning",
       "syllabus_ref": "1.5",
       "marks": 2,
-      "question": "What is boundary value testing? Give the boundary values for a field that accepts a month number from 1 to 12.",
-      "solution": "Boundary value testing checks the limits of the accepted range and the values just outside it, because errors gather at the edges. For 1 to 12: test 1 and 12 as the limits, and 0 and 13 as the just-outside values that must be rejected.",
+      "question": "A hostel form accepts a month number from 1 to 12 for the date of joining. A tester is told to try the edges of that range, not just ordinary values. Explain what boundary testing is and give the values to use for this field, saying which must be accepted and which rejected.",
+      "solution": "Boundary testing uses the limits of the accepted range and the values just outside them, because that is where off-by-one errors appear. Accept 1 and 12 as the limits. Reject 0 and 13, the values one step outside. A mid-range value such as 6 checks nothing about the boundary and is not a boundary test.",
       "marking_points": [
-        "1 mark for the definition",
-        "1 mark for the four values 0, 1, 12 and 13 with the accepted and rejected ones distinguished"
-      ]
+        "1 mark for the definition and why edges matter",
+        "1 mark for the four values with the accept and reject decision"
+      ],
+      "scenario": "A hostel form accepts a month number from 1 to 12 for the date of joining. A tester is told to try the edges of that range, not just ordinary values.",
+      "task": "Explain what boundary testing is and give the values to use for this field, saying which must be accepted and which rejected."
     },
     {
       "id": "wq-004",
@@ -68,13 +75,15 @@
       "unit_title": "Problem solving and algorithmic reasoning",
       "syllabus_ref": "1.4",
       "marks": 3,
-      "question": "Differentiate an algorithm, pseudocode and a flowchart.",
-      "solution": "An algorithm is a finite, ordered set of unambiguous steps written in plain language, independent of any programming language. Pseudocode is the same logic written in a code-like structure without any one language's syntax. A flowchart draws the same logic as a diagram with standard symbols: oval for start and end, parallelogram for input and output, rectangle for process and diamond for decision.",
+      "question": "A small team must decide how to describe its solution before anyone writes code: as numbered steps, as code-like text, or as a diagram. They ask which is which and which to use first. Differentiate the three forms, and recommend one for the planning stage with a reason.",
+      "solution": "An algorithm is numbered, finite, unambiguous steps in plain language, independent of any programming language. Pseudocode is the same logic in a code-like structure without one language's syntax. A flowchart is the same logic as a diagram, with an oval for start and end, a parallelogram for input and output, a rectangle for process and a diamond for decision. For planning, pseudocode is usually the best first choice: it is precise enough to expose missing steps and still quick to change, and it translates to code more directly than a diagram.",
       "marking_points": [
-        "1 mark for an algorithm: finite, ordered and unambiguous steps, independent of any language",
-        "1 mark for pseudocode: the same logic in a code-like structure without one language's syntax",
-        "1 mark for a flowchart: the same logic drawn with standard symbols for start, input, process and decision"
-      ]
+        "1 mark for the algorithm definition",
+        "1 mark for pseudocode and flowchart together",
+        "1 mark for a recommendation with a reason"
+      ],
+      "scenario": "A small team must decide how to describe its solution before anyone writes code: as numbered steps, as code-like text, or as a diagram. They ask which is which and which to use first.",
+      "task": "Differentiate the three forms, and recommend one for the planning stage with a reason."
     },
     {
       "id": "wq-005",
@@ -82,14 +91,16 @@
       "unit_title": "Problem solving and algorithmic reasoning",
       "syllabus_ref": "1.4",
       "marks": 5,
-      "question": "Design the solution to find the largest of three numbers: write the algorithm, list the flowchart symbols you would use, and give one valid, one invalid and one boundary test case.",
-      "solution": "Algorithm: 1. Read a, b and c. 2. Assume a is the largest. 3. If b is greater than the largest, set the largest to b. 4. If c is greater than the largest, set the largest to c. 5. Print the largest. 6. Stop.\nSymbols: oval for start and stop, parallelogram for reading a, b, c and for printing the largest, rectangle for the assignment steps, diamond for the two comparisons, arrows for the flow.\nTest cases: valid 4, 9, 2 gives 9; invalid input such as a letter where a number is expected, which must be rejected; boundary 7, 7, 7 gives 7, all values equal.",
+      "question": "A sports day scoreboard must show the highest of the three judges' scores for each event, and the operator needs the logic on paper before it is coded. Write the algorithm, name the flowchart symbols you would use, and give one valid, one invalid and one boundary test case with the expected result.",
+      "solution": "Algorithm: read a, b, c; assume a is the largest; if b is greater than the largest, make b the largest; if c is greater, make c the largest; print the largest; stop.\nSymbols: oval for start and stop, parallelogram for reading the three scores and for printing the result, rectangle for the two comparisons and the assignment, diamond for each decision, arrows for flow.\nTest cases: valid 8, 6, 7 gives 8; invalid, a non-numeric entry, which must be rejected and re-read; boundary 7, 7, 7 gives 7, since all three are equal.",
       "marking_points": [
-        "2 marks for a correct, ordered algorithm",
+        "2 marks for a correct ordered algorithm",
         "1 mark for the symbols matched to their roles",
-        "1 mark for a valid test case with its expected output",
-        "1 mark for the invalid and boundary cases with their expected behaviour"
-      ]
+        "1 mark for the valid case with its result",
+        "1 mark for the invalid and boundary cases with the expected behaviour"
+      ],
+      "scenario": "A sports day scoreboard must show the highest of the three judges' scores for each event, and the operator needs the logic on paper before it is coded.",
+      "task": "Write the algorithm, name the flowchart symbols you would use, and give one valid, one invalid and one boundary test case with the expected result."
     },
     {
       "id": "wq-006",
@@ -97,12 +108,14 @@
       "unit_title": "Problem solving and algorithmic reasoning",
       "syllabus_ref": "1.3",
       "marks": 2,
-      "question": "A student writes a set of steps to solve a problem and calls it an algorithm. The teacher asks which two properties it must have to qualify.",
-      "solution": "It must be finite, ending after a limited number of steps, and every step must be unambiguous, so that it has only one meaning.",
+      "question": "A student writes a set of steps that never stops and whose third step can be read two different ways, then calls it an algorithm. Name the two properties it fails, and say what each failure means for the person or machine following it.",
+      "solution": "Finiteness: the steps must end after a limited number of operations, and these never do, so a machine following them would never produce a result. Unambiguity: every step must have exactly one meaning, and a step with two readings makes the outcome depend on the reader.",
       "marking_points": [
-        "1 mark for finiteness",
-        "1 mark for unambiguity or a defined output"
-      ]
+        "1 mark for finiteness with its consequence",
+        "1 mark for unambiguity with its consequence"
+      ],
+      "scenario": "A student writes a set of steps that never stops and whose third step can be read two different ways, then calls it an algorithm.",
+      "task": "Name the two properties it fails, and say what each failure means for the person or machine following it."
     },
     {
       "id": "wq-007",
@@ -110,13 +123,15 @@
       "unit_title": "Problem solving and algorithmic reasoning",
       "syllabus_ref": "1.6",
       "marks": 3,
-      "question": "A program compiles and runs but prints a wrong average. Explain how you would trace it by hand and what you would record.",
-      "solution": "Take a small input whose correct answer you already know. Write the value of every variable after each step on paper, following the logic exactly as written rather than as intended. Compare each recorded value with the value it should have at that point; the first step where they differ is where the logic is wrong. For an average, the usual suspects are the sum not being initialised to 0, an integer division, or dividing by the wrong count.",
+      "question": "A marks-average program prints 0 for every student. It compiles cleanly and the loop that reads the marks looks correct on the screen. Explain how you would trace it by hand, what you would record, and where you would look first for the fault.",
+      "solution": "Run it on a small input whose answer is known, for example three marks totalling 240 with an average of 80. Write down every variable after every statement, following the code exactly as written rather than as intended. Compare each recorded value with the value it should hold; the first statement where they differ is the fault. For an average printing 0, the usual causes are a total that was never initialised, integer division that truncates, or dividing by the wrong count.",
       "marking_points": [
         "1 mark for using a known input",
-        "1 mark for recording variable values step by step",
-        "1 mark for locating the first divergence and naming a likely cause"
-      ]
+        "1 mark for recording values statement by statement",
+        "1 mark for naming the first divergence and a likely cause"
+      ],
+      "scenario": "A marks-average program prints 0 for every student. It compiles cleanly and the loop that reads the marks looks correct on the screen.",
+      "task": "Explain how you would trace it by hand, what you would record, and where you would look first for the fault."
     },
     {
       "id": "wq-008",
@@ -124,12 +139,14 @@
       "unit_title": "Problem solving and algorithmic reasoning",
       "syllabus_ref": "1.5",
       "marks": 2,
-      "question": "Give two examples of invalid input for a field that accepts marks from 0 to 100 and state what the program should do with them.",
-      "solution": "A negative number such as -5 and a value above the range such as 150 are both invalid, and so is non-numeric text. The program should reject the value with a clear message and ask again, rather than computing with it.",
+      "question": "A marks field on an admission form accepts values from 0 to 100. The clerk can type anything, including nothing at all. Give two examples of invalid input and state exactly what the program must do with each.",
+      "solution": "A negative value such as -5 and a value above the range such as 150 are both invalid, and an empty entry is invalid too. In each case the program must reject the value with a message that says what is accepted, keep the field unchanged, and ask again rather than storing it or computing with it.",
       "marking_points": [
         "1 mark for two genuinely invalid examples",
-        "1 mark for the rejection behaviour"
-      ]
+        "1 mark for the rejection behaviour, including asking again"
+      ],
+      "scenario": "A marks field on an admission form accepts values from 0 to 100. The clerk can type anything, including nothing at all.",
+      "task": "Give two examples of invalid input and state exactly what the program must do with each."
     },
     {
       "id": "wq-009",
@@ -137,12 +154,14 @@
       "unit_title": "Programming paradigms and language processing",
       "syllabus_ref": "2.3",
       "marks": 2,
-      "question": "Give two differences between a compiler and an interpreter.",
-      "solution": "A compiler translates the whole program into object code before anything runs, so it reports all errors first and produces an executable; an interpreter translates and executes one line at a time, so it stops at the first bad line and produces no object file.",
+      "question": "A team must ship a program as a single executable to hundreds of machines, and also wants to try small changes quickly during development. Give two differences between a compiler and an interpreter, and say which suits each of the team's two needs.",
+      "solution": "A compiler translates the whole program before it runs, reports every error first and produces an object file and then an executable; that suits shipping, because the translation is done once and the delivered program runs without the toolchain. An interpreter translates and executes line by line and produces no object file, so it stops at the first bad line; that suits quick experimentation, because a change can be tried immediately.",
       "marking_points": [
-        "1 mark for whole-program against line-by-line translation",
-        "1 mark for error reporting or object code"
-      ]
+        "1 mark for the translation difference and the output difference",
+        "1 mark for matching compiler to shipping and interpreter to quick changes"
+      ],
+      "scenario": "A team must ship a program as a single executable to hundreds of machines, and also wants to try small changes quickly during development.",
+      "task": "Give two differences between a compiler and an interpreter, and say which suits each of the team's two needs."
     },
     {
       "id": "wq-010",
@@ -150,13 +169,15 @@
       "unit_title": "Programming paradigms and language processing",
       "syllabus_ref": "2.3",
       "marks": 3,
-      "question": "A student is asked what happens between writing source code and running the program. Explain the role of the four language processors in that pipeline.",
-      "solution": "The preprocessor performs text substitution before compilation, handling directives such as #include and #define. The compiler translates the high-level source into assembly or object code. The assembler converts assembly mnemonics into machine code. The interpreter translates and executes the source line by line without producing an object file.",
+      "question": "A student compiles a single file, hello.c, and sees several stages run before an executable appears. Explain what each stage does, from the preprocessor to the loader, and name what each one hands to the next.",
+      "solution": "The preprocessor expands #include and #define and hands the expanded source to the compiler. The compiler translates it to assembly, which the assembler turns into an object file containing machine code and unresolved references. The linker joins that object file with library code, such as the definition of printf, and produces the executable. The loader copies the executable into memory, and execution begins.",
       "marking_points": [
-        "1 mark for the preprocessor",
-        "1 mark for the compiler and assembler together",
-        "1 mark for the interpreter"
-      ]
+        "1 mark for the preprocessor and what it hands on",
+        "1 mark for the compiler and assembler outputs",
+        "1 mark for the linker producing the executable and the loader starting it"
+      ],
+      "scenario": "A student compiles a single file, hello.c, and sees several stages run before an executable appears.",
+      "task": "Explain what each stage does, from the preprocessor to the loader, and name what each one hands to the next."
     },
     {
       "id": "wq-011",
@@ -164,12 +185,14 @@
       "unit_title": "Programming paradigms and language processing",
       "syllabus_ref": "2.5",
       "marks": 2,
-      "question": "A program is compiled, then linked, then run. What are the jobs of the linker and the loader in that sequence?",
-      "solution": "The linker joins object files and library files into one executable, resolving references between them. The loader copies that executable from disk into memory so the CPU can fetch and execute its instructions.",
+      "question": "A build produces object files for two source files but no executable, and the program cannot be run. Explain what the linker would have done and what the loader does once an executable exists.",
+      "solution": "The linker joins the object files and the library code into one executable, resolving the references each file makes to names defined in the other. Without that step the object files remain separate and unresolved. Once the executable exists, the loader copies it from disk into memory so the processor can fetch and execute its instructions.",
       "marking_points": [
-        "1 mark for the linker",
-        "1 mark for the loader"
-      ]
+        "1 mark for the linker joining and resolving references",
+        "1 mark for the loader copying into memory before execution"
+      ],
+      "scenario": "A build produces object files for two source files but no executable, and the program cannot be run.",
+      "task": "Explain what the linker would have done and what the loader does once an executable exists."
     },
     {
       "id": "wq-012",
@@ -177,13 +200,15 @@
       "unit_title": "Programming paradigms and language processing",
       "syllabus_ref": "2.6",
       "marks": 3,
-      "question": "List the phases of a compiler in order and state what each produces.",
-      "solution": "Lexical analysis breaks the source into tokens. Syntax analysis parses the tokens into a parse tree. Semantic analysis checks types and declarations. The intermediate code phase produces a machine-independent form, optimisation improves it, and code generation produces the target code. The symbol table and error handling work alongside every phase.",
+      "question": "A compiler reports errors mentioning tokens and a parse tree while building a program. List the compiler's phases in order, state what each produces, and say which phase reports each of those two kinds of error.",
+      "solution": "Lexical analysis produces tokens, and reports an invalid token such as @. Syntax analysis produces a parse tree, and reports a missing semicolon or bracket. Semantic analysis checks types and declarations. Then the intermediate code is produced, optimised, and turned into target code by code generation. The symbol table and error handling run alongside every phase.",
       "marking_points": [
-        "1 mark for the first three phases in order",
-        "1 mark for the middle phases",
-        "1 mark for code generation plus the symbol table or error handling"
-      ]
+        "1 mark for the first three phases with their outputs",
+        "1 mark for naming lexical analysis for the token error and syntax analysis for the parse-tree error",
+        "1 mark for the later phases and the symbol table"
+      ],
+      "scenario": "A compiler reports errors mentioning tokens and a parse tree while building a program.",
+      "task": "List the compiler's phases in order, state what each produces, and say which phase reports each of those two kinds of error."
     },
     {
       "id": "wq-013",

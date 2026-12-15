@@ -112,7 +112,8 @@
   var unit = 'all';
   var mode = 'mcq';
   (window.QUIZ.written || []).forEach(function(q){
-    items.push({id:q.id, unit:q.unit, ut:q.unit_title||q.topic||'', q:q.question||q.prompt, o:[],
+    items.push({id:q.id, unit:q.unit, ut:q.unit_title||q.topic||'', q:q.scenario||q.question||q.prompt,
+      task:q.scenario ? (q.task||'') : '', o:[],
       a:[], why:q.solution||'', mp:q.marking_points||[], multi:false, w:true, sc:false,
       marks:q.marks||null, ref:q.syllabus_ref||''});
   });
