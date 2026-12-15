@@ -428,8 +428,10 @@ body.practice-page .pr-foot-mark{--pr-field:var(--y)}
 }
 .s3 *{box-sizing:border-box}
 .s3-head{max-width:70ch;margin:0 auto var(--s4)}
-.s3-kicker{margin:0 0 var(--s1);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.62}
-.s3 h2{margin:0;font-size:clamp(30px,4.4vw,48px);font-weight:700;letter-spacing:-.03em;line-height:1.02}
+.s3-kicker{margin:0 0 var(--s1);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.s3 h2{margin:0;font-size:clamp(30px,4.4vw,48px);font-weight:700;letter-spacing:-.03em;line-height:.98;text-wrap:balance}
+
+.s3-count,.s3-mk,.s3-cell,.s3-set-n,.s3-row-n,.s3-score-b,.s3-len,.s3-g-m{font-variant-numeric:tabular-nums}
 .s3-sub{margin:var(--s2) 0 0;font-size:clamp(15px,1.5vw,18px);line-height:1.5;max-width:62ch;opacity:.82}
 .s3-note{max-width:70ch;margin:var(--s4) auto 0;font-size:13px;line-height:1.5;opacity:.6}
 
@@ -445,7 +447,7 @@ body.practice-page .pr-foot-mark{--pr-field:var(--y)}
 .s3-set:active{transform:translateY(0) scale(.995)}
 .s3-set:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .s3-set-n{font-size:28px;font-weight:700;letter-spacing:-.03em;opacity:.35}
-.s3-set-t{display:block;font-size:clamp(17px,2vw,21px);font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.s3-set-t{display:block;font-size:clamp(17px,2vw,21px);font-weight:700;letter-spacing:-.02em;line-height:1.12;text-wrap:balance}
 .s3-set-m{display:block;margin-top:6px;font-size:14px;opacity:.72}
 .s3-set-m b{font-weight:700}
 .s3-set-go{font-size:14px;font-weight:700;letter-spacing:.02em;border-bottom:2px solid currentColor;padding-bottom:2px}
@@ -509,10 +511,10 @@ body.practice-page .pr-foot-mark{--pr-field:var(--y)}
   max-width:900px;margin:0 auto;padding:var(--s4);background:#F7F4F0;
   border:0;border-radius:var(--r);
 }
-.s3-meta{margin:0 0 var(--s2);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.6}
+.s3-meta{margin:0 0 var(--s2);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
 .s3-scen{margin:0;font-size:clamp(18px,2.1vw,22px);line-height:1.45;letter-spacing:-.01em;max-width:64ch}
 .s3-task{margin:var(--s3) 0 0;font-size:clamp(16px,1.8vw,19px);line-height:1.45;font-weight:700;max-width:64ch}
-.s3-task-k{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin-bottom:6px;font-weight:700}
+.s3-task-k{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin-bottom:var(--s1);font-weight:700}
 
 .s3-opts{display:grid;gap:var(--s1);margin-top:var(--s3)}
 .s3-opt{
@@ -541,7 +543,7 @@ body.practice-page .pr-foot-mark{--pr-field:var(--y)}
   transition:opacity .2s cubic-bezier(.2,0,0,1),transform .2s cubic-bezier(.2,0,0,1);
 }
 .s3-reveal-t{display:block;font-size:17px;line-height:1.2}
-.s3-reveal-s{display:block;font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;opacity:.7}
+.s3-reveal-s{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
 .s3-reveal:hover{opacity:.88}
 .s3-reveal:active{transform:scale(.995)}
 .s3-reveal:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
@@ -554,7 +556,7 @@ body.practice-page .pr-foot-mark{--pr-field:var(--y)}
 .s3-sample{margin-top:var(--s3);padding:var(--s2);border:1px solid var(--line);border-radius:var(--r);font-size:14px;line-height:1.5}
 .s3-sample p{margin:0 0 6px;display:grid;grid-template-columns:110px 1fr;gap:var(--s1)}
 .s3-sample p:last-child{margin-bottom:0}
-.s3-sample span{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.6}
+.s3-sample span{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
 
 .s3-tip{
   max-width:900px;margin:var(--s3) auto 0;padding:var(--s3);background:#D6EDF3;
@@ -562,6 +564,8 @@ body.practice-page .pr-foot-mark{--pr-field:var(--y)}
 }
 .s3-tip-k{margin:0 0 var(--s1);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
 .s3-tip p:last-child{margin:0;font-size:15px;line-height:1.55;max-width:66ch}
+.pr-foot-mark{max-width:900px;margin:0 auto;padding:var(--s4) 0 0}
+.pr-foot-mark svg{width:44px;height:auto;display:block;--pr-field:#FFE064}
 
 .s3-nav{max-width:900px;margin:var(--s4) auto 0;display:flex;gap:var(--s2);justify-content:space-between}
 .s3-btn{
@@ -652,3 +656,27 @@ body.practice-page .pr-foot-mark{--pr-field:var(--y)}
   body.practice-page .pr-open{padding-top:24px}
 }
 .s3-route{display:none}
+
+/* ---------- reduction pass ---------- */
+.s3-backtop{
+  display:inline-flex;align-items:center;min-height:44px;margin:0 auto var(--s2);padding:0;
+  background:none;border:0;font:inherit;font-size:14px;font-weight:700;color:inherit;opacity:.66;cursor:pointer;
+}
+.s3-backtop:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.s3-backtop:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.s3>.s3-backtop,.s3 #s3view>.s3-backtop{display:inline-flex}
+.s3-hint{margin:var(--s2) 0 0;font-size:13px;opacity:.6}
+.s3-card>.s3-sample{margin-top:var(--s2)}
+
+/* ---------- 200% zoom / very narrow viewports ---------- */
+@media (max-width:260px){
+  body.practice-page .s3-route{padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:2px}
+  body.practice-page .s3-route a{font-size:11px;min-height:40px;padding:0 2px}
+  .s3{padding:var(--s3) 12px var(--s5)}
+  .s3-mk{white-space:nowrap}
+  .s3-bar .s3-count{flex:1 1 100%;order:-1}
+  .s3-card{padding:var(--s3) var(--s2)}
+  .s3 h2{font-size:26px}
+  .s3-scen{font-size:17px}
+  .s3-task{font-size:15px}
+}

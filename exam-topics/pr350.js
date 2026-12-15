@@ -21,7 +21,7 @@
     var el=document.getElementById('s3'); if(el && el.scrollIntoView) el.scrollIntoView({block:'start'}); }
 
   function header(kicker,title,sub){
-    return '<div class="s3-head"><p class="s3-kicker">'+esc(kicker)+'</p><h2>'+esc(title)+'</h2>'+
+    return '<div class="s3-head">'+(kicker?'<p class="s3-kicker">'+esc(kicker)+'</p>':'')+'<h2>'+esc(title)+'</h2>'+
            (sub?'<p class="s3-sub">'+sub+'</p>':'')+'</div>';
   }
 
@@ -33,7 +33,7 @@
         '<span class="s3-set-m"><b>'+s.question_count+'</b> questions · <b>'+s.marks_total+'</b> marks · 15 MCQ · 35 written</span></span>'+
         '<span class="s3-set-go">Start</span></button>';
     }).join('');
-    root.innerHTML = header('Practice · CEUC103', 'Which unit?', 'Seven sets, 50 questions and 127 marks each. Pick one to begin.')+
+    root.innerHTML = header('', 'Which unit?', 'Seven sets, 50 questions and 127 marks each.')+
       '<div class="s3-sets">'+cards+'</div>'+
       '<p class="s3-note">Study practice only. The paper\u2019s own format is not published, so nothing here claims the exam uses these.</p>';
   }
@@ -42,28 +42,24 @@
     var s = set();
     var mcqMarks = s.mcqs.reduce(function(a,q){return a+q.marks;},0);
     var longMarks = s.long.reduce(function(a,q){return a+q.marks;},0);
-    root.innerHTML = header('Unit '+s.unit, esc(s.unit_title), 'Two groups, kept separate. Pick one.')+
+    root.innerHTML = '<button class="s3-backtop" type="button" data-act="home">\u2190 Units</button>'+header('Unit '+s.unit, esc(s.unit_title), '')+
       '<div class="s3-groups">'+
       '<button class="s3-group-card" type="button" data-act="group" data-g="mcq"><span class="s3-g-t">MCQs</span>'+
-        '<span class="s3-g-m">'+s.mcqs.length+' questions · 1 mark each · '+mcqMarks+' marks</span>'+
-        '<span class="s3-g-x">One pick, marked right or wrong straight away.</span></button>'+
+        '<span class="s3-g-m">'+s.mcqs.length+' questions · 1 mark each · '+mcqMarks+' marks</span></button>'+
       '<button class="s3-group-card" type="button" data-act="group" data-g="long"><span class="s3-g-t">Written</span>'+
-        '<span class="s3-g-m">'+s.long.length+' questions · 2, 3 and 5 marks · '+longMarks+' marks</span>'+
-        '<span class="s3-g-x">Scenario, task, then the marking scheme when you ask for it.</span></button>'+
-      '</div>'+
-      '<button class="s3-back" type="button" data-act="home">\u2190 Another unit</button>';
+        '<span class="s3-g-m">'+s.long.length+' questions · 2, 3 and 5 marks · '+longMarks+' marks</span></button>'+
+      '</div>';
   }
 
   function length(){
     var s = set(), all = S.group==='mcq' ? s.mcqs.length : s.long.length;
     var opts = [5,10,15].filter(function(n){return n<all;}).concat([all]);
-    root.innerHTML = header('Unit '+s.unit, 'How many questions?', 'Short is fine. You can stop whenever you like.')+
+    root.innerHTML = '<button class="s3-backtop" type="button" data-act="backgroup">\u2190 Back</button>'+header('Unit '+s.unit, 'How many questions?', '')+
       '<div class="s3-lens">'+opts.map(function(n){
         return '<button class="s3-len'+(S.len===n?' now':'')+'" type="button" data-act="len" data-n="'+n+'">'+
           (n===all?'All '+all:n)+'</button>';
       }).join('')+'</div>'+
-      '<button class="s3-start" type="button" data-act="start">Start practising</button>'+
-      '<button class="s3-back" type="button" data-act="backgroup">\u2190 Back</button>';
+      '<button class="s3-start" type="button" data-act="start">Start practising</button>';
   }
 
   function tipFor(q){
@@ -90,14 +86,14 @@
         body += '<div class="s3-fb '+(pickIdx===q.answer_index?'ok':'no')+'">'+
           '<p class="s3-fb-t">'+(pickIdx===q.answer_index?'Right.':'Not this time. The answer is '+'ABCD'[q.answer_index]+'.')+'</p>'+
           '<p class="s3-fb-b">'+esc(q.answer_text)+'</p>'+
-          '<p class="s3-src">'+esc(q.source)+'</p></div>';
+          sample+'<p class="s3-src">'+esc(q.source)+'</p></div>';
       }
     } else {
       if(!shown) body = '<button class="s3-reveal" type="button" data-act="reveal"><span class="s3-reveal-t">Show the answer</span><span class="s3-reveal-s">with the marking scheme</span></button>';
       else body = '<div class="s3-ans"><p class="s3-ans-t">Answer</p><p class="s3-ans-b">'+esc(q.solution).replace(/\n/g,'<br>')+'</p>'+
           '<p class="s3-ans-t">Marking points · '+q.marks+' marks</p><ul class="s3-mp">'+
           (q.marking_points||[]).map(function(m){return '<li>'+esc(m)+'</li>';}).join('')+'</ul>'+
-          '<p class="s3-src">'+esc(q.source)+'</p></div>';
+          sample+'<p class="s3-src">'+esc(q.source)+'</p></div>';
     }
     var sample = '';
     if(q.sample_input || q.sample_output){
@@ -116,7 +112,7 @@
         '<p class="s3-meta">Unit '+q.unit+' · Q'+q.unit_q+' · '+esc(q.difficulty)+' · '+(q.type==='mcq'?'MCQ':'written')+'</p>'+
         '<p class="s3-scen">'+esc(q.scenario)+'</p>'+
         '<p class="s3-task"><span class="s3-task-k">Task</span>'+esc(q.task)+'</p>'+
-        body+sample+
+        body+
       '</div>'+
       '<div class="s3-tip"><p class="s3-tip-k">How to write this for marks</p><p>'+esc(tipFor(q))+'</p></div>'+
       '<div class="s3-nav">'+
@@ -136,9 +132,9 @@
     root.innerHTML =
       '<div class="s3-bar"><button class="s3-mini" type="button" data-act="close">\u2190 Back to the question</button>'+
       '<span class="s3-count">'+done+' of '+items.length+' answered</span></div>'+
-      header('Unit '+set().unit, 'All questions', 'Tap any number to jump to it. Green is right, red is wrong, a dot is flagged.')+
+      header('Unit '+set().unit, 'All questions', '')+
       '<div class="s3-grid">'+cells+'</div>'+
-      '<div class="s3-legend"><span class="k ok"></span>right <span class="k no"></span>wrong <span class="k done"></span>answered <span class="k flag"></span>flagged</div>';
+      '<p class="s3-hint">Green right, guinda wrong, grey answered, dot flagged.</p>';
   }
 
   function review(){
