@@ -424,7 +424,9 @@ main{view-transition-name:content}
 
 /* ---------- phone: no top nav, route row at the foot ---------- */
 @media (max-width:760px){
-  header{padding:16px 20px;border-bottom:0;background:var(--ground)}
+  /* no top nav bar on a phone: the lockup stays top left, the route moves to the foot */
+  header{padding:16px 20px;border-bottom:0;background:transparent;position:static}
+  .wordmark{min-height:40px}
   nav{position:fixed;left:0;right:0;bottom:0;z-index:30;justify-content:space-between;gap:0;
     padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:var(--ground);
     border-top:1px solid var(--line)}
