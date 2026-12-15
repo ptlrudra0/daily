@@ -208,7 +208,7 @@ const PRMARK = prMark('#FCE063');
 const practice = head('Practice \u00b7 CEUC103',
   MCQ_DATA.length + ' single-answer MCQs on the CEUC103 syllabus. ' +
   'One question at a time, with a review at the end.','Practice',
-  {css:'practice.css?v=2', bodyClass:'practice-page'}) + `
+  {css:'practice.css?v=3', bodyClass:'practice-page'}) + `
   <section class="pr-open" aria-label="Practice">
     <div class="pr-lock"><p class="pr-lock-w">Practice<br>CEUC103</p>${PRMARK}</div>
     <p class="pr-open-line">One question at a time, and your answer stays where you left it.</p>
