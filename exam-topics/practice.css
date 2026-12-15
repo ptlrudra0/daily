@@ -1055,3 +1055,19 @@ body.practice-page .s3-cell.no::after{content:'\00d7';position:absolute;right:10
 body.practice-page .s3-cell.done::after{content:'';position:absolute;right:12px;bottom:12px;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.55}
 body.practice-page .s3-cell.flag::after{content:'';position:absolute;top:10px;right:10px;width:6px;height:6px;border-radius:50%;background:#171717}
 body.practice-page .s3-hint{color:rgba(255,255,255,.45);font-size:11px;letter-spacing:.02em;padding:0 16px 28px;max-width:900px;margin:0 auto}
+
+/* index grid composes: six per row at desktop inside the card's width, four on tablet */
+body.practice-page .s3{padding:0 14px}
+@media (min-width:640px) and (max-width:899px){
+  body.practice-page .s3{padding:0 20px}
+  body.practice-page .s3-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+}
+@media (min-width:900px){
+  body.practice-page .s3{padding:0 22px}
+  body.practice-page .s3-bar,
+  body.practice-page .s3-head,
+  body.practice-page .s3-hint{max-width:860px;margin:0 auto;padding-left:0;padding-right:0}
+  body.practice-page .s3-grid{
+    grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;max-width:860px;margin:0 auto;padding:4px 0 28px;
+  }
+}
