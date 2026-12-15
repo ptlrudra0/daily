@@ -56,8 +56,24 @@ var SCRIPTS = {
   revealed: ['[data-act="set"][data-n="1"]', '[data-act="group"][data-g="mcq"]', 'START', '.qs-opt', '.qcard-pill'],
   written_revealed: ['[data-act="set"][data-n="1"]', '[data-act="group"][data-g="long"]', 'START', '.qcard-pill'],
   index: ['[data-act="set"][data-n="1"]', '[data-act="group"][data-g="mcq"]', 'START', '[data-act="index"]'],
-  review: reviewScript()
+  review: reviewScript(),
+  field1: fieldScript(1),
+  field2: fieldScript(2),
+  field3: fieldScript(3),
+  field4: fieldScript(4)
 };
+
+/* one question from each of the four fields, revealed, so rosa, azul and verde are walked too */
+function fieldScript(k) {
+  var steps = ['[data-act="set"][data-n="1"]', '[data-act="group"][data-g="mcq"]',
+    '[data-act="len"][data-n="5"]', '[data-act="start"]'];
+  for (var i = 1; i <= k; i++) {
+    steps.push('.qs-opts .qs-opt:nth-child(1)'); /* pick */
+    steps.push('.qcard-pill');                   /* Check, leaves the answer revealed */
+    if (i < k) { steps.push('.qcard-pill'); }    /* Next */
+  }
+  return steps;
+}
 
 /* the review screen: five answers, alternating picks so both a right and a wrong row are on screen */
 function reviewScript() {
@@ -93,7 +109,7 @@ function reviewScript() {
         }
         await new Promise(function (r) { setTimeout(r, 150); });
       }
-      await new Promise(function (r) { setTimeout(r, 250); });
+      await new Promise(function (r) { setTimeout(r, 900); }); /* let the field transition settle */
 
       if (name === 'review') {
         var states = await page.evaluate(function () {
