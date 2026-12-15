@@ -1,0 +1,44 @@
+/* ---------------------------------------------------------------------------
+ * ios26-tokens.css — the subset of the iOS 26 design tokens this site uses.
+ *
+ * Source: github.com/seunghan91/ios26-design-system (packages/rails/tokens.css),
+ * MIT License, Copyright (c) 2026 Dcode Labs (Seunghan Kim). Values copied
+ * unchanged; nothing is generated or bundled. See NOTICES.md.
+ *
+ * Only the craft tokens are here: type scale, spacing, radii, motion, hit
+ * targets, label opacities. No colours, because the colour fields come from
+ * the reference palette and would fight Apple's system colours.
+ * ------------------------------------------------------------------------ */
+:root{
+  /* type scale — size / line-height / weight / tracking */
+  --ios-caption2-size:11px;   --ios-caption2-lh:13px;  --ios-caption2-weight:400; --ios-caption2-weight-em:600; --ios-caption2-tracking:.06px;
+  --ios-caption1-size:12px;   --ios-caption1-lh:16px;  --ios-caption1-weight:400; --ios-caption1-weight-em:500; --ios-caption1-tracking:0px;
+  --ios-footnote-size:13px;   --ios-footnote-lh:18px;  --ios-footnote-weight:400; --ios-footnote-weight-em:600; --ios-footnote-tracking:-.08px;
+  --ios-subheadline-size:15px;--ios-subheadline-lh:20px;--ios-subheadline-weight:400;--ios-subheadline-weight-em:600;--ios-subheadline-tracking:-.23px;
+  --ios-body-size:17px;       --ios-body-lh:22px;      --ios-body-weight:400;      --ios-body-weight-em:600;      --ios-body-tracking:-.43px;
+  --ios-headline-size:17px;   --ios-headline-lh:22px;  --ios-headline-weight:600;  --ios-headline-tracking:-.43px;
+  --ios-title3-size:20px;     --ios-title3-lh:25px;    --ios-title3-tracking:-.45px;
+  --ios-title2-size:22px;     --ios-title2-lh:28px;    --ios-title2-tracking:-.26px;
+  --ios-title1-size:28px;     --ios-title1-lh:34px;    --ios-title1-tracking:.38px;
+  --ios-large-title-size:34px;--ios-large-title-lh:41px;--ios-large-title-tracking:.40px;
+
+  /* spacing */
+  --ios-spacing-xs:4px; --ios-spacing-sm:8px; --ios-spacing-md:16px; --ios-spacing-lg:20px;
+  --ios-spacing-xl:24px; --ios-spacing-2xl:32px;
+  --ios-inset-horizontal:16px; --ios-inset-grouped-horizontal:20px;
+
+  /* radii */
+  --ios-radius-sm:8px; --ios-radius-md:12px; --ios-radius-lg:16px; --ios-radius-xl:20px;
+  --ios-radius-card:10px; --ios-radius-sheet:12px;
+
+  /* motion */
+  --ios-duration-fast:150ms; --ios-duration-normal:250ms; --ios-duration-slow:350ms;
+  --ios-easing-default:cubic-bezier(.25,.1,.25,1);
+  --ios-easing-spring:cubic-bezier(.34,1.56,.64,1);
+  --ios-easing-decelerate:cubic-bezier(0,0,.2,1);
+
+  /* hit targets and label opacities */
+  --ios-row-height-default:44px;
+  --ios-label-secondary:rgba(60,60,67,.6);
+  --ios-label-secondary-dark:rgba(235,235,245,.6);
+}

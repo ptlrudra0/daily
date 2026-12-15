@@ -225,7 +225,8 @@ const practice = `<!DOCTYPE html>
 <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/switzer-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="practice.css?v=7">
+<link rel="stylesheet" href="assets/ios26-tokens.css?v=1">
+<link rel="stylesheet" href="practice.css?v=8">
 </head>
 <body class="practice-page">
 ${PRMARK ? prMarkDefs() : ''}
