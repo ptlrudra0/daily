@@ -79,14 +79,14 @@
     var s3el = document.getElementById('s3');
     if(s3el) s3el.setAttribute('data-field', String(S.idx % 4)); /* amarillo, rosa, azul, verde */
 
-    var inset = '<div class="qcard-inset"><p class="qcard-task"><span>Task</span>'+esc(q.task)+'</p>';
+    var inset = isMcq ? '<div class="qcard-inset">' : '<div class="qcard-inset is-answer">';
     if(isMcq){
       inset += '<div class="qs-opts">'+q.options.map(function(o,i){
         var cls='qs-opt';
         if(shown){ if(i===q.answer_index) cls+=' is-ok'; else if(i===pickIdx) cls+=' is-no'; }
         else if(i===pickIdx) cls+=' is-pick';
         return '<button class="'+cls+'" type="button" data-act="pick" data-i="'+i+'"'+(shown?' tabindex="-1"':'')+'>'+
-          '<span class="qs-key">'+'ABCD'[i]+'</span><span class="qs-ot">'+esc(o)+'</span></button>';
+          '<span class="qs-ot">'+esc(o)+'</span></button>';
       }).join('')+'</div>';
     }
     if(shown && isMcq){
@@ -114,17 +114,19 @@
       para = (q.sample_input?'Sample input: '+q.sample_input+'  ':'')+(q.sample_output?'Sample output: '+q.sample_output:'');
     }
     root.innerHTML =
-      '<div class="qs"><article class="qcard">'+
-        '<div class="qcard-top"><p class="qcard-k">Unit '+q.unit+' \u00b7 Q'+p2(q.unit_q||S.idx+1)+' \u00b7 '+esc(q.difficulty)+'</p></div>'+
-        '<h2 class="qcard-h">'+esc(q.scenario)+'</h2>'+
-        '<p class="qcard-sub">'+q.marks+' mark'+(q.marks===1?'':'s')+' \u00b7 '+(isMcq?'one answer':'write it out')+'</p>'+
-        inset+
-        '<p class="qcard-p">'+esc(para)+'</p>'+
-        '<div class="qcard-act">'+
-          '<span class="qcard-tools"><span class="qs-count">'+p2(S.idx+1)+' / '+p2(total)+'</span>'+
+      '<div class="qs">'+
+        '<div class="qs-bar"><span class="qcard-tools">'+
             '<button type="button" data-act="index">Index</button>'+
             '<button type="button" data-act="flag"'+(S.flags[q.id]?' class="on"':'')+'>'+(S.flags[q.id]?'Flagged':'Flag')+'</button>'+
-            '<button type="button" data-act="home">Units</button></span>'+
+            '<button type="button" data-act="home">Units</button></span></div>'+
+        '<article class="qcard">'+
+        '<div class="qcard-top"><p class="qcard-k">Unit '+q.unit+' \u00b7 Q'+p2(q.unit_q||S.idx+1)+' \u00b7 '+esc(q.difficulty)+' \u00b7 '+q.marks+' mark'+(q.marks===1?'':'s')+'</p>'+
+          '<span class="qs-count">'+p2(S.idx+1)+' / '+p2(total)+'</span></div>'+
+        '<h2 class="qcard-h">'+esc(q.scenario)+'</h2>'+
+        '<p class="qcard-sub">'+esc(q.task)+'</p>'+
+        (isMcq||shown ? inset : '')+
+        '<p class="qcard-p">'+esc(para)+'</p>'+
+        '<div class="qcard-act">'+
           '<button class="qcard-pill" type="button" data-act="'+act+'"'+dis+'>'+label+'</button>'+
         '</div>'+
       '</article></div>';
@@ -165,6 +167,7 @@
   }
 
   function render(){
+    if(document.body) document.body.classList.toggle('is-playing', S.screen==='run');
     if(S.screen==='pick') return pick();
     if(S.screen==='group') return group();
     if(S.screen==='length') return length();

@@ -226,16 +226,16 @@ const practice = `<!DOCTYPE html>
 <link rel="preload" href="assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/switzer-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/ios26-tokens.css?v=1">
-<link rel="stylesheet" href="practice.css?v=9">
+<link rel="stylesheet" href="practice.css?v=10">
 </head>
 <body class="practice-page">
 ${PRMARK ? prMarkDefs() : ''}
 <main id="main">
   <section class="pr-open" aria-label="Practice">
-    <p class="pr-open-top"><a class="pr-home" href="index.html">Exam topics</a></p>
     <div class="pr-lock"><p class="pr-lock-w">Practice<br>Round</p>${PRMARK}</div>
     <p class="pr-open-line">One question at a time.<br>Your answer stays where you left it.</p>
     <a class="pr-open-cta" href="#s3">Set your round</a>
+    <p class="pr-open-back"><a class="pr-home" href="index.html">Exam topics</a></p>
   </section>
   <section class="s3" id="s3" aria-label="Practice questions">
     <div id="s3view"></div>
@@ -247,7 +247,7 @@ ${PRMARK ? prMarkDefs() : ''}
 </footer>
 <script>window.PRAC = ${JSON.stringify(PRAC)};</script>
 <script src="assets/motion.min.js" defer></script>
-<script src="pr350.js?v=3" defer></script>
+<script src="pr350.js?v=4" defer></script>
 </body>
 </html>
 `;
