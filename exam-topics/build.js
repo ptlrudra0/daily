@@ -194,10 +194,10 @@ const FILES=[
  ['BEEE','Mock paper: Units 3-7','50 marks, with key · PDF · 129 KB · 6 pages','eeud101-mock-units-3-7.pdf'],
  ['BEEE','Most likely questions','top picks, a best guess · PDF · 46 KB · 1 page','eeud101-most-likely-questions.pdf'],
  ['BEEE','Coverage addendum','syllabus lines the mocks miss, answers · PDF · 30 KB · 1 page','eeud101-coverage-addendum.pdf'],
- ['All','12-paper pack, older-code papers','labelled older-code: 9 of 12 are CEUC101/MSUD101 · PDF · 2.4 MB · 54 pages','charusat-sem1-12-paper-pack.pdf'],
- ['All','36 past papers, all older-code','labelled older-code: no MSUD103, CEUC103 or EEUD101 paper among them · PDF · 6.8 MB · 137 pages','pyq-all-36-papers-maths-cpf-beee.pdf'],
- ['All','Past-paper topics, mapped to the syllabus','what the older-code papers test that you are not; v2 · PDF · 72 KB · 4 pages','pyq-topics-v2-mapped-to-syllabus.pdf'],
- ['All','Official syllabus: CPF and BEEE','covers the other two subjects · PDF · 154 KB · 5 pages','syllabus-copy-official.pdf'],
+ ['All','12-paper pack, older-code papers','older-code: the CEUC101 papers are CPF practice; the rest are not current · PDF · 2.4 MB · 54 pages','charusat-sem1-12-paper-pack.pdf'],
+ ['All','36 past papers, all older-code','older-code only: no CEUC103 paper among them, so CPF and BEEE practice only · PDF · 6.8 MB · 137 pages','pyq-all-36-papers-maths-cpf-beee.pdf'],
+ ['All','Past-paper topics, mapped to the syllabus','what the older-code papers test; the CPF and BEEE lines still apply, the maths lines are archive · PDF · 72 KB · 4 pages','pyq-topics-v2-mapped-to-syllabus.pdf'],
+ ['All','Official syllabus: CPF','CEUC103 only, all seven units; no BEEE syllabus document exists · PDF · 154 KB · 5 pages','syllabus-copy-official.pdf'],
 ];
 const groups=['CPF','BEEE','All'];
 const NW = {18:'Eighteen',19:'Nineteen',20:'Twenty'};
