@@ -304,12 +304,15 @@ const links = `<!DOCTYPE html>
 <body><p>Everything on this page now lives on <a href="materials.html">Materials</a>.</p></body>
 </html>
 `;
-fs.writeFileSync('index.html',home);
-fs.writeFileSync('topics.html',topics);
+/* index, topics and materials are restored static pages in the pre-redesign
+   design Rudy asked to keep ("keep them as they were"). Set RESTORE_LANDING=1
+   to regenerate them from this file; by default the build leaves them alone. */
+const LEGACY = process.env.RESTORE_LANDING === '1';
+if(LEGACY){ fs.writeFileSync('index.html',home); fs.writeFileSync('topics.html',topics); }
 const favBody = (prMark.sym.match(/^<svg[^>]*>([\s\S]*)<\/svg>$/) || [,''])[1]
   .replace(/<symbol id="prMark"[^>]*>/,'<g>').replace(/<\/symbol>/,'</g>');
 fs.writeFileSync('assets/favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 121 130"><rect width="121" height="130" fill="#FFE064"/><g>'+favBody+'</g></svg>');
-fs.writeFileSync('materials.html',materials);
+if(LEGACY) fs.writeFileSync('materials.html',materials);
 fs.writeFileSync('practice.html',practice);
 fs.writeFileSync('links.html',links);
-console.log('built', ['index','topics','practice','materials'].map(f=>f+' '+fs.statSync(f+'.html').size).join(' | '));
+console.log('built', ['practice'].concat(LEGACY?['index','topics','materials']:[]).map(f=>f+' '+fs.statSync(f+'.html').size).join(' | '));

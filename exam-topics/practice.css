@@ -764,13 +764,13 @@ body.practice-page .qcard-pill[disabled]{opacity:.45;cursor:default}
 body.practice-page .qcard-pill:focus-visible{outline:2px solid #171717;outline-offset:2px}
 
 @media (max-width:640px){
-  body.practice-page .qs{min-height:calc(100svh - 140px);padding:16px 16px 20px;align-items:flex-start}
-  body.practice-page .qcard{padding:20px;border-radius:16px}
-  body.practice-page .qcard-h{font-size:clamp(21px,5.9vw,26px);line-height:1.1;margin-top:10px}
+  body.practice-page .qs{min-height:calc(100svh - 150px);padding:14px 14px 18px;align-items:flex-start}
+  body.practice-page .qcard{padding:18px;border-radius:16px}
+  body.practice-page .qcard-h{font-size:clamp(19px,5.3vw,23px);line-height:1.09;margin-top:9px}
   body.practice-page .qcard-sub{font-size:13px}
-  body.practice-page .qcard-inset{padding:12px;margin-top:14px}
+  body.practice-page .qcard-inset{padding:10px 11px;margin-top:12px}
   body.practice-page .qcard-task{font-size:14px}
-  body.practice-page .qs-opt{grid-template-columns:22px 1fr;gap:8px;padding:7px 10px;font-size:14.5px}
+  body.practice-page .qs-opt{grid-template-columns:22px 1fr;gap:8px;padding:6px 9px;font-size:14px}
   body.practice-page .qs-fb-b,body.practice-page .qs-mp{font-size:14px}
   body.practice-page .qcard-p{font-size:12px}
   body.practice-page .qcard-pill{height:40px;padding:0 18px;font-size:12px}
