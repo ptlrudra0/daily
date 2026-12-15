@@ -33,6 +33,19 @@
   <div class="quiz-bar" id="qbar">
     <span class="readout" id="qpos">Question 1 of 122</span>
     <span class="readout" id="qkind">One answer</span>
+    <div class="qmode" id="qmode" role="group" aria-label="Question type">
+      <button class="unit-chip now" type="button" data-mode="all" aria-pressed="true">All types 122</button>
+      <button class="unit-chip" type="button" data-mode="mcq" aria-pressed="false">Single answer 100</button>
+      <button class="unit-chip" type="button" data-mode="msq" aria-pressed="false">Multiple select 22</button>
+    </div>
+    <div class="qlen" id="qlen" role="group" aria-label="How many questions this session">
+      <span class="qlen-l">Practise</span>
+      <button class="unit-chip" type="button" data-len="10">10</button>
+      <button class="unit-chip" type="button" data-len="20">20</button>
+      <button class="unit-chip" type="button" data-len="50">50</button>
+      <button class="unit-chip now" type="button" data-len="0" aria-pressed="true">All</button>
+      <span class="qlen-n" id="qavail"></span>
+    </div>
     <div class="qfilter" id="qfilter" role="group" aria-label="Filter by unit">
       <button class="unit-chip now" type="button" data-unit="all" aria-pressed="true">All 122</button>
       <button class="unit-chip" type="button" data-unit="1" aria-pressed="false">U1 13</button>

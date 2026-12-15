@@ -108,6 +108,8 @@
   var picks = items.map(function(){ return []; });
   var checked = items.map(function(){ return false; });
   var unit = 'all';
+  var mode = 'all';
+  var want = 0;
   var list = items.map(function(_, i){ return i; });
   var at = 0;
 
@@ -138,10 +140,81 @@
   }
   function isRight(i){ return checked[i] && same(picks[i].slice().sort(), items[i].a); }
 
+  function inMode(it){
+    if(mode === 'mcq' && it.multi) return false;
+    if(mode === 'msq' && !it.multi) return false;
+    return true;
+  }
+
   function rebuildList(){
-    list = [];
-    for(var i=0;i<items.length;i++){ if(unit === 'all' || items[i].unit === unit) list.push(i); }
+    var pool = [];
+    for(var i=0;i<items.length;i++){
+      if(!inMode(items[i])) continue;
+      if(unit !== 'all' && items[i].unit !== unit) continue;
+      pool.push(i);
+    }
+    list = (want > 0 && want < pool.length) ? pool.slice(0, want) : pool;
     if(at >= list.length) at = 0;
+    syncLabels(pool.length);
+  }
+
+  function syncLabels(available){
+    var modeBox = document.getElementById('qmode');
+    if(modeBox){
+      var n = {all:0, mcq:0, msq:0}, per = {all:0, mcq:0, msq:0};
+      items.forEach(function(it){
+        n.all++; if(it.multi) n.msq++; else n.mcq++;
+        if(unit === 'all' || it.unit === unit){ per.all++; if(it.multi) per.msq++; else per.mcq++; }
+      });
+      var txt = {all:'All types', mcq:'Single answer', msq:'Multiple select'};
+      [].slice.call(modeBox.querySelectorAll('[data-mode]')).forEach(function(x){
+        var m = x.getAttribute('data-mode');
+        x.textContent = txt[m] + ' ' + per[m];
+        x.disabled = (m !== 'all' && per[m] === 0);
+      });
+      if(filter){
+        var counts = {all:0};
+        items.forEach(function(it){
+          if(!inMode(it)) return;
+          counts.all++; counts[it.unit] = (counts[it.unit] || 0) + 1;
+        });
+        [].slice.call(filter.querySelectorAll('[data-unit]')).forEach(function(x){
+          var u = x.getAttribute('data-unit');
+          var k = (u === 'all') ? 'all' : +u;
+          x.textContent = (u === 'all' ? 'All' : 'U' + u) + ' ' + (counts[k] || 0);
+          x.disabled = (u !== 'all' && !counts[k]);
+        });
+      }
+      var lenBox = document.getElementById('qlen');
+      if(lenBox){
+        [].slice.call(lenBox.querySelectorAll('[data-len]')).forEach(function(x){
+          var v = +x.getAttribute('data-len');
+          var on = (v === 0 && (want === 0 || want >= available)) || (v === want);
+          x.classList.toggle('now', on);
+          x.setAttribute('aria-pressed', String(on));
+          x.disabled = (v !== 0 && v > available);
+        });
+      }
+      var av = document.getElementById('qavail');
+      if(av){
+        var label = mode === 'msq' ? 'multiple select' : (mode === 'mcq' ? 'single answer' : 'all types');
+        av.textContent = available + ' available \u00b7 ' + (unit === 'all' ? 'all units' : 'Unit ' + unit) +
+          ' \u00b7 ' + label + (want > 0 && want < available ? ' \u00b7 this session ' + want : '');
+      }
+    }
+  }
+
+  var lenBox2 = document.getElementById('qlen');
+  if(lenBox2){
+    [].slice.call(lenBox2.querySelectorAll('[data-len]')).forEach(function(b){
+      b.addEventListener('click', function(){
+        want = +b.getAttribute('data-len');
+        rebuildList(); at = 0;
+        if(review){ review.hidden = true; review.innerHTML = ''; }
+        host.hidden = false;
+        render(); tally();
+      });
+    });
   }
 
   function chips(){
@@ -266,6 +339,23 @@
         var u = b.getAttribute('data-unit');
         unit = (u === 'all') ? 'all' : +u;
         [].slice.call(filter.querySelectorAll('[data-unit]')).forEach(function(x){
+          x.classList.toggle('now', x === b);
+          x.setAttribute('aria-pressed', String(x === b));
+        });
+        rebuildList(); at = 0;
+        if(review){ review.hidden = true; review.innerHTML = ''; }
+        host.hidden = false;
+        render(); tally();
+      });
+    });
+  }
+
+  var modeBox = document.getElementById('qmode');
+  if(modeBox){
+    [].slice.call(modeBox.querySelectorAll('[data-mode]')).forEach(function(b){
+      b.addEventListener('click', function(){
+        mode = b.getAttribute('data-mode');
+        [].slice.call(modeBox.querySelectorAll('[data-mode]')).forEach(function(x){
           x.classList.toggle('now', x === b);
           x.setAttribute('aria-pressed', String(x === b));
         });

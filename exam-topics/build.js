@@ -178,6 +178,19 @@ const practice = head('Practice \u00b7 CEUC103',
   <div class="quiz-bar" id="qbar">
     <span class="readout" id="qpos">Question 1 of ${QUIZ_TOTAL}</span>
     <span class="readout" id="qkind">One answer</span>
+    <div class="qmode" id="qmode" role="group" aria-label="Question type">
+      <button class="unit-chip now" type="button" data-mode="all" aria-pressed="true">All types ${QUIZ_TOTAL}</button>
+      <button class="unit-chip" type="button" data-mode="mcq" aria-pressed="false">Single answer ${MCQ_DATA.length}</button>
+      <button class="unit-chip" type="button" data-mode="msq" aria-pressed="false">Multiple select ${MSQ_DATA.length}</button>
+    </div>
+    <div class="qlen" id="qlen" role="group" aria-label="How many questions this session">
+      <span class="qlen-l">Practise</span>
+      <button class="unit-chip" type="button" data-len="10">10</button>
+      <button class="unit-chip" type="button" data-len="20">20</button>
+      <button class="unit-chip" type="button" data-len="50">50</button>
+      <button class="unit-chip now" type="button" data-len="0" aria-pressed="true">All</button>
+      <span class="qlen-n" id="qavail"></span>
+    </div>
     <div class="qfilter" id="qfilter" role="group" aria-label="Filter by unit">
       <button class="unit-chip now" type="button" data-unit="all" aria-pressed="true">All ${QUIZ_TOTAL}</button>
 ${UNIT_COUNTS.map(([u,n])=>`      <button class="unit-chip" type="button" data-unit="${u}" aria-pressed="false">U${u} ${n}</button>`).join('\n')}
