@@ -45,21 +45,29 @@
     var totals = (s.mcqs.length + s.long.length) + ' questions \u00b7 ' + (mcqMarks + longMarks) + ' marks';
     root.innerHTML = '<button class="s3-backtop" type="button" data-act="home">\u2190 Units</button>'+header('Unit '+s.unit, esc(s.unit_title), totals)+
       '<div class="s3-groups">'+
-      '<button class="s3-group-card" type="button" data-act="group" data-g="mcq"><span class="s3-g-t">MCQs</span>'+
-        '<span class="s3-g-m">'+s.mcqs.length+' questions · 1 mark each · '+mcqMarks+' marks</span></button>'+
-      '<button class="s3-group-card" type="button" data-act="group" data-g="long"><span class="s3-g-t">Written</span>'+
-        '<span class="s3-g-m">'+s.long.length+' questions · 2, 3 and 5 marks · '+longMarks+' marks</span></button>'+
+      '<button class="s3-group-card" type="button" data-act="group" data-g="mcq">'+
+        '<span class="s3-g-head"><span class="s3-g-t">MCQs</span>'+
+        '<span class="s3-g-m">1 mark each · '+mcqMarks+' marks</span></span>'+
+        '<span class="s3-g-fig"><span class="s3-g-fig-n">'+s.mcqs.length+'</span>'+
+        '<span class="s3-g-fig-l">questions</span></span></button>'+
+      '<button class="s3-group-card" type="button" data-act="group" data-g="long">'+
+        '<span class="s3-g-head"><span class="s3-g-t">Written</span>'+
+        '<span class="s3-g-m">2, 3 and 5 marks · '+longMarks+' marks</span></span>'+
+        '<span class="s3-g-fig"><span class="s3-g-fig-n">'+s.long.length+'</span>'+
+        '<span class="s3-g-fig-l">questions</span></span></button>'+
       '</div>';
   }
 
   function length(){
     var s = set(), all = S.group==='mcq' ? s.mcqs.length : s.long.length;
     var opts = [5,10,15].filter(function(n){return n<all;}).concat([all]);
+    if(opts.indexOf(S.len)<0){ S.len = opts[opts.length-1]; save(); }
     root.innerHTML = '<button class="s3-backtop" type="button" data-act="backgroup">\u2190 Back</button>'+header('Unit '+s.unit, 'How many questions?', '')+
       '<div class="s3-lens">'+opts.map(function(n){
         return '<button class="s3-len'+(S.len===n?' now':'')+'" type="button" data-act="len" data-n="'+n+'">'+
           (n===all?'All '+all:n)+'</button>';
       }).join('')+'</div>'+
+      '<div class="s3-fig"><span class="s3-fig-n">'+S.len+'</span><span class="s3-fig-l">questions</span></div>'+
       '<button class="s3-start" type="button" data-act="start">Start practising</button>';
   }
 
