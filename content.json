@@ -2,6 +2,305 @@
   "paper": "The Daily Draft",
   "issues": [
     {
+      "number": 59,
+      "date": "2026-12-15",
+      "items": [
+        {
+          "id": "2026-12-15-1",
+          "kind": "AI NEWS",
+          "headline": "Skydive Turns Talking Into Clicking, Five Times Faster Than Computer Use Was",
+          "short": "Talk, Then Watch",
+          "deck": "OpenAI's new interface inside the ChatGPT desktop app does the task on your screen while you watch. On a desktop benchmark it finished in about 2 minutes where the old feature took 11.",
+          "lead": "OpenAI launched Skydive on 14 December, an interface inside the ChatGPT desktop app for macOS that turns speech or typing into clicks, keystrokes and navigation on your own screen, with an overlay that shows what it is doing as it works. The company says it is more than 10 times faster than its existing computer use, and on the OSWorld 2.1 benchmark it finished tasks in around 2 minutes against 11 minutes before, at similar accuracy.",
+          "ptrs": [
+            "Where the speed came from, in OpenAI's account: it rebuilt the computer use loop so audio and images stream to the model continuously, instead of the old cycle of taking a screenshot, sending it away, then taking another to see what happened. Response time is 17 times faster on the Default tier and 26 times on the Fastest tier, measured against the same model, GPT-6.1 Terra on the Fast tier, running the old feature.",
+            "The benchmark numbers: OSWorld 2.1 asks a model to finish tasks inside real desktop software. OpenAI reports around 2 minutes per task against 11 minutes before, which it calls over 5 times faster, with accuracy similar to the same model in the old feature, and it notes the reported median human time on the same benchmark is 1.6 hours per task.",
+            "You can talk, type, or switch between the two mid-session, and Skydive can draw on an overlay: circling where to click, annotating an app, writing text on your screen. It also starts on the first step while you are still describing the rest of the task.",
+            "Availability at launch: all Pro users outside the European Economic Area, the UK and Switzerland, plus all Business Premium users globally. Windows is not supported yet, and OpenAI says it is coming.",
+            "The cost is your usage allowance, and OpenAI publishes the ceiling: if you spent the whole allowance on Skydive, Pro 100 gets 5 hours a week, Pro 200 gets 10, Pro 500 on Default gets 25, Pro 500 on Fastest gets 2.7, and Business Premium gets 5.",
+            "You stop it with the on-screen stop button or by pressing escape twice, and mouse speed is adjustable, so you can watch the cursor work slowly or let it move as fast as it can.",
+            "Caveat worth keeping: every figure here is OpenAI's own measurement of its own product on one benchmark, and the human comparison is a reported median, not a head-to-head test."
+          ],
+          "why": "This is the shape of the next year of your work: not a chatbot that answers, but a cursor that acts. Watching it work is also the fastest way to learn where automation still breaks, which is the skill people will pay for.",
+          "body": "OpenAI launched Skydive on 14 December, an interface inside the ChatGPT desktop app for macOS that turns speech or typing into clicks, keystrokes and navigation on your own screen, with an overlay that shows what it is doing as it works. The company says it is more than 10 times faster than its existing computer use, and on the OSWorld 2.1 benchmark it finished tasks in around 2 minutes against 11 minutes before, at similar accuracy.\n\nThe speed came from rebuilding the loop underneath. Older computer use took a screenshot, sent it away, then took another to see what happened, which is slow no matter how good the model is. Skydive streams audio and images to the model continuously, so it reacts in something closer to real time: OpenAI measures response time as 17 times faster on the Default tier and 26 times on Fastest. The interface lets you talk, type, or switch mid-session, draws annotations over your screen to show where to click, and starts working while you are still describing the job. It launches on macOS for Pro users outside the EEA, the UK and Switzerland and for Business Premium users globally, with Windows promised later, and it spends your existing ChatGPT and Codex allowance, with OpenAI publishing weekly ceilings per plan. Every figure is OpenAI's own measurement of its own product.",
+          "plain": "Computer use means an AI looking at your screen and moving your mouse for you. Until now it was slow, because every step meant taking a screenshot, sending it away, waiting, then taking another. Skydive keeps the line open, so it reacts in about the time it takes you to describe the job. Think of the difference between mailing letters back and forth and being on a phone call.",
+          "example": "Try the pattern even without Skydive: before you ask any agent to do something on screen, narrate the steps out loud in order, then check whether a person could follow that description without asking you questions. Most automation failures are a missing step, not a weak model.",
+          "questions": [
+            {
+              "q": "How much faster is Skydive on OSWorld 2.1?",
+              "a": "OpenAI reports about 2 minutes per task against 11 minutes with its previous computer use, which it calls over 5 times faster, at similar accuracy."
+            },
+            {
+              "q": "Can you use it on Windows?",
+              "a": "Not at launch. It is macOS only for now, and OpenAI says Windows is coming."
+            },
+            {
+              "q": "What does it cost?",
+              "a": "It draws on your existing ChatGPT and Codex limits. OpenAI's ceiling if you spent everything on Skydive is 5 hours a week on Pro 100, 10 on Pro 200, 25 on Pro 500 Default and 2.7 on Pro 500 Fastest."
+            }
+          ],
+          "source_name": "OpenAI",
+          "source_url": "https://openai.com/index/meet-skydive/",
+          "reading_time": 4,
+          "image": "img/2026-12-15-1.jpg",
+          "image_alt": "Cut-paper bar chart on white: one very tall ink bar and, beside it, a cobalt bar about one fifth of its height.",
+          "image_caption": "Bars, left to right, minutes per task on OSWorld 2.1: ChatGPT's previous computer use about 11, Skydive about 2, roughly five and a half times faster. OpenAI's own measurement of the same model.",
+          "info_image": "",
+          "info_alt": "",
+          "info_caption": "",
+          "info_labels": [],
+          "accent": "#141412",
+          "accents": [
+            "#141412",
+            "#2B4BE0"
+          ]
+        },
+        {
+          "id": "2026-12-15-2",
+          "kind": "AI TIP",
+          "headline": "A 35B Model Where Only 3B Is Awake, and Why It Still Won't Fit Your PC",
+          "short": "Awake vs Stored",
+          "deck": "Qwen's new open model activates 3 billion of its 35 billion parameters per token, which decides how fast it runs. The whole file still has to live somewhere, and that decides whether it runs at all.",
+          "lead": "Qwen released Qwen4-35B-A3B as open weights on 14 December: 35 billion parameters with only 3 billion active for each token, a native context of 1,048,576 tokens, and a vision encoder. The active count is what makes a sparse model fast. The total count is what makes it heavy, and Qwen's own spec sheet lists more than the headline number.",
+          "ptrs": [
+            "Read the spec carefully: 35B parameters in the language model with 3B activated, plus a 20B n-gram embedding table and a 2B multi-token-prediction module. That is roughly 57 billion parameters stored in total, so the download and the memory footprint follow 57, not 35.",
+            "The arithmetic that matters on your machine: at 4 bits per weight, 57B parameters is roughly 28GB before any context cache, and at 8 bits roughly 57GB. Your 16GB of RAM and 6GB of VRAM hold neither, and even a 32GB upgrade would be tight with the operating system running.",
+            "What the 3B active count buys: speed and cheap long context. Qwen's architecture pairs linear attention with sparse attention, which it says cuts the cache footprint, and only the active slice does the multiplying for each token.",
+            "The licence is permissive: Qwen lists Qwen4-35B-A3B as open weight under Apache 2.0, which is why community quantisations and local tooling show up within days of a release like this.",
+            "The honest verdict for your setup: this one is a hosted or big-machine model. The realistic path today is a provider that serves it, not your own GPU, and the 32GB upgrade on its own would not make a 4-bit 57B model comfortable.",
+            "Where the habit pays off: the same naming pattern shows up on every open release now, so read two numbers before you download anything, the active parameters for speed and the total parameters for size, and check both against the machine you actually own."
+          ],
+          "why": "You will keep meeting model names that read like 35B and behave like 57B files. Knowing which number predicts speed and which predicts whether you can even load it saves a night of failed downloads and a misleading benchmark chart.",
+          "body": "Qwen released Qwen4-35B-A3B as open weights on 14 December: 35 billion parameters with only 3 billion active for each token, a native context of 1,048,576 tokens, and a vision encoder. The active count is what makes a sparse model fast. The total count is what makes it heavy, and Qwen's own spec sheet lists more than the headline number.\n\nBy Qwen's counts the model carries 35B parameters in the language model with 3B activated, plus a 20B n-gram embedding table and a 2B multi-token-prediction module, so roughly 57 billion parameters are stored in total. At 4 bits per weight that is around 28GB before any context cache, and at 8 bits around 57GB, which does not fit a 16GB machine with a 6GB card, and would still be tight on a 32GB upgrade. What the sparse design buys is speed and a cheap long context, because only the active slice does the multiplying for each token. Qwen lists the release as open weight under Apache 2.0, which is why quantised builds and local tooling appear within days. The useful habit is to read the active count for speed and the total count for size, and to check both against the machine you actually own.",
+          "plain": "A sparse model is like a huge office where only a few people work on any one task. The building still has to exist, so you pay rent on the whole thing, but each job only needs the small team that shows up, which is why it is quick. The catch is the building: a fast team still cannot move into a place with no room for the desks.",
+          "example": "Before your next local download, do the two-line sum: total parameters times bytes per weight gives the memory floor. A 12B model at 4 bits is about 6GB, which is your whole card, so a 7B or 8B at 4 bits is what feels smooth on the 4050 today.",
+          "questions": [
+            {
+              "q": "Why does a 35B model need more than 35B of memory?",
+              "a": "Because the spec lists 35B in the language model plus a 20B n-gram embedding table and a 2B prediction module, so the stored total is roughly 57B parameters."
+            },
+            {
+              "q": "What does the 3B active number predict?",
+              "a": "Speed and cost per token. Only 3B parameters do the work for each token, which is why sparse models feel fast for their size."
+            },
+            {
+              "q": "Does this fit a 16GB machine with a 6GB card?",
+              "a": "No. At 4 bits the weights alone are roughly 28GB before any context cache, so it needs a bigger machine or a hosted provider."
+            }
+          ],
+          "source_name": "Qwen model card",
+          "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "reading_time": 4,
+          "image": "img/2026-12-15-2.jpg",
+          "image_alt": "Cut-paper collage: a tall stack of heavy ink slabs with one thin vermilion slab pulled halfway out, a cobalt arrow pointing at it and an amber spark at its edge.",
+          "image_caption": "Plate no. 2: the heavy stack is everything the file stores, the thin bright slab is the part that wakes up for each token.",
+          "info_image": "img/2026-12-15-2-schematic.jpg",
+          "info_alt": "Schematic: a wide grid of ink squares fading to pale, an arrow into a cobalt funnel, and only three amber squares emerging on the right.",
+          "info_caption": "Diagram: a wide field of stored parameters, a narrow gate, and only a few units doing the work for one token.",
+          "info_labels": [
+            {
+              "t": "all stored",
+              "x": 20,
+              "y": 20
+            },
+            {
+              "t": "the gate",
+              "x": 56,
+              "y": 76
+            },
+            {
+              "t": "3B awake",
+              "x": 80,
+              "y": 42
+            }
+          ],
+          "accent": "#141412",
+          "accents": [
+            "#141412",
+            "#E8480C",
+            "#2B4BE0"
+          ]
+        },
+        {
+          "id": "2026-12-15-3",
+          "kind": "DESIGN",
+          "headline": "Visa Kept Every Letter and Rebuilt Everything Around It",
+          "short": "Spine, Not Logo",
+          "deck": "Base Design changed almost nothing you recognise about Visa and almost everything else: a revived 1958 bar, a custom typeface, and one system that can be loud or quiet.",
+          "lead": "Visa's new identity by Base Design leaves the wordmark untouched, letter for letter, wing included. What changed is everything around it: the blue, white and yellow flag symbol from 2021 is retired, a standalone V cut from the wordmark handles the tiny digital spaces, and a horizontal Progress Bar drawn from the bands of the 1958 BankAmericard has become the spine that holds the whole system together.",
+          "ptrs": [
+            "The wordmark is now allowed to misbehave: it can be cropped hard against the right edge of a bar and run off the side, which the old carefully protected logo never did.",
+            "The Progress Bar is the clever part. It comes from the blue and gold bands that framed the name on the 1958 BankAmericard, survived the 1976 switch to Visa, and quietly disappeared in the mid-2000s. Now it returns as the container that can hold the wordmark, the V, or a single line of copy.",
+            "A custom typeface, Visa Sans, was built with Displaay Type Foundry: geometric, slightly rounded, and designed to hold together from a stadium billboard down to a line of text on a phone.",
+            "The system ships in three volumes, core, extended and stretched, so a social campaign can carry more colour and motion while partner marketing stays restrained and premium tiers stay quiet. Same identity, different volume.",
+            "The stated problem was relevance, not recognition. Base's Min Lew puts it as the challenge isn't recognition, it's relevance, and Visa's chief marketing officer Frank Cooper III puts it from the other side as deep trust and recognition as a brand.",
+            "Almost nothing is invented from scratch: the bar, the colours and the letters all borrow from something Visa already owned, then get room to move."
+          ],
+          "why": "This is the opposite of the year-of-tweaks instinct: keep the thing everyone recognises, rebuild the machinery around it. For your own channel that is the cheapest kind of upgrade, because recognition is the one asset you cannot buy back quickly.",
+          "body": "Visa's new identity by Base Design leaves the wordmark untouched, letter for letter, wing included. What changed is everything around it: the blue, white and yellow flag symbol from 2021 is retired, a standalone V cut from the wordmark handles the tiny digital spaces, and a horizontal Progress Bar drawn from the bands of the 1958 BankAmericard has become the spine that holds the whole system together.\n\nThe wordmark can now be cropped hard against the right edge of a bar and run off the side, which the old protected logo never did. The bar itself is the quiet idea: it framed the name on the 1958 BankAmericard, survived the 1976 switch to Visa and disappeared in the mid-2000s, and now it returns as the container for the wordmark, the V, or a line of copy. Underneath sits Visa Sans, a custom typeface built with Displaay Type Foundry, geometric and slightly rounded so it holds from a stadium billboard to a phone screen. The system ships in three volumes, core, extended and stretched, so a social campaign can be louder while partner marketing stays restrained and premium tiers stay quiet. Base's framing is that the challenge was relevance rather than recognition, and almost nothing here is invented from scratch: every piece borrows from something Visa already owned.",
+          "plain": "A brand system is the set of rules behind everything a company shows you: the logo, the type, the colours, the way a poster is laid out. Visa kept its logo exactly and rewrote the rules around it, like keeping your front door and rebuilding the house behind it. The new rules give the old logo somewhere to live and room to stretch.",
+          "example": "Audit your own channel the same way: keep the one element people already recognise, your face, your intro line, your colour, and rebuild the layout rules around it instead of redesigning the recognisable part.",
+          "questions": [
+            {
+              "q": "What is the Progress Bar?",
+              "a": "A horizontal bar drawn from the blue and gold bands that framed the Visa name on the 1958 BankAmericard. It returned as the spine of the new identity."
+            },
+            {
+              "q": "Did the logo change?",
+              "a": "No. The wordmark stayed exactly as it was, letter for letter, wing included. What changed is the system around it."
+            },
+            {
+              "q": "What are the three volumes?",
+              "a": "Core, extended and stretched: settings that let the brand be louder for a social campaign or quieter for premium tiers, without changing the identity."
+            }
+          ],
+          "source_name": "Feel Desain",
+          "source_url": "https://www.feeldesain.com/visa-rebrand-base-design-new-identity.html",
+          "reading_time": 3,
+          "image": "img/2026-12-15-3.jpg",
+          "image_alt": "Cut-paper collage: one long cobalt bar running edge to edge, with a bold vermilion chevron and a small ink block and amber dot sitting on it.",
+          "image_caption": "Plate no. 3: one bar holding everything. The spine is the identity, not the logo.",
+          "info_image": "img/2026-12-15-3-schematic.jpg",
+          "info_alt": "Schematic: a long cobalt bar with a vermilion chevron, an ink rectangle and an amber circle sitting on it, thin arrows curving between them.",
+          "info_caption": "Diagram: three different marks, one shared spine, and arrows showing any of them can take the same place.",
+          "info_labels": [
+            {
+              "t": "one spine",
+              "x": 22,
+              "y": 80
+            },
+            {
+              "t": "any mark",
+              "x": 50,
+              "y": 26
+            },
+            {
+              "t": "same rules",
+              "x": 80,
+              "y": 80
+            }
+          ],
+          "accent": "#E8480C",
+          "accents": [
+            "#E8480C",
+            "#2B4BE0",
+            "#F2C200"
+          ]
+        },
+        {
+          "id": "2026-12-15-4",
+          "kind": "ON SCREEN",
+          "headline": "To Make Aliens Walk, Spielberg Sent Them to Ballet Class",
+          "short": "Ballerina Aliens",
+          "deck": "Disclosure Day's creature work ran on a reference from outside visual effects, and on the rule that if nobody says it looks weird, you have not pushed far enough.",
+          "lead": "Disclosure Day's production visual effects supervisor Matthew Butler oversaw between 600 and 800 shots across Digital Domain, Storm Studios and Wētā FX. The aliens had to move like nothing human, and the reference that finally worked came from Steven Spielberg himself: ballet. Animation supervisor Liz Bernard researched it at length, and the creatures ended up sliding, gliding and bow-legged, elegant and putting in less effort than us.",
+          "ptrs": [
+            "The design brief was inverted from the usual. Because the premise is a cover-up, the aliens had to match what has been reported over the last 75 years rather than look invented. Production designer Adam Stockhausen and the Framestore art department designed the creature, and the eye opening was built like an orifice, with the skull behaving like tectonic plates.",
+            "They avoided morphing entirely in the stag transformation, hiding the changes inside ordinary optical artifacts instead. The tell lived in the details: the footprints in the snow on the walk to the cottage are alien footprints, not animal ones.",
+            "Finding the walk was trial and error. They brought in movement specialist Terry Notary for motion studies, and Butler's line about the failures is the useful part: every time you deviate from a classic biped it looks funny, and this was not supposed to be the Ministry of Silly Walks.",
+            "The calibration rule: they kept pushing until several people said it just looks weird, then pulled back, because if you do not push far enough the creature reads as a human in a suit.",
+            "The rest of the shot list was just as physical, including a train crash, a crop circle and a vanishing firetruck, all built to feel real rather than spectacular.",
+            "The film opened in June and is now streaming on Peacock, which is why the breakdown is public now rather than at release."
+          ],
+          "why": "The lesson transfers straight to your work: when something looks wrong, the fix is usually a reference from another discipline, not more polish. Ballet solved an alien walk because it is a study of weight and effort, and weight is the first thing a viewer reads.",
+          "body": "Disclosure Day's production visual effects supervisor Matthew Butler oversaw between 600 and 800 shots across Digital Domain, Storm Studios and Wētā FX. The aliens had to move like nothing human, and the reference that finally worked came from Steven Spielberg himself: ballet. Animation supervisor Liz Bernard researched it at length, and the creatures ended up sliding, gliding and bow-legged, elegant and putting in less effort than us.\n\nBecause the premise is a cover-up, the design brief was inverted: the aliens had to match what has been reported over 75 years rather than look invented. Production designer Adam Stockhausen and the Framestore art department designed the creature, and the eye opening was built like an orifice with a skull that behaves like tectonic plates. The stag transformation avoided morphing entirely, hiding changes inside ordinary optical artifacts, and the footprints in the snow are alien footprints rather than animal ones. The walk took trial and error, including motion studies with specialist Terry Notary, and the working rule was to push until several people said it looks weird and then pull back, because a creature that never crosses that line reads as a person in a suit. The film opened in June and is streaming on Peacock now.",
+          "plain": "Animators make a character believable by copying how weight moves, not by adding detail. A dancer knows how to look like they are gliding with almost no effort, and that is exactly the quality the team wanted for a creature that should not move like a person. So they studied ballet instead of studying animals.",
+          "example": "Next time a character or a motion graphic feels stiff, steal a reference from outside your field: a swimmer's reach, a boxer's recovery, a dancer's landing. Copy the weight shift first and the surface detail later.",
+          "questions": [
+            {
+              "q": "What reference solved the alien walk?",
+              "a": "Ballet. Spielberg suggested it, animation supervisor Liz Bernard researched it, and the result was creatures that slide and glide with less effort than a human."
+            },
+            {
+              "q": "Why avoid morphing in the stag transformation?",
+              "a": "They hid the changes inside ordinary optical artifacts instead, so the transformation never announces itself as a visual effect."
+            },
+            {
+              "q": "How many shots were involved?",
+              "a": "Between 600 and 800, split across Digital Domain, Storm Studios and Wētā FX."
+            }
+          ],
+          "source_name": "Animation World Network",
+          "source_url": "https://www.awn.com/vfxworld/declassifying-vfx-disclosure-day",
+          "reading_time": 4,
+          "image": "img/2026-12-15-4.jpg",
+          "image_alt": "Cut-paper collage: a trail of footprints crossing white ground, starting as ink shoe prints and continuing as vermilion three-toed prints, with a cobalt snow drift.",
+          "image_caption": "Plate no. 4: the trail changes shape halfway. The tell was in the footprints, not the creature.",
+          "info_image": "img/2026-12-15-4-schematic.jpg",
+          "info_alt": "Schematic: a cobalt spiral of curved ribbons, an arrow to four vermilion three-toed footprints, and a thin amber arrow returning to the spiral.",
+          "info_caption": "Diagram: the reference is a dance, the output is a walk, and you keep going back to the reference until the walk stops looking human.",
+          "info_labels": [
+            {
+              "t": "the reference",
+              "x": 20,
+              "y": 30
+            },
+            {
+              "t": "the walk",
+              "x": 66,
+              "y": 52
+            },
+            {
+              "t": "keep pushing",
+              "x": 40,
+              "y": 86
+            }
+          ],
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#141412",
+            "#E8480C"
+          ]
+        },
+        {
+          "id": "2026-12-15-5",
+          "kind": "TRY THIS",
+          "headline": "Pull One Old Element Out of the Drawer",
+          "short": "Old Bit Returns",
+          "deck": "Run the Visa method on your own channel: find one element you already made, stop treating it as finished, and give it a job in the new layout.",
+          "lead": "Time to suit up. Visa's rebrand barely drew anything new: it went back through the archive, found a bar that had been sitting in the logo since 1958, and made it the spine of everything. Do the same for one thing you already own.",
+          "ptrs": [
+            "Step one, raid the archive: open your last twenty thumbnails, intros and posts. Look for one element that keeps appearing without being planned, a colour band, a shape, a phrase, a transition.",
+            "Step two, name its job: what could it do that it is not doing now? Hold a title, mark the end of a section, carry the series number.",
+            "Step three, give it a rule: one sentence describing when it appears and where it sits, so it becomes a system instead of a habit.",
+            "Step four, ship it in three places at once: a thumbnail, a caption card and the first frame of a short. If it reads as one identity across all three, you have a spine.",
+            "The test: show someone two uploads from before and two from after, and ask what changed. If they say it looks more like you rather than newer, the element is doing its job."
+          ],
+          "why": "Recognition is the one asset you cannot buy back quickly, and most creators throw theirs away every few months chasing a fresh look. Reusing something you already own is faster, cheaper and reads as confidence.",
+          "body": "Time to suit up. Visa's rebrand barely drew anything new: it went back through the archive, found a bar that had been sitting in the logo since 1958, and made it the spine of everything. Do the same for one thing you already own. Open your last twenty thumbnails, intros and posts and look for one element that keeps appearing without being planned, a colour band, a shape, a phrase, a transition. Then name its job: hold a title, mark the end of a section, carry the series number. Give it a rule in one sentence describing when it appears and where it sits, so it becomes a system instead of a habit. Ship it in three places at once, a thumbnail, a caption card and the first frame of a short, and if it reads as one identity across all three you have a spine. The test is to show someone two uploads from before and two from after and ask what changed: if they say it looks more like you rather than newer, it is working.",
+          "plain": "A design system is a small set of repeating rules that make everything look like it came from the same place. You probably already have the raw material for one sitting in old uploads. The exercise is to pick one piece of it, give it a clear job and a rule, then use it consistently enough that people notice the pattern without being told.",
+          "example": "A cooking channel could take a colour it used once by accident, a deep green, and make it the band behind every recipe name. Within five uploads the band is doing the work a logo would do, at no cost.",
+          "questions": [
+            {
+              "q": "What makes an old element worth reviving?",
+              "a": "It already appears without being planned, so it is close to something your audience associates with you, and it needs a job and a rule rather than a redesign."
+            },
+            {
+              "q": "How do you know it worked?",
+              "a": "Show someone two uploads from before and two from after and ask what changed. If they say it looks more like you rather than newer, it is working."
+            }
+          ],
+          "source_name": "-",
+          "source_url": "-",
+          "reading_time": 3,
+          "image": "img/2026-12-15-5.jpg",
+          "image_alt": "Cut-paper collage: a vermilion cabinet with an open ink drawer, and a small cobalt object inside glowing with an amber halo.",
+          "image_caption": "Plate no. 5: the drawer is the archive. One object in it is already doing a job you have not given it yet.",
+          "info_image": "",
+          "info_alt": "",
+          "info_caption": "",
+          "info_labels": [],
+          "accent": "#E8480C",
+          "accents": [
+            "#E8480C",
+            "#141412",
+            "#F2C200"
+          ]
+        }
+      ]
+    },
+    {
       "number": 58,
       "date": "2026-12-14",
       "items": [
