@@ -25,9 +25,9 @@ function head(title,desc,current,opts){
 <body${opts.bodyClass ? ' class="' + opts.bodyClass + '"' : ''}>
 <div class="site">
 <header>
-  <a class="wordmark" href="index.html" aria-label="Exam topics, home">exam.</a>
+  <a class="wordmark" href="index.html"${current==='Practice'?' target="_blank" rel="noopener noreferrer"':''} aria-label="Exam topics, home">exam.</a>
   <nav aria-label="Main">
-${NAV.map(([h,l])=>`    <a href="${h}"${h==='practice.html'?' target="_blank" rel="noopener"':''}${l===current?' aria-current="page"':''}>${l}</a>`).join('\n')}
+${NAV.map(([h,l])=>`    <a href="${h}"${(h==='practice.html'||current==='Practice')?' target="_blank" rel="noopener noreferrer"':''}${l===current?' aria-current="page"':''}>${l}</a>`).join('\n')}
   </nav>
 </header>
 <main id="main">`;
@@ -82,7 +82,7 @@ const topicsBody = P.map(p=>{
     const unitRows = u.items.map(it=>{
       n++;
       return `      <div class="row" data-id="${p.slug}-${n}" data-t="${esc(it.t.toLowerCase())}">
-        <a class="t" href="${it.u}" target="_blank" rel="noopener"><span class="i num">${pad(n)}</span><span>${esc(it.t)}</span><span class="x" aria-hidden="true">↗</span></a>
+        <a class="t" href="${it.u}" target="_blank" rel="noopener noreferrer"><span class="i num">${pad(n)}</span><span>${esc(it.t)}</span><span class="x" aria-hidden="true">↗</span></a>
         <button class="tick" type="button" aria-pressed="false" aria-label="Mark ${esc(it.t)} as done"><svg viewBox="0 0 24 24" fill="none" stroke="#FBF8F1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></button>
       </div>`;
     }).join('\n');
@@ -191,20 +191,28 @@ const QUIZ_TOTAL = MCQ_DATA.length + MSQ_DATA.length + WRITTEN_DATA.length + SCE
 const UNIT_COUNTS = [1,2,3,4,5,6,7].map(u => [u,
   MCQ_DATA.filter(q=>q.unit===u).length + MSQ_DATA.filter(q=>q.unit===u).length + WRITTEN_DATA.filter(q=>q.unit===u).length + SCEN_DATA.filter(q=>+String(q.unit).replace(/\D/g,'')===u).length]);
 
-const prMark = (eye) => {
-  const ell=(cx,cy,rx,ry)=>`M${cx-rx} ${cy}a${rx} ${ry} 0 1 0 ${2*rx} 0a${rx} ${ry} 0 1 0 ${-2*rx} 0Z`;
-  const lobes="M13 0C11.8333 0.666667 7.66667 2.66667 6 4C4.33333 5.33333 3.83333 6.66667 3 8C2.16667 9.33333 1.5 10.6667 1 12C0.5 13.3333 0.166667 14.6667 0 16C-0.166667 17.3333 -0.166667 18.6667 0 20C0.166667 21.3333 0.5 22.6667 1 24C1.5 25.3333 2 26.6667 3 28C4 29.3333 5.16667 30.6667 7 32C8.83333 33.3333 11.1667 34.6667 14 36C16.8333 37.3333 23.6667 38.6667 24 40C24.3333 41.3333 18.5 42.6667 16 44C13.5 45.3333 10.8333 46.6667 9 48C7.16667 49.3333 6.16667 50.6667 5 52C3.83333 53.3333 2.83333 54.6667 2 56C1.16667 57.3333 0.333333 58.6667 0 60C-0.333333 61.3333 0 62.6667 0 64C0 65.3333 -0.333333 66.6667 0 68C0.333333 69.3333 1.33333 70.6667 2 72C2.66667 73.3333 2.83333 74.6667 4 76C5.16667 77.3333 5 78.6667 9 80C13 81.3333 26 82.6667 28 84C30 85.3333 23.3333 86.6667 21 88C18.6667 89.3333 16.3333 90.6667 14 92C11.6667 93.3333 8.83333 94.6667 7 96C5.16667 97.3333 4 98.6667 3 100C2 101.333 1.5 102.667 1 104C0.5 105.333 0.166667 106.667 0 108C-0.166667 109.333 -0.166667 110.667 0 112C0.166667 113.333 0.666667 114.667 1 116C1.33333 117.333 1.16667 118.667 2 120C2.83333 121.333 4.33333 122.5 6 124C7.66667 125.5 11 128.167 12 129L71 129L71 78C88 76 99 70 99 60 99 50 88 44 71 44L71 0Z";
-  const leaf="M120 0L110 0C90 10 76 24 72 44 92 46 108 48 112 54 116 62 112 70 100 74 84 78 74 78 72 80 84 90 100 98 107 106L120 106Z";
-  return `<svg viewBox="0 0 121 130" role="img" aria-label="CPF practice mark">
+let prEyeN = 0;
+const prMark = () => {
+  const lobes="M13 0C11.8333 0.666667 7.66667 2.66667 6 4C4.33333 5.33333 3.83333 6.66667 3 8C2.16667 9.33333 1.5 10.6667 1 12C0.5 13.3333 0.166667 14.6667 0 16C-0.166667 17.3333 -0.166667 18.6667 0 20C0.166667 21.3333 0.5 22.6667 1 24C1.5 25.3333 2 26.66667 3 28C4 29.3333 5.16667 30.6667 7 32C8.83333 33.3333 11.1667 34.6667 14 36C16.8333 37.3333 23.6667 38.6667 24 40C24.3333 41.3333 18.5 42.6667 16 44C13.5 45.3333 10.8333 46.6667 9 48C7.16667 49.3333 6.16667 50.6667 5 52C3.83333 53.3333 2.83333 54.6667 2 56C1.16667 57.3333 0.333333 58.6667 0 60C-0.333333 61.3333 0 62.6667 0 64C0 65.3333 -0.333333 66.6667 0 68C0.333333 69.3333 1.33333 70.6667 2 72C2.66667 73.3333 2.83333 74.6667 4 76C5.16667 77.3333 5 78.6667 9 80C13 81.3333 26 82.6667 28 84C30 85.3333 23.3333 86.6667 21 88C18.6667 89.3333 16.3333 90.6667 14 92C11.6667 93.3333 8.83333 94.6667 7 96C5.16667 97.3333 4 98.6667 3 100C2 101.333 1.5 102.667 1 104C0.5 105.333 0.166667 106.667 0 108C-0.166667 109.333 -0.166667 110.667 0 112C0.166667 113.333 0.666667 114.667 1 116C1.33333 117.333 1.16667 118.667 2 120C2.83333 121.333 4.33333 122.5 6 124C7.66667 125.5 11 128.167 12 129L71 129L71 78C88 76 99 70 99 60 99 50 88 44 71 44L71 0Z";
+  const leaf="M120.5 0L115.4 0C104 4.5 84 15 74 29C71.5 33 71 40 71 48L71 74C71.5 80 74 87 79 92C86 99 96 103 108 105.5L120.5 107Z";
+  /* eyes measured off the reference lockup: field-coloured disc r13.5 with a
+     smaller disc (r9.6) punched out to the right, which leaves the crescent */
+  const R = 13.5, PR = 9.6, DX = 13.4, DY = -0.5;
+  const eyes = [[37.5, 59], [92.6, 59]];
+  const n = prEyeN++;
+  const defs = eyes.map((e,i) => `<clipPath id="prEye${n}${i}"><circle cx="${e[0]}" cy="${e[1]}" r="${R}"/></clipPath>`).join('');
+  const eyeShapes = eyes.map((e,i) =>
+    `<g clip-path="url(#prEye${n}${i})"><circle cx="${e[0]}" cy="${e[1]}" r="${R}" fill="var(--pr-field,#FFE064)"/>` +
+    `<circle cx="${e[0]+DX}" cy="${e[1]+DY}" r="${PR}" fill="currentColor"/></g>`).join('');
+  return `<svg viewBox="0 0 121 130" role="img" aria-label="CPF practice mark"><defs>${defs}</defs>
   <g fill="currentColor">
     <path d="${lobes}"/>
     <path d="${leaf}"/>
   </g>
-  <path fill="${eye}" fill-rule="evenodd" d="${ell(50,60,9,14)}${ell(59,60,9,14)}"/>
-  <path fill="${eye}" fill-rule="evenodd" d="${ell(106,60,9,14)}${ell(97,60,9,14)}"/>
+  ${eyeShapes}
 </svg>`;
 };
-const PRMARK = prMark('#FCE063');
+const PRMARK = prMark();
 const practice = head('Practice \u00b7 CEUC103',
   MCQ_DATA.length + ' single-answer MCQs on the CEUC103 syllabus. ' +
   'One question at a time, with a review at the end.','Practice',
@@ -215,7 +223,7 @@ const practice = head('Practice \u00b7 CEUC103',
     <a class="pr-open-cta" href="#qsetup">Set your round</a>
   </section>
   <section class="pr-panels">
-    <div class="pr-panel-brand">${prMark('#4BA85B')}</div>
+    <div class="pr-panel-brand">${prMark()}</div>
     <div class="pr-panel-lead">
       <h2>Practice, in rounds.</h2>
       <p class="pr-lead-p">100 single-answer MCQs, 100 written scenarios and 24 applied problems across the seven units. Study practice only: the paper's own format is not published, so nothing here claims the exam uses these.</p>
@@ -281,11 +289,11 @@ ${UNIT_COUNTS.map(([u,n])=>`      <button class="unit-chip" type="button" data-u
 ` + `
 </main>
 <footer>
-  <div class="pr-foot-mark">${prMark('#F3F2ED')}</div>
+  <div class="pr-foot-mark">${prMark()}</div>
   <div class="pr-fields">
-    <div class="pr-field">${prMark('#3D6AE0')}</div>
-    <div class="pr-field">${prMark('#E68FD3')}</div>
-    <div class="pr-field">${prMark('#4BA85B')}</div>
+    <div class="pr-field">${prMark()}</div>
+    <div class="pr-field">${prMark()}</div>
+    <div class="pr-field">${prMark()}</div>
   </div>
   <div class="pr-legal">
     <p>Study practice only. The mocks are practice papers with worked keys, not official university papers.</p>
@@ -300,6 +308,7 @@ ${UNIT_COUNTS.map(([u,n])=>`      <button class="unit-chip" type="button" data-u
 
 /* ---------------- materials ---------------- */
 const FILES=[
+ ['CPF','350 scenario questions, with C99 solutions and sample I/O','350 scenario-based questions, 50 per unit across all seven units, with C99 solutions, sample I/O and marking schemes · PDF · 499 KB · 135 pages','ceuc103-350-scenario-questions.pdf'],
  ['CPF','Question bank: all seven units, with answers',`the official question bank, 292 questions in bank order with the marks, CO and Bloom level the bank prints; answers for Units 1-3 are the teacher's model answers, Units 4-7 ours · PDF · ${fileKB('ceuc103-question-bank.pdf')} · 72 pages`,'ceuc103-question-bank.pdf'],
  ['CPF','One page, the whole syllabus','every unit on one page, plain lines · PDF · 140 KB · 1 page','ceuc103-one-page-sheet.pdf'],
  ['CPF','Revision plan: today into tomorrow','hour by hour from this afternoon to the 1:15 pm paper; says plainly that the format is unverified · PDF · 83 KB · 1 page','ceuc103-revision-plan.pdf'],
@@ -331,7 +340,7 @@ const materials = head('Materials · ' + FILES.length + ' files','The official s
   <div class="sheet">
 ${groups.map(g=>`    <section class="paper-block">
       <div class="unit-head"><span>${g==='All'?'Past papers and the syllabus':g}</span><em>${FILES.filter(f=>f[0]===g).length}</em></div>
-${FILES.filter(f=>f[0]===g).map(f=>`      <a class="file" href="files/${f[3]}" target="_blank" rel="noopener">
+${FILES.filter(f=>f[0]===g).map(f=>`      <a class="file" href="files/${f[3]}" target="_blank" rel="noopener noreferrer">
         <span class="name">${esc(f[1])}</span>
         <span class="tag">${g==='All'?'All':g}</span>
         <span class="meta">${esc(f[2])}</span>

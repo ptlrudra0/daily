@@ -418,3 +418,11 @@ body.practice-page .pr-lock svg{max-height:min(38vh,420px)}
   font-family:'Viaoda Libre';font-style:normal;font-weight:400;font-display:swap;
   src:url('assets/fonts/viaoda-libre.woff2') format('woff2')
 }
+
+/* eye fill inherits the field it sits on */
+body.practice-page .pr-open{--pr-field:var(--y)}
+body.practice-page .pr-panel-brand{--pr-field:var(--grn)}
+body.practice-page .pr-field:nth-child(1){--pr-field:var(--cel)}
+body.practice-page .pr-field:nth-child(2){--pr-field:var(--mnt)}
+body.practice-page .pr-field:nth-child(3){--pr-field:var(--plm)}
+body.practice-page .pr-foot-mark{--pr-field:var(--y)}
