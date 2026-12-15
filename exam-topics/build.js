@@ -191,31 +191,45 @@ const QUIZ_TOTAL = MCQ_DATA.length + MSQ_DATA.length + WRITTEN_DATA.length + SCE
 const UNIT_COUNTS = [1,2,3,4,5,6,7].map(u => [u,
   MCQ_DATA.filter(q=>q.unit===u).length + MSQ_DATA.filter(q=>q.unit===u).length + WRITTEN_DATA.filter(q=>q.unit===u).length + SCEN_DATA.filter(q=>+String(q.unit).replace(/\D/g,'')===u).length]);
 
-const PRMARK = `<svg class="pr-mark" viewBox="0 0 210 170" role="img" aria-label="CPF practice mark">
-  <path d="M105 4c58 0 101 34 101 80s-43 82-101 82S4 130 4 84 47 4 105 4Z" fill="currentColor"/>
-  <path d="M40 66c14-14 34-14 48 0-10 12-38 14-48 0Z" fill="#F3F2ED"/>
-  <path d="M122 66c14-14 34-14 48 0-10 12-38 14-48 0Z" fill="#F3F2ED"/>
-  <path d="M78 116h54v10H78z" fill="#F3F2ED"/>
+const prMark = (eye) => {
+  const circ=(cx,cy,r)=>`M${cx-r} ${cy}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;
+  const half='M78 2H40C18 2 10 16 10 26c0 12 10 20 24 22-16 4-26 14-26 26s12 22 26 24c-16 4-26 14-26 26 0 10 8 14 30 14h40Z';
+  return `<svg viewBox="0 0 136 140" role="img" aria-label="CPF practice mark">
+  <g fill="currentColor">
+    <path d="${half}"/>
+    <path d="${half}" transform="matrix(-0.62 0 0 1 131 0)"/>
+  </g>
+  <path fill="${eye}" fill-rule="evenodd" d="${circ(38,70,17)}${circ(44,70,13)}"/>
+  <path fill="${eye}" fill-rule="evenodd" d="${circ(98,70,17)}${circ(92,70,13)}"/>
 </svg>`;
+};
+const PRMARK = prMark('#FCE063');
 const practice = head('Practice \u00b7 CEUC103',
   MCQ_DATA.length + ' single-answer MCQs on the CEUC103 syllabus. ' +
   'One question at a time, with a review at the end.','Practice',
   {css:'practice.css?v=2', bodyClass:'practice-page'}) + `
-  <section class="pr-hero">
-    ${PRMARK}
-    <h2 class="pr-hero-h">Practice.</h2>
-    <p class="pr-hero-p">Set your round, answer one at a time, then check the worked solution.</p>
+  <section class="pr-open" aria-label="Practice">
+    <div class="pr-lock"><p class="pr-lock-w">Practice<br>CEUC103</p>${PRMARK}</div>
+    <p class="pr-open-line">One question at a time, and your answer stays where you left it.</p>
+    <a class="pr-open-cta" href="#qsetup">Set your round</a>
   </section>
-  <div class="section-heading pr-intro">
-    <h2>Practice.</h2>
-    <p>${MCQ_DATA.length} single-answer MCQs, ${WRITTEN_DATA.length} longer written questions and ${SCEN_DATA.length} scenario problems across all seven units. Pick a question type, choose how many you want, and start. One question at a time, your answers stay where you left them. Study practice only: the paper's own format is not published, so nothing here claims the exam uses these.</p>
-  </div>
+  <section class="pr-panels">
+    <div class="pr-panel-brand">${prMark('#4BA85B')}</div>
+    <div class="pr-panel-lead">
+      <h2>Practice, in rounds.</h2>
+      <p class="pr-lead-p">100 single-answer MCQs, 100 written scenarios and 24 applied problems across the seven units. Study practice only: the paper's own format is not published, so nothing here claims the exam uses these.</p>
+      <a class="pr-more" href="#qmode">See the sets</a>
+    </div>
+  </section>
+
   <section class="qsetup" id="qsetup" aria-label="Set up your practice">
     <p class="qstep">1 \u00b7 What kind of questions?</p>
+    <div class="pr-dotfield">
     <div class="qpick" id="qmode" role="group" aria-label="Question type">
       <button class="qpick-btn now" type="button" data-mode="mcq" aria-pressed="true"><b>MCQ</b><span>One right answer</span><em class="cnt">${MCQ_DATA.length}</em></button>
       <button class="qpick-btn" type="button" data-mode="written" aria-pressed="false"${WRITTEN_DATA.length?'':' disabled'}><b>Written</b><span>Longer answers</span><em class="cnt">${WRITTEN_DATA.length||'\u2014'}</em></button>
       <button class="qpick-btn" type="button" data-mode="scenario" aria-pressed="false"${SCEN_DATA.length?'':' disabled'}><b>Scenarios</b><span>Apply it</span><em class="cnt">${SCEN_DATA.length||'\u2014'}</em></button>
+    </div>
     </div>
     <div class="qset" id="qset" role="group" aria-label="Which scenario set" hidden>
       <span class="qstep-inline">Scenario set</span>
@@ -263,7 +277,25 @@ ${UNIT_COUNTS.map(([u,n])=>`      <button class="unit-chip" type="button" data-u
   </div>
   <div id="qreview" hidden></div>
   <script>window.QUIZ = {mcq: ${JSON.stringify(MCQ_DATA)}, written: ${JSON.stringify(WRITTEN_DATA)}, scenario: ${JSON.stringify(SCEN_DATA)}};</script>
-` + foot('CEUC103 \u00b7 practice');
+` + `
+</main>
+<footer>
+  <div class="pr-foot-mark">${prMark('#F3F2ED')}</div>
+  <div class="pr-fields">
+    <div class="pr-field">${prMark('#3D6AE0')}</div>
+    <div class="pr-field">${prMark('#E68FD3')}</div>
+    <div class="pr-field">${prMark('#4BA85B')}</div>
+  </div>
+  <div class="pr-legal">
+    <p>Study practice only. The mocks are practice papers with worked keys, not official university papers.</p>
+    <p class="micro">CEUC103 \u00b7 practice</p>
+  </div>
+</footer>
+</div>
+<script src="sky.js?v=6"></script>
+</body>
+</html>
+`;
 
 /* ---------------- materials ---------------- */
 const FILES=[
