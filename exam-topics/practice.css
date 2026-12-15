@@ -17,7 +17,7 @@
 body.practice-page{
   --ink:#111111;
   --ground:#F3F2ED;
-  --y1:#FCE063;   /* sampled from the reference field, not the printed hex */
+  --y1:#F8DC5C;   /* sampled from the reference field, not the printed hex */
   --y2:#E7D44A;
   --grn:#4BA85B;
   --mint:#6FD3A8;
@@ -67,7 +67,7 @@ body.practice-page .pr-lock{display:block;padding:0;flex:1 1 auto;display:flex;f
 body.practice-page .pr-lock svg{width:min(92vw,600px);max-height:48vh;height:auto;color:var(--ink);
   display:block;margin:6vw auto 0}
 body.practice-page .pr-lock-w{
-  display:block;font-family:Space,Arial,sans-serif;font-weight:700;font-size:clamp(26px,7.2vw,34px);
+  display:block;font-family:Space,Arial,sans-serif;font-weight:700;font-size:clamp(30px,8.4vw,40px);
   line-height:.92;letter-spacing:-.02em;margin:0
 }
 body.practice-page .pr-open-line{
