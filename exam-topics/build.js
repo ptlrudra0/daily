@@ -66,12 +66,7 @@ const foot=(extra='')=>`
 `;
 
 /* ---------------- home ---------------- */
-const sky = `
-    <div class="sky-cell">
-      <div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div>
-      <p class="sky-caption">Room to revise.</p>
-      <button class="motion-control" id="motion" aria-pressed="false">Pause motion</button>
-    </div>`;
+const sky = ``;
 
 const home = head('Exam topics \u00b7 semester 1','Every topic for CEUC103 and EEUD101, each one a tap from a video, with every paper, mock and key in one place.','Home') + `
   <section class="hero" aria-label="Semester overview">
