@@ -93,7 +93,7 @@
           '<p class="s3-src">'+esc(q.source)+'</p></div>';
       }
     } else {
-      if(!shown) body = '<button class="s3-reveal" type="button" data-act="reveal">Show the answer and the marking scheme</button>';
+      if(!shown) body = '<button class="s3-reveal" type="button" data-act="reveal"><span class="s3-reveal-t">Show the answer</span><span class="s3-reveal-s">with the marking scheme</span></button>';
       else body = '<div class="s3-ans"><p class="s3-ans-t">Answer</p><p class="s3-ans-b">'+esc(q.solution).replace(/\n/g,'<br>')+'</p>'+
           '<p class="s3-ans-t">Marking points · '+q.marks+' marks</p><ul class="s3-mp">'+
           (q.marking_points||[]).map(function(m){return '<li>'+esc(m)+'</li>';}).join('')+'</ul>'+
