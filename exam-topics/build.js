@@ -81,7 +81,7 @@ const topicsBody = P.map(p=>{
       n++;
       return `      <div class="row" data-id="${p.slug}-${n}" data-t="${esc(it.t.toLowerCase())}">
         <a class="t" href="${it.u}" target="_blank" rel="noopener"><span class="i num">${pad(n)}</span><span>${esc(it.t)}</span><span class="x" aria-hidden="true">↗</span></a>
-        <button class="tick" type="button" aria-pressed="false" aria-label="Mark ${esc(it.t)} as done"><svg viewBox="0 0 24 24" fill="none" stroke="#FBF8F1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></button>
+        <button class="tick" type="button" aria-pressed="false" aria-label="Mark ${esc(it.t)} as done"><svg viewBox="0 0 24 24" fill="none" stroke="#E6F1FA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></button>
       </div>`;
     }).join('\n');
     return `    <div class="unit-block">
@@ -158,34 +158,151 @@ function spread(q,i){
   return {u:q.u, q:q.q, o:out, a:t, why:q.why};
 }
 
-const practice = head('Section 1 practice \u00b7 CEUC103','Ten multiple-choice questions on the CEUC103 syllabus, the kind the paper opens with. Tap an answer and read the reason.','Practice') + `
+const MSQ = [
+ {
+  "u": "Unit 1",
+  "q": "Which of these are boundary test cases for a field that accepts 1 to 12?",
+  "o": [
+   "0",
+   "1",
+   "12",
+   "13"
+  ],
+  "a": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "why": "The boundary values are the edges of the accepted range and the values just outside it. 1 and 12 are the valid boundaries, 0 and 13 the invalid ones, and testing all four is what catches an off-by-one comparison."
+ },
+ {
+  "u": "Unit 2",
+  "q": "Which of these are compile-time errors in C?",
+  "o": [
+   "a missing semicolon",
+   "an undeclared variable",
+   "an unterminated string literal",
+   "division by zero while the program runs"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "why": "The first three stop the compiler: a missing semicolon is a syntax error, an undeclared variable a semantic error, an unterminated string a lexical error. Division by zero happens while the program runs, so it is a run-time error."
+ },
+ {
+  "u": "Unit 3",
+  "q": "Which statements about arrays in C are true?",
+  "o": [
+   "the first element is at index 0",
+   "the array name used in an expression gives the address of the first element",
+   "the compiler checks every index against the bounds",
+   "a two-dimensional array is stored row by row"
+  ],
+  "a": [
+   0,
+   1,
+   3
+  ],
+  "why": "C numbers elements from 0 and does not check bounds at all, which is why an out-of-range index quietly reads or writes other memory. A 2-D array is laid out row by row, so the element after a[0][3] is a[1][0]."
+ },
+ {
+  "u": "Unit 4",
+  "q": "Which are true about passing data to functions in C?",
+  "o": [
+   "a plain parameter receives a copy of the value",
+   "a pointer parameter can change the caller's variable",
+   "passing a struct always passes it by reference",
+   "recursion needs a base case to stop"
+  ],
+  "a": [
+   0,
+   1,
+   3
+  ],
+  "why": "C passes everything by value. A pointer is itself passed by value, but writing through it reaches the caller's variable. A struct passed to a function is copied in full unless you pass a pointer to it. Recursion without a base case runs until the stack is exhausted."
+ },
+ {
+  "u": "Unit 5",
+  "q": "Which are true about memory obtained from malloc?",
+  "o": [
+   "it comes from the heap",
+   "it is released automatically when the function returns",
+   "free returns the block to the heap",
+   "malloc returns NULL when it cannot allocate"
+  ],
+  "a": [
+   0,
+   2,
+   3
+  ],
+  "why": "Heap memory lasts until it is freed, which is why a missing free is a leak. Stack memory is the kind that disappears when the function returns. malloc returns NULL on failure, so the return value must be checked before use."
+ },
+ {
+  "u": "Unit 6",
+  "q": "Which are true about struct and union?",
+  "o": [
+   "every member of a struct has its own storage",
+   "the members of a union share the same storage",
+   "a union is as large as its largest member",
+   "a struct never contains padding"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "why": "A union holds one member at a time, all starting at the same address, so it is as large as its largest member. Padding and alignment can make a struct larger than the sum of its members."
+ },
+ {
+  "u": "Unit 7",
+  "q": "Which of these are standard C file operations?",
+  "o": [
+   "fopen",
+   "fclose",
+   "fscanf",
+   "malloc"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "why": "fopen opens a stream, fclose closes it and fscanf reads formatted data from it. malloc allocates memory and has nothing to do with files."
+ }
+];
+
+const practice = head('Practice \u00b7 CEUC103','Ten single-answer MCQs and seven multiple-select questions on the CEUC103 syllabus. Move between them with the numbers; your answers stay where you left them.','Practice') + `
   <div class="section-heading">
-    <h2>Section 1 practice.</h2>
-    <p>Ten MCQs, one mark each, the kind the paper opens with. Tap an answer and the reason follows.</p>
+    <h2>Practice.</h2>
+    <p>Ten single-answer MCQs and seven multiple-select questions on the CEUC103 syllabus. Jump between them with the numbers at the top; an answer you give stays put when you move. Study practice only: the paper's own format is not published, so nothing here claims the exam uses these.</p>
   </div>
   <div class="toolbar">
-    <span class="readout" id="qscore" aria-live="polite">0 of ${QS.length} answered</span>
+    <span class="readout" id="qscore" aria-live="polite">0 of ${QS.length + MSQ.length} checked</span>
     <button class="text-link plain" id="qreset" type="button">Start again</button>
   </div>
-  <div class="sheet" id="quiz">
-${QS.map((q0,i)=>((q)=>`    <section class="q" data-a="${q.a}">
-      <div class="q-head"><span class="q-n">${pad(i+1)}</span><span class="q-u">${esc(q.u)}</span></div>
-      <p class="q-t">${q.q}</p>
-      <div class="opts" role="group" aria-label="Answer options">
-${q.o.map((o,j)=>`        <button class="opt" type="button" data-i="${j}"><span class="k">${'ABCD'[j]}</span><span class="v">${o}</span></button>`).join('\n')}
-      </div>
-      <p class="why" hidden>${q.why}</p>
-    </section>`)(spread(q0,i))).join('\n')}
+  <div class="quiz-bar" id="qbar">
+    <span class="readout" id="qpos">Question 1 of ${QS.length + MSQ.length}</span>
+    <span class="readout" id="qkind">One answer</span>
+    <div class="qmap" id="qmap" role="group" aria-label="Jump to a question"></div>
+    <span class="q-legend"><b class="fill">1</b>right <b>2</b>wrong <b style="border-style:dashed">3</b>not checked</span>
   </div>
-  <div class="score-block">
-    <p class="score" id="qfinal" aria-live="polite">Score appears when you have answered all ten.</p>
-    <button class="btn" id="qagain" type="button">Start again</button>
+  <div id="qstage"></div>
+  <div class="quiz-nav">
+    <button class="btn" id="qprev" type="button">Back</button>
+    <button class="btn" id="qnext" type="button">Next</button>
+    <button class="btn" id="qfinish" type="button">Finish and review</button>
   </div>
-` + foot('CEUC103 \u00b7 Section 1 practice');
+  <div id="qreview" hidden></div>
+  <script>window.QUIZ = {mcq: ${JSON.stringify(QS.map((q0,i)=>spread(q0,i)))}, msq: ${JSON.stringify(MSQ)}};</script>
+` + foot('CEUC103 \u00b7 practice');
 
 /* ---------------- materials ---------------- */
 const FILES=[
  ['CPF','One page, the whole syllabus','every unit on one page, plain lines · PDF · 140 KB · 1 page','ceuc103-one-page-sheet.pdf'],
+ ['CPF','Revision plan: today into tomorrow','hour by hour from this afternoon to the 1:15 pm paper; says plainly that the format is unverified · PDF · 83 KB · 1 page','ceuc103-revision-plan.pdf'],
  ['CPF','Syntax and snippets bank','every construct the syllabus names, with the trap that costs marks · PDF · 229 KB · 8 pages','ceuc103-syntax-and-snippets.pdf'],
  ['CPF','What the question bank asks','counts from the 292-question bank: per-unit questions, marks and shapes. Not a prediction, not the paper format · PDF · 85 KB · 2 pages','ceuc103-question-bank-counts.pdf'],
  ['CPF','Mock paper: all seven units','v2, 50 marks, with key · PDF · 129 KB · 5 pages','ceuc103-mock-all-units.pdf'],
