@@ -55,8 +55,21 @@ var SCRIPTS = {
   question: ['[data-act="set"][data-n="1"]', '[data-act="group"][data-g="mcq"]', 'START'],
   revealed: ['[data-act="set"][data-n="1"]', '[data-act="group"][data-g="mcq"]', 'START', '.qs-opt', '.qcard-pill'],
   written_revealed: ['[data-act="set"][data-n="1"]', '[data-act="group"][data-g="long"]', 'START', '.qcard-pill'],
-  index: ['[data-act="set"][data-n="1"]', '[data-act="group"][data-g="mcq"]', 'START', '[data-act="index"]']
+  index: ['[data-act="set"][data-n="1"]', '[data-act="group"][data-g="mcq"]', 'START', '[data-act="index"]'],
+  review: reviewScript()
 };
+
+/* the review screen: five answers, alternating picks so both a right and a wrong row are on screen */
+function reviewScript() {
+  var steps = ['[data-act="set"][data-n="1"]', '[data-act="group"][data-g="mcq"]',
+    '[data-act="len"][data-n="5"]', '[data-act="start"]'];
+  for (var i = 0; i < 5; i++) {
+    steps.push('.qs-opts .qs-opt:nth-child(' + (i % 2 + 1) + ')'); /* pick */
+    steps.push('.qcard-pill');  /* Check */
+    steps.push('.qcard-pill');  /* Next, or See result on the last one */
+  }
+  return steps;
+}
 
 (async function () {
   var browser = await puppeteer.launch({ executablePath: CHROME, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
@@ -81,6 +94,22 @@ var SCRIPTS = {
         await new Promise(function (r) { setTimeout(r, 150); });
       }
       await new Promise(function (r) { setTimeout(r, 250); });
+
+      if (name === 'review') {
+        var states = await page.evaluate(function () {
+          return {
+            ok: !!document.querySelector('.s3-row-s.ok'),
+            no: !!document.querySelector('.s3-row-s.no'),
+            score: !!document.querySelector('.s3-score-b'),
+            rows: document.querySelectorAll('.s3-row').length
+          };
+        });
+        if (!states.ok || !states.no || !states.score || states.rows < 2) {
+          console.error('contrast-check: the review screen did not reach both row states and the score card ('
+            + JSON.stringify(states) + ')');
+          process.exitCode = 1;
+        }
+      }
 
       var items = await page.evaluate(function () {
         function bgOf(el) {

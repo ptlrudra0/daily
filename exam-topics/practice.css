@@ -1265,7 +1265,7 @@ body.practice-page .s3-fig-l{font-size:11.5px;letter-spacing:.16em;text-transfor
 @media (min-width:900px){
   body.practice-page #s3:has(.s3-lens) #s3view{max-width:900px;margin:0 auto;width:100%}
   body.practice-page #s3:has(.s3-lens) .s3-start{max-width:420px;margin-left:auto;margin-right:auto}
-  body.practice-page .s3-group-card{min-height:clamp(240px,42vh,400px)}
+  body.practice-page .s3-group-card{min-height:clamp(300px,58vh,560px)}
   body.practice-page .s3-g-fig-n{font-size:clamp(80px,7vw,124px)}
   body.practice-page .s3-fig-n{font-size:clamp(160px,15vw,260px)}
 }
@@ -1278,9 +1278,12 @@ body.practice-page .s3-rows{gap:8px}
 body.practice-page .s3-row{border-color:rgba(247,244,240,.16);color:#F7F4F0;padding:14px 12px}
 body.practice-page .s3-row-n{color:rgba(255,255,255,.5);opacity:1}
 body.practice-page .s3-row-q{color:#F7F4F0}
-body.practice-page .s3-row-s{color:rgba(255,255,255,.72);opacity:1}
-body.practice-page .s3-row-s.ok{color:#8BD8A4}
-body.practice-page .s3-row-s.no{color:#EFA8C0}
+/* verdicts stay in ink: colour on this page identifies a question's field, not a judgement,
+   so the row carries a mark instead of a green or a red */
+body.practice-page .s3-row-s{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;
+  color:rgba(255,255,255,.62);opacity:1;white-space:nowrap}
+body.practice-page .s3-row-s.ok{color:#F7F4F0}
+body.practice-page .s3-row-q{font-size:14.5px}
 body.practice-page .s3-nav{flex-direction:column;gap:10px;max-width:420px;margin:26px auto 0}
 body.practice-page .s3-btn{border-radius:999px;min-height:56px;font:inherit;font-size:16px;font-weight:600;
   color:rgba(247,244,240,.8);background:transparent;border:0}

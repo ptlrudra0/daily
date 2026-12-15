@@ -162,7 +162,7 @@
     var done = items.filter(answered).length, good = items.filter(right).length;
     var marks = items.reduce(function(a,q){ return a + (mcq ? (right(q)?q.marks:0) : (S.revealed[q.id]?q.marks:0)); }, 0);
     var rows = items.map(function(q,i){
-      var st = mcq ? (S.picks[q.id]==null?'Not answered':(right(q)?'Right':'Wrong')) : (S.revealed[q.id]?'Revealed':'Not opened');
+      var st = mcq ? (S.picks[q.id]==null?'Not answered':(right(q)?'\u2713 Right':'\u2717 Wrong')) : (S.revealed[q.id]?'\u2713 Opened':'Not opened');
       return '<button class="s3-row" type="button" data-act="jump" data-i="'+i+'">'+
         '<span class="s3-row-n">'+(i+1)+'</span><span class="s3-row-q">'+esc(q.task).slice(0,96)+'</span>'+
         '<span class="s3-row-s '+(mcq?(right(q)?'ok':(S.picks[q.id]==null?'':'no')):'')+'">'+st+'</span></button>';
