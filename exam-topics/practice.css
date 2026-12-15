@@ -1240,3 +1240,4 @@ body.practice-page .s3-bar:has(.s3-count){justify-content:space-between}
 
 /* the back link stays on the left edge when the count screen becomes a column */
 body.practice-page #s3:has(.s3-lens) .s3-backtop{align-self:flex-start}
+body.practice-page #s3:has(.s3-lens) .s3-backtop{align-self:flex-start;margin-right:auto;margin-left:0}
