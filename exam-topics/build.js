@@ -299,6 +299,7 @@ ${UNIT_COUNTS.map(([u,n])=>`      <button class="unit-chip" type="button" data-u
 
 /* ---------------- materials ---------------- */
 const FILES=[
+ ['CPF','Question bank: all seven units, with answers',`the official question bank, 292 questions in bank order with the marks, CO and Bloom level the bank prints; answers for Units 1-3 are the teacher's model answers, Units 4-7 ours · PDF · ${fileKB('ceuc103-question-bank.pdf')} · 72 pages`,'ceuc103-question-bank.pdf'],
  ['CPF','One page, the whole syllabus','every unit on one page, plain lines · PDF · 140 KB · 1 page','ceuc103-one-page-sheet.pdf'],
  ['CPF','Revision plan: today into tomorrow','hour by hour from this afternoon to the 1:15 pm paper; says plainly that the format is unverified · PDF · 83 KB · 1 page','ceuc103-revision-plan.pdf'],
  ['CPF','Syntax and snippets bank','every construct the syllabus names, with the trap that costs marks · PDF · 229 KB · 8 pages','ceuc103-syntax-and-snippets.pdf'],
