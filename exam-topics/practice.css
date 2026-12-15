@@ -680,3 +680,79 @@ body.practice-page .pr-foot-mark{--pr-field:var(--y)}
   .s3-scen{font-size:17px}
   .s3-task{font-size:15px}
 }
+
+/* ============================================================
+   Question screen — built to the project's build spec.
+   Full-bleed field per question, ink #171717 always, no rules,
+   no borders, no shadows, no gradients, no card inside a field.
+   Field order: amarillo, rosa primario, azul primario, verde primario.
+   ============================================================ */
+body.practice-page #s3{padding:0;background:#F7F4F0;transition:background-color .2s ease-out}
+body.practice-page #s3[data-field="0"]{--field:#FFE064;background:#FFE064}
+body.practice-page #s3[data-field="1"]{--field:#EFA8E0;background:#EFA8E0}
+body.practice-page #s3[data-field="2"]{--field:#6884EF;background:#6884EF}
+body.practice-page #s3[data-field="3"]{--field:#5EA562;background:#5EA562}
+
+body.practice-page .qs{
+  color:#171717;font-weight:400;letter-spacing:0;
+  min-height:calc(100svh - 66px);box-sizing:border-box;
+  display:flex;flex-direction:column;padding:7vh 8% 7vh;
+}
+body.practice-page .qs-line{
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:0;
+  font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-variant-numeric:tabular-nums;
+}
+body.practice-page .qs-line .qs-meta{opacity:.7;white-space:nowrap}
+body.practice-page .qs-q{margin:clamp(20px,5vh,48px) 0 0;max-width:70%}
+body.practice-page .qs-scen{margin:0 0 14px;font-size:15px;line-height:1.45;max-width:58ch;color:rgba(23,23,23,.7)}
+body.practice-page .qs-task{
+  margin:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(24px,3.15vw,40px);
+  line-height:1.06;letter-spacing:-.01em;max-width:24ch;text-wrap:pretty;
+}
+body.practice-page .qs-opts{margin:auto 0 0;padding:clamp(16px,3.6vh,40px) 0 0;display:grid;gap:2px;max-width:70%}
+body.practice-page .qs-opt{
+  display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start;
+  width:100%;box-sizing:border-box;padding:9px 18px;margin:0;border:0;border-radius:999px;
+  background:none;font:inherit;font-size:17px;line-height:1.32;text-align:left;cursor:pointer;
+  color:rgba(23,23,23,.7);
+}
+body.practice-page .qs-key{font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding-top:4px}
+body.practice-page .qs-opt:hover,body.practice-page .qs-opt:focus-visible{color:#171717}
+body.practice-page .qs-opt:focus-visible{outline:2px solid #171717;outline-offset:3px}
+body.practice-page .qs-opt.is-pick,body.practice-page .qs-opt.is-no{background:#fff;color:#171717}
+body.practice-page .qs-opt.is-pick .qs-key,body.practice-page .qs-opt.is-no .qs-key{
+  background:#171717;color:var(--field,#F7F4F0);border-radius:999px;padding:4px 9px 3px;justify-self:start
+}
+body.practice-page .qs-opt.is-ok{background:#171717;color:var(--field,#F7F4F0)}
+body.practice-page .qs-opt.is-ok .qs-key{color:var(--field,#F7F4F0);background:none;padding:4px 0 3px}
+body.practice-page .qs-opt.is-ok .qs-ot::after{content:"\2713";margin-left:10px}
+body.practice-page .qs-fb{margin:clamp(20px,4vh,34px) 0 0;max-width:62ch}
+body.practice-page .qs-fb-t{margin:0 0 6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+body.practice-page .qs-fb-b{margin:0;font-size:17px;line-height:1.5}
+body.practice-page .qs-mp{margin:6px 0 0;padding-left:18px;font-size:17px;line-height:1.5}
+body.practice-page .qs-tip{margin:clamp(14px,2.6vh,26px) 0 0;font-size:12.5px;line-height:1.45;max-width:56ch;color:rgba(23,23,23,.7)}
+body.practice-page .qs-act{margin:auto 0 0;padding-top:clamp(18px,3.4vh,36px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+body.practice-page .qs-pill{
+  height:56px;padding:0 32px;border:0;border-radius:999px;background:#171717;color:var(--field,#F7F4F0);
+  font:inherit;font-size:16px;cursor:pointer
+}
+body.practice-page .qs-pill[disabled]{opacity:.45;cursor:default}
+body.practice-page .qs-pill:focus-visible{outline:2px solid #171717;outline-offset:3px}
+body.practice-page .qs-links{display:flex;gap:20px}
+body.practice-page .qs-links button{
+  background:none;border:0;padding:6px 0;font:inherit;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(23,23,23,.7);cursor:pointer
+}
+body.practice-page .qs-links button.on{color:#171717;text-decoration:underline;text-underline-offset:5px}
+
+@media (max-width:640px){
+  body.practice-page .qs{min-height:calc(100svh - 140px);padding:5.5vh 7.2% 4vh}
+  body.practice-page .qs-q,body.practice-page .qs-opts{max-width:none}
+  body.practice-page .qs-task{font-size:clamp(21px,6.3vw,25px);line-height:1.12;max-width:none}
+  body.practice-page .qs-scen{font-size:13.5px;line-height:1.4}
+  body.practice-page .qs-opt{grid-template-columns:26px 1fr;gap:10px;padding:8px 14px;font-size:15.5px;min-height:44px}
+  body.practice-page .qs-key{font-size:12px}
+  body.practice-page .qs-pill{height:44px;padding:0 20px;font-size:15px}
+  body.practice-page .qs-fb-b,body.practice-page .qs-mp{font-size:15px}
+  body.practice-page .qs-tip{font-size:12px}
+}

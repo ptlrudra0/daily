@@ -211,7 +211,7 @@ const UNIT_COUNTS = [1,2,3,4,5,6,7].map(u => [u,
 
 const practice = head('Practice \u00b7 CEUC103',
   PRAC.meta.count + ' scenario questions across seven unit sets, one question at a time, with an index and a marking scheme.','Practice',
-  {css:'practice.css?v=5', bodyClass:'practice-page'}) + `
+  {css:'practice.css?v=6', bodyClass:'practice-page'}) + `
   ${PRMARK ? prMarkDefs() : ''}
   <section class="pr-open" aria-label="Practice">
     <div class="pr-lock"><p class="pr-lock-w">Practice<br>CEUC103</p>${PRMARK}</div>
@@ -228,7 +228,7 @@ const practice = head('Practice \u00b7 CEUC103',
   </section>
   <script>window.PRAC = ${JSON.stringify(PRAC)};</script>
   <script src="assets/motion.min.js" defer></script>
-  <script src="pr350.js?v=1" defer></script>
+  <script src="pr350.js?v=2" defer></script>
 ` + `
 </main>
 <footer>

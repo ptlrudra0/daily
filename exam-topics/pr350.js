@@ -4,7 +4,7 @@
   var root = document.getElementById('s3view');
   if(!D || !root) return;
   var KEY = 'pr350.v1';
-  var S = {screen:'pick', set:null, group:null, len:10, idx:0, picks:{}, flags:{}, revealed:{}};
+  var S = {screen:'pick', set:null, group:null, len:10, idx:0, picks:{}, checked:{}, flags:{}, revealed:{}};
   try { var raw = localStorage.getItem(KEY); if(raw) S = JSON.parse(raw); } catch(e){}
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
@@ -69,55 +69,57 @@
       ' \u2014 write one clear line for each, in the order the task asks, and name the input and the output explicitly.';
   }
 
+  function p2(n){ return (n<10?'0':'')+n; }
+
   function run(){
     var items = list(), q = items[S.idx]; if(!q){ S.screen='review'; return render(); }
     var total = items.length, isMcq = S.group==='mcq';
     var pickIdx = S.picks[q.id];
-    var shown = isMcq ? pickIdx!=null : !!S.revealed[q.id];
-    var body = '';
+    var shown = isMcq ? !!S.checked[q.id] : !!S.revealed[q.id];
+    var s3el = document.getElementById('s3');
+    if(s3el) s3el.setAttribute('data-field', String(S.idx % 4)); /* amarillo, rosa, azul, verde */
+    var opts = '';
     if(isMcq){
-      body = '<div class="s3-opts">'+q.options.map(function(o,i){
-        var cls='s3-opt';
-        if(shown){ if(i===q.answer_index) cls+=' ok'; else if(i===pickIdx) cls+=' no'; }
-        return '<button class="'+cls+'" type="button" data-act="pick" data-i="'+i+'"'+(shown?' disabled':'')+'>'+
-          '<span class="s3-key">'+'ABCD'[i]+'</span><span>'+esc(o)+'</span></button>';
+      opts = '<div class="qs-opts">'+q.options.map(function(o,i){
+        var cls='qs-opt';
+        if(shown){ if(i===q.answer_index) cls+=' is-ok'; else if(i===pickIdx) cls+=' is-no'; }
+        else if(i===pickIdx) cls+=' is-pick';
+        return '<button class="'+cls+'" type="button" data-act="pick" data-i="'+i+'"'+(shown?' tabindex="-1"':'')+'>'+
+          '<span class="qs-key">'+'ABCD'[i]+'</span><span class="qs-ot">'+esc(o)+'</span></button>';
       }).join('')+'</div>';
-      if(shown){
-        body += '<div class="s3-fb '+(pickIdx===q.answer_index?'ok':'no')+'">'+
-          '<p class="s3-fb-t">'+(pickIdx===q.answer_index?'Right.':'Not this time. The answer is '+'ABCD'[q.answer_index]+'.')+'</p>'+
-          '<p class="s3-fb-b">'+esc(q.answer_text)+'</p>'+
-          sample+'<p class="s3-src">'+esc(q.source)+'</p></div>';
-      }
-    } else {
-      if(!shown) body = '<button class="s3-reveal" type="button" data-act="reveal"><span class="s3-reveal-t">Show the answer</span><span class="s3-reveal-s">with the marking scheme</span></button>';
-      else body = '<div class="s3-ans"><p class="s3-ans-t">Answer</p><p class="s3-ans-b">'+esc(q.solution).replace(/\n/g,'<br>')+'</p>'+
-          '<p class="s3-ans-t">Marking points · '+q.marks+' marks</p><ul class="s3-mp">'+
-          (q.marking_points||[]).map(function(m){return '<li>'+esc(m)+'</li>';}).join('')+'</ul>'+
-          sample+'<p class="s3-src">'+esc(q.source)+'</p></div>';
     }
-    var sample = '';
-    if(q.sample_input || q.sample_output){
-      sample = '<div class="s3-sample">'+(q.sample_input?'<p><span>Sample input</span>'+esc(q.sample_input)+'</p>':'')+
-        (q.sample_output?'<p><span>Sample output</span>'+esc(q.sample_output)+'</p>':'')+'</div>';
+    var after = '';
+    if(shown && isMcq){
+      after = '<div class="qs-fb" role="status"><p class="qs-fb-t">'+
+        (pickIdx===q.answer_index?'Right':'Not this time. The answer is '+'ABCD'[q.answer_index])+'</p>'+
+        '<p class="qs-fb-b">'+esc(q.answer_text)+'</p></div>';
+    } else if(shown){
+      after = '<div class="qs-fb" role="status"><p class="qs-fb-t">Answer</p>'+
+        '<p class="qs-fb-b">'+esc(q.solution).replace(/\n/g,'<br>')+'</p>'+
+        '<p class="qs-fb-t">Marking points \u00b7 '+q.marks+' mark'+(q.marks===1?'':'s')+'</p>'+
+        '<ul class="qs-mp">'+(q.marking_points||[]).map(function(m){return '<li>'+esc(m)+'</li>';}).join('')+'</ul></div>';
+    }
+    var label, act, dis='';
+    if(isMcq){
+      if(!shown){ label='Check'; act='check'; if(pickIdx==null) dis=' disabled'; }
+      else { label = S.idx===total-1?'See result':'Next question'; act = S.idx===total-1?'finish':'next'; }
+    } else {
+      if(!shown){ label='Show the answer'; act='reveal'; }
+      else { label = S.idx===total-1?'See result':'Next question'; act = S.idx===total-1?'finish':'next'; }
     }
     root.innerHTML =
-      '<div class="s3-bar">'+
-        '<button class="s3-mini" type="button" data-act="home">Units</button>'+
-        '<span class="s3-count" aria-live="polite">Question '+(S.idx+1)+' of '+total+'</span>'+
-        '<span class="s3-mk">'+q.marks+' mark'+(q.marks===1?'':'s')+'</span>'+
-        '<button class="s3-mini'+(S.flags[q.id]?' on':'')+'" type="button" data-act="flag">'+(S.flags[q.id]?'Flagged':'Flag')+'</button>'+
-        '<button class="s3-mini" type="button" data-act="index">Index</button>'+
-      '</div>'+
-      '<div class="s3-card">'+
-        '<p class="s3-meta">Unit '+q.unit+' · Q'+q.unit_q+' · '+esc(q.difficulty)+' · '+(q.type==='mcq'?'MCQ':'written')+'</p>'+
-        '<p class="s3-scen">'+esc(q.scenario)+'</p>'+
-        '<p class="s3-task"><span class="s3-task-k">Task</span>'+esc(q.task)+'</p>'+
-        body+
-      '</div>'+
-      '<div class="s3-tip"><p class="s3-tip-k">How to write this for marks</p><p>'+esc(tipFor(q))+'</p></div>'+
-      '<div class="s3-nav">'+
-        '<button class="s3-btn" type="button" data-act="prev"'+(S.idx===0?' disabled':'')+'>\u2190 Previous</button>'+
-        '<button class="s3-btn'+(S.idx===total-1?'':' go')+'" type="button" data-act="next">'+(S.idx===total-1?'Finish and mark':'Next \u2192')+'</button>'+
+      '<div class="qs">'+
+        '<p class="qs-line"><span><b>'+p2(S.idx+1)+'</b> \u00b7 UNIT '+q.unit+'</span>'+
+          '<span class="qs-meta">'+p2(S.idx+1)+' / '+p2(total)+' \u00b7 '+q.marks+' MARK'+(q.marks===1?'':'S')+'</span></p>'+
+        '<div class="qs-q"><p class="qs-scen">'+esc(q.scenario)+'</p><h2 class="qs-task">'+esc(q.task)+'</h2></div>'+
+        opts + after +
+        '<p class="qs-tip">'+esc(tipFor(q))+'</p>'+
+        '<div class="qs-act"><button class="qs-pill" type="button" data-act="'+act+'"'+dis+'>'+label+'</button>'+
+          '<span class="qs-links">'+
+            '<button type="button" data-act="index">Index</button>'+
+            '<button type="button" data-act="flag"'+(S.flags[q.id]?' class="on"':'')+'>'+(S.flags[q.id]?'Flagged':'Flag')+'</button>'+
+            '<button type="button" data-act="home">Units</button>'+
+          '</span></div>'+
       '</div>';
   }
 
@@ -167,13 +169,15 @@
   root.addEventListener('click', function(e){
     var b = e.target.closest('[data-act]'); if(!b) return;
     var a = b.getAttribute('data-act');
-    if(a==='set'){ S.set=+b.getAttribute('data-n'); S.group=null; S.idx=0; S.picks={}; S.flags={}; S.revealed={}; go({screen:'group'}); }
-    else if(a==='group'){ S.group=b.getAttribute('data-g'); S.len=10; S.idx=0; S.picks={}; S.flags={}; S.revealed={}; go({screen:'length'}); }
+    if(a==='set'){ S.set=+b.getAttribute('data-n'); S.group=null; S.idx=0; S.picks={}; S.checked={}; S.flags={}; S.revealed={}; go({screen:'group'}); }
+    else if(a==='group'){ S.group=b.getAttribute('data-g'); S.len=10; S.idx=0; S.picks={}; S.checked={}; S.flags={}; S.revealed={}; go({screen:'length'}); }
     else if(a==='len'){ S.len=+b.getAttribute('data-n'); save(); length(); }
     else if(a==='start'){ go({screen:'run', idx:0}); }
     else if(a==='backgroup'){ go({screen:'group'}); }
     else if(a==='home'){ go({screen:'pick'}); }
-    else if(a==='pick'){ var q=list()[S.idx]; S.picks[q.id]=+b.getAttribute('data-i'); go({screen:'run'}); }
+    else if(a==='pick'){ var q=list()[S.idx]; if(S.checked[q.id]) return; S.picks[q.id]=+b.getAttribute('data-i'); go({screen:'run'}); }
+    else if(a==='check'){ var k=list()[S.idx]; if(S.picks[k.id]==null) return; S.checked[k.id]=true; go({screen:'run'}); }
+    else if(a==='finish'){ go({screen:'review'}); }
     else if(a==='reveal'){ var w=list()[S.idx]; S.revealed[w.id]=true; go({screen:'run'}); }
     else if(a==='flag'){ var f=list()[S.idx]; S.flags[f.id]=!S.flags[f.id]; save(); run(); }
     else if(a==='prev'){ if(S.idx>0) go({idx:S.idx-1}); }
@@ -181,14 +185,14 @@
     else if(a==='index'){ go({screen:'index'}); }
     else if(a==='close'){ go({screen:'run'}); }
     else if(a==='jump'){ go({screen:'run', idx:+b.getAttribute('data-i')}); }
-    else if(a==='again'){ S.picks={}; S.flags={}; S.revealed={}; go({screen:'run', idx:0}); }
+    else if(a==='again'){ S.picks={}; S.checked={}; S.flags={}; S.checked={}; S.revealed={}; go({screen:'run', idx:0}); }
   });
 
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var origRender = render;
   render = function(){
     origRender();
-    var card = root.querySelector('.s3-card');
+    var card = root.querySelector('.qs-q');
     if(card && window.Motion && !reduce){
       window.Motion.animate(card, {opacity:[0,1], transform:['translateY(8px)','translateY(0)']}, {duration:0.2, easing:[0.2,0,0,1]});
     }
