@@ -1288,3 +1288,8 @@ body.practice-page .s3-nav{flex-direction:column;gap:10px;max-width:420px;margin
 body.practice-page .s3-btn{border-radius:999px;min-height:56px;font:inherit;font-size:16px;font-weight:600;
   color:rgba(247,244,240,.8);background:transparent;border:0}
 body.practice-page .s3-btn.go{background:#F7F4F0;color:#171717}
+
+/* the count screen's own column: back link, heading, pills and figure share one left edge */
+body.practice-page #s3:has(.s3-lens) #s3view{align-items:stretch}
+body.practice-page #s3:has(.s3-lens) .s3-head{width:100%;max-width:900px;margin-left:0;margin-right:0}
+body.practice-page #s3:has(.s3-lens) .s3-lens{width:100%}
