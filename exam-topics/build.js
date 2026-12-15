@@ -326,3 +326,15 @@ if(LEGACY) fs.writeFileSync('materials.html',materials);
 fs.writeFileSync('practice.html',practice);
 fs.writeFileSync('links.html',links);
 console.log('built', ['practice'].concat(LEGACY?['index','topics','materials']:[]).map(f=>f+' '+fs.statSync(f+'.html').size).join(' | '));
+
+/* contrast gate: every text pair on every practice screen must clear WCAG AA.
+   Skipped only when Chrome or puppeteer-core is missing, or with SKIP_CONTRAST=1. */
+if(process.env.SKIP_CONTRAST !== '1'){
+  const chrome = process.env.CHROME_PATH || '/usr/bin/google-chrome';
+  if(fs.existsSync(chrome)){
+    const r = require('child_process').spawnSync(process.execPath, ['tools/contrast-check.js'], {stdio:'inherit', env:process.env});
+    if(r.status !== 0){ console.error('contrast gate failed: fix the pairs above before shipping'); process.exit(1); }
+  } else {
+    console.warn('contrast gate skipped: no Chrome at '+chrome);
+  }
+}
