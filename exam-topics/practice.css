@@ -1087,3 +1087,5 @@ body.practice-page .tipcard-p{font-size:15px;line-height:1.45;margin:10px 0 0;op
   body.practice-page .tipcard{padding:32px;border-radius:24px}
   body.practice-page .tipcard-p{font-size:16px;margin-top:12px}
 }
+body.practice-page .tipcard-p{font-weight:400;opacity:.88}
+body.practice-page .tipcard-k{font-weight:600}
