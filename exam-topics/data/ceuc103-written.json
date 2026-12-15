@@ -216,15 +216,17 @@
       "unit_title": "Programming paradigms and language processing",
       "syllabus_ref": "2.7",
       "marks": 5,
-      "question": "Classify the five types of error with one example of each, and state when each is caught.",
-      "solution": "Lexical: an invalid token such as @ or an unterminated string, caught at compile time. Syntax: a missing semicolon or bracket, caught at compile time. Semantic: an undeclared variable or a type mismatch, caught at compile time. Run time: division by zero or a segmentation fault, which happens while the program runs. Logical: a wrong formula that compiles and runs but gives the wrong answer, caught only by testing.",
+      "question": "A first-year lab asks students to sort five broken programs into categories before fixing any of them: one has an invalid token, one a missing semicolon, one an undeclared variable, one divides by zero at run time, and one computes the wrong formula. Classify all five, give the category for each, and say when each is caught.",
+      "solution": "Invalid token: lexical error, caught at compile time. Missing semicolon: syntax error, compile time. Undeclared variable: semantic error, compile time. Division by zero: run-time error, raised while the program executes. Wrong formula: logical error, which compiles and runs and is found only by testing.",
       "marking_points": [
-        "1 mark for lexical errors: an invalid token such as @, caught at compile time",
-        "1 mark for syntax errors: a missing semicolon or bracket, caught at compile time",
-        "1 mark for semantic errors: an undeclared variable or a type mismatch, caught at compile time",
-        "1 mark for run-time errors: division by zero or a segmentation fault, raised while running",
-        "1 mark for logical errors: a wrong formula that compiles and runs, found only by testing"
-      ]
+        "1 mark for lexical and syntax with the right timing",
+        "1 mark for semantic with the right timing",
+        "1 mark for run-time",
+        "1 mark for logical and how it is found",
+        "1 mark for correct classification of all five"
+      ],
+      "scenario": "A first-year lab asks students to sort five broken programs into categories before fixing any of them: one has an invalid token, one a missing semicolon, one an undeclared variable, one divides by zero at run time, and one computes the wrong formula.",
+      "task": "Classify all five, give the category for each, and say when each is caught."
     },
     {
       "id": "wq-014",
@@ -232,12 +234,14 @@
       "unit_title": "Programming paradigms and language processing",
       "syllabus_ref": "2.2",
       "marks": 2,
-      "question": "A team moves an assembly program from one processor family to another and finds it will not run. Why is assembly not portable?",
-      "solution": "Assembly is a mnemonic form of one processor family's own instruction set: the instructions, registers and addressing modes are specific to that architecture, so code written for one does not run on another without rewriting.",
+      "question": "A team has an assembly routine working on one processor family and moves it to a different family, where it will not assemble or run. Explain why assembly does not carry across processors, and what the team would have to do instead.",
+      "solution": "Assembly is a mnemonic form of one processor family's own instruction set: the instructions available, the registers and the addressing modes all belong to that architecture, so mnemonics and register names mean nothing on another family. The team would rewrite the routine for the new instruction set, or move the logic into a high-level language that a compiler can translate for each target.",
       "marking_points": [
         "1 mark for tying assembly to one instruction set",
-        "1 mark for mentioning registers or addressing modes"
-      ]
+        "1 mark for the practical consequence: rewrite or move to a high-level language"
+      ],
+      "scenario": "A team has an assembly routine working on one processor family and moves it to a different family, where it will not assemble or run.",
+      "task": "Explain why assembly does not carry across processors, and what the team would have to do instead."
     },
     {
       "id": "wq-015",
@@ -245,13 +249,15 @@
       "unit_title": "Programming paradigms and language processing",
       "syllabus_ref": "2.5",
       "marks": 3,
-      "question": "A student is asked what the processor does between two consecutive instructions. Explain the fetch-decode-execute cycle.",
-      "solution": "The CPU fetches the next instruction from the address in the program counter, decodes it to find out which operation it is and which operands it needs, then executes it, writing the result to a register or memory. The program counter advances and the cycle repeats for the next instruction.",
+      "question": "A student asks what the processor is doing during the gaps between two instructions of a running program. Explain the cycle it repeats, and why the cycle never stops while the program runs.",
+      "solution": "It fetches the next instruction from the address in the program counter, decodes it to find the operation and its operands, and executes it, writing the result to a register or memory. The program counter then moves on and the cycle repeats. It never stops because every instruction, including a jump or a call, is itself fetched and executed the same way.",
       "marking_points": [
-        "1 mark for fetch",
-        "1 mark for decode",
-        "1 mark for execute and the repeat"
-      ]
+        "1 mark for fetch and decode",
+        "1 mark for execute and the repeat",
+        "1 mark for why it is continuous"
+      ],
+      "scenario": "A student asks what the processor is doing during the gaps between two instructions of a running program.",
+      "task": "Explain the cycle it repeats, and why the cycle never stops while the program runs."
     },
     {
       "id": "wq-016",
@@ -259,12 +265,14 @@
       "unit_title": "Programming paradigms and language processing",
       "syllabus_ref": "2.3",
       "marks": 2,
-      "question": "Before compilation begins, the #include and #define lines in a program have already been dealt with. What does that step do? Give two directives as examples.",
-      "solution": "It rewrites the source text before the compiler sees it: #include brings the contents of a header file into the program, and #define substitutes a name with its replacement text.",
+      "question": "A program begins with #include <stdio.h> and #define SIZE 10, and the compiler proper never sees those lines as written. Explain what handled them, what it did, and why that happens before compilation.",
+      "solution": "The preprocessor handled them: it replaced the #include with the contents of the header file, and every occurrence of SIZE with 10, producing an expanded source file. It runs first because the compiler must see complete, plain source text: the declarations of printf and the substituted constants must be in place before tokens are analysed and types are checked.",
       "marking_points": [
-        "1 mark for the idea of text substitution before compilation",
-        "1 mark for two correct directives"
-      ]
+        "1 mark for naming the preprocessor and both substitutions",
+        "1 mark for why it precedes compilation"
+      ],
+      "scenario": "A program begins with #include <stdio.h> and #define SIZE 10, and the compiler proper never sees those lines as written.",
+      "task": "Explain what handled them, what it did, and why that happens before compilation."
     },
     {
       "id": "wq-017",
@@ -272,15 +280,17 @@
       "unit_title": "Programming paradigms and language processing",
       "syllabus_ref": "2.3",
       "marks": 5,
-      "question": "Compare a compiler and an interpreter on five points.",
-      "solution": "Translation: the compiler translates the whole program, the interpreter one statement at a time. Output: the compiler produces an object file, the interpreter produces none. Errors: the compiler reports all errors before running, the interpreter stops at the first failing line. Speed of execution: compiled code runs faster because translation is done once, interpreted code pays the cost as it runs. Use: compilers suit programs delivered as executables, interpreters suit quick testing and interactive use.",
+      "question": "A team must deliver a program that runs on machines without any development tools installed, and also wants to test small changes quickly while writing it. Compare a compiler and an interpreter on five points, and say which the team needs for each of its two situations.",
+      "solution": "Whole program against line by line: the compiler translates everything first, the interpreter translates as it runs. Output: the compiler produces an object file and an executable, the interpreter produces none. Errors: the compiler reports all of them before running, the interpreter stops at the first failing line. Speed of execution: compiled code runs faster because translation happens once. Delivery: a compiled executable runs on a machine with no tools, while an interpreted program needs the interpreter there. So the compiler serves delivery, and the interpreter serves quick changes during development.",
       "marking_points": [
-        "1 mark for whole-program translation against line-by-line translation",
-        "1 mark for producing an object file against producing none",
-        "1 mark for reporting every error before running against stopping at the first bad line",
-        "1 mark for compiled code running faster because translation happens once",
-        "1 mark for the use case: a delivered executable against quick interactive testing"
-      ]
+        "1 mark for whole program against line by line",
+        "1 mark for object file against none",
+        "1 mark for error reporting",
+        "1 mark for execution speed",
+        "1 mark for matching compiler to delivery and interpreter to quick changes"
+      ],
+      "scenario": "A team must deliver a program that runs on machines without any development tools installed, and also wants to test small changes quickly while writing it.",
+      "task": "Compare a compiler and an interpreter on five points, and say which the team needs for each of its two situations."
     },
     {
       "id": "wq-018",
@@ -288,12 +298,14 @@
       "unit_title": "Programming paradigms and language processing",
       "syllabus_ref": "2.8",
       "marks": 2,
-      "question": "What is code optimisation, and what trade-off does it balance?",
-      "solution": "Optimisation rewrites the code so it runs faster or uses less memory without changing what it computes. It balances execution time against memory: a faster version often needs more space, and a smaller version often runs slower.",
+      "question": "A program runs too slowly on the college machines, and a teammate suggests turning on optimisation and accepting a larger executable. Explain what code optimisation does and which trade-off the team is accepting.",
+      "solution": "Optimisation rewrites the code so it executes faster or uses less memory without changing the result: loop-invariant work is moved out, repeated calculations are kept in registers, and unnecessary instructions are removed. The trade-off is execution time against memory and readability: faster code is often larger, because work is unrolled or duplicated, and optimised code is harder to step through in a debugger. The team is trading executable size and debuggability for speed.",
       "marking_points": [
-        "1 mark for the definition",
-        "1 mark for the time against space trade-off"
-      ]
+        "1 mark for what optimisation does",
+        "1 mark for the time against space trade-off and its cost in size or debugging"
+      ],
+      "scenario": "A program runs too slowly on the college machines, and a teammate suggests turning on optimisation and accepting a larger executable.",
+      "task": "Explain what code optimisation does and which trade-off the team is accepting."
     },
     {
       "id": "wq-019",
@@ -301,12 +313,14 @@
       "unit_title": "Programming constructs and modularization",
       "syllabus_ref": "3.1",
       "marks": 2,
-      "question": "A student writes printf(\"%d %d %d\", 7 / 2, 7 % 2, 2 + 3 * 4); What three values are printed, and why?",
-      "solution": "7 / 2 is 3, because both operands are int and integer division drops the fraction. 7 % 2 is 1, the remainder. 2 + 3 * 4 is 14, because * binds tighter than +, so 3 * 4 is done first.",
+      "question": "A student writes printf(\"%d %d %d\", 7 / 2, 7 % 2, 2 + 3 * 4); and expects 3.5, 1 and 20. Give the three values actually printed and explain each one.",
+      "solution": "It prints 3 1 14. 7 / 2 is 3 because both operands are int and integer division drops the fraction. 7 % 2 is 1, the remainder. 2 + 3 * 4 is 14 because multiplication binds tighter than addition, so 3 * 4 is done first. Getting 3.5 would need a cast such as (float)7 / 2, and 20 would need brackets.",
       "marking_points": [
-        "1 mark for the two integer results",
-        "1 mark for the precedence explanation"
-      ]
+        "1 mark for the three printed values",
+        "1 mark for the integer division and precedence explanations together"
+      ],
+      "scenario": "A student writes printf(\"%d %d %d\", 7 / 2, 7 % 2, 2 + 3 * 4); and expects 3.5, 1 and 20.",
+      "task": "Give the three values actually printed and explain each one."
     },
     {
       "id": "wq-020",
@@ -314,13 +328,15 @@
       "unit_title": "Programming constructs and modularization",
       "syllabus_ref": "3.1",
       "marks": 3,
-      "question": "A student gets 14 from 2 + 3 * 4 but 20 from (2 + 3) * 4, and asks why the brackets change the answer. Explain precedence and associativity with one example of each.",
-      "solution": "Precedence decides which operator is applied first when several appear in one expression: in 2 + 3 * 4 the multiplication happens first, giving 14. Associativity decides the order when operators of the same precedence compete: assignment is right associative, so a = b = 5 stores 5 in b first and then in a, while subtraction is left associative, so 10 - 3 - 2 is 5.",
+      "question": "A student gets 14 from 2 + 3 * 4 and 20 from (2 + 3) * 4, and cannot see why brackets change the answer. Explain precedence and associativity, with one example of each, and say what the brackets do.",
+      "solution": "Precedence decides which operator is applied first: * sits above +, so 2 + 3 * 4 is 2 + 12. Associativity decides the order among operators of equal precedence: subtraction is left associative, so 10 - 3 - 2 is 5, while assignment is right associative, so a = b = 5 stores 5 in b first. Brackets override precedence entirely, so (2 + 3) * 4 evaluates the addition first and gives 20.",
       "marking_points": [
-        "1 mark for the definition of precedence with a correct example",
-        "1 mark for the definition of associativity with a correct example",
-        "1 mark for the right-associative assignment case"
-      ]
+        "1 mark for precedence with a correct example",
+        "1 mark for associativity with a correct example",
+        "1 mark for brackets overriding precedence"
+      ],
+      "scenario": "A student gets 14 from 2 + 3 * 4 and 20 from (2 + 3) * 4, and cannot see why brackets change the answer.",
+      "task": "Explain precedence and associativity, with one example of each, and say what the brackets do."
     },
     {
       "id": "wq-021",
@@ -328,14 +344,16 @@
       "unit_title": "Programming constructs and modularization",
       "syllabus_ref": "3.1",
       "marks": 5,
-      "question": "Write a C program that prints the sum of the first n natural numbers, and show the same logic with a while loop and a do-while loop.",
-      "solution": "#include <stdio.h>\nint main(void) {\n    int n, sum = 0;\n    printf(\"Enter n: \");\n    scanf(\"%d\", &n);\n    for (int i = 1; i <= n; i++) sum += i;\n    printf(\"Sum = %d\\n\", sum);\n    return 0;\n}\nWith a while loop: i = 1; while (i <= n) { sum += i; i++; }\nWith a do-while: i = 1; do { sum += i; i++; } while (i <= n);",
+      "question": "A teacher asks for the sum of the first n natural numbers, written three ways, so the class can compare the loop forms on the same problem. Write the program with a for loop, then give the same logic with a while loop and with a do-while loop.",
+      "solution": "#include <stdio.h>\nint main(void) {\n    int n, sum = 0;\n    scanf(\"%d\", &n);\n    for (int i = 1; i <= n; i++) sum += i;\n    printf(\"Sum = %d\\n\", sum);\n    return 0;\n}\nWhile version: i = 1; while (i <= n) { sum += i; i++; }\nDo-while version: i = 1; do { sum += i; i++; } while (i <= n);\nAll three give the same result for n >= 1; with n = 0 the do-while still adds once, which is why the comparison matters.",
       "marking_points": [
-        "1 mark for reading n and initialising the sum to 0",
-        "2 marks for the correct for loop",
-        "1 mark for a correct while version",
-        "1 mark for a correct do-while version"
-      ]
+        "1 mark for reading n and initialising the sum",
+        "2 marks for the for loop",
+        "1 mark for the while version",
+        "1 mark for the do-while version and the n = 0 difference"
+      ],
+      "scenario": "A teacher asks for the sum of the first n natural numbers, written three ways, so the class can compare the loop forms on the same problem.",
+      "task": "Write the program with a for loop, then give the same logic with a while loop and with a do-while loop."
     },
     {
       "id": "wq-022",
@@ -343,12 +361,14 @@
       "unit_title": "Programming constructs and modularization",
       "syllabus_ref": "3.1",
       "marks": 2,
-      "question": "Give one situation where a while loop and a do-while loop behave differently, with the input that shows it.",
-      "solution": "When the condition is false on entry. With n = 0, while (n > 0) never runs, but do { ... } while (n > 0) runs the body once, because do-while tests the condition after the body.",
+      "question": "A menu must show its options at least once, even when the user's stored preference says there is nothing to show. Explain which loop guarantees that, and show the input where the two loop forms differ.",
+      "solution": "A do-while loop guarantees it, because the condition is tested after the body, so the body runs once before any test. With the condition false from the start, while (show == 0) never runs the body, but do { ... } while (show == 0) runs it once. That single run is exactly what the menu needs.",
       "marking_points": [
-        "1 mark for the false-on-entry case",
-        "1 mark for the correct behaviour of both loops"
-      ]
+        "1 mark for naming do-while and why",
+        "1 mark for the false-on-entry input and the two behaviours"
+      ],
+      "scenario": "A menu must show its options at least once, even when the user's stored preference says there is nothing to show.",
+      "task": "Explain which loop guarantees that, and show the input where the two loop forms differ."
     },
     {
       "id": "wq-023",
@@ -356,13 +376,15 @@
       "unit_title": "Programming constructs and modularization",
       "syllabus_ref": "3.1",
       "marks": 3,
-      "question": "Explain break and continue with a loop example of each.",
-      "solution": "break leaves the loop immediately, so the rest of the current iteration and every later iteration are skipped: in for (i = 1; i <= 10; i++) { if (i == 5) break; printf(\"%d \", i); } only 1 2 3 4 are printed. continue skips the rest of the current iteration and goes on with the next one: with if (i == 5) continue; in the same loop, 5 is skipped but 6 to 10 still print.",
+      "question": "A program reads a list of marks and must stop early when a sentinel value appears, and must also skip any mark that is negative without ending the loop. Explain which statement serves each need, with a loop example of each.",
+      "solution": "break ends the loop immediately, which is what the sentinel needs: for (i = 0; i < n; i++) { if (a[i] == -1) break; ... } stops reading at the sentinel. continue skips the rest of the current iteration and goes on with the next one, which is what a negative mark needs: if (a[i] < 0) continue; so the negative value is ignored but later values are still processed.",
       "marking_points": [
-        "1 mark for break with its output",
-        "1 mark for continue with its output",
+        "1 mark for break with its example",
+        "1 mark for continue with its example",
         "1 mark for making the difference clear"
-      ]
+      ],
+      "scenario": "A program reads a list of marks and must stop early when a sentinel value appears, and must also skip any mark that is negative without ending the loop.",
+      "task": "Explain which statement serves each need, with a loop example of each."
     },
     {
       "id": "wq-024",
@@ -370,14 +392,16 @@
       "unit_title": "Programming constructs and modularization",
       "syllabus_ref": "3.2",
       "marks": 5,
-      "question": "Write a program that reads 10 numbers into an array and prints their sum and average.",
-      "solution": "#include <stdio.h>\nint main(void) {\n    int a[10], sum = 0;\n    float avg;\n    for (int i = 0; i < 10; i++) {\n        printf(\"Enter number %d: \", i + 1);\n        scanf(\"%d\", &a[i]);\n    }\n    for (int i = 0; i < 10; i++) sum += a[i];\n    avg = (float)sum / 10;\n    printf(\"Sum = %d, Average = %.2f\\n\", sum, avg);\n    return 0;\n}",
+      "question": "A class teacher types ten marks into a program and wants the total and the average printed, with the average keeping its fractional part. Write the program and say what would go wrong if the average were computed without a cast.",
+      "solution": "int a[10], sum = 0; float avg;\nfor (int i = 0; i < 10; i++) { scanf(\"%d\", &a[i]); }\nfor (int i = 0; i < 10; i++) sum += a[i];\navg = (float)sum / 10;\nprintf(\"Sum = %d, Average = %.2f\\n\", sum, avg);\nWithout the cast, sum / 10 is integer division: 745 would print as 74 instead of 74.5, because the fraction is dropped before the value reaches the float.",
       "marking_points": [
         "1 mark for declaring the array and the sum",
-        "2 marks for reading the ten values into the array",
+        "2 marks for reading the ten marks",
         "1 mark for summing in a loop",
-        "1 mark for the average with a cast to float so the fraction is kept"
-      ]
+        "1 mark for the cast and what goes wrong without it"
+      ],
+      "scenario": "A class teacher types ten marks into a program and wants the total and the average printed, with the average keeping its fractional part.",
+      "task": "Write the program and say what would go wrong if the average were computed without a cast."
     },
     {
       "id": "wq-025",
