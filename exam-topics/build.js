@@ -158,10 +158,10 @@ function spread(q,i){
   return {u:q.u, q:q.q, o:out, a:t, why:q.why};
 }
 
-const practice = head('Section 1 practice \u00b7 CEUC103','Ten multiple-choice questions on the CEUC103 syllabus, the kind that fill the first twenty minutes of the paper. Tap an answer and read the reason.','Practice') + `
+const practice = head('Section 1 practice \u00b7 CEUC103','Ten multiple-choice questions on the CEUC103 syllabus, the kind the paper opens with. Tap an answer and read the reason.','Practice') + `
   <div class="section-heading">
     <h2>Section 1 practice.</h2>
-    <p>Ten MCQs, one mark each, the kind that fill the first twenty minutes of the paper. Tap an answer and the reason follows.</p>
+    <p>Ten MCQs, one mark each, the kind the paper opens with. Tap an answer and the reason follows.</p>
   </div>
   <div class="toolbar">
     <span class="readout" id="qscore" aria-live="polite">0 of ${QS.length} answered</span>
@@ -198,16 +198,8 @@ const FILES=[
  ['All','36 past papers, all older-code','labelled older-code: no MSUD103, CEUC103 or EEUD101 paper among them · PDF · 6.8 MB · 137 pages','pyq-all-36-papers-maths-cpf-beee.pdf'],
  ['All','Past-paper topics, mapped to the syllabus','what the older-code papers test that you are not; v2 · PDF · 72 KB · 4 pages','pyq-topics-v2-mapped-to-syllabus.pdf'],
  ['All','Official syllabus: CPF and BEEE','covers the other two subjects · PDF · 154 KB · 5 pages','syllabus-copy-official.pdf'],
- ['Archive','Official syllabus: Maths','MSUD103, the teacher\'s own file · PDF · 384 KB · 3 pages','msud103-syllabus-official.pdf'],
- ['Archive','Mock paper: full pattern','v1, the real 50-mark shape, with key · PDF · 59 KB · 4 pages','msud103-full-pattern-mock.pdf'],
- ['Archive','Mock paper: Units 1-2','v3, 50 marks, with key · PDF · 110 KB · 4 pages','msud103-mock-units-1-2.pdf'],
- ['Archive','Mock paper: Units 3-4','v2, 50 marks, with key · PDF · 107 KB · 4 pages','msud103-mock-units-3-4.pdf'],
- ['Archive','Mock paper: Unit 5','v2, 50 marks, with key · PDF · 154 KB · 5 pages','msud103-mock-unit-5.pdf'],
- ['Archive','Most likely questions','top picks, a best guess · PDF · 68 KB · 1 page','msud103-most-likely-questions.pdf'],
- ['Archive','Coverage addendum','syllabus lines the mocks miss, answers · PDF · 31 KB · 1 page','msud103-coverage-addendum.pdf'],
- ['Archive','Formula and cases sheet (Hetarth)','Hetarth’s own file, built on the Classroom material · 40 methods, two worked examples each · 00-MSUD103_Formula_and_Cases_Sheet-13940f91.pdf · PDF · 1.3 MB · 52 pages','00-MSUD103_Formula_and_Cases_Sheet-13940f91.pdf'],
 ];
-const groups=['CPF','BEEE','All','Archive'];
+const groups=['CPF','BEEE','All'];
 const NW = {18:'Eighteen',19:'Nineteen',20:'Twenty'};
 const materials = head('Materials · ' + FILES.length + ' files','The official syllabi, the mock papers with worked keys, the coverage addenda and the past-paper packs, ' + FILES.length + ' PDFs in one place.','Materials') + `
   <div class="section-heading">
@@ -216,7 +208,7 @@ const materials = head('Materials · ' + FILES.length + ' files','The official s
   </div>
   <div class="sheet">
 ${groups.map(g=>`    <section class="paper-block">
-      <div class="unit-head"><span>${g==='All'?'All three papers':g==='Archive'?'Archive \u00b7 Maths, paper sat 14 December':g}</span><em>${FILES.filter(f=>f[0]===g).length}</em></div>
+      <div class="unit-head"><span>${g==='All'?'Past papers and the syllabus':g}</span><em>${FILES.filter(f=>f[0]===g).length}</em></div>
 ${FILES.filter(f=>f[0]===g).map(f=>`      <a class="file" href="files/${f[3]}" target="_blank" rel="noopener">
         <span class="name">${esc(f[1])}</span>
         <span class="tag">${g==='All'?'All':g}</span>
