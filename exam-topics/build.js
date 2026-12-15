@@ -1,12 +1,14 @@
 const fs=require('fs');
 const P=JSON.parse(fs.readFileSync('topics.json','utf8'));
 const NAV=[['topics.html','Topics'],['practice.html','Practice'],['materials.html','Materials']];
+const fileKB = f => { try { return Math.round(fs.statSync('files/'+f).size/1024) + ' KB'; } catch(e){ return ''; } };
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const total=P.reduce((a,p)=>a+p.units.reduce((b,u)=>b+u.items.length,0),0);
 const counts=P.map(p=>p.units.reduce((b,u)=>b+u.items.length,0));
 const pad=n=>(n<10?'0':'')+n;
 
-function head(title,desc,current){
+function head(title,desc,current,opts){
+  opts = opts || {};
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,14 +20,14 @@ function head(title,desc,current){
 <meta name="description" content="${esc(desc)}">
 <link rel="preload" href="assets/fonts/space.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="sky.css?v=6">
+<link rel="stylesheet" href="sky.css?v=6">${opts.css ? '\n<link rel="stylesheet" href="' + opts.css + '">' : ''}
 </head>
-<body>
+<body${opts.bodyClass ? ' class="' + opts.bodyClass + '"' : ''}>
 <div class="site">
 <header>
   <a class="wordmark" href="index.html" aria-label="Exam topics, home">exam.</a>
   <nav aria-label="Main">
-${NAV.map(([h,l])=>`    <a href="${h}"${l===current?' aria-current="page"':''}>${l}</a>`).join('\n')}
+${NAV.map(([h,l])=>`    <a href="${h}"${h==='practice.html'?' target="_blank" rel="noopener"':''}${l===current?' aria-current="page"':''}>${l}</a>`).join('\n')}
   </nav>
 </header>
 <main id="main">`;
@@ -182,15 +184,29 @@ const SCEN_DATA = (function(){
   return load('data/ceuc103-scenario.json').concat(
     (function(){ try { return JSON.parse(fs.readFileSync('data/ceuc103-scenario2.json','utf8')).questions.map(q => Object.assign({set:'b2'}, q)); } catch(e){ return []; } })());
 })();
-const WRITTEN_DATA = readSet('data/ceuc103-written.json','data/written-parts');
+/* only items the content task marks ready are served; anything pending is never shown as practice */
+const WRITTEN_DATA = readSet('data/ceuc103-written.json','data/written-parts')
+  .filter(q => (q.scenario_status || 'ready') === 'ready');
 const QUIZ_TOTAL = MCQ_DATA.length + MSQ_DATA.length + WRITTEN_DATA.length + SCEN_DATA.length;
 const UNIT_COUNTS = [1,2,3,4,5,6,7].map(u => [u,
   MCQ_DATA.filter(q=>q.unit===u).length + MSQ_DATA.filter(q=>q.unit===u).length + WRITTEN_DATA.filter(q=>q.unit===u).length + SCEN_DATA.filter(q=>+String(q.unit).replace(/\D/g,'')===u).length]);
 
+const PRMARK = `<svg class="pr-mark" viewBox="0 0 210 170" role="img" aria-label="CPF practice mark">
+  <path d="M105 4c58 0 101 34 101 80s-43 82-101 82S4 130 4 84 47 4 105 4Z" fill="currentColor"/>
+  <path d="M40 66c14-14 34-14 48 0-10 12-38 14-48 0Z" fill="#F3F2ED"/>
+  <path d="M122 66c14-14 34-14 48 0-10 12-38 14-48 0Z" fill="#F3F2ED"/>
+  <path d="M78 116h54v10H78z" fill="#F3F2ED"/>
+</svg>`;
 const practice = head('Practice \u00b7 CEUC103',
   MCQ_DATA.length + ' single-answer MCQs on the CEUC103 syllabus. ' +
-  'One question at a time, with a review at the end.','Practice') + `
-  <div class="section-heading">
+  'One question at a time, with a review at the end.','Practice',
+  {css:'practice.css?v=1', bodyClass:'practice-page'}) + `
+  <section class="pr-hero">
+    ${PRMARK}
+    <h2 class="pr-hero-h">Practice.</h2>
+    <p class="pr-hero-p">Set your round, answer one at a time, then check the worked solution.</p>
+  </section>
+  <div class="section-heading pr-intro">
     <h2>Practice.</h2>
     <p>${MCQ_DATA.length} single-answer MCQs, ${WRITTEN_DATA.length} longer written questions and ${SCEN_DATA.length} scenario problems across all seven units. Pick a question type, choose how many you want, and start. One question at a time, your answers stay where you left them. Study practice only: the paper's own format is not published, so nothing here claims the exam uses these.</p>
   </div>
@@ -256,7 +272,7 @@ const FILES=[
  ['CPF','Syntax and snippets bank','every construct the syllabus names, with the trap that costs marks · PDF · 229 KB · 8 pages','ceuc103-syntax-and-snippets.pdf'],
  ['CPF','What the question bank asks','counts from the 292-question bank: per-unit questions, marks and shapes. Not a prediction, not the paper format · PDF · 85 KB · 2 pages','ceuc103-question-bank-counts.pdf'],
  ['CPF','Mock paper: all seven units','v2, 50 marks, with key · PDF · 129 KB · 5 pages','ceuc103-mock-all-units.pdf'],
- ['CPF','Written practice: 100 questions with marking schemes','questions first, worked answers after · PDF · 317 KB · 21 pages','ceuc103-written-practice.pdf'],
+ ['CPF','Written practice: scenario questions with marking schemes',`${WRITTEN_DATA.length} ready questions, questions first and worked answers after · PDF · ${fileKB('ceuc103-written-practice.pdf')} · 13 pages`,'ceuc103-written-practice.pdf'],
  ['CPF','Mock paper B: 1, 2, 3 and 5-mark sections','v3, scenario Section A, corrected key, 50 marks, practice structure (not official) · PDF · 121 KB · 5 pages','ceuc103-mock-paper-b.pdf'],
  ['CPF','Question bank: 50 marks','the full 50-mark paper, all seven units · PDF · 44 KB · 6 pages','ceuc103-question-bank-50-marks.pdf'],
  ['CPF','Revision notes: Units 1-7','one section per unit · PDF · 46 KB · 7 pages','ceuc103-revision-notes-units-1-7.pdf'],

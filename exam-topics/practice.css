@@ -1,0 +1,228 @@
+/* ============================================================
+   Practice — its own look, from the Practice Round references:
+   yellow hero with an oversized mark, editorial serif display,
+   black rules, and green / pink / blue blocks. Scoped to the
+   practice page only; the rest of the site keeps sky.css.
+   ============================================================ */
+
+body.practice-page{
+  --pr-yellow:#EFD84A;
+  --pr-green:#4CA75E;
+  --pr-pink:#E68FD3;
+  --pr-blue:#6E7BEA;
+  --pr-ink:#111111;
+  --pr-paper:#F3F2ED;
+  margin:0; padding:0; background:var(--pr-paper); color:var(--pr-ink);
+}
+body.practice-page .site{background:var(--pr-paper);max-width:none}
+body.practice-page header{
+  background:var(--pr-paper);border-bottom:2px solid var(--pr-ink);
+  padding:16px 22px;position:sticky;top:0;z-index:20
+}
+body.practice-page .wordmark{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.03em}
+body.practice-page header nav a{
+  font-size:13px;letter-spacing:.02em;padding-bottom:3px;border-bottom:2px solid transparent
+}
+body.practice-page header nav a[aria-current="page"],
+body.practice-page header nav a:hover{border-bottom-color:var(--pr-ink)}
+
+/* ---------- hero ---------- */
+body.practice-page .pr-hero{
+  background:var(--pr-yellow);padding:34px 22px 40px;border-bottom:2px solid var(--pr-ink);
+  display:grid;gap:18px;justify-items:start
+}
+body.practice-page .pr-mark{width:104px;height:auto;color:var(--pr-ink);display:block}
+body.practice-page .pr-hero-h{
+  font-family:Fraunces,Georgia,serif;font-weight:500;font-size:clamp(56px,15vw,132px);
+  line-height:.84;letter-spacing:-.035em;margin:0
+}
+body.practice-page .pr-hero-p{
+  font-size:15px;line-height:1.45;max-width:34ch;margin:0
+}
+
+/* ---------- intro lede (the h2 is in the hero) ---------- */
+body.practice-page .pr-intro{padding:26px 22px 0;border:0;background:transparent}
+body.practice-page .pr-intro h2{display:none}
+body.practice-page .pr-intro p{font-size:15px;line-height:1.5;max-width:56ch;margin:0}
+
+/* ---------- setup ---------- */
+body.practice-page .qsetup{padding:22px 22px 34px;background:transparent;border:0}
+body.practice-page .qstep{
+  font-size:11px;letter-spacing:.13em;text-transform:uppercase;margin:26px 0 10px;opacity:1;font-weight:500
+}
+body.practice-page .qsetup .qstep:first-child{margin-top:6px}
+body.practice-page .qstep-opt{text-transform:none;letter-spacing:0;opacity:.55}
+body.practice-page .qpick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+body.practice-page .qpick-btn{
+  display:grid;gap:4px;align-content:start;text-align:left;padding:14px 14px 16px;
+  border:2px solid var(--pr-ink);border-radius:0;background:var(--pr-paper);color:var(--pr-ink);
+  min-height:120px;cursor:pointer
+}
+body.practice-page .qpick-btn:nth-child(1){background:var(--pr-green)}
+body.practice-page .qpick-btn:nth-child(2){background:var(--pr-pink)}
+body.practice-page .qpick-btn:nth-child(3){background:var(--pr-blue)}
+body.practice-page .qpick-btn b{
+  font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:600;line-height:1;letter-spacing:-.01em
+}
+body.practice-page .qpick-btn span{font-size:11.5px;line-height:1.25}
+body.practice-page .qpick-btn .cnt{
+  font-family:Fraunces,Georgia,serif;font-style:normal;font-size:34px;line-height:1;margin-top:10px;opacity:1
+}
+body.practice-page .qpick-btn.now{
+  background:var(--pr-ink);color:var(--pr-paper);box-shadow:none
+}
+body.practice-page .qpick-btn[disabled]{opacity:.45}
+
+body.practice-page .qlen,body.practice-page .qfilter,body.practice-page .qset{gap:8px}
+body.practice-page .unit-chip{
+  border:1.5px solid var(--pr-ink);border-radius:999px;background:transparent;color:var(--pr-ink);
+  padding:8px 13px;min-height:36px;font-size:12.5px;letter-spacing:.01em
+}
+body.practice-page .unit-chip.now{background:var(--pr-ink);color:var(--pr-paper);box-shadow:none}
+body.practice-page .unit-chip .cnt{opacity:.6;font-size:11px}
+body.practice-page .unit-chip.now .cnt{opacity:.75}
+body.practice-page .qlen-c{font-size:12.5px}
+body.practice-page .qlen-c input{
+  border:1.5px solid var(--pr-ink);border-radius:999px;background:transparent;color:var(--pr-ink);
+  min-height:36px;padding:4px 12px;width:74px;font-size:13px
+}
+body.practice-page .qstep-inline{font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+body.practice-page .qavail-line{font-size:13px;margin-top:14px;opacity:.75}
+body.practice-page .qstart{
+  margin-top:24px;width:100%;min-height:62px;background:var(--pr-ink);color:var(--pr-paper);
+  border:2px solid var(--pr-ink);border-radius:999px;font-size:16px;letter-spacing:.06em;
+  text-transform:uppercase;cursor:pointer
+}
+body.practice-page .qstart:disabled{opacity:.4}
+
+/* ---------- quiz chrome ---------- */
+body.practice-page .qrun{border-top:2px solid var(--pr-ink)}
+body.practice-page .quiz-bar{
+  background:var(--pr-paper);border-bottom:2px solid var(--pr-ink);border-top:0;padding:14px 22px;gap:10px 16px
+}
+body.practice-page .readout{
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500
+}
+body.practice-page .text-link.plain{font-size:13px;border-bottom:2px solid var(--pr-ink);padding-bottom:2px}
+body.practice-page .qmap-toggle{
+  border:1.5px solid var(--pr-ink);border-radius:999px;background:transparent;color:var(--pr-ink);
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:9px 14px;min-height:38px
+}
+body.practice-page .qmap{gap:7px}
+body.practice-page .chip{
+  width:34px;height:34px;border:1.5px solid var(--pr-ink);border-radius:0;background:transparent;
+  color:var(--pr-ink);font-size:11.5px
+}
+body.practice-page .chip.now{box-shadow:0 0 0 2px var(--pr-ink);border-color:var(--pr-ink)}
+body.practice-page .chip.held{border-style:dashed}
+body.practice-page .chip.right,body.practice-page .chip.wrong,body.practice-page .chip.rev{
+  background:var(--pr-ink);color:var(--pr-paper);border-color:var(--pr-ink)
+}
+body.practice-page .q-legend{font-size:10.5px;letter-spacing:.1em}
+body.practice-page .q-legend b{border:1.5px solid var(--pr-ink);border-radius:0}
+body.practice-page .q-legend b.fill{background:var(--pr-ink);color:var(--pr-paper)}
+
+/* ---------- the question ---------- */
+body.practice-page .q{background:var(--pr-paper);padding:26px 22px 34px;border:0}
+body.practice-page .q-head{gap:10px 16px;border-bottom:2px solid var(--pr-ink);padding-bottom:12px}
+body.practice-page .q-n{font-family:Fraunces,Georgia,serif;font-size:15px;letter-spacing:0}
+body.practice-page .q-u{font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:500}
+body.practice-page .q-t{
+  font-family:Fraunces,Georgia,serif;font-size:clamp(23px,5.2vw,32px);line-height:1.14;
+  letter-spacing:-.015em;margin-top:18px
+}
+body.practice-page .q-task{font-family:Space,Arial,sans-serif;font-size:15.5px;line-height:1.5;letter-spacing:0;max-width:62ch}
+body.practice-page .q-task b{
+  display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;
+  margin-bottom:6px;opacity:.75
+}
+body.practice-page .opts{gap:10px;margin-top:20px}
+body.practice-page .opt{
+  border:2px solid var(--pr-ink);border-radius:0;background:transparent;color:var(--pr-ink);
+  padding:14px 16px;min-height:56px;font-size:15.5px;text-align:left
+}
+body.practice-page .opt .k{font-family:Fraunces,Georgia,serif;font-size:15px;margin-right:12px}
+body.practice-page .opt:hover{background:rgba(17,17,17,.05)}
+body.practice-page .opt.correct{background:var(--pr-ink);color:var(--pr-paper);border-color:var(--pr-ink)}
+body.practice-page .opt.correct .k{color:var(--pr-paper)}
+body.practice-page .opt.wrong{border-color:var(--pr-ink);opacity:.55;text-decoration:line-through}
+body.practice-page .opt[aria-pressed="true"]{background:var(--pr-ink);color:var(--pr-paper);border-color:var(--pr-ink)}
+body.practice-page .msq-check,body.practice-page .qw-reveal{
+  border:2px solid var(--pr-ink);border-radius:999px;background:var(--pr-ink);color:var(--pr-paper);
+  padding:13px 22px;min-height:50px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-top:20px
+}
+body.practice-page .msq-check:disabled,body.practice-page .qw-reveal:disabled{
+  background:transparent;color:var(--pr-ink);opacity:.55
+}
+body.practice-page .msq-note{font-size:12.5px;opacity:.7;margin-top:10px}
+body.practice-page .why{
+  font-size:15px;line-height:1.55;margin-top:12px;padding-top:12px;border-top:1px solid rgba(17,17,17,.25)
+}
+body.practice-page .qw-lab{
+  font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;margin-top:22px;opacity:.75
+}
+body.practice-page .qw-ans{
+  border:2px solid var(--pr-ink);border-radius:0;background:transparent;color:var(--pr-ink);
+  min-height:150px;padding:14px;font-size:15.5px;line-height:1.5;margin-top:10px;width:100%
+}
+body.practice-page .qw-h{
+  font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;margin-top:24px;opacity:.75
+}
+body.practice-page .qw-mp{padding-left:0;list-style:none;margin-top:10px}
+body.practice-page .qw-mp li{
+  position:relative;padding-left:20px;margin:9px 0;font-size:15px;line-height:1.5
+}
+body.practice-page .qw-mp li::before{
+  content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;background:var(--pr-ink)
+}
+body.practice-page .qw-note{font-size:11.5px;opacity:.6;margin-top:20px}
+
+/* ---------- nav + review ---------- */
+body.practice-page .quiz-nav{
+  background:var(--pr-paper);border-top:2px solid var(--pr-ink);padding:16px 22px;gap:10px
+}
+body.practice-page .btn{
+  border:2px solid var(--pr-ink);border-radius:999px;background:transparent;color:var(--pr-ink);
+  min-height:52px;font-size:13px;letter-spacing:.06em;text-transform:uppercase
+}
+body.practice-page #qnext,body.practice-page .btn:hover{background:var(--pr-ink);color:var(--pr-paper)}
+body.practice-page #qnext:hover{opacity:.9}
+body.practice-page .toolbar{background:var(--pr-paper);border-top:2px solid var(--pr-ink);padding:14px 22px}
+body.practice-page #qreview .section-heading{
+  background:var(--pr-yellow);border-bottom:2px solid var(--pr-ink);padding:26px 22px
+}
+body.practice-page #qreview .section-heading h2{
+  font-family:Fraunces,Georgia,serif;font-size:clamp(34px,9vw,64px);font-weight:500;letter-spacing:-.03em;line-height:.9
+}
+body.practice-page #qreview .section-heading p{font-size:14px;margin-top:10px;max-width:52ch}
+body.practice-page #qreview .sheet{background:var(--pr-paper)}
+body.practice-page #qreview .q{border-bottom:1px solid rgba(17,17,17,.2)}
+body.practice-page #qreview .q.ok{border-left:6px solid var(--pr-green)}
+body.practice-page #qreview .q.no{border-left:6px solid var(--pr-pink)}
+body.practice-page .q-ans{font-size:14px;line-height:1.5}
+
+/* ---------- footer ---------- */
+body.practice-page footer{
+  background:var(--pr-ink);color:var(--pr-paper);padding:22px;font-size:12.5px;line-height:1.5
+}
+body.practice-page footer p{margin:0 0 6px}
+body.practice-page footer .micro{color:var(--pr-yellow);letter-spacing:.1em}
+
+@media(min-width:720px){
+  body.practice-page header{padding:18px 40px}
+  body.practice-page .pr-hero{padding:44px 40px 56px;grid-template-columns:auto 1fr;align-items:end;gap:24px 40px}
+  body.practice-page .pr-mark{width:132px}
+  body.practice-page .pr-hero-h{grid-column:2}
+  body.practice-page .pr-hero-p{grid-column:2;max-width:40ch}
+  body.practice-page .pr-intro,body.practice-page .qsetup{padding-left:40px;padding-right:40px}
+  body.practice-page .pr-intro{padding-top:34px}
+  body.practice-page .qpick{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  body.practice-page .qpick-btn{min-height:150px;padding:18px}
+  body.practice-page .qpick-btn b{font-size:26px}
+  body.practice-page .qpick-btn .cnt{font-size:44px}
+  body.practice-page .q,body.practice-page .quiz-bar,body.practice-page .quiz-nav,
+  body.practice-page .toolbar,body.practice-page #qreview .section-heading{padding-left:40px;padding-right:40px}
+  body.practice-page .q-t:not(.q-task){max-width:34ch}
+  body.practice-page .q-task{max-width:62ch}
+  body.practice-page .qstart{max-width:340px}
+}

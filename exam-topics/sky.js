@@ -146,7 +146,7 @@
   var startBtn = document.getElementById('qstart');
   var setupBack = document.getElementById('qsetup-back');
   var resettools = document.getElementById('qresettools');
-  function headOffset(){ var h = document.querySelector('header'); return (h ? h.offsetHeight : 64) + 10; }
+  function headOffset(){ var h = document.querySelector('header'); return (h ? h.offsetHeight : 64) + 1; }
   function scrollToTop(el){
     var y = el ? el.getBoundingClientRect().top + window.pageYOffset - headOffset() : 0;
     window.scrollTo({top: Math.max(0, y), behavior:'smooth'});

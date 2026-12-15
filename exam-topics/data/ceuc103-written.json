@@ -20,7 +20,9 @@
     "total_marks": 332,
     "format": "Each item: id, unit, unit_title, syllabus_ref, marks (2, 3 or 5), question, solution (a worked model answer), marking_points (one string per mark, each saying what earns it). Show the question and mark value first, reveal the solution and points after an attempt.",
     "label": "Study practice only. Written from the CEUC103 syllabus. Not an official paper, and no claim about the exam's real format.",
-    "ids": "wq-001 to wq-100, in unit order."
+    "ids": "wq-001 to wq-100, in unit order.",
+    "scenario_ready": 66,
+    "scenario_pending": 34
   },
   "questions": [
     {
@@ -36,7 +38,8 @@
         "1 mark for the conversion stated as the process"
       ],
       "scenario": "A weather app shows the temperature in Celsius and, next to it, the same reading in Fahrenheit. The programmer is writing the part that produces the Fahrenheit figure.",
-      "task": "Identify the input, the process and the output of that part, naming the actual value in each role."
+      "task": "Identify the input, the process and the output of that part, naming the actual value in each role.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-002",
@@ -52,7 +55,8 @@
         "1 mark for keeping them in a sensible order"
       ],
       "scenario": "A college builds a result portal. The single requirement reads: read a student's marks, work out the total and percentage, decide the grade and show the result.",
-      "task": "Break this into at least four sub-processes, and state the input and output of each one."
+      "task": "Break this into at least four sub-processes, and state the input and output of each one.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-003",
@@ -67,7 +71,8 @@
         "1 mark for the four values with the accept and reject decision"
       ],
       "scenario": "A hostel form accepts a month number from 1 to 12 for the date of joining. A tester is told to try the edges of that range, not just ordinary values.",
-      "task": "Explain what boundary testing is and give the values to use for this field, saying which must be accepted and which rejected."
+      "task": "Explain what boundary testing is and give the values to use for this field, saying which must be accepted and which rejected.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-004",
@@ -83,7 +88,8 @@
         "1 mark for a recommendation with a reason"
       ],
       "scenario": "A small team must decide how to describe its solution before anyone writes code: as numbered steps, as code-like text, or as a diagram. They ask which is which and which to use first.",
-      "task": "Differentiate the three forms, and recommend one for the planning stage with a reason."
+      "task": "Differentiate the three forms, and recommend one for the planning stage with a reason.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-005",
@@ -100,7 +106,8 @@
         "1 mark for the invalid and boundary cases with the expected behaviour"
       ],
       "scenario": "A sports day scoreboard must show the highest of the three judges' scores for each event, and the operator needs the logic on paper before it is coded.",
-      "task": "Write the algorithm, name the flowchart symbols you would use, and give one valid, one invalid and one boundary test case with the expected result."
+      "task": "Write the algorithm, name the flowchart symbols you would use, and give one valid, one invalid and one boundary test case with the expected result.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-006",
@@ -115,7 +122,8 @@
         "1 mark for unambiguity with its consequence"
       ],
       "scenario": "A student writes a set of steps that never stops and whose third step can be read two different ways, then calls it an algorithm.",
-      "task": "Name the two properties it fails, and say what each failure means for the person or machine following it."
+      "task": "Name the two properties it fails, and say what each failure means for the person or machine following it.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-007",
@@ -131,7 +139,8 @@
         "1 mark for naming the first divergence and a likely cause"
       ],
       "scenario": "A marks-average program prints 0 for every student. It compiles cleanly and the loop that reads the marks looks correct on the screen.",
-      "task": "Explain how you would trace it by hand, what you would record, and where you would look first for the fault."
+      "task": "Explain how you would trace it by hand, what you would record, and where you would look first for the fault.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-008",
@@ -146,7 +155,8 @@
         "1 mark for the rejection behaviour, including asking again"
       ],
       "scenario": "A marks field on an admission form accepts values from 0 to 100. The clerk can type anything, including nothing at all.",
-      "task": "Give two examples of invalid input and state exactly what the program must do with each."
+      "task": "Give two examples of invalid input and state exactly what the program must do with each.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-009",
@@ -161,7 +171,8 @@
         "1 mark for matching compiler to shipping and interpreter to quick changes"
       ],
       "scenario": "A team must ship a program as a single executable to hundreds of machines, and also wants to try small changes quickly during development.",
-      "task": "Give two differences between a compiler and an interpreter, and say which suits each of the team's two needs."
+      "task": "Give two differences between a compiler and an interpreter, and say which suits each of the team's two needs.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-010",
@@ -177,7 +188,8 @@
         "1 mark for the linker producing the executable and the loader starting it"
       ],
       "scenario": "A student compiles a single file, hello.c, and sees several stages run before an executable appears.",
-      "task": "Explain what each stage does, from the preprocessor to the loader, and name what each one hands to the next."
+      "task": "Explain what each stage does, from the preprocessor to the loader, and name what each one hands to the next.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-011",
@@ -192,7 +204,8 @@
         "1 mark for the loader copying into memory before execution"
       ],
       "scenario": "A build produces object files for two source files but no executable, and the program cannot be run.",
-      "task": "Explain what the linker would have done and what the loader does once an executable exists."
+      "task": "Explain what the linker would have done and what the loader does once an executable exists.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-012",
@@ -208,7 +221,8 @@
         "1 mark for the later phases and the symbol table"
       ],
       "scenario": "A compiler reports errors mentioning tokens and a parse tree while building a program.",
-      "task": "List the compiler's phases in order, state what each produces, and say which phase reports each of those two kinds of error."
+      "task": "List the compiler's phases in order, state what each produces, and say which phase reports each of those two kinds of error.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-013",
@@ -226,7 +240,8 @@
         "1 mark for correct classification of all five"
       ],
       "scenario": "A first-year lab asks students to sort five broken programs into categories before fixing any of them: one has an invalid token, one a missing semicolon, one an undeclared variable, one divides by zero at run time, and one computes the wrong formula.",
-      "task": "Classify all five, give the category for each, and say when each is caught."
+      "task": "Classify all five, give the category for each, and say when each is caught.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-014",
@@ -241,7 +256,8 @@
         "1 mark for the practical consequence: rewrite or move to a high-level language"
       ],
       "scenario": "A team has an assembly routine working on one processor family and moves it to a different family, where it will not assemble or run.",
-      "task": "Explain why assembly does not carry across processors, and what the team would have to do instead."
+      "task": "Explain why assembly does not carry across processors, and what the team would have to do instead.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-015",
@@ -257,7 +273,8 @@
         "1 mark for why it is continuous"
       ],
       "scenario": "A student asks what the processor is doing during the gaps between two instructions of a running program.",
-      "task": "Explain the cycle it repeats, and why the cycle never stops while the program runs."
+      "task": "Explain the cycle it repeats, and why the cycle never stops while the program runs.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-016",
@@ -272,7 +289,8 @@
         "1 mark for why it precedes compilation"
       ],
       "scenario": "A program begins with #include <stdio.h> and #define SIZE 10, and the compiler proper never sees those lines as written.",
-      "task": "Explain what handled them, what it did, and why that happens before compilation."
+      "task": "Explain what handled them, what it did, and why that happens before compilation.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-017",
@@ -290,7 +308,8 @@
         "1 mark for matching compiler to delivery and interpreter to quick changes"
       ],
       "scenario": "A team must deliver a program that runs on machines without any development tools installed, and also wants to test small changes quickly while writing it.",
-      "task": "Compare a compiler and an interpreter on five points, and say which the team needs for each of its two situations."
+      "task": "Compare a compiler and an interpreter on five points, and say which the team needs for each of its two situations.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-018",
@@ -305,7 +324,8 @@
         "1 mark for the time against space trade-off and its cost in size or debugging"
       ],
       "scenario": "A program runs too slowly on the college machines, and a teammate suggests turning on optimisation and accepting a larger executable.",
-      "task": "Explain what code optimisation does and which trade-off the team is accepting."
+      "task": "Explain what code optimisation does and which trade-off the team is accepting.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-019",
@@ -320,7 +340,8 @@
         "1 mark for the integer division and precedence explanations together"
       ],
       "scenario": "A student writes printf(\"%d %d %d\", 7 / 2, 7 % 2, 2 + 3 * 4); and expects 3.5, 1 and 20.",
-      "task": "Give the three values actually printed and explain each one."
+      "task": "Give the three values actually printed and explain each one.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-020",
@@ -336,7 +357,8 @@
         "1 mark for brackets overriding precedence"
       ],
       "scenario": "A student gets 14 from 2 + 3 * 4 and 20 from (2 + 3) * 4, and cannot see why brackets change the answer.",
-      "task": "Explain precedence and associativity, with one example of each, and say what the brackets do."
+      "task": "Explain precedence and associativity, with one example of each, and say what the brackets do.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-021",
@@ -353,7 +375,8 @@
         "1 mark for the do-while version and the n = 0 difference"
       ],
       "scenario": "A teacher asks for the sum of the first n natural numbers, written three ways, so the class can compare the loop forms on the same problem.",
-      "task": "Write the program with a for loop, then give the same logic with a while loop and with a do-while loop."
+      "task": "Write the program with a for loop, then give the same logic with a while loop and with a do-while loop.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-022",
@@ -368,7 +391,8 @@
         "1 mark for the false-on-entry input and the two behaviours"
       ],
       "scenario": "A menu must show its options at least once, even when the user's stored preference says there is nothing to show.",
-      "task": "Explain which loop guarantees that, and show the input where the two loop forms differ."
+      "task": "Explain which loop guarantees that, and show the input where the two loop forms differ.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-023",
@@ -384,7 +408,8 @@
         "1 mark for making the difference clear"
       ],
       "scenario": "A program reads a list of marks and must stop early when a sentinel value appears, and must also skip any mark that is negative without ending the loop.",
-      "task": "Explain which statement serves each need, with a loop example of each."
+      "task": "Explain which statement serves each need, with a loop example of each.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-024",
@@ -401,7 +426,8 @@
         "1 mark for the cast and what goes wrong without it"
       ],
       "scenario": "A class teacher types ten marks into a program and wants the total and the average printed, with the average keeping its fractional part.",
-      "task": "Write the program and say what would go wrong if the average were computed without a cast."
+      "task": "Write the program and say what would go wrong if the average were computed without a cast.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-025",
@@ -409,13 +435,16 @@
       "unit_title": "Programming constructs and modularization",
       "syllabus_ref": "3.3",
       "marks": 3,
-      "question": "Explain row-major and column-major storage. For a 3 by 4 array, give the position of a[2][1] in each order.",
-      "solution": "Row-major stores a whole row before moving to the next, so the elements of one row sit next to each other; column-major stores a whole column before the next. In a 3 by 4 array, row-major position = row * 4 + column = 2 * 4 + 1 = 9. Column-major position = column * 3 + row = 1 * 3 + 2 = 5.",
+      "question": "A program stores a 3 by 4 table of attendance counts and must reach one cell quickly, and the team is arguing about where that cell actually sits in memory. Explain row-major and column-major storage, then give the position of the cell in row 2, column 1 (counting from 0) in each order.",
+      "solution": "Row-major stores a whole row before moving to the next, so the cells of one row are next to each other; column-major stores a whole column before the next. In a 3 by 4 table, row-major position = row * 4 + column = 2 * 4 + 1 = 9. Column-major position = column * 3 + row = 1 * 3 + 2 = 5. C uses row-major, so the second answer only applies to a language or file format that stores columns first.",
       "marking_points": [
         "1 mark for the two definitions",
         "1 mark for the row-major position",
-        "1 mark for the column-major position"
-      ]
+        "1 mark for the column-major position and noting that C is row-major"
+      ],
+      "scenario": "A program stores a 3 by 4 table of attendance counts and must reach one cell quickly, and the team is arguing about where that cell actually sits in memory.",
+      "task": "Explain row-major and column-major storage, then give the position of the cell in row 2, column 1 (counting from 0) in each order.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-026",
@@ -423,13 +452,16 @@
       "unit_title": "Programming constructs and modularization",
       "syllabus_ref": "3.1",
       "marks": 3,
-      "question": "Explain an if-else-if ladder with an example that assigns a grade from marks.",
-      "solution": "An if-else-if ladder tests conditions in order and runs the first block whose condition is true, skipping the rest. Example: if (m >= 90) printf(\"A\"); else if (m >= 75) printf(\"B\"); else if (m >= 60) printf(\"C\"); else printf(\"Fail\"); With m = 78 the first test fails, the second succeeds and B prints; the remaining tests are not evaluated.",
+      "question": "A grading program must turn a percentage into a grade: 90 and above is A, 75 to 89 is B, 60 to 74 is C, and anything below 60 fails. Write the decision as an if-else-if ladder and trace one mark of 78 through it.",
+      "solution": "if (m >= 90) printf(\"A\"); else if (m >= 75) printf(\"B\"); else if (m >= 60) printf(\"C\"); else printf(\"Fail\");\nTracing 78: the first test fails, the second succeeds, so B prints and the later tests are never evaluated. The order matters: testing m >= 60 first would print C for 78, because the ladder stops at the first true condition.",
       "marking_points": [
-        "1 mark for the ordered testing and first-true-wins rule",
-        "1 mark for correct code",
-        "1 mark for tracing one input through it"
-      ]
+        "1 mark for the correct ladder",
+        "1 mark for the trace of 78",
+        "1 mark for saying why the order of the tests matters"
+      ],
+      "scenario": "A grading program must turn a percentage into a grade: 90 and above is A, 75 to 89 is B, 60 to 74 is C, and anything below 60 fails.",
+      "task": "Write the decision as an if-else-if ladder and trace one mark of 78 through it.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-027",
@@ -437,15 +469,18 @@
       "unit_title": "Programming constructs and modularization",
       "syllabus_ref": "3.1",
       "marks": 5,
-      "question": "Write a C program that checks whether a number is prime.",
-      "solution": "#include <stdio.h>\nint main(void) {\n    int n, i, prime = 1;\n    printf(\"Enter a number: \");\n    scanf(\"%d\", &n);\n    if (n <= 1) prime = 0;\n    for (i = 2; i * i <= n; i++) {\n        if (n % i == 0) { prime = 0; break; }\n    }\n    if (prime) printf(\"%d is prime\\n\", n);\n    else printf(\"%d is not prime\\n\", n);\n    return 0;\n}",
+      "question": "A number-checking tool must decide whether a number typed by the user is prime, and must reject 0 and 1 without testing them. Write the C program, and say why the loop can stop at the square root.",
+      "solution": "int n, prime = 1;\nscanf(\"%d\", &n);\nif (n <= 1) prime = 0;\nfor (int i = 2; i * i <= n; i++)\n    if (n % i == 0) { prime = 0; break; }\nprintf(prime ? \"prime\" : \"not prime\");\nThe loop stops at i * i <= n because a divisor larger than the square root would have to pair with one smaller than it, and that smaller one would already have been tested.",
       "marking_points": [
-        "1 mark for handling n less than or equal to 1",
-        "1 mark for the loop over possible divisors",
-        "1 mark for the remainder test that sets the flag",
-        "1 mark for stopping early with break",
-        "1 mark for the correct final message"
-      ]
+        "1 mark for rejecting 0 and 1",
+        "1 mark for the divisor loop",
+        "1 mark for the remainder test and break",
+        "1 mark for the square-root stopping condition with its reason",
+        "1 mark for the correct output for both cases"
+      ],
+      "scenario": "A number-checking tool must decide whether a number typed by the user is prime, and must reject 0 and 1 without testing them.",
+      "task": "Write the C program, and say why the loop can stop at the square root.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-028",
@@ -453,13 +488,16 @@
       "unit_title": "Programming constructs and modularization",
       "syllabus_ref": "3.1",
       "marks": 3,
-      "question": "Explain nested loops with an example that prints a triangle of stars.",
-      "solution": "A nested loop places one loop inside another: the inner loop completes all its iterations for each single iteration of the outer loop. For a triangle: for (i = 1; i <= 4; i++) { for (j = 1; j <= i; j++) printf(\"*\"); printf(\"\\n\"); } Row 1 prints one star, row 2 two, row 3 three and row 4 four, so the inner loop's count depends on the outer variable.",
+      "question": "A first-year lab prints a triangle of stars, one star on the first row, two on the second, and so on, for four rows. Explain nested loops, then write the loops and give the output row by row.",
+      "solution": "A nested loop places one loop inside another: the inner loop finishes all its iterations for each single iteration of the outer one. for (i = 1; i <= 4; i++) { for (j = 1; j <= i; j++) printf(\"*\"); printf(\"\\n\"); } prints one star, then two, then three, then four. The inner loop's limit depends on the outer variable, which is what makes the row lengths differ.",
       "marking_points": [
         "1 mark for the definition and the outer-inner relationship",
-        "1 mark for correct code",
+        "1 mark for the correct code",
         "1 mark for the row-by-row output"
-      ]
+      ],
+      "scenario": "A first-year lab prints a triangle of stars, one star on the first row, two on the second, and so on, for four rows.",
+      "task": "Explain nested loops, then write the loops and give the output row by row.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-029",
@@ -467,15 +505,18 @@
       "unit_title": "Programming constructs and modularization",
       "syllabus_ref": "3.1",
       "marks": 5,
-      "question": "Write a C program to reverse the digits of an integer.",
-      "solution": "#include <stdio.h>\nint main(void) {\n    int n, digit, rev = 0;\n    printf(\"Enter a number: \");\n    scanf(\"%d\", &n);\n    while (n != 0) {\n        digit = n % 10;\n        rev = rev * 10 + digit;\n        n = n / 10;\n    }\n    printf(\"Reversed = %d\\n\", rev);\n    return 0;\n}",
+      "question": "A banking terminal must display a customer number backwards for a verification step, reading it as an integer. Write the C program, and say what happens with a number ending in zero, such as 120.",
+      "solution": "int n, digit, rev = 0;\nscanf(\"%d\", &n);\nwhile (n != 0) { digit = n % 10; rev = rev * 10 + digit; n = n / 10; }\nprintf(\"%d\", rev);\nWith 120 the digits come out as 0, then 2, then 1, and the reversed value is 21, because the leading zero of the reversal cannot be stored in an int. Printing the digits one at a time would show 021.",
       "marking_points": [
-        "1 mark for initialising the reverse to 0",
-        "1 mark for extracting the last digit with % 10",
-        "1 mark for adding it to the reverse with the multiply by 10 shift",
+        "1 mark for the loop that ends when n reaches 0",
+        "1 mark for extracting the digit with % 10",
+        "1 mark for building the reverse with the multiply by 10 shift",
         "1 mark for removing the digit with / 10",
-        "1 mark for the loop condition and the final output"
-      ]
+        "1 mark for the 120 case and why the zero is lost"
+      ],
+      "scenario": "A banking terminal must display a customer number backwards for a verification step, reading it as an integer.",
+      "task": "Write the C program, and say what happens with a number ending in zero, such as 120.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-030",
@@ -483,12 +524,15 @@
       "unit_title": "Programming constructs and modularization",
       "syllabus_ref": "3.1",
       "marks": 2,
-      "question": "A student writes if (x = 5) where a comparison was intended, and the branch runs every time. Explain the difference between = and == with one example of each.",
-      "solution": "= is assignment: it stores the value on the right into the variable on the left, as in x = 5; == is comparison: it tests whether two values are equal and yields 1 or 0, as in if (x == 5). Using = where == was meant assigns instead of testing, which compiles and gives the wrong logic.",
+      "question": "A student writes if (x = 5) where a comparison was intended. The branch runs every time, whatever x held before. Explain the difference between the two operators, give one example of each, and say how the compiler could have warned about this.",
+      "solution": "= assigns: x = 5 stores 5 in x and the expression's value is 5, which is non-zero and therefore true, so the branch always runs. == compares: x == 5 yields 1 or 0 without changing x. Most compilers warn when an assignment appears as a condition, which is why that warning should not be ignored.",
       "marking_points": [
-        "1 mark for the two operators with correct meanings",
-        "1 mark for the example and the consequence of confusing them"
-      ]
+        "1 mark for assignment, its example and why the condition is always true",
+        "1 mark for comparison and the compiler warning"
+      ],
+      "scenario": "A student writes if (x = 5) where a comparison was intended. The branch runs every time, whatever x held before.",
+      "task": "Explain the difference between the two operators, give one example of each, and say how the compiler could have warned about this.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-031",
@@ -496,13 +540,16 @@
       "unit_title": "Programming constructs and modularization",
       "syllabus_ref": "3.1",
       "marks": 3,
-      "question": "Explain the switch statement with a menu example, including the role of break and default.",
-      "solution": "switch tests one integer or character value against constant case labels and jumps to the matching one. Example: switch (choice) { case 1: printf(\"Add\"); break; case 2: printf(\"Subtract\"); break; default: printf(\"Invalid choice\"); } break stops execution from falling into the next case, and default handles any value that matches no case.",
+      "question": "A canteen billing program offers a numbered menu and must run the chosen option, and must say so when the choice is not on the menu. Write the switch statement, and explain the job of break and default in it.",
+      "solution": "switch (choice) { case 1: bill(); break; case 2: cancel(); break; case 3: reprint(); break; default: printf(\"Invalid choice\\n\"); }\nbreak stops execution from falling through into the next case, which would otherwise run the following option's code as well. default runs when no case matches, which is where the invalid choice is handled.",
       "marking_points": [
-        "1 mark for the selection on a value with constant labels",
-        "1 mark for the role of break",
-        "1 mark for the role of default"
-      ]
+        "1 mark for the switch on an integer or character choice",
+        "1 mark for break and what happens without it",
+        "1 mark for default handling the unmatched choice"
+      ],
+      "scenario": "A canteen billing program offers a numbered menu and must run the chosen option, and must say so when the choice is not on the menu.",
+      "task": "Write the switch statement, and explain the job of break and default in it.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-032",
@@ -510,15 +557,18 @@
       "unit_title": "Programming constructs and modularization",
       "syllabus_ref": "3.2",
       "marks": 5,
-      "question": "Write a C program to find the largest and the smallest element of an array of n numbers.",
-      "solution": "#include <stdio.h>\nint main(void) {\n    int n, a[50], max, min;\n    printf(\"Enter n: \");\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    max = min = a[0];\n    for (int i = 1; i < n; i++) {\n        if (a[i] > max) max = a[i];\n        if (a[i] < min) min = a[i];\n    }\n    printf(\"Largest = %d, Smallest = %d\\n\", max, min);\n    return 0;\n}",
+      "question": "A shop's daily report needs the highest and the lowest sale of the day from a list of n amounts typed in by the owner. Write the C program, and say why both values are initialised from the first element rather than from 0.",
+      "solution": "int n, a[50], max, min;\nscanf(\"%d\", &n);\nfor (int i = 0; i < n; i++) scanf(\"%d\", &a[i]);\nmax = min = a[0];\nfor (int i = 1; i < n; i++) { if (a[i] > max) max = a[i]; if (a[i] < min) min = a[i]; }\nprintf(\"Largest %d, Smallest %d\\n\", max, min);\nInitialising from 0 would be wrong for the minimum when every sale is positive, because 0 would stay the smallest value, and wrong for the maximum when every sale is negative.",
       "marking_points": [
-        "1 mark for reading the array",
-        "1 mark for initialising both values from the first element",
-        "1 mark for the comparison loop",
-        "1 mark for updating both largest and smallest",
-        "1 mark for the output"
-      ]
+        "1 mark for reading the list",
+        "1 mark for initialising both from the first element",
+        "1 mark for the comparison loop updating both",
+        "1 mark for the output",
+        "1 mark for the reason initialising from 0 fails"
+      ],
+      "scenario": "A shop's daily report needs the highest and the lowest sale of the day from a list of n amounts typed in by the owner.",
+      "task": "Write the C program, and say why both values are initialised from the first element rather than from 0.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-033",
@@ -526,13 +576,16 @@
       "unit_title": "Programming constructs and modularization",
       "syllabus_ref": "3.5",
       "marks": 3,
-      "question": "A program must copy one name into another, join two names together, and test whether two names match. Explain the three string functions that do this, with an example of each.",
-      "solution": "strcpy(dest, src) copies src into dest including the terminating null, so strcpy(name, \"Ravi\") puts Ravi in name. strcat(dest, src) appends src to the end of dest, so strcat(name, \" Kumar\") makes it Ravi Kumar. strcmp(a, b) compares character by character and returns 0 when the strings are equal, so if (strcmp(a, b) == 0) tests equality.",
+      "question": "A registration form stores a first name and a surname separately, and must build a full name, keep a copy of it, and check whether two entered names are the same person. Name the three string functions that do this and give one example of each.",
+      "solution": "strcpy(dest, src) copies, so strcpy(full, first) puts the first name into full. strcat(dest, src) appends, so strcat(full, \" \") then strcat(full, last) builds the full name. strcmp(a, b) compares and returns 0 when the two strings are equal, so if (strcmp(name1, name2) == 0) is the identity check. The destination array must be large enough for the result plus the terminating null.",
       "marking_points": [
         "1 mark for strcpy with its example",
         "1 mark for strcat with its example",
         "1 mark for strcmp and the zero-means-equal rule"
-      ]
+      ],
+      "scenario": "A registration form stores a first name and a surname separately, and must build a full name, keep a copy of it, and check whether two entered names are the same person.",
+      "task": "Name the three string functions that do this and give one example of each.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-034",
@@ -540,15 +593,18 @@
       "unit_title": "Programming constructs and modularization",
       "syllabus_ref": "3.5",
       "marks": 5,
-      "question": "Write a C program that reads a word and checks whether it is a palindrome, using array indexing rather than library string functions.",
-      "solution": "#include <stdio.h>\nint main(void) {\n    char s[50];\n    int i = 0, j, len = 0, pal = 1;\n    printf(\"Enter a word: \");\n    scanf(\"%49s\", s);\n    while (s[len] != '\\0') len++;\n    j = len - 1;\n    while (i < j) {\n        if (s[i] != s[j]) { pal = 0; break; }\n        i++; j--;\n    }\n    if (pal) printf(\"Palindrome\\n\");\n    else printf(\"Not a palindrome\\n\");\n    return 0;\n}",
+      "question": "A word game must decide whether a typed word reads the same forwards and backwards, and the rules forbid using the string library. Write the C program with array indexing only, and say what the loop condition i < j achieves.",
+      "solution": "char s[50]; int i = 0, j, len = 0, pal = 1;\nscanf(\"%49s\", s);\nwhile (s[len] != '\\0') len++;\nfor (j = len - 1; i < j; i++, j--)\n    if (s[i] != s[j]) { pal = 0; break; }\nprintf(pal ? \"Palindrome\" : \"Not a palindrome\");\ni < j stops the comparison at the middle, so the pairs are checked once each and the middle character of an odd-length word is never compared with itself.",
       "marking_points": [
-        "1 mark for reading the word",
-        "1 mark for finding the length by scanning for the null",
-        "1 mark for the two-index comparison from both ends",
-        "1 mark for the mismatch test that ends the loop",
-        "1 mark for the correct message"
-      ]
+        "1 mark for finding the length without the library",
+        "1 mark for the two indices moving towards each other",
+        "1 mark for the mismatch test and break",
+        "1 mark for i < j and the middle character",
+        "1 mark for the correct output"
+      ],
+      "scenario": "A word game must decide whether a typed word reads the same forwards and backwards, and the rules forbid using the string library.",
+      "task": "Write the C program with array indexing only, and say what the loop condition i < j achieves.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-035",
@@ -556,13 +612,16 @@
       "unit_title": "Programming constructs and modularization",
       "syllabus_ref": "3.2",
       "marks": 3,
-      "question": "A program searches the array {4, 9, 1, 7} for the value 7, starting from the first element. Explain how the search proceeds and count the comparisons.",
-      "solution": "Linear search compares the target with each element in turn from the start. Against 4 it fails, against 9 it fails, against 1 it fails, against 7 it succeeds at index 3, so four comparisons are needed. If the value were absent the search would compare all four and then report not found.",
+      "question": "A stock list holds four item codes in the order they arrived: 4, 9, 1, 7. A clerk searches for code 7. Explain how the search proceeds, count the comparisons, and say what would change if the list were sorted.",
+      "solution": "Linear search compares from the start: 4 no, 9 no, 1 no, 7 yes at index 3, so four comparisons. If the list were sorted, a binary search could halve the range instead, finding 7 in two comparisons here, but sorting first costs more than it saves on a list of four.",
       "marking_points": [
         "1 mark for the sequential comparison idea",
-        "1 mark for the correct count of four comparisons",
-        "1 mark for the not-found case"
-      ]
+        "1 mark for the count of four",
+        "1 mark for what sorting would enable and when it is worth it"
+      ],
+      "scenario": "A stock list holds four item codes in the order they arrived: 4, 9, 1, 7. A clerk searches for code 7.",
+      "task": "Explain how the search proceeds, count the comparisons, and say what would change if the list were sorted.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-036",
@@ -570,12 +629,15 @@
       "unit_title": "Programming constructs and modularization",
       "syllabus_ref": "3.5",
       "marks": 2,
-      "question": "What is the difference between the character constant 'A' and the string \"A\" in C?",
-      "solution": "'A' is a single character constant of type char, stored in one byte. \"A\" is a string literal of two bytes: the character A followed by the terminating null character.",
+      "question": "A program stores a grade letter and also a one-letter grade name, and the programmer is unsure whether these are the same kind of value. Explain the difference between the character constant 'A' and the string \"A\", including how many bytes each occupies.",
+      "solution": "'A' is a character constant of type char, one byte, holding the code for A. \"A\" is a string literal of two bytes: the character A followed by the terminating null character. They are not interchangeable: a char cannot hold the string, and passing 'A' where a string is expected gives a different result.",
       "marking_points": [
-        "1 mark for the type difference",
-        "1 mark for the extra null byte"
-      ]
+        "1 mark for the type and size of 'A'",
+        "1 mark for the two bytes of \"A\" with the null explained"
+      ],
+      "scenario": "A program stores a grade letter and also a one-letter grade name, and the programmer is unsure whether these are the same kind of value.",
+      "task": "Explain the difference between the character constant 'A' and the string \"A\", including how many bytes each occupies.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-037",
@@ -583,15 +645,18 @@
       "unit_title": "Programming constructs and modularization",
       "syllabus_ref": "3.3",
       "marks": 5,
-      "question": "Write a C program to add two 3 by 3 matrices.",
-      "solution": "#include <stdio.h>\nint main(void) {\n    int a[3][3], b[3][3], c[3][3];\n    printf(\"Enter matrix A:\\n\");\n    for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) scanf(\"%d\", &a[i][j]);\n    printf(\"Enter matrix B:\\n\");\n    for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) scanf(\"%d\", &b[i][j]);\n    for (int i = 0; i < 3; i++)\n        for (int j = 0; j < 3; j++)\n            c[i][j] = a[i][j] + b[i][j];\n    for (int i = 0; i < 3; i++) {\n        for (int j = 0; j < 3; j++) printf(\"%d \", c[i][j]);\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+      "question": "Two classes each submit a 3 by 3 table of marks for the same three tests, and the office needs the combined table. Write the C program that reads both tables and prints their sum, and say what the loop structure has to do differently from a one-dimensional addition.",
+      "solution": "int a[3][3], b[3][3], c[3][3];\nfor (i = 0; i < 3; i++) for (j = 0; j < 3; j++) scanf(\"%d\", &a[i][j]);\nfor (i = 0; i < 3; i++) for (j = 0; j < 3; j++) scanf(\"%d\", &b[i][j]);\nfor (i = 0; i < 3; i++) for (j = 0; j < 3; j++) c[i][j] = a[i][j] + b[i][j];\nfor (i = 0; i < 3; i++) { for (j = 0; j < 3; j++) printf(\"%d \", c[i][j]); printf(\"\\n\"); }\nThe addition needs two loops because each cell is identified by a row and a column, so the element-wise work happens once per cell rather than once per value.",
       "marking_points": [
-        "1 mark for declaring three 3 by 3 arrays",
-        "1 mark for reading both matrices",
-        "1 mark for the element-wise addition with nested loops",
-        "1 mark for printing in row and column form",
-        "1 mark for correct loop bounds throughout"
-      ]
+        "1 mark for three 3 by 3 arrays",
+        "1 mark for reading both tables with nested loops",
+        "1 mark for the element-wise addition",
+        "1 mark for printing in rows and columns",
+        "1 mark for the correct loop bounds"
+      ],
+      "scenario": "Two classes each submit a 3 by 3 table of marks for the same three tests, and the office needs the combined table.",
+      "task": "Write the C program that reads both tables and prints their sum, and say what the loop structure has to do differently from a one-dimensional addition.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-038",
@@ -599,13 +664,16 @@
       "unit_title": "Programming constructs and modularization",
       "syllabus_ref": "3.1",
       "marks": 3,
-      "question": "A student writes 5 / 2 and gets 2, though the expected answer was 2.5. Explain implicit and explicit conversion with one example of each, and say what to write to get 2.5.",
-      "solution": "Implicit conversion happens automatically when types are mixed: in 5 / 2.0 the int 5 is converted to double and the result is 2.5. Explicit conversion, a cast, is written by the programmer: (float) 5 / 2 forces real division and gives 2.5 instead of 2.",
+      "question": "A student writes 5 / 2 and gets 2, though the expected answer was 2.5, and does not understand why the answer changed after adding one cast. Explain implicit and explicit conversion with one example of each, and say exactly what to write to get 2.5.",
+      "solution": "Implicit conversion happens when types are mixed: in 5 / 2.0 the int 5 is converted to double and the result is 2.5. Explicit conversion, a cast, is written by the programmer: (float)5 / 2 forces real division because the cast applies before the division, giving 2.5. Casting the result instead, as in (float)(5 / 2), is too late and gives 2.0.",
       "marking_points": [
-        "1 mark for the definition of implicit conversion with its example",
-        "1 mark for the definition of a cast with its example",
-        "1 mark for the effect on the result"
-      ]
+        "1 mark for implicit conversion with its example",
+        "1 mark for the cast with its example",
+        "1 mark for the difference between casting before and after the division"
+      ],
+      "scenario": "A student writes 5 / 2 and gets 2, though the expected answer was 2.5, and does not understand why the answer changed after adding one cast.",
+      "task": "Explain implicit and explicit conversion with one example of each, and say exactly what to write to get 2.5.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-039",
@@ -613,13 +681,16 @@
       "unit_title": "Programming constructs and modularization",
       "syllabus_ref": "3.1",
       "marks": 3,
-      "question": "Trace the output: for (i = 1; i <= 3; i++) { for (j = 1; j <= 2; j++) printf(\"%d%d \", i, j); printf(\"\\n\"); }",
-      "solution": "Row i = 1 prints 11 12, row i = 2 prints 21 22, row i = 3 prints 31 32, each row on its own line. The inner loop runs twice for every outer value, so there are six printed pairs in three lines.",
+      "question": "A student is asked to predict the output of for (i = 1; i <= 3; i++) { for (j = 1; j <= 2; j++) printf(\"%d%d \", i, j); printf(\"\\n\"); } before running it. Give the output and explain how the two loops produce it.",
+      "solution": "11 12 on the first line, 21 22 on the second, 31 32 on the third. For each value of i the inner loop runs twice, printing i followed by j, so six pairs appear in three lines. The newline is printed after the inner loop finishes, which is what separates the rows.",
       "marking_points": [
         "1 mark for the six pairs",
-        "1 mark for the correct grouping into three lines",
-        "1 mark for showing the i and j values"
-      ]
+        "1 mark for the three lines",
+        "1 mark for explaining the inner loop running twice per outer value"
+      ],
+      "scenario": "A student is asked to predict the output of for (i = 1; i <= 3; i++) { for (j = 1; j <= 2; j++) printf(\"%d%d \", i, j); printf(\"\\n\"); } before running it.",
+      "task": "Give the output and explain how the two loops produce it.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-040",
@@ -627,15 +698,18 @@
       "unit_title": "Programming constructs and modularization",
       "syllabus_ref": "3.5",
       "marks": 5,
-      "question": "Write a C program that reads a line of text and counts vowels, consonants, digits and spaces.",
-      "solution": "#include <stdio.h>\nint main(void) {\n    char s[200];\n    int v = 0, c = 0, d = 0, sp = 0;\n    printf(\"Enter a line: \");\n    fgets(s, sizeof(s), stdin);\n    for (int i = 0; s[i] != '\\0'; i++) {\n        char ch = s[i];\n        if (ch == ' ' || ch == '\\n') sp++;\n        else if (ch >= '0' && ch <= '9') d++;\n        else if ((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z')) {\n            char t = (ch >= 'A' && ch <= 'Z') ? ch + 32 : ch;\n            if (t=='a'||t=='e'||t=='i'||t=='o'||t=='u') v++;\n            else c++;\n        }\n    }\n    printf(\"Vowels %d, Consonants %d, Digits %d, Spaces %d\\n\", v, c, d, sp);\n    return 0;\n}",
+      "question": "A typing-practice tool must report how many vowels, consonants, digits and spaces a line of text contains, so the learner can see what they typed. Write the C program, and say how it treats an upper-case letter.",
+      "solution": "char s[200]; int v = 0, c = 0, d = 0, sp = 0;\nfgets(s, sizeof(s), stdin);\nfor (i = 0; s[i] != '\\0'; i++) {\n    char ch = s[i];\n    if (ch == ' ' || ch == '\\n') sp++;\n    else if (ch >= '0' && ch <= '9') d++;\n    else if (isalpha-like test) { convert to lower case if needed; count vowel or consonant }\n}\nprintf(\"%d %d %d %d\", v, c, d, sp);\nAn upper-case letter is converted to lower case before the vowel test, or tested against both cases, otherwise every capital would be counted as a consonant.",
       "marking_points": [
         "1 mark for reading the whole line",
         "1 mark for the digit test",
-        "1 mark for the letter test with case handling",
+        "1 mark for the letter test handling both cases",
         "1 mark for separating vowels from consonants",
         "1 mark for printing all four counts"
-      ]
+      ],
+      "scenario": "A typing-practice tool must report how many vowels, consonants, digits and spaces a line of text contains, so the learner can see what they typed.",
+      "task": "Write the C program, and say how it treats an upper-case letter.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-041",
@@ -643,12 +717,15 @@
       "unit_title": "Programming modularization",
       "syllabus_ref": "4.1",
       "marks": 2,
-      "question": "Define a function prototype, a function definition and a function call.",
-      "solution": "A prototype declares the function's name, return type and parameter types without a body, so the compiler can check calls. The definition supplies the body. The call executes it, passing arguments and receiving the return value.",
+      "question": "A program calls a function that is defined further down the file, and the team is deciding what has to appear above the call. Define a prototype, a definition and a call, and say which one the compiler needs before the call and why.",
+      "solution": "A prototype declares the function's name, return type and parameter types and ends with a semicolon. A definition supplies the body. A call executes it. The compiler needs the prototype before the call so it can check the number and types of the arguments and convert them to the declared parameter types; without it, the call is unchecked.",
       "marking_points": [
-        "1 mark for the prototype and definition distinguished",
-        "1 mark for the call"
-      ]
+        "1 mark for the prototype and definition distinguished from the call",
+        "1 mark for why the prototype must appear before the call"
+      ],
+      "scenario": "A program calls a function that is defined further down the file, and the team is deciding what has to appear above the call.",
+      "task": "Define a prototype, a definition and a call, and say which one the compiler needs before the call and why.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-042",
@@ -656,13 +733,16 @@
       "unit_title": "Programming modularization",
       "syllabus_ref": "4.1",
       "marks": 3,
-      "question": "A student writes a swap function with plain int parameters and finds the caller's variables unchanged. Explain call by value and call by reference using swap as the example.",
-      "solution": "In call by value the function receives a copy, so swap(int a, int b) swaps only the copies and the caller's variables are unchanged. In call by reference the function receives addresses, so swap(int *a, int *b) writes through them and the caller's variables do change. C only passes by value; the reference effect is achieved by passing pointers.",
+      "question": "A student writes swap(int a, int b) and finds that the caller's two variables are unchanged after the call. Explain why the swap failed, then write the version that works and show how it is called.",
+      "solution": "C passes by value: each parameter is a copy, so swapping the copies leaves the caller's variables untouched. Passing the addresses lets the function write through them: void swap(int *a, int *b) { int t = *a; *a = *b; *b = t; } called as swap(&x, &y).",
       "marking_points": [
-        "1 mark for call by value and why swap fails with it",
-        "1 mark for the pointer version and why it works",
-        "1 mark for the statement that C passes pointers by value"
-      ]
+        "1 mark for the copy explanation",
+        "1 mark for the pointer version",
+        "1 mark for the call with the addresses"
+      ],
+      "scenario": "A student writes swap(int a, int b) and finds that the caller's two variables are unchanged after the call.",
+      "task": "Explain why the swap failed, then write the version that works and show how it is called.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-043",
@@ -670,15 +750,18 @@
       "unit_title": "Programming modularization",
       "syllabus_ref": "4.3",
       "marks": 5,
-      "question": "Write a C program with two functions for the factorial of a number, one recursive and one iterative, and call both.",
-      "solution": "#include <stdio.h>\nlong fact_rec(int n) {\n    if (n <= 1) return 1;\n    return n * fact_rec(n - 1);\n}\nlong fact_itr(int n) {\n    long f = 1;\n    for (int i = 2; i <= n; i++) f *= i;\n    return f;\n}\nint main(void) {\n    int n;\n    printf(\"Enter n: \");\n    scanf(\"%d\", &n);\n    printf(\"Recursive %ld, Iterative %ld\\n\", fact_rec(n), fact_itr(n));\n    return 0;\n}",
+      "question": "A maths practical needs factorials up to 10, computed two ways so the class can compare recursion against iteration. Write both functions, call them from main, and say which one uses more memory while it runs.",
+      "solution": "long fact_rec(int n) { if (n <= 1) return 1; return n * fact_rec(n - 1); }\nlong fact_itr(int n) { long f = 1; for (int i = 2; i <= n; i++) f *= i; return f; }\nmain reads n and prints both. The recursive version uses more memory while it runs, because each call keeps a stack frame until the deepest call returns, while the iterative version keeps one set of locals.",
       "marking_points": [
-        "1 mark for the base case in the recursive version",
+        "1 mark for the recursive base case",
         "1 mark for the recursive case",
         "1 mark for the iterative loop",
-        "1 mark for the return types holding large results",
-        "1 mark for calling both and printing"
-      ]
+        "1 mark for calling both from main",
+        "1 mark for the stack-frame explanation"
+      ],
+      "scenario": "A maths practical needs factorials up to 10, computed two ways so the class can compare recursion against iteration.",
+      "task": "Write both functions, call them from main, and say which one uses more memory while it runs.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-044",
@@ -686,13 +769,16 @@
       "unit_title": "Programming modularization",
       "syllabus_ref": "4.1",
       "marks": 3,
-      "question": "Explain the scope and lifetime of a local variable, a global variable and a static local variable.",
-      "solution": "A local variable is visible only inside its block and is created on entry and destroyed on exit. A global variable is visible from its declaration to the end of the file and lives for the whole run. A static local is visible only inside its function but keeps its value between calls, because it is created once.",
+      "question": "A program has a counter inside a function that must remember its value between calls, and also a variable that must be reset on every call, and a configuration value needed everywhere. Explain the scope and lifetime of a local, a static local and a global variable, and say which one each of these three needs.",
+      "solution": "A local variable is visible only inside its block and is created on entry and destroyed on exit, so it resets every call, which suits the variable that must reset. A static local is visible only inside its function but is created once, so it keeps its value between calls, which suits the counter. A global is visible from its declaration to the end of the file and lives for the whole run, which suits the configuration value.",
       "marking_points": [
         "1 mark for the local variable",
-        "1 mark for the global variable",
-        "1 mark for the static local and its retained value"
-      ]
+        "1 mark for the static local and its retained value",
+        "1 mark for the global and the mapping of all three needs"
+      ],
+      "scenario": "A program has a counter inside a function that must remember its value between calls, and also a variable that must be reset on every call, and a configuration value needed everywhere.",
+      "task": "Explain the scope and lifetime of a local, a static local and a global variable, and say which one each of these three needs.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-045",
@@ -700,15 +786,18 @@
       "unit_title": "Programming modularization",
       "syllabus_ref": "4.1",
       "marks": 5,
-      "question": "Write a program that uses a function to test whether a number is prime, and calls it for each of n numbers read from the user.",
-      "solution": "#include <stdio.h>\nint isPrime(int n) {\n    if (n <= 1) return 0;\n    for (int i = 2; i * i <= n; i++)\n        if (n % i == 0) return 0;\n    return 1;\n}\nint main(void) {\n    int n, x;\n    printf(\"How many numbers? \");\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &x);\n        printf(\"%d: %s\\n\", x, isPrime(x) ? \"prime\" : \"not prime\");\n    }\n    return 0;\n}",
+      "question": "A teacher types in n numbers and wants to know, for each one, whether it is prime, without the program being restarted each time. Write a program with a function that tests one number, called in a loop for all n inputs.",
+      "solution": "int isPrime(int n) { if (n <= 1) return 0; for (int i = 2; i * i <= n; i++) if (n % i == 0) return 0; return 1; }\nmain reads n, then in a loop reads each value, calls isPrime and prints the result. Keeping the test in a function means the loop in main stays a simple read-call-print, and the test can be reused or tested on its own.",
       "marking_points": [
-        "1 mark for a function that returns an int result",
+        "1 mark for the function returning a result",
         "1 mark for the correct prime test",
-        "1 mark for calling the function in a loop",
-        "1 mark for reading n numbers",
-        "1 mark for the formatted output"
-      ]
+        "1 mark for the loop in main",
+        "1 mark for reading n values",
+        "1 mark for the output format"
+      ],
+      "scenario": "A teacher types in n numbers and wants to know, for each one, whether it is prime, without the program being restarted each time.",
+      "task": "Write a program with a function that tests one number, called in a loop for all n inputs.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-046",
@@ -716,12 +805,15 @@
       "unit_title": "Programming modularization",
       "syllabus_ref": "4.1",
       "marks": 2,
-      "question": "Give two differences between a local variable and a global variable.",
-      "solution": "A local is declared inside a function or block and exists only while that block runs; a global is declared outside every function and exists for the whole program. A local is visible only in its block, while a global is visible to every function after its declaration, unless hidden by a local of the same name.",
+      "question": "A program uses a total that every function must update, and a temporary value used only inside one function. Give two differences between a local and a global variable, and say which of the two values should be which.",
+      "solution": "A local is declared inside a function or block and exists only while that block runs; a global is declared outside every function and exists for the whole program. A local is visible only in its block, while a global is visible to every function after its declaration. The total that every function updates should be global, or passed explicitly, while the temporary belongs inside its function as a local.",
       "marking_points": [
-        "1 mark for scope",
-        "1 mark for lifetime"
-      ]
+        "1 mark for scope and lifetime differences",
+        "1 mark for applying them to the total and the temporary"
+      ],
+      "scenario": "A program uses a total that every function must update, and a temporary value used only inside one function.",
+      "task": "Give two differences between a local and a global variable, and say which of the two values should be which.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-047",
@@ -729,13 +821,16 @@
       "unit_title": "Programming modularization",
       "syllabus_ref": "4.3",
       "marks": 3,
-      "question": "Explain recursion for factorial with its base case and recursive case, and state what happens if the base case is missing.",
-      "solution": "fact(n) returns 1 when n is 0 or 1, which is the base case, and otherwise returns n * fact(n - 1), the recursive case that reduces the problem towards the base case. Without the base case the calls never reach a stopping point, frames keep accumulating and the stack overflows.",
+      "question": "A student's factorial function works for 5 but crashes for a large input, and the same function without its stopping condition crashes for any input. Explain the base case and the recursive case for factorial, and say what the missing base case does.",
+      "solution": "fact(n) returns 1 when n is 0 or 1, the base case, and otherwise returns n * fact(n - 1), the recursive case that reduces the problem towards the base case. Without the base case the calls never stop, frames keep accumulating, and the stack overflows, which is the crash seen for any input.",
       "marking_points": [
         "1 mark for the base case",
         "1 mark for the recursive case",
-        "1 mark for the stack overflow consequence"
-      ]
+        "1 mark for the stack overflow and the crash"
+      ],
+      "scenario": "A student's factorial function works for 5 but crashes for a large input, and the same function without its stopping condition crashes for any input.",
+      "task": "Explain the base case and the recursive case for factorial, and say what the missing base case does.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-048",
@@ -743,15 +838,18 @@
       "unit_title": "Programming modularization",
       "syllabus_ref": "4.3",
       "marks": 5,
-      "question": "Write a recursive function for the nth Fibonacci number and explain why the iterative version is faster.",
-      "solution": "#include <stdio.h>\nint fib(int n) {\n    if (n <= 1) return n;\n    return fib(n - 1) + fib(n - 2);\n}\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    printf(\"fib(%d) = %d\\n\", n, fib(n));\n    return 0;\n}\nThe recursive version recomputes the same values many times: fib(5) calls fib(3) twice and fib(2) three times, so the work grows exponentially. An iterative version keeps two running values and computes each Fibonacci number once, in linear time and constant memory.",
+      "question": "A program must print the first 30 Fibonacci numbers, and the recursive version becomes unusable around the twentieth. Write the recursive function, then explain why it slows down so sharply and what the iterative version does differently.",
+      "solution": "int fib(int n) { if (n <= 1) return n; return fib(n - 1) + fib(n - 2); }\nEach call branches into two, and the same values are recomputed many times: fib(5) calls fib(3) twice and fib(2) three times, so the work grows exponentially with n. An iterative version keeps the last two values and computes each number once, in linear time and constant memory, which is why it stays fast at 30.",
       "marking_points": [
         "1 mark for the base case",
         "1 mark for the two recursive calls",
-        "1 mark for a working main",
-        "1 mark for identifying repeated subproblems",
-        "1 mark for the linear-time iterative comparison"
-      ]
+        "1 mark for identifying the repeated subproblems",
+        "1 mark for the exponential growth",
+        "1 mark for the iterative alternative and why it is faster"
+      ],
+      "scenario": "A program must print the first 30 Fibonacci numbers, and the recursive version becomes unusable around the twentieth.",
+      "task": "Write the recursive function, then explain why it slows down so sharply and what the iterative version does differently.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-049",
@@ -759,12 +857,15 @@
       "unit_title": "Programming modularization",
       "syllabus_ref": "4.1",
       "marks": 2,
-      "question": "Why can a function not return an array directly in C?",
-      "solution": "An array name decays to the address of its first element, and the local array is destroyed when the function returns, so there would be no valid storage to return. A function returns a pointer instead, either to a static array or to memory the caller provides or the function allocates.",
+      "question": "A student tries to return a local array from a function and gets nonsense values, or a compiler warning, at the call site. Explain why an array cannot be returned directly, and what the function should return instead.",
+      "solution": "An array name decays to the address of its first element, and the local array is destroyed when the function returns, so the address it returns points at storage that no longer belongs to it. The function should return a pointer to storage that outlives the call: a static array, memory allocated inside the function, or an array the caller passes in.",
       "marking_points": [
-        "1 mark for the decay and destroyed local storage",
-        "1 mark for the pointer alternative"
-      ]
+        "1 mark for the decay and the destroyed local storage",
+        "1 mark for the pointer or caller-provided array alternative"
+      ],
+      "scenario": "A student tries to return a local array from a function and gets nonsense values, or a compiler warning, at the call site.",
+      "task": "Explain why an array cannot be returned directly, and what the function should return instead.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-050",
@@ -772,13 +873,16 @@
       "unit_title": "Programming modularization",
       "syllabus_ref": "4.1",
       "marks": 3,
-      "question": "A program calls a very small function a million times inside a loop and runs slowly. Explain the call overhead and what inlining does about it.",
-      "solution": "Every call pushes a stack frame holding the return address and parameters, jumps to the function and later returns, which costs time and stack space. Inlining replaces the call with the body itself, removing that overhead, at the cost of a larger program because the code is repeated at each call site.",
+      "question": "A program calls a very small function a million times inside a loop, and profiling shows the time is going into the calls rather than the work. Explain the call overhead, what inlining does about it, and what the team gives up by inlining.",
+      "solution": "Every call pushes a stack frame holding the return address and parameters, jumps to the function and later returns, which costs time and stack space; repeated a million times, that overhead dominates. Inlining replaces the call with the body itself, removing the call and return. The team gives up code size, because the body is repeated at every call site, and sometimes debuggability.",
       "marking_points": [
         "1 mark for the call overhead",
         "1 mark for what inlining does",
-        "1 mark for the code-size trade-off"
-      ]
+        "1 mark for the code-size or debugging cost"
+      ],
+      "scenario": "A program calls a very small function a million times inside a loop, and profiling shows the time is going into the calls rather than the work.",
+      "task": "Explain the call overhead, what inlining does about it, and what the team gives up by inlining.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-051",
@@ -786,15 +890,18 @@
       "unit_title": "Programming modularization",
       "syllabus_ref": "4.1",
       "marks": 5,
-      "question": "Write a function that computes x raised to the power n using a loop, and a program that calls it.",
-      "solution": "#include <stdio.h>\nlong power(int x, int n) {\n    long r = 1;\n    for (int i = 1; i <= n; i++) r *= x;\n    return r;\n}\nint main(void) {\n    int x, n;\n    printf(\"Enter x and n: \");\n    scanf(\"%d %d\", &x, &n);\n    if (n < 0) { printf(\"n must be zero or positive\\n\"); return 1; }\n    printf(\"%d^%d = %ld\\n\", x, n, power(x, n));\n    return 0;\n}",
+      "question": "A compound-interest program must raise a base value to a power that the user supplies, and the language's power operator is not available. Write the function that computes x to the power n with a loop, and a main that validates n before calling it.",
+      "solution": "long power(int x, int n) { long r = 1; for (int i = 1; i <= n; i++) r *= x; return r; }\nmain reads x and n, rejects a negative n with a message, then prints power(x, n). The result type is long because the value grows quickly.",
       "marking_points": [
-        "1 mark for the correct function signature",
-        "1 mark for initialising the result to 1",
-        "1 mark for the multiplication loop",
+        "1 mark for the function signature and result type",
+        "1 mark for initialising to 1 and the multiplication loop",
         "1 mark for validating n",
-        "1 mark for the call and the printed result"
-      ]
+        "1 mark for the call",
+        "1 mark for the output"
+      ],
+      "scenario": "A compound-interest program must raise a base value to a power that the user supplies, and the language's power operator is not available.",
+      "task": "Write the function that computes x to the power n with a loop, and a main that validates n before calling it.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-052",
@@ -802,13 +909,16 @@
       "unit_title": "Programming modularization",
       "syllabus_ref": "4.1",
       "marks": 3,
-      "question": "Explain what happens when an array is passed to a function, and why the size must be passed too.",
-      "solution": "The array name decays to the address of its first element, so the function receives a pointer, not a copy: writes to the elements are seen by the caller. Inside the function sizeof on that parameter gives the size of a pointer, not the array, so the element count has to be passed as a separate argument.",
+      "question": "A function must change the values in a caller's array, and the programmer also finds that sizeof inside the function does not give the array's size. Explain what is actually passed, why the changes reach the caller, and why the size must be passed separately.",
+      "solution": "The array name decays to the address of its first element, so the function receives a pointer, not a copy: writes through it reach the caller's elements. Because the parameter is a pointer, sizeof on it measures the pointer, not the array, so the element count has to be passed as a separate argument.",
       "marking_points": [
         "1 mark for the decay to a pointer",
         "1 mark for the caller seeing the changes",
-        "1 mark for the size being lost and passed separately"
-      ]
+        "1 mark for sizeof on the parameter and the size argument"
+      ],
+      "scenario": "A function must change the values in a caller's array, and the programmer also finds that sizeof inside the function does not give the array's size.",
+      "task": "Explain what is actually passed, why the changes reach the caller, and why the size must be passed separately.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-053",
@@ -816,12 +926,15 @@
       "unit_title": "Programming modularization",
       "syllabus_ref": "4.1",
       "marks": 2,
-      "question": "Give the difference between a function declaration and a function definition.",
-      "solution": "A declaration gives the name, return type and parameter types and ends with a semicolon; it tells the compiler how the function is called. A definition supplies the body, which is the actual code that runs.",
+      "question": "A file calls a function that is defined in another file, and the build complains until a line is added above the call. Give the difference between a declaration and a definition, and say what the added line was.",
+      "solution": "A declaration gives the name, return type and parameter types and ends with a semicolon; it tells the compiler how the function is called. A definition supplies the body. The added line was the prototype: it lets the call be checked even though the body lives elsewhere.",
       "marking_points": [
-        "1 mark for the declaration",
-        "1 mark for the definition with a body"
-      ]
+        "1 mark for the declaration and the definition",
+        "1 mark for naming the added line as the prototype and why it is needed"
+      ],
+      "scenario": "A file calls a function that is defined in another file, and the build complains until a line is added above the call.",
+      "task": "Give the difference between a declaration and a definition, and say what the added line was.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-054",
@@ -829,15 +942,18 @@
       "unit_title": "Programming modularization",
       "syllabus_ref": "4.1",
       "marks": 5,
-      "question": "Write a program with separate functions to convert Celsius to Fahrenheit and Fahrenheit to Celsius, chosen from a menu.",
-      "solution": "#include <stdio.h>\nfloat toF(float c) { return c * 9 / 5 + 32; }\nfloat toC(float f) { return (f - 32) * 5 / 9; }\nint main(void) {\n    int ch; float t;\n    printf(\"1 C to F\\n2 F to C\\nChoice: \");\n    scanf(\"%d\", &ch);\n    printf(\"Temperature: \");\n    scanf(\"%f\", &t);\n    if (ch == 1) printf(\"%.2f F\\n\", toF(t));\n    else if (ch == 2) printf(\"%.2f C\\n\", toC(t));\n    else printf(\"Invalid choice\\n\");\n    return 0;\n}",
+      "question": "A weather app needs a two-way converter: the user picks Celsius to Fahrenheit or the reverse from a menu, and types one temperature. Write the program with a separate function for each conversion, and handle a choice that is not on the menu.",
+      "solution": "float toF(float c) { return c * 9 / 5 + 32; }\nfloat toC(float f) { return (f - 32) * 5 / 9; }\nmain reads the choice and the temperature, calls the matching function, prints the result, and prints an invalid-choice message otherwise. Note that 9/5 with two ints would give 1, so the multiplication is written before the division.",
       "marking_points": [
-        "1 mark for the Celsius to Fahrenheit function",
-        "1 mark for the Fahrenheit to Celsius function",
+        "1 mark for each conversion function",
         "1 mark for the menu and reading the choice",
-        "1 mark for calling the correct function for the choice",
-        "1 mark for handling an invalid choice"
-      ]
+        "1 mark for calling the right function",
+        "1 mark for the invalid choice",
+        "1 mark for the integer-division trap avoided"
+      ],
+      "scenario": "A weather app needs a two-way converter: the user picks Celsius to Fahrenheit or the reverse from a menu, and types one temperature.",
+      "task": "Write the program with a separate function for each conversion, and handle a choice that is not on the menu.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-055",
@@ -845,13 +961,16 @@
       "unit_title": "Programming modularization",
       "syllabus_ref": "4.1",
       "marks": 3,
-      "question": "Explain how a static local variable can count how many times a function is called, with code.",
-      "solution": "A static local is created once and keeps its value between calls, so it works as a counter inside the function: void show(void) { static int count = 0; count++; printf(\"Call %d\\n\", count); } The first call prints 1, the second 2, and so on, while an ordinary local would be reset to 0 every time.",
+      "question": "A support function must report how many times it has been called during a run, for a diagnostic log. Explain how a static local does that, with the code, and say what an ordinary local would do instead.",
+      "solution": "void show(void) { static int count = 0; count++; printf(\"Call %d\\n\", count); }\nThe static local is created once and keeps its value, so the count rises across calls. An ordinary local would be created and destroyed on each call, so it would print 1 every time.",
       "marking_points": [
         "1 mark for the static declaration with its initialiser",
-        "1 mark for the counter behaviour across calls",
-        "1 mark for contrasting it with an automatic local"
-      ]
+        "1 mark for the retained value across calls",
+        "1 mark for the contrast with an automatic local"
+      ],
+      "scenario": "A support function must report how many times it has been called during a run, for a diagnostic log.",
+      "task": "Explain how a static local does that, with the code, and say what an ordinary local would do instead.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-056",
@@ -859,12 +978,15 @@
       "unit_title": "Data organization and memory management",
       "syllabus_ref": "5.1",
       "marks": 2,
-      "question": "Define a pointer and give the declaration of a pointer to an int.",
-      "solution": "A pointer is a variable whose value is the address of another variable. A pointer to an int is declared as int *p; and it can then hold the address of an int.",
+      "question": "A function needs to work on a variable that belongs to main, without copying it, and the programmer is deciding what to pass. Define a pointer, declare one for an int, and say what the function receives.",
+      "solution": "A pointer is a variable whose value is the address of another variable: int *p; declares one for an int. The function receives the address, so it can read and change the caller's variable through it, and only the address is copied.",
       "marking_points": [
         "1 mark for the definition",
-        "1 mark for int *p with the correct meaning"
-      ]
+        "1 mark for the declaration and what the function receives"
+      ],
+      "scenario": "A function needs to work on a variable that belongs to main, without copying it, and the programmer is deciding what to pass.",
+      "task": "Define a pointer, declare one for an int, and say what the function receives.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-057",
@@ -872,13 +994,16 @@
       "unit_title": "Data organization and memory management",
       "syllabus_ref": "5.1",
       "marks": 3,
-      "question": "A student declares int x = 7; int *p = &x; and is asked what the two operators in that code do. Explain & and * with one example each.",
-      "solution": "& gives the address of a variable, so p = &x stores the address of x in p. * dereferences a pointer, so *p reads or writes the object at that address: *p = 10 changes x to 10. The two are inverses: *(&x) is x.",
+      "question": "A student declares int x = 7; int *p = &x; and then writes *p = 20; and asks what changed and why. Explain what each operator did, and give the value of x after the assignment.",
+      "solution": "& took the address of x and stored it in p. * dereferenced p, so *p = 20 wrote 20 into the object at that address, which is x itself. After the assignment x is 20.",
       "marking_points": [
-        "1 mark for & with its example",
-        "1 mark for * with its example",
-        "1 mark for the inverse relationship"
-      ]
+        "1 mark for & and the address stored",
+        "1 mark for * and the write through it",
+        "1 mark for x becoming 20"
+      ],
+      "scenario": "A student declares int x = 7; int *p = &x; and then writes *p = 20; and asks what changed and why.",
+      "task": "Explain what each operator did, and give the value of x after the assignment.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-058",
@@ -886,15 +1011,18 @@
       "unit_title": "Data organization and memory management",
       "syllabus_ref": "5.1",
       "marks": 5,
-      "question": "Write a program that swaps two numbers using pointers.",
-      "solution": "#include <stdio.h>\nvoid swap(int *a, int *b) {\n    int t = *a;\n    *a = *b;\n    *b = t;\n}\nint main(void) {\n    int x, y;\n    printf(\"Enter two numbers: \");\n    scanf(\"%d %d\", &x, &y);\n    printf(\"Before: %d %d\\n\", x, y);\n    swap(&x, &y);\n    printf(\"After: %d %d\\n\", x, y);\n    return 0;\n}",
+      "question": "A payroll routine must exchange the values of two employees' allowances held in main, and a version with plain parameters does nothing. Write the pointer version of swap, call it, and show what the output proves.",
+      "solution": "void swap(int *a, int *b) { int t = *a; *a = *b; *b = t; }\nint x = 10, y = 20; swap(&x, &y); printf(\"%d %d\", x, y); prints 20 10, which proves the caller's variables changed because the function wrote through their addresses.",
       "marking_points": [
-        "1 mark for the function taking two int pointers",
-        "1 mark for the temporary variable",
-        "1 mark for writing through the pointers",
-        "1 mark for passing the addresses at the call",
-        "1 mark for printing before and after"
-      ]
+        "1 mark for the pointer parameters",
+        "1 mark for the temporary and the three assignments",
+        "1 mark for the call with addresses",
+        "1 mark for the before and after output",
+        "1 mark for the explanation of why it works"
+      ],
+      "scenario": "A payroll routine must exchange the values of two employees' allowances held in main, and a version with plain parameters does nothing.",
+      "task": "Write the pointer version of swap, call it, and show what the output proves.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-059",
@@ -902,13 +1030,16 @@
       "unit_title": "Data organization and memory management",
       "syllabus_ref": "5.2",
       "marks": 3,
-      "question": "Explain pointer arithmetic with an array example, including what p + 2 means.",
-      "solution": "Adding an integer to a pointer moves it forward by that many elements, scaled by the size of the pointed-to type. For int a[5]; int *p = a; p + 2 points to a[2], and *(p + 2) is its value. Subtracting two pointers into the same array gives the number of elements between them.",
+      "question": "A program walks through an array of readings using a pointer instead of an index. Explain pointer arithmetic on the array, what p + 2 means, and what subtracting two pointers gives.",
+      "solution": "Adding an integer to a pointer moves it by that many elements, scaled by the size of the pointed-to type: for int a[5]; int *p = a; p + 2 points to a[2] and *(p + 2) is its value. Subtracting two pointers into the same array gives the number of elements between them, which is how a walk can report how far it moved.",
       "marking_points": [
         "1 mark for the scaling by element size",
         "1 mark for p + 2 meaning a[2]",
         "1 mark for pointer subtraction counting elements"
-      ]
+      ],
+      "scenario": "A program walks through an array of readings using a pointer instead of an index.",
+      "task": "Explain pointer arithmetic on the array, what p + 2 means, and what subtracting two pointers gives.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-060",
@@ -916,12 +1047,15 @@
       "unit_title": "Data organization and memory management",
       "syllabus_ref": "5.3",
       "marks": 2,
-      "question": "What is a NULL pointer, and why should it be checked before dereferencing?",
-      "solution": "A NULL pointer is a pointer that deliberately names no object. Dereferencing it is undefined behaviour and usually crashes the program, so a pointer that may be NULL, such as the result of malloc, is tested before it is used.",
+      "question": "A function allocates a block and returns the pointer, and the caller uses it without checking. Explain what a NULL pointer is, why the caller must check for it, and what happens if the check is skipped.",
+      "solution": "A NULL pointer is a pointer that deliberately names no object, and it is what malloc returns when the allocation fails. Dereferencing NULL is undefined behaviour and usually crashes, so the caller tests for NULL and handles the failure before touching the block; skipping the check turns a recoverable allocation failure into a crash.",
       "marking_points": [
-        "1 mark for the definition",
+        "1 mark for the definition and that malloc returns NULL on failure",
         "1 mark for the crash or undefined behaviour and the check"
-      ]
+      ],
+      "scenario": "A function allocates a block and returns the pointer, and the caller uses it without checking.",
+      "task": "Explain what a NULL pointer is, why the caller must check for it, and what happens if the check is skipped.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-061",
@@ -929,15 +1063,18 @@
       "unit_title": "Data organization and memory management",
       "syllabus_ref": "5.3",
       "marks": 5,
-      "question": "Write a program that uses malloc to store n integers, prints their sum, and frees the memory.",
-      "solution": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int n, sum = 0;\n    printf(\"How many numbers? \");\n    scanf(\"%d\", &n);\n    int *p = (int *)malloc(n * sizeof(int));\n    if (p == NULL) { printf(\"Allocation failed\\n\"); return 1; }\n    for (int i = 0; i < n; i++) scanf(\"%d\", &p[i]);\n    for (int i = 0; i < n; i++) sum += p[i];\n    printf(\"Sum = %d\\n\", sum);\n    free(p);\n    p = NULL;\n    return 0;\n}",
+      "question": "Explain the difference between the reading and its address, then write the declaration that stores the address of a float reading and show how to change the reading through it.",
+      "solution": "The reading is the value held in the variable, for example 23.5. Its address is the location where that value sits in memory, and a pointer holds that address. float reading = 23.5f; float *p = &reading; *p = 24.0f; The last line writes through the pointer, so reading itself becomes 24.0.",
       "marking_points": [
-        "1 mark for including stdlib and sizing the block correctly",
-        "1 mark for checking the returned pointer against NULL",
-        "1 mark for reading into the block",
-        "1 mark for summing",
-        "1 mark for freeing and setting the pointer to NULL"
-      ]
+        "1 mark for distinguishing the value from its address",
+        "1 mark for the pointer declaration with &",
+        "1 mark for writing through *p",
+        "1 mark for saying the original variable changes",
+        "1 mark for a correct, compilable declaration line"
+      ],
+      "scenario": "Bank 5.1 and 5.11. A sensor logger stores the latest reading in a variable and also keeps a pointer to it, so other functions can update the same value without copying it.",
+      "task": "Explain the difference between the reading and its address, then write the declaration that stores the address of a float reading and show how to change the reading through it.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-062",
@@ -945,13 +1082,16 @@
       "unit_title": "Data organization and memory management",
       "syllabus_ref": "5.3",
       "marks": 3,
-      "question": "A program must reserve space for 10 integers, once leaving the values as they are and once starting from all zeros. Differentiate malloc and calloc for that choice.",
-      "solution": "malloc takes one argument, the number of bytes, and leaves the memory uninitialised. calloc takes two arguments, a count and the size of each element, and sets every byte to zero. Both return a void pointer, which must be checked for NULL and cast to the required type.",
+      "question": "Explain why the pointed-to type matters, and what would go wrong if an int pointer were used to read a float through the same address.",
+      "solution": "The type fixes two things: how many bytes are read or written when the pointer is dereferenced, and how far the pointer moves when it is incremented. Reading a float through an int pointer would take four bytes and interpret them as an integer, giving a meaningless value, and incrementing would move four bytes rather than the size of a float.",
       "marking_points": [
-        "1 mark for the argument difference",
-        "1 mark for zeroing in calloc",
-        "1 mark for the shared return-value check"
-      ]
+        "1 mark for the size read at dereference",
+        "1 mark for the step taken on increment",
+        "1 mark for the wrong interpretation through the wrong type"
+      ],
+      "scenario": "Bank 5.2 and 5.12. A tracker holds a float reading behind a pointer, and the team is deciding what the pointer's type has to say.",
+      "task": "Explain why the pointed-to type matters, and what would go wrong if an int pointer were used to read a float through the same address.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-063",
@@ -959,13 +1099,16 @@
       "unit_title": "Data organization and memory management",
       "syllabus_ref": "5.3",
       "marks": 3,
-      "question": "Explain the stack and the heap with the memory layout of a running program.",
-      "solution": "Globals, statics and the program instructions occupy permanent storage. Local variables and function frames live on the stack, which grows and shrinks automatically as functions are called and return. Between them is the heap, used for dynamic allocation, whose size changes during execution as blocks are allocated and freed.",
+      "question": "Write both forms, and say what has to be true of the pointer before the offset form is used.",
+      "solution": "By index: readings[3]. By offset: *(readings + 3), or with a pointer already pointing at the array, *(p + 3). The offset form relies on the array being contiguous and on p pointing into that array; an offset taken from a pointer that does not point into the array is undefined.",
       "marking_points": [
-        "1 mark for the permanent area with globals and statics",
-        "1 mark for the stack and its automatic management",
-        "1 mark for the heap and its dynamic size"
-      ]
+        "1 mark for the index form",
+        "1 mark for the offset form",
+        "1 mark for the contiguity or valid-base requirement"
+      ],
+      "scenario": "Bank 5.13. A program must read the fourth element of an array of readings, once by index and once by pointer offset.",
+      "task": "Write both forms, and say what has to be true of the pointer before the offset form is used.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-064",
@@ -973,15 +1116,18 @@
       "unit_title": "Data organization and memory management",
       "syllabus_ref": "5.2",
       "marks": 5,
-      "question": "Write a program that uses a pointer to print the elements of an array in reverse order.",
-      "solution": "#include <stdio.h>\nint main(void) {\n    int n, a[50];\n    printf(\"Enter n: \");\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    int *p = a + n - 1;\n    while (p >= a) {\n        printf(\"%d \", *p);\n        p--;\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+      "question": "Write both, and explain which one lives on the stack and which one must be allocated.",
+      "solution": "static int calls(void) { static int c = 0; c++; return c; } keeps its counter because a static local lives for the whole run. int local(void) { int c = 0; c++; return c; } returns 1 every time, because the local is created on entry and destroyed on return. A counter that must outlive the function and be shared can also be allocated on the heap, and then it must be freed.",
       "marking_points": [
-        "1 mark for reading the array",
-        "1 mark for setting the pointer to the last element",
-        "1 mark for the loop condition that stops at the first element",
-        "1 mark for dereferencing in the printf",
-        "1 mark for moving the pointer backwards"
-      ]
+        "1 mark for the static local and its retained value",
+        "1 mark for the automatic local and its reset",
+        "1 mark for naming the stack for locals",
+        "1 mark for naming the heap for an allocated counter",
+        "1 mark for saying the allocated counter must be freed"
+      ],
+      "scenario": "Bank 5.14. A function needs a counter that survives between calls, and another function needs a counter that is thrown away when it returns.",
+      "task": "Write both, and explain which one lives on the stack and which one must be allocated.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-065",
@@ -989,12 +1135,15 @@
       "unit_title": "Data organization and memory management",
       "syllabus_ref": "5.6",
       "marks": 2,
-      "question": "What is a dangling pointer, and how is one avoided?",
-      "solution": "A dangling pointer still holds the address of a block that has already been freed. It is avoided by setting the pointer to NULL immediately after free, and by never keeping another copy of the address that is not cleared at the same time.",
+      "question": "Explain why the release must match the allocation, and state the rule the team should follow.",
+      "solution": "Each allocation mechanism keeps its own bookkeeping, so a block must be released by the operation that matches how it was obtained: memory from malloc, calloc or realloc is released with free, and nothing else. Releasing it another way, or freeing a pointer that was not returned by an allocation, corrupts the allocator and the crash follows. The rule: one allocation, one matching release, and the pointer set to NULL afterwards.",
       "marking_points": [
-        "1 mark for the definition",
-        "1 mark for setting to NULL after free"
-      ]
+        "1 mark for the matching requirement and what goes wrong",
+        "1 mark for the one-allocation-one-release rule"
+      ],
+      "scenario": "Bank 5.15 and 5.16. A programmer allocates a block with malloc and later releases it with a call meant for a different allocation mechanism, and the program crashes.",
+      "task": "Explain why the release must match the allocation, and state the rule the team should follow.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-066",
@@ -1002,13 +1151,16 @@
       "unit_title": "Data organization and memory management",
       "syllabus_ref": "5.4",
       "marks": 3,
-      "question": "Explain a pointer to a pointer with a declaration and an example of reaching the value.",
-      "solution": "A pointer to a pointer stores the address of another pointer: int x = 5; int *p = &x; int **pp = &p; Now *pp is p, and **pp is x, so **pp is 5. Each * removes one level of indirection, and the syllabus covers up to three levels.",
+      "question": "Identify the unsafe operation, explain what the program was actually doing, and say what check was missing.",
+      "solution": "The unsafe operation is dereferencing NULL. The pointer held no valid address, so the write went to address zero, which the process is not allowed to touch; the operating system stopped it. The missing check is a test for NULL before the write, with a failure path that reports the problem instead of writing.",
       "marking_points": [
-        "1 mark for the declaration and its meaning",
-        "1 mark for *pp being p",
-        "1 mark for **pp reaching the int"
-      ]
+        "1 mark for naming the NULL dereference",
+        "1 mark for why it fails",
+        "1 mark for the missing check and the failure path"
+      ],
+      "scenario": "Bank 5.17. A program stores NULL in a pointer and then writes through it, and the program stops abruptly.",
+      "task": "Identify the unsafe operation, explain what the program was actually doing, and say what check was missing.",
+      "scenario_status": "ready"
     },
     {
       "id": "wq-067",
@@ -1024,7 +1176,8 @@
         "1 mark for realloc to the larger size",
         "1 mark for keeping the returned pointer safely through a temporary",
         "1 mark for freeing at the end"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-068",
@@ -1037,7 +1190,8 @@
       "marking_points": [
         "1 mark for returning memory to the allocator",
         "1 mark for the leak consequence"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-069",
@@ -1051,7 +1205,8 @@
         "1 mark for the declaration with the correct parentheses",
         "1 mark for assigning a function name",
         "1 mark for calling through the pointer"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-070",
@@ -1067,7 +1222,8 @@
         "1 mark for the even test",
         "1 mark for passing the array name and the size",
         "1 mark for printing the count"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-071",
@@ -1080,7 +1236,8 @@
       "marking_points": [
         "1 mark for the definition",
         "1 mark for a correct declaration"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-072",
@@ -1094,7 +1251,8 @@
         "1 mark for separate storage in a structure",
         "1 mark for shared storage in a union",
         "1 mark for the size comparison"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-073",
@@ -1110,7 +1268,8 @@
         "1 mark for reading each record with the dot operator",
         "1 mark for the comparison loop",
         "1 mark for printing the costliest book"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-074",
@@ -1124,7 +1283,8 @@
         "1 mark for the declaration",
         "1 mark for the dot access on an element",
         "1 mark for the loop processing idea"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-075",
@@ -1140,7 +1300,8 @@
         "1 mark for updating through the arrow operator",
         "1 mark for passing the address",
         "1 mark for printing before and after"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-076",
@@ -1154,7 +1315,8 @@
         "1 mark for the typedef syntax with a structure",
         "1 mark for declaring a variable with the new name",
         "1 mark for the reason it helps"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-077",
@@ -1170,7 +1332,8 @@
         "1 mark for accumulating the sum",
         "1 mark for the float average",
         "1 mark for printing each average"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-078",
@@ -1184,7 +1347,8 @@
         "1 mark for the alignment rule",
         "1 mark for the offsets 0 and 4",
         "1 mark for the size 8 with the padding explained"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-079",
@@ -1200,7 +1364,8 @@
         "1 mark for computing the average",
         "1 mark for the above-average test",
         "1 mark for printing the matching students"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-080",
@@ -1214,7 +1379,8 @@
         "1 mark for the nesting idea",
         "1 mark for the two-level access",
         "1 mark for a correct example"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-081",
@@ -1227,7 +1393,8 @@
       "marking_points": [
         "1 mark for the largest member rule",
         "1 mark for naming 10 bytes"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-082",
@@ -1243,7 +1410,8 @@
         "1 mark for the comparison loop",
         "1 mark for copying the best record",
         "1 mark for printing it"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-083",
@@ -1257,7 +1425,8 @@
         "1 mark for the member-by-member copy",
         "1 mark for the independence after copying",
         "1 mark for the shared object through pointers"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-084",
@@ -1271,7 +1440,8 @@
         "1 mark for the copy in by-value passing",
         "1 mark for changes not reaching the caller",
         "1 mark for the pointer alternative and its cost advantage"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-085",
@@ -1286,7 +1456,8 @@
         "1 mark for the layout of a structure of arrays",
         "1 mark for a correct use case for each",
         "2 marks for explaining locality or cache behaviour as the reason"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-086",
@@ -1299,7 +1470,8 @@
       "marking_points": [
         "1 mark for compile-time allocation",
         "1 mark for run-time allocation and its flexibility"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-087",
@@ -1313,7 +1485,8 @@
         "1 mark for the definition",
         "1 mark for correct example code",
         "1 mark for the growing-consumption consequence"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-088",
@@ -1327,7 +1500,8 @@
         "1 mark for the definition",
         "1 mark for correct example code",
         "1 mark for the consequence and the missing bounds check"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-089",
@@ -1340,7 +1514,8 @@
       "marking_points": [
         "1 mark for the definition",
         "1 mark for the dangling or double-free danger"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-090",
@@ -1354,7 +1529,8 @@
         "1 mark for the exception and its synchronous nature",
         "1 mark for the interrupt and its asynchronous nature",
         "1 mark for the common handling by a handler routine"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-091",
@@ -1370,7 +1546,8 @@
         "1 mark for closing and reopening in read mode",
         "1 mark for reading until fscanf stops",
         "1 mark for printing the values"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-092",
@@ -1384,7 +1561,8 @@
         "1 mark for r and its failure case",
         "1 mark for w and truncation",
         "1 mark for a and appending"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-093",
@@ -1397,7 +1575,8 @@
       "marking_points": [
         "1 mark for NULL",
         "1 mark for testing and reporting"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-094",
@@ -1411,7 +1590,8 @@
         "1 mark for text files and readability",
         "1 mark for binary files and exactness",
         "1 mark for the newline translation difference"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-095",
@@ -1427,7 +1607,8 @@
         "1 mark for counting characters",
         "1 mark for counting newlines",
         "1 mark for closing and printing"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-096",
@@ -1441,7 +1622,8 @@
         "1 mark for sequential organisation",
         "1 mark for direct organisation and fixed-length records",
         "1 mark for the access consequence"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-097",
@@ -1454,7 +1636,8 @@
       "marking_points": [
         "1 mark for flushing",
         "1 mark for releasing the stream"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-098",
@@ -1470,7 +1653,8 @@
         "1 mark for closing before reopening",
         "1 mark for reading with fgets until NULL",
         "1 mark for printing the lines"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-099",
@@ -1484,7 +1668,8 @@
         "1 mark for checking the return value",
         "1 mark for reporting the failure",
         "1 mark for saying what goes wrong without the check"
-      ]
+      ],
+      "scenario_status": "pending"
     },
     {
       "id": "wq-100",
@@ -1497,7 +1682,8 @@
       "marking_points": [
         "1 mark for what EOF is",
         "1 mark for testing the return value in the loop"
-      ]
+      ],
+      "scenario_status": "pending"
     }
   ]
 }
