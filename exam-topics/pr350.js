@@ -78,9 +78,10 @@
     var shown = isMcq ? !!S.checked[q.id] : !!S.revealed[q.id];
     var s3el = document.getElementById('s3');
     if(s3el) s3el.setAttribute('data-field', String(S.idx % 4)); /* amarillo, rosa, azul, verde */
-    var opts = '';
+
+    var inset = '<div class="qcard-inset"><p class="qcard-task"><span>Task</span>'+esc(q.task)+'</p>';
     if(isMcq){
-      opts = '<div class="qs-opts">'+q.options.map(function(o,i){
+      inset += '<div class="qs-opts">'+q.options.map(function(o,i){
         var cls='qs-opt';
         if(shown){ if(i===q.answer_index) cls+=' is-ok'; else if(i===pickIdx) cls+=' is-no'; }
         else if(i===pickIdx) cls+=' is-pick';
@@ -88,39 +89,45 @@
           '<span class="qs-key">'+'ABCD'[i]+'</span><span class="qs-ot">'+esc(o)+'</span></button>';
       }).join('')+'</div>';
     }
-    var after = '';
     if(shown && isMcq){
-      after = '<div class="qs-fb" role="status"><p class="qs-fb-t">'+
-        (pickIdx===q.answer_index?'Right':'Not this time. The answer is '+'ABCD'[q.answer_index])+'</p>'+
+      inset += '<div class="qs-fb" role="status"><p class="qs-fb-t">'+
+        (pickIdx===q.answer_index?'Right':'Not this time \u00b7 the answer is '+'ABCD'[q.answer_index])+'</p>'+
         '<p class="qs-fb-b">'+esc(q.answer_text)+'</p></div>';
     } else if(shown){
-      after = '<div class="qs-fb" role="status"><p class="qs-fb-t">Answer</p>'+
+      inset += '<div class="qs-fb" role="status"><p class="qs-fb-t">Answer</p>'+
         '<p class="qs-fb-b">'+esc(q.solution).replace(/\n/g,'<br>')+'</p>'+
         '<p class="qs-fb-t">Marking points \u00b7 '+q.marks+' mark'+(q.marks===1?'':'s')+'</p>'+
         '<ul class="qs-mp">'+(q.marking_points||[]).map(function(m){return '<li>'+esc(m)+'</li>';}).join('')+'</ul></div>';
     }
+    inset += '</div>';
+
     var label, act, dis='';
     if(isMcq){
       if(!shown){ label='Check'; act='check'; if(pickIdx==null) dis=' disabled'; }
-      else { label = S.idx===total-1?'See result':'Next question'; act = S.idx===total-1?'finish':'next'; }
+      else { label = S.idx===total-1?'See result':'Next'; act = S.idx===total-1?'finish':'next'; }
     } else {
       if(!shown){ label='Show the answer'; act='reveal'; }
-      else { label = S.idx===total-1?'See result':'Next question'; act = S.idx===total-1?'finish':'next'; }
+      else { label = S.idx===total-1?'See result':'Next'; act = S.idx===total-1?'finish':'next'; }
+    }
+    var para = tipFor(q);
+    if(shown && (q.sample_input || q.sample_output)){
+      para = (q.sample_input?'Sample input: '+q.sample_input+'  ':'')+(q.sample_output?'Sample output: '+q.sample_output:'');
     }
     root.innerHTML =
-      '<div class="qs">'+
-        '<p class="qs-line"><span><b>'+p2(S.idx+1)+'</b> \u00b7 UNIT '+q.unit+'</span>'+
-          '<span class="qs-meta">'+p2(S.idx+1)+' / '+p2(total)+' \u00b7 '+q.marks+' MARK'+(q.marks===1?'':'S')+'</span></p>'+
-        '<div class="qs-q"><p class="qs-scen">'+esc(q.scenario)+'</p><h2 class="qs-task">'+esc(q.task)+'</h2></div>'+
-        opts + after +
-        '<p class="qs-tip">'+esc(tipFor(q))+'</p>'+
-        '<div class="qs-act"><button class="qs-pill" type="button" data-act="'+act+'"'+dis+'>'+label+'</button>'+
-          '<span class="qs-links">'+
+      '<div class="qs"><article class="qcard">'+
+        '<p class="qcard-k">Unit '+q.unit+' \u00b7 Q'+p2(q.unit_q||S.idx+1)+' \u00b7 '+esc(q.difficulty)+'</p>'+
+        '<h2 class="qcard-h">'+esc(q.scenario)+'</h2>'+
+        '<p class="qcard-sub">'+q.marks+' mark'+(q.marks===1?'':'s')+' \u00b7 '+(isMcq?'one answer':'write it out')+'</p>'+
+        inset+
+        '<p class="qcard-p">'+esc(para)+'</p>'+
+        '<div class="qcard-act">'+
+          '<span class="qs-links"><span class="qs-count">'+p2(S.idx+1)+' / '+p2(total)+'</span>'+
             '<button type="button" data-act="index">Index</button>'+
             '<button type="button" data-act="flag"'+(S.flags[q.id]?' class="on"':'')+'>'+(S.flags[q.id]?'Flagged':'Flag')+'</button>'+
-            '<button type="button" data-act="home">Units</button>'+
-          '</span></div>'+
-      '</div>';
+            '<button type="button" data-act="home">Units</button></span>'+
+          '<button class="qcard-pill" type="button" data-act="'+act+'"'+dis+'>'+label+'</button>'+
+        '</div>'+
+      '</article></div>';
   }
 
   function index(){
@@ -192,7 +199,7 @@
   var origRender = render;
   render = function(){
     origRender();
-    var card = root.querySelector('.qs-q');
+    var card = root.querySelector('.qcard');
     if(card && window.Motion && !reduce){
       window.Motion.animate(card, {opacity:[0,1], transform:['translateY(8px)','translateY(0)']}, {duration:0.2, easing:[0.2,0,0,1]});
     }
