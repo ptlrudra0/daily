@@ -1,3 +1,7 @@
+@font-face{font-family:Switzer;src:url(assets/fonts/switzer-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Switzer;src:url(assets/fonts/switzer-500.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:Switzer;src:url(assets/fonts/switzer-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:Switzer;src:url(assets/fonts/switzer-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
 /* ============================================================
    Practice — built to the five Practice Round references.
    Palette, proportions, panel logic and type treatment copied;
@@ -33,7 +37,7 @@ body.practice-page{
   --pr-ink:#111111;
   --pr-paper:#F3F2ED;
   margin:0;padding:0;background:var(--off);color:var(--ink);
-  font-family:Space,Arial,sans-serif;
+  font-family:Switzer,Space,Arial,sans-serif;
 }
 body.practice-page .site{background:var(--off);max-width:none}
 body.practice-page header{
@@ -67,11 +71,11 @@ body.practice-page .pr-lock{display:block;padding:0;flex:1 1 auto;display:flex;f
 body.practice-page .pr-lock svg{width:min(92vw,600px);max-height:48vh;height:auto;color:var(--ink);
   display:block;margin:6vw auto 0}
 body.practice-page .pr-lock-w{
-  display:block;font-family:Space,Arial,sans-serif;font-weight:700;font-size:clamp(30px,8.4vw,40px);
+  display:block;font-family:Switzer,Space,Arial,sans-serif;font-weight:700;font-size:clamp(30px,8.4vw,40px);
   line-height:.92;letter-spacing:-.02em;margin:0
 }
 body.practice-page .pr-open-line{
-  font-family:Space,Arial,sans-serif;font-weight:700;font-size:clamp(22px,5.6vw,30px);line-height:1.14;
+  font-family:Switzer,Space,Arial,sans-serif;font-weight:700;font-size:clamp(22px,5.6vw,30px);line-height:1.14;
   letter-spacing:-.015em;max-width:24ch;margin:0 0 18px
 }
 body.practice-page .pr-open-cta{
@@ -193,7 +197,7 @@ body.practice-page .q-t{
   letter-spacing:-.015em;margin:24px 22px 0
 }
 body.practice-page .q-task{
-  font-family:Space,Arial,sans-serif;font-size:15px;line-height:1.55;letter-spacing:0;margin:16px 22px 0;max-width:62ch
+  font-family:Switzer,Space,Arial,sans-serif;font-size:15px;line-height:1.55;letter-spacing:0;margin:16px 22px 0;max-width:62ch
 }
 body.practice-page .q-task b{
   display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;margin-bottom:6px;opacity:.7
@@ -221,7 +225,7 @@ body.practice-page .qw-lab{
 }
 body.practice-page .qw-ans{
   display:block;border:2px solid var(--ink);border-radius:2px;background:transparent;color:var(--ink);
-  min-height:170px;padding:16px;font:15px/1.55 Space,Arial,sans-serif;margin:10px 22px 0;width:calc(100% - 44px)
+  min-height:170px;padding:16px;font:15px/1.55 Switzer,Space,Arial,sans-serif;margin:10px 22px 0;width:calc(100% - 44px)
 }
 body.practice-page .qw-h{
   font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;margin:26px 22px 0;opacity:.7
@@ -277,7 +281,7 @@ body.practice-page footer .pr-legal .micro{letter-spacing:.12em;text-transform:u
   }
   body.practice-page .pr-lock svg{width:19.4vw;max-width:none}
   body.practice-page .pr-lock-w{
-    display:block;font-family:Space,Arial,sans-serif;font-weight:700;line-height:.92;letter-spacing:-.02em;
+    display:block;font-family:Switzer,Space,Arial,sans-serif;font-weight:700;line-height:.92;letter-spacing:-.02em;
     font-size:calc(0.185 * 0.548 * 100vw);margin:0
   }
   body.practice-page .pr-open-line{position:absolute;left:17.1vw;bottom:9vw;font-size:26px;max-width:34ch}

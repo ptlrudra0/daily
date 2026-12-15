@@ -7,6 +7,10 @@
 
 @font-face{font-family:Space;src:url(assets/fonts/space.woff2) format('woff2');
   font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:Switzer;src:url(assets/fonts/switzer-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Switzer;src:url(assets/fonts/switzer-500.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:Switzer;src:url(assets/fonts/switzer-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:Switzer;src:url(assets/fonts/switzer-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:Fraunces;src:url(assets/fonts/fraunces.woff2) format('woff2');
   font-weight:300 700;font-style:normal;font-display:swap}
 
@@ -21,7 +25,7 @@
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
 body{margin:0;padding:12px;background:var(--ink);color:var(--ink);
-  font:16px/1.5 Space,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  font:16px/1.5 Switzer,Space,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer;background:var(--paper);
