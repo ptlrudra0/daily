@@ -2,17 +2,15 @@
    exam - Sky Grid system
    Tokens lifted from the reference stylesheet (final.css):
    ground #E6F1FA, ink #78351D, 1px ink lines, brown frame
-   (body background + padding), Space Grotesk UI, Fraunces display.
+   (body background + padding), Switzer UI and display.
    ============================================================ */
 
-@font-face{font-family:Space;src:url(assets/fonts/space.woff2) format('woff2');
-  font-weight:300 700;font-style:normal;font-display:swap}
-@font-face{font-family:Switzer;src:url(assets/fonts/switzer-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+
+@font-face{font-family:Switzer;src:url(assets/fonts/switzer-400.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;letter-spacing:-.03em}
 @font-face{font-family:Switzer;src:url(assets/fonts/switzer-500.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:Switzer;src:url(assets/fonts/switzer-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
 @font-face{font-family:Switzer;src:url(assets/fonts/switzer-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:Fraunces;src:url(assets/fonts/fraunces.woff2) format('woff2');
-  font-weight:300 700;font-style:normal;font-display:swap}
+
 
 :root{
   --ground:#E6F1FA;
@@ -24,8 +22,8 @@
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
-body{margin:0;padding:12px;background:var(--ink);color:var(--ink);
-  font:16px/1.5 Switzer,Space,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{font-weight:700;margin:0;padding:12px;background:var(--ink);color:var(--ink);
+  font:16px/1.5 Switzer,Switzer,Arial,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.03em}
 h1,h2,h3,p{margin:0}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer;background:var(--paper);
@@ -83,8 +81,8 @@ nav a:hover::after,nav a[aria-current]::after{transform:scaleX(1)}
   animation-duration:300s}
 @keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-33.333%,0,0)}}
 body.paused .clouds i{animation-play-state:paused}
-.sky-caption{position:absolute;left:8%;top:42%;background:var(--paper);
-  padding:10px 14px;font-family:Fraunces,Georgia,serif;font-size:34px;line-height:1.1;
+.sky-caption{font-weight:700;position:absolute;left:8%;top:42%;background:var(--paper);
+  padding:10px 14px;font-family:Switzer,Arial,sans-serif;font-size:34px;line-height:1.1;
   letter-spacing:-.03em}
 .motion-control{position:absolute;bottom:15px;right:15px;font-size:12px;padding:9px 12px;min-height:44px}
 /* Reduce Motion still gets a slow drift: a still sky reads as broken. */
@@ -102,7 +100,7 @@ body.paused .clouds i{animation-play-state:paused}
   padding:22px 20px;border-bottom:1px solid var(--ink);align-items:baseline;
   transition:background .2s var(--ease)}
 .paper:hover{background:var(--paper)}
-.paper h2{font:500 30px/1.05 Fraunces,Georgia,serif;letter-spacing:-.045em}
+.paper h2{font-weight:700;font:500 30px/1.05 Switzer,Arial,sans-serif;letter-spacing:-.03em}
 .paper .code{grid-column:1;font-size:12.5px;letter-spacing:.04em}
 .paper .date{grid-column:2;grid-row:1;font-size:12.5px;text-align:right;letter-spacing:.04em}
 .paper .figures{grid-column:1/-1;display:flex;gap:22px;margin-top:12px;
@@ -120,7 +118,7 @@ body.paused .clouds i{animation-play-state:paused}
 
 /* ---------- section head ---------- */
 .section-heading{display:flex;flex-direction:column;gap:16px;padding:44px 20px 26px}
-.section-heading h2{font:500 clamp(30px,6.4vw,54px)/1.02 Fraunces,Georgia,serif;letter-spacing:-.045em}
+.section-heading h2{font-weight:700;font:500 clamp(30px,6.4vw,54px)/1.02 Switzer,Arial,sans-serif;letter-spacing:-.03em}
 .section-heading p{font-size:15px;line-height:1.45;max-width:40ch}
 
 /* ---------- index sheet ---------- */
@@ -137,7 +135,7 @@ body.paused .clouds i{animation-play-state:paused}
 .paper-block{border-bottom:1px solid var(--ink)}
 .paper-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
   padding:24px 20px 12px}
-.paper-head h2{font:500 clamp(28px,6vw,44px)/1.02 Fraunces,Georgia,serif;letter-spacing:-.045em}
+.paper-head h2{font-weight:700;font:500 clamp(28px,6vw,44px)/1.02 Switzer,Arial,sans-serif;letter-spacing:-.03em}
 .paper-head .meta{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;text-align:right;
   font-variant-numeric:tabular-nums}
 .unit-head{display:flex;justify-content:space-between;gap:10px;padding:18px 20px 8px;
@@ -384,7 +382,7 @@ main{view-transition-name:content}
 .qpick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .qpick-btn{display:grid;gap:3px;text-align:left;padding:12px 14px;min-height:78px;background:transparent;
   border:1px solid rgba(120,53,29,.45);border-radius:0;cursor:pointer}
-.qpick-btn b{font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:500;line-height:1.1}
+.qpick-btn b{font-family:Switzer,Arial,sans-serif;font-size:21px;font-weight:700;line-height:1.1;letter-spacing:-.03em}
 .qpick-btn span{font-size:12px;line-height:1.3;opacity:.72}
 .qpick-btn .cnt{font-size:11px;font-style:normal;opacity:.55}
 .qpick-btn.now{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
