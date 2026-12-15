@@ -1269,3 +1269,19 @@ body.practice-page .s3-fig-l{font-size:11.5px;letter-spacing:.16em;text-transfor
   body.practice-page .s3-g-fig-n{font-size:clamp(80px,7vw,124px)}
   body.practice-page .s3-fig-n{font-size:clamp(160px,15vw,260px)}
 }
+
+/* review screen: the score card is ink on paper, the list and actions sit on the dark ground */
+body.practice-page .s3-score{background:#FBF8F1;color:#171717;border-radius:20px;padding:22px}
+body.practice-page .s3-score-b{color:#171717}
+body.practice-page .s3-score-s{color:rgba(23,23,23,.74);opacity:1}
+body.practice-page .s3-rows{gap:8px}
+body.practice-page .s3-row{border-color:rgba(247,244,240,.16);color:#F7F4F0;padding:14px 12px}
+body.practice-page .s3-row-n{color:rgba(255,255,255,.5);opacity:1}
+body.practice-page .s3-row-q{color:#F7F4F0}
+body.practice-page .s3-row-s{color:rgba(255,255,255,.72);opacity:1}
+body.practice-page .s3-row-s.ok{color:#8BD8A4}
+body.practice-page .s3-row-s.no{color:#EFA8C0}
+body.practice-page .s3-nav{flex-direction:column;gap:10px;max-width:420px;margin:26px auto 0}
+body.practice-page .s3-btn{border-radius:999px;min-height:56px;font:inherit;font-size:16px;font-weight:600;
+  color:rgba(247,244,240,.8);background:transparent;border:0}
+body.practice-page .s3-btn.go{background:#F7F4F0;color:#171717}
