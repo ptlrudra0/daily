@@ -1089,3 +1089,12 @@ body.practice-page .tipcard-p{font-size:15px;line-height:1.45;margin:10px 0 0;op
 }
 body.practice-page .tipcard-p{font-weight:400;opacity:.88}
 body.practice-page .tipcard-k{font-weight:600}
+
+/* tip is an aside, not a field: paper tone, ink text, same geometry */
+body.practice-page .tipcard,
+body.practice-page .tipcard[data-field="0"],
+body.practice-page .tipcard[data-field="1"],
+body.practice-page .tipcard[data-field="2"],
+body.practice-page .tipcard[data-field="3"]{--tipfield:#FBF8F1;background:#FBF8F1;color:#171717}
+body.practice-page .tipcard-k{opacity:.55}
+body.practice-page .tipcard-p{opacity:.82}
