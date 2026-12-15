@@ -14,10 +14,11 @@ function head(title,desc,current,opts){
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#E6F1FA">
+<meta name="theme-color" content="#FFE064">
 <script>document.documentElement.classList.add("js")</script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/switzer-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
@@ -358,6 +359,7 @@ const links = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Links moved to Materials</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="materials.html">
 <meta http-equiv="refresh" content="0; url=materials.html">
 <meta name="robots" content="noindex">
@@ -368,6 +370,9 @@ const links = `<!DOCTYPE html>
 `;
 fs.writeFileSync('index.html',home);
 fs.writeFileSync('topics.html',topics);
+const favBody = (prMark.sym.match(/^<svg[^>]*>([\s\S]*)<\/svg>$/) || [,''])[1]
+  .replace(/<symbol id="prMark"[^>]*>/,'<g>').replace(/<\/symbol>/,'</g>');
+fs.writeFileSync('assets/favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 121 130"><rect width="121" height="130" fill="#FFE064"/><g>'+favBody+'</g></svg>');
 fs.writeFileSync('materials.html',materials);
 fs.writeFileSync('practice.html',practice);
 fs.writeFileSync('links.html',links);
