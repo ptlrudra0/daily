@@ -178,6 +178,7 @@ function readSet(base, partsDir){
   }
   return qs;
 }
+const PRAC = JSON.parse(fs.readFileSync('data/ceuc103-practice-350.json','utf8'));
 const MCQ_DATA = readSet('data/ceuc103-mcq.json','data/mcq-parts');
 const MSQ_DATA = []; /* multiple-select retired from active practice on Rudy's instruction; data/ceuc103-msq.json kept in the repo */
 const SCEN_DATA = (function(){
@@ -212,79 +213,28 @@ const prMark = () => {
 const prMarkDefs = () => prMark.sym || '';
 const PRMARK = prMark();
 const practice = head('Practice \u00b7 CEUC103',
-  MCQ_DATA.length + ' single-answer MCQs on the CEUC103 syllabus. ' +
-  'One question at a time, with a review at the end.','Practice',
+  PRAC.meta.count + ' scenario questions across seven unit sets, one question at a time, with an index and a marking scheme.','Practice',
   {css:'practice.css?v=5', bodyClass:'practice-page'}) + `
   ${PRMARK ? prMarkDefs() : ''}
   <section class="pr-open" aria-label="Practice">
     <div class="pr-lock"><p class="pr-lock-w">Practice<br>CEUC103</p>${PRMARK}</div>
     <p class="pr-open-line">One question at a time, and your answer stays where you left it.</p>
-    <a class="pr-open-cta" href="#qsetup">Set your round</a>
+    <a class="pr-open-cta" href="#s3">Set your round</a>
   </section>
   <section class="pr-panels">
     <div class="pr-panel-brand">${prMark()}</div>
     <div class="pr-panel-lead">
       <h2>Practice, in rounds.</h2>
-      <p class="pr-lead-p">100 single-answer MCQs, 100 written scenarios and 24 applied problems across the seven units. Study practice only: the paper's own format is not published, so nothing here claims the exam uses these.</p>
-      <a class="pr-more" href="#qmode">See the sets</a>
+      <p class="pr-lead-p">350 scenario-based questions across the seven units: 15 one-mark MCQs and 35 written items in each unit set, 127 marks a set. One question at a time, an index to jump anywhere, and the marking scheme behind a button. Study practice only: the paper's own format is not published, so nothing here claims the exam uses these.</p>
+      <a class="pr-more" href="#s3">See the sets</a>
     </div>
   </section>
 
-  <section class="qsetup" id="qsetup" aria-label="Set up your practice">
-    <p class="qstep">1 \u00b7 What kind of questions?</p>
-    <div class="pr-dotfield">
-    <div class="qpick" id="qmode" role="group" aria-label="Question type">
-      <button class="qpick-btn now" type="button" data-mode="mcq" aria-pressed="true"><b>MCQ</b><span>One right answer</span><em class="cnt">${MCQ_DATA.length}</em></button>
-      <button class="qpick-btn" type="button" data-mode="written" aria-pressed="false"${WRITTEN_DATA.length?'':' disabled'}><b>Written</b><span>Longer answers</span><em class="cnt">${WRITTEN_DATA.length||'\u2014'}</em></button>
-      <button class="qpick-btn" type="button" data-mode="scenario" aria-pressed="false"${SCEN_DATA.length?'':' disabled'}><b>Scenarios</b><span>Apply it</span><em class="cnt">${SCEN_DATA.length||'\u2014'}</em></button>
-    </div>
-    </div>
-    <div class="qset" id="qset" role="group" aria-label="Which scenario set" hidden>
-      <span class="qstep-inline">Scenario set</span>
-      <button class="unit-chip now" type="button" data-set="all" aria-pressed="true">Both</button>
-      <button class="unit-chip" type="button" data-set="b1" aria-pressed="false">Batch 1 <span class="cnt">${SCEN_DATA.filter(q=>q.set==='b1').length}</span></button>
-      <button class="unit-chip" type="button" data-set="b2" aria-pressed="false">Batch 2 <span class="cnt">${SCEN_DATA.filter(q=>q.set==='b2').length}</span></button>
-    </div>
-    <p class="qstep">2 \u00b7 How many questions?</p>
-    <div class="qlen" id="qlen" role="group" aria-label="How many questions">
-      <button class="unit-chip" type="button" data-len="5">5</button>
-      <button class="unit-chip now" type="button" data-len="10" aria-pressed="true">10</button>
-      <button class="unit-chip" type="button" data-len="20">20</button>
-      <button class="unit-chip" type="button" data-len="50">50</button>
-      <button class="unit-chip" type="button" data-len="0">All</button>
-      <label class="qlen-c" for="qcustom">or type a number <input id="qcustom" type="number" min="1" max="${QUIZ_TOTAL}" step="1" inputmode="numeric" value="10"></label>
-    </div>
-    <p class="qstep">3 \u00b7 Which units? <span class="qstep-opt">optional</span></p>
-    <div class="qfilter" id="qfilter" role="group" aria-label="Filter by unit">
-      <button class="unit-chip now" type="button" data-unit="all" aria-pressed="true">All units</button>
-${UNIT_COUNTS.map(([u,n])=>`      <button class="unit-chip" type="button" data-unit="${u}" aria-pressed="false">Unit ${u} <span class="cnt">${n}</span></button>`).join('\n')}
-    </div>
-    <p class="qavail-line" id="qavail"></p>
-    <button class="qstart" id="qstart" type="button">Start practice</button>
+  <section class="s3" id="s3" aria-label="Practice">
+    <div id="s3view"></div>
   </section>
-  <div class="qrun" id="qrun" hidden>
-    <div class="quiz-bar" id="qbar">
-      <span class="readout" id="qpos">Question 1 of 10</span>
-      <span class="readout" id="qkind">MCQ</span>
-      <span class="readout" id="qscore" aria-live="polite">0 checked</span>
-      <button class="text-link plain" id="qsetup-back" type="button">Change setup</button>
-      <button class="text-link plain" id="qfinish" type="button">Finish and review</button>
-      <button class="qmap-toggle" id="qtoggle" type="button" aria-expanded="false">Jump to a question</button>
-      <div class="qmap" id="qmap" role="group" aria-label="Jump to a question"></div>
-      <span class="q-legend"><b class="fill">1</b>right <b>2</b>wrong <b style="border-style:dashed">3</b>not checked</span>
-    </div>
-    <div id="qstage"></div>
-    <div class="quiz-nav">
-      <button class="btn" id="qprev" type="button">Back</button>
-      <button class="btn" id="qnext" type="button">Next</button>
-    </div>
-  </div>
-  <div class="toolbar" id="qresettools" hidden>
-    <span class="readout">Session finished</span>
-    <button class="text-link plain" id="qreset" type="button">Start a new session</button>
-  </div>
-  <div id="qreview" hidden></div>
-  <script>window.QUIZ = {mcq: ${JSON.stringify(MCQ_DATA)}, written: ${JSON.stringify(WRITTEN_DATA)}, scenario: ${JSON.stringify(SCEN_DATA)}};</script>
+  <script>window.PRAC = ${JSON.stringify(PRAC)};</script>
+  <script src="pr350.js?v=1"></script>
 ` + `
 </main>
 <footer>
