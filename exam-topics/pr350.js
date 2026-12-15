@@ -125,11 +125,13 @@
         '<h2 class="qcard-h">'+esc(q.scenario)+'</h2>'+
         '<p class="qcard-sub">'+esc(q.task)+'</p>'+
         (isMcq||shown ? inset : '')+
-        '<p class="qcard-p">'+esc(para)+'</p>'+
         '<div class="qcard-act">'+
           '<button class="qcard-pill" type="button" data-act="'+act+'"'+dis+'>'+label+'</button>'+
         '</div>'+
-      '</article></div>';
+      '</article>'+
+      '<aside class="tipcard" data-field="'+((S.idx+1)%4)+'" aria-label="Tip">'+
+        '<p class="tipcard-k">Tip</p><p class="tipcard-p">'+esc(para)+'</p></aside>'+
+      '</div>';
   }
 
   function index(){

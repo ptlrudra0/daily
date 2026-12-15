@@ -1071,3 +1071,19 @@ body.practice-page .s3{padding:0 14px}
     grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;max-width:860px;margin:0 auto;padding:4px 0 28px;
   }
 }
+
+/* ---- tip block: the same card in the next colour of the cycle ---- */
+body.practice-page .tipcard{
+  width:100%;max-width:860px;margin:0 auto;padding:24px;border-radius:20px;
+  background:var(--tipfield,#EFA8E0);color:#171717;
+}
+body.practice-page .tipcard[data-field="0"]{--tipfield:#FFE064}
+body.practice-page .tipcard[data-field="1"]{--tipfield:#EFA8E0}
+body.practice-page .tipcard[data-field="2"]{--tipfield:#6884EF}
+body.practice-page .tipcard[data-field="3"]{--tipfield:#5EA562}
+body.practice-page .tipcard-k{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin:0}
+body.practice-page .tipcard-p{font-size:15px;line-height:1.45;margin:10px 0 0;opacity:.85;max-width:62ch}
+@media (min-width:900px){
+  body.practice-page .tipcard{padding:32px;border-radius:24px}
+  body.practice-page .tipcard-p{font-size:16px;margin-top:12px}
+}
