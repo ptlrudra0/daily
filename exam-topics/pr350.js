@@ -21,7 +21,7 @@
     var el=document.getElementById('s3'); if(el && el.scrollIntoView) el.scrollIntoView({block:'start'}); }
 
   function header(kicker,title,sub){
-    return '<div class="s3-head">'+(kicker?'<p class="s3-kicker">'+esc(kicker)+'</p>':'')+'<h2>'+esc(title)+'</h2>'+
+    return '<div class="s3-head">'+(kicker?'<p class="s3-kicker">'+esc(kicker)+'</p>':'')+'<h1>'+esc(title)+'</h1>'+
            (sub?'<p class="s3-sub">'+sub+'</p>':'')+'</div>';
   }
 
@@ -103,7 +103,7 @@
     root.innerHTML =
       '<div class="s3-bar">'+
         '<button class="s3-mini" type="button" data-act="home">Units</button>'+
-        '<span class="s3-count">Question '+(S.idx+1)+' of '+total+'</span>'+
+        '<span class="s3-count" aria-live="polite">Question '+(S.idx+1)+' of '+total+'</span>'+
         '<span class="s3-mk">'+q.marks+' mark'+(q.marks===1?'':'s')+'</span>'+
         '<button class="s3-mini'+(S.flags[q.id]?' on':'')+'" type="button" data-act="flag">'+(S.flags[q.id]?'Flagged':'Flag')+'</button>'+
         '<button class="s3-mini" type="button" data-act="index">Index</button>'+

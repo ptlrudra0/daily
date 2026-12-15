@@ -429,7 +429,7 @@ body.practice-page .pr-foot-mark{--pr-field:var(--y)}
 .s3 *{box-sizing:border-box}
 .s3-head{max-width:70ch;margin:0 auto var(--s4)}
 .s3-kicker{margin:0 0 var(--s1);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
-.s3 h2{margin:0;font-size:clamp(30px,4.4vw,48px);font-weight:700;letter-spacing:-.03em;line-height:.98;text-wrap:balance}
+.s3 h1{margin:0;font-size:clamp(30px,4.4vw,48px);font-weight:700;letter-spacing:-.03em;line-height:.98;text-wrap:balance}
 
 .s3-count,.s3-mk,.s3-cell,.s3-set-n,.s3-row-n,.s3-score-b,.s3-len,.s3-g-m{font-variant-numeric:tabular-nums}
 .s3-sub{margin:var(--s2) 0 0;font-size:clamp(15px,1.5vw,18px);line-height:1.5;max-width:62ch;opacity:.82}
@@ -676,7 +676,7 @@ body.practice-page .pr-foot-mark{--pr-field:var(--y)}
   .s3-mk{white-space:nowrap}
   .s3-bar .s3-count{flex:1 1 100%;order:-1}
   .s3-card{padding:var(--s3) var(--s2)}
-  .s3 h2{font-size:26px}
+  .s3 h1{font-size:26px}
   .s3-scen{font-size:17px}
   .s3-task{font-size:15px}
 }
