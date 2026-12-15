@@ -1,0 +1,191 @@
+{
+  "meta": {
+    "subject": "CEUC103 Computer Programming Foundation",
+    "title": "Scenario practice batch 2",
+    "count": 12,
+    "marks_total": 34,
+    "basis": "Adapted from the CPF Unit 2 and Unit 3 question banks in the Classroom, which are written as situations rather than definitions. Scenarios are reworded, answers are ours, and no teacher answer key is reproduced.",
+    "source_map": "Unit 2 bank Q6 -> paradigm choice; Q3 -> language level; Q12 -> linker and undefined reference; Q5 -> debugger; Q11 -> syntax against logical error; Q14 -> metaprogramming trade-off; Q15 -> reflective programming. Unit 3 bank Q1 -> data categories; Q11 -> record field classification; Q17 and Q18 -> loop choice; Q7 and Q19 -> two-dimensional table; Q20 -> text against number.",
+    "label": "Study practice only. Adapted from his course material, not an official paper."
+  },
+  "questions": [
+    {
+      "id": "scn2-001",
+      "source": "Unit 2 bank Q6 (paradigm choice for a large system)",
+      "unit": "U2",
+      "syllabus_ref": "2.1",
+      "marks": 3,
+      "scenario": "A development team is building a large system with many interacting entities, where related behaviour must be reused across the system. One group argues for a procedural design and another for an object-oriented one.",
+      "task": "Recommend a paradigm, give two reasons, and name one cost the team should expect from the choice.",
+      "solution": "Object-oriented is the better fit: the system is described by entities that hold their own data and behaviour, and related behaviour can be reused through inheritance or composition instead of being rewritten per procedure. The cost is a steeper design effort up front and more structure to maintain than a set of procedures. Procedural design would suit a smaller, computation-centred program better.",
+      "marking_points": [
+        "1 mark for recommending object-oriented with the entities argument",
+        "1 mark for the reuse argument",
+        "1 mark for naming a real cost of the choice"
+      ]
+    },
+    {
+      "id": "scn2-002",
+      "source": "Unit 2 bank Q3 (closest representation to hardware)",
+      "unit": "U2",
+      "syllabus_ref": "2.2",
+      "marks": 2,
+      "scenario": "A programmer must work with a representation closest to what the processor actually executes, for a routine that has to control hardware directly.",
+      "task": "Choose between machine-level language, assembly language and a higher-level language, and give one reason for the choice.",
+      "solution": "Assembly language: it maps almost directly onto the processor's own instructions and registers, so the programmer controls exactly what the hardware does, while machine code would mean writing binary opcodes by hand. A higher-level language hides the hardware detail that this routine needs.",
+      "marking_points": [
+        "1 mark for choosing assembly language",
+        "1 mark for the reason: direct control of instructions and registers"
+      ]
+    },
+    {
+      "id": "scn2-003",
+      "source": "Unit 2 bank Q12 (undefined reference at build time)",
+      "unit": "U2",
+      "syllabus_ref": "2.5",
+      "marks": 3,
+      "scenario": "A student builds a program that calls printf and the build stops with an error saying the reference to printf is undefined. The source file compiles without complaint.",
+      "task": "Identify the stage that failed, explain what that stage does, and say what the error means.",
+      "solution": "The linker failed. Compilation produced an object file in which the call to printf is an unresolved reference, because printf lives in the C library and not in the student's source. The linker joins object files with the library to resolve those references, and the error means it could not find the definition, which usually points to a missing library or a misspelled name.",
+      "marking_points": [
+        "1 mark for identifying the linker",
+        "1 mark for explaining that it resolves references between object files and libraries",
+        "1 mark for saying the definition of printf was not found"
+      ]
+    },
+    {
+      "id": "scn2-004",
+      "source": "Unit 2 bank Q5 (locating a logical problem)",
+      "unit": "U2",
+      "syllabus_ref": "2.4",
+      "marks": 2,
+      "scenario": "A program runs to completion but produces wrong values in one calculation. The programmer wants to pause at that point and watch the variables change.",
+      "task": "Name the tool to use and say what it lets the programmer do.",
+      "solution": "A debugger: it runs the program under control, stops at a breakpoint on the suspect line, and shows each variable's value as the code steps forward, which is how the first wrong value is found.",
+      "marking_points": [
+        "1 mark for the debugger",
+        "1 mark for breakpoints and watching values"
+      ]
+    },
+    {
+      "id": "scn2-005",
+      "source": "Unit 2 bank Q11 (rule-breaking against wrong reasoning)",
+      "unit": "U2",
+      "syllabus_ref": "2.7",
+      "marks": 3,
+      "scenario": "Two students submit programs. The first contains an instruction that breaks the rules of the language. The second obeys every rule but computes the wrong result because its reasoning is wrong.",
+      "task": "Distinguish the two error categories, give one example of each, and say when each is detected.",
+      "solution": "The first is a syntax or semantic error: the compiler rejects it before the program runs, for example a missing semicolon or an undeclared variable. The second is a logical error: it compiles and runs, and only testing against a known answer exposes it, for example dividing by n-1 instead of n when averaging.",
+      "marking_points": [
+        "1 mark for naming the compile-time category with an example",
+        "1 mark for naming the logical category with an example",
+        "1 mark for when each is detected"
+      ]
+    },
+    {
+      "id": "scn2-006",
+      "source": "Unit 2 bank Q14 (code generation to cut repetitive work)",
+      "unit": "U2",
+      "syllabus_ref": "2.1",
+      "marks": 3,
+      "scenario": "A team plans to generate repetitive source code automatically instead of writing it by hand, using a metaprogramming approach.",
+      "task": "State one major advantage and one major difficulty of doing this, and say what the team should check before adopting it.",
+      "solution": "Advantage: the repetitive part is written once as a generator, so changes are made in one place and the generated code stays consistent. Difficulty: generated code is harder to read, debug and review, and a fault in the generator appears everywhere it was used. Before adopting it, the team should check that the generated code can be traced back to its source and that the build regenerates it reliably.",
+      "marking_points": [
+        "1 mark for a concrete advantage",
+        "1 mark for a concrete difficulty",
+        "1 mark for what to check before adopting"
+      ]
+    },
+    {
+      "id": "scn2-007",
+      "source": "Unit 2 bank Q15 (a program that inspects its own behaviour)",
+      "unit": "U2",
+      "syllabus_ref": "2.1",
+      "marks": 5,
+      "scenario": "A tool must inspect its own structure while it runs and change its behaviour based on what it finds, for example choosing which routine to call from the names it discovers at run time.",
+      "task": "Evaluate how reflective programming supports this, name one trade-off, and say how it differs from a plain procedural design.",
+      "solution": "Reflective programming lets a program examine its own classes, methods and properties at run time and act on that information, so the routine to call can be chosen from a name rather than fixed when the program was written. In C the nearest equivalent is a table of function pointers selected by a key. The trade-off is performance and safety: reflection is slower than a direct call and moves errors from compile time to run time. A procedural design has none of that flexibility: the call graph is fixed when the code is written, which is faster and easier to reason about.",
+      "marking_points": [
+        "1 mark for what reflection allows at run time",
+        "1 mark for the C equivalent or a concrete mechanism",
+        "1 mark for the performance or safety trade-off",
+        "1 mark for contrasting with the fixed call graph of a procedural design",
+        "1 mark for a clear overall evaluation"
+      ]
+    },
+    {
+      "id": "scn2-008",
+      "source": "Unit 3 bank Q1 (choosing data categories)",
+      "unit": "U3",
+      "syllabus_ref": "3.1",
+      "marks": 2,
+      "scenario": "A form stores a temperature reading that may contain a fractional part, and a count of items in a box that is always a whole number.",
+      "task": "Choose a data category for each value and give one reason.",
+      "solution": "Temperature: a floating-point type such as float or double, because the fractional part must be preserved. Item count: an integer type, because the value is always whole and integer arithmetic is exact for counting.",
+      "marking_points": [
+        "1 mark for the floating-point choice with its reason",
+        "1 mark for the integer choice with its reason"
+      ]
+    },
+    {
+      "id": "scn2-009",
+      "source": "Unit 3 bank Q11 (classifying record fields)",
+      "unit": "U3",
+      "syllabus_ref": "3.1",
+      "marks": 3,
+      "scenario": "A student record holds an identification number, an age and a percentage.",
+      "task": "Classify each value into a data category and give one reason for each classification.",
+      "solution": "Identification number: an integer, or a string if it has leading zeros or letters, because it is a whole value that is never used in arithmetic. Age: an integer, because it is counted in whole years. Percentage: a floating-point value, because it can carry a fractional part such as 78.5.",
+      "marking_points": [
+        "1 mark for the identification number with its reason",
+        "1 mark for the age",
+        "1 mark for the percentage"
+      ]
+    },
+    {
+      "id": "scn2-010",
+      "source": "Unit 3 bank Q17 and Q18 (loop choice)",
+      "unit": "U3",
+      "syllabus_ref": "3.1",
+      "marks": 3,
+      "scenario": "One part of a program must keep accepting values until the user enters a terminating value. Another part must process exactly 20 records.",
+      "task": "Compare entry-controlled and exit-controlled loops, then choose the loop for each part and justify the choice.",
+      "solution": "An entry-controlled loop, while or for, tests the condition before the body, so the body may run zero times. An exit-controlled do-while tests after the body, so the body always runs at least once. Accepting values until a terminator suits a while loop, because the test belongs at the top and the loop may legitimately run zero times. Processing exactly 20 records suits a for loop, because the count is known and the initialisation, test and update belong together.",
+      "marking_points": [
+        "1 mark for the entry-controlled definition",
+        "1 mark for the exit-controlled definition",
+        "1 mark for choosing while for the terminator and for for the fixed count, with the reason"
+      ]
+    },
+    {
+      "id": "scn2-011",
+      "source": "Unit 3 bank Q7 and Q19 (a six by four table)",
+      "unit": "U3",
+      "syllabus_ref": "3.2, 3.3",
+      "marks": 3,
+      "scenario": "A table stores values in 6 rows and 4 columns, and a program must reach one particular cell.",
+      "task": "State how many elements the table holds, explain why two indices are needed, and give the row-major position of the cell in row 2, column 1 (counting from 0).",
+      "solution": "6 x 4 = 24 elements. Two indices are needed because the position depends on both the row and the column: the first index selects the row and the second selects the column within it, which is what maps a two-dimensional layout onto a one-dimensional memory. In row-major order each row holds 4 elements, so row 2, column 1 sits at 2 x 4 + 1 = 9.",
+      "marking_points": [
+        "1 mark for 24 elements",
+        "1 mark for explaining the two indices",
+        "1 mark for the row-major position 9"
+      ]
+    },
+    {
+      "id": "scn2-012",
+      "source": "Unit 3 bank Q20 (the characters 25 as text and as a number)",
+      "unit": "U3",
+      "syllabus_ref": "3.5",
+      "marks": 2,
+      "scenario": "One program reads the characters 25 into a string and another reads 25 into an integer. Both look the same on screen.",
+      "task": "Say what differs in storage and what the program must do to treat the string version as a number.",
+      "solution": "The string holds two characters, the digit codes for 2 and 5, followed by the terminating null, so three bytes. The integer holds one binary value, 25. To use the string as a number the program must convert it, for example with atoi or with the arithmetic of subtracting '0' digit by digit, which gives the value 25.",
+      "marking_points": [
+        "1 mark for the storage difference",
+        "1 mark for the conversion and how it is done"
+      ]
+    }
+  ]
+}

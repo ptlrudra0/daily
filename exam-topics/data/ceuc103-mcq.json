@@ -62,7 +62,7 @@
       "unit": 1,
       "unit_title": "Problem solving and algorithmic reasoning",
       "syllabus_ref": "1.2",
-      "question": "In problem solving, decomposition means:",
+      "question": "A student is given one large problem and splits it into four smaller steps, each with its own input and output. What is this step called?",
       "options": [
         "Removing steps that look unnecessary",
         "Splitting the work between two compilers",
@@ -152,7 +152,7 @@
       "unit": 1,
       "unit_title": "Problem solving and algorithmic reasoning",
       "syllabus_ref": "1.6",
-      "question": "Manual tracing is used to:",
+      "question": "A program compiles and runs but prints a wrong result. The teacher asks the student to follow each variable's value on paper, step by step, until the values stop matching the expected ones. What is this practice called?",
       "options": [
         "Follow each variable's value step by step to find where the result goes wrong",
         "Make the compiler run faster",
@@ -197,7 +197,7 @@
       "unit": 2,
       "unit_title": "Programming paradigms and language processing",
       "syllabus_ref": "2.2",
-      "question": "Assembly language differs from machine language because it uses:",
+      "question": "A programmer opens an assembly listing and sees MOV and ADD instead of binary codes. Why does assembly look like that?",
       "options": [
         "Only English sentences",
         "No registers at all",
@@ -257,7 +257,7 @@
       "unit": 2,
       "unit_title": "Programming paradigms and language processing",
       "syllabus_ref": "2.5",
-      "question": "The loader's job is to:",
+      "question": "A program has been compiled and linked. Before it can run, something copies the executable from disk into memory. Which program does that?",
       "options": [
         "Replace macros with text",
         "Convert source code into object code",
@@ -272,7 +272,7 @@
       "unit": 2,
       "unit_title": "Programming paradigms and language processing",
       "syllabus_ref": "2.5",
-      "question": "Fetch, decode and execute are the three stages of:",
+      "question": "A processor takes the next instruction, works out what operation it is, carries it out, and then repeats. What is this repeating sequence called?",
       "options": [
         "The instruction cycle",
         "The compiler's optimisation phase",
@@ -317,7 +317,7 @@
       "unit": 2,
       "unit_title": "Programming paradigms and language processing",
       "syllabus_ref": "2.9",
-      "question": "Defensive coding in C means:",
+      "question": "A function returns NULL when a file cannot be opened, and the programmer checks that result before using the stream. What is this habit called?",
       "options": [
         "Writing as few comments as possible",
         "Using only global variables",
@@ -377,7 +377,7 @@
       "unit": 3,
       "unit_title": "Programming constructs and modularization",
       "syllabus_ref": "3.1",
-      "question": "What is the value of 2 + 3 * 4?",
+      "question": "A student writes printf(\"%d\", 2 + 3 * 4); on the exam paper. What is printed?",
       "options": [
         "24",
         "9",
@@ -392,7 +392,7 @@
       "unit": 3,
       "unit_title": "Programming constructs and modularization",
       "syllabus_ref": "3.1",
-      "question": "Which operator has higher precedence?",
+      "question": "In the expression 2 + 3 * 4 the multiplication is carried out before the addition. Which rule explains that order?",
       "options": [
         "* over +",
         "+ over *",
@@ -407,7 +407,7 @@
       "unit": 3,
       "unit_title": "Programming constructs and modularization",
       "syllabus_ref": "3.1",
-      "question": "int x = 5; x += 3; what is x now?",
+      "question": "A student writes int x = 5; and then x += 3; in the next statement. What does printf(\"%d\", x) print?",
       "options": [
         "3",
         "8",
@@ -572,7 +572,7 @@
       "unit": 3,
       "unit_title": "Programming constructs and modularization",
       "syllabus_ref": "3.5",
-      "question": "What does strlen(\"exam\") return?",
+      "question": "A program stores \"exam\" in a character array and then calls strlen on it. What does the call return?",
       "options": [
         "4",
         "5",
@@ -587,7 +587,7 @@
       "unit": 3,
       "unit_title": "Programming constructs and modularization",
       "syllabus_ref": "3.5",
-      "question": "What is the value of sizeof(\"exam\")?",
+      "question": "The same program then prints sizeof(\"exam\"). What value appears?",
       "options": [
         "4",
         "5",
@@ -602,7 +602,7 @@
       "unit": 3,
       "unit_title": "Programming constructs and modularization",
       "syllabus_ref": "3.5",
-      "question": "Which library function compares two strings?",
+      "question": "A login screen must decide whether the name typed matches the stored name. Which library function does that comparison?",
       "options": [
         "strlen",
         "strcpy",
@@ -617,7 +617,7 @@
       "unit": 3,
       "unit_title": "Programming constructs and modularization",
       "syllabus_ref": "3.2",
-      "question": "Binary search requires that the array is:",
+      "question": "A program uses binary search on an array of marks and returns wrong positions, because the marks are stored in the order the students entered them. Which requirement did the program break?",
       "options": [
         "Filled with distinct values",
         "Of even length",
@@ -842,7 +842,7 @@
       "unit": 4,
       "unit_title": "Programming modularization",
       "syllabus_ref": "4.3",
-      "question": "With fact(n) = n * fact(n-1) and fact(0) = 1, what is fact(4)?",
+      "question": "A recursive function is defined as fact(n) = n * fact(n - 1), with fact(0) = 1. A student calls fact(4). What value comes back?",
       "options": [
         "120",
         "12",
@@ -902,7 +902,7 @@
       "unit": 5,
       "unit_title": "Data organization and memory management",
       "syllabus_ref": "5.1",
-      "question": "int x = 4; int *p = &x; *p = 9; what is x now?",
+      "question": "A student writes int x = 4; int *p = &x; and then *p = 9; What does printf(\"%d\", x) print?",
       "options": [
         "Undefined",
         "4",
@@ -962,7 +962,7 @@
       "unit": 5,
       "unit_title": "Data organization and memory management",
       "syllabus_ref": "5.3",
-      "question": "Memory returned by malloc comes from:",
+      "question": "A program calls malloc while it is running. Where does the memory it receives come from?",
       "options": [
         "The register file",
         "The stack",
@@ -992,7 +992,7 @@
       "unit": 5,
       "unit_title": "Data organization and memory management",
       "syllabus_ref": "5.4",
-      "question": "For int x = 5; int *p = &x; int **pp = &p; what is **pp?",
+      "question": "A student writes int x = 5; int *p = &x; int **pp = &p; What does printf(\"%d\", **pp) print?",
       "options": [
         "5",
         "The size of a pointer",
@@ -1037,7 +1037,7 @@
       "unit": 5,
       "unit_title": "Data organization and memory management",
       "syllabus_ref": "5.6",
-      "question": "After free(p), the pointer p should be:",
+      "question": "A function frees a block and the program then keeps using the same pointer. What should have been done to the pointer immediately after free?",
       "options": [
         "Left as it is and reused",
         "Incremented",
@@ -1052,7 +1052,7 @@
       "unit": 5,
       "unit_title": "Data organization and memory management",
       "syllabus_ref": "5.6",
-      "question": "In C, memory obtained from malloc is released:",
+      "question": "A function allocates a block with malloc and returns without freeing it. How is that block released?",
       "options": [
         "Only by calling free",
         "When the program is compiled again",
@@ -1067,7 +1067,7 @@
       "unit": 5,
       "unit_title": "Data organization and memory management",
       "syllabus_ref": "5.3",
-      "question": "malloc returns:",
+      "question": "A student stores the result of malloc in a pointer and asks what kind of value came back. What does malloc return?",
       "options": [
         "The number of bytes allocated",
         "A void pointer that must be checked against NULL",
@@ -1142,7 +1142,7 @@
       "unit": 6,
       "unit_title": "Data modeling",
       "syllabus_ref": "6.1",
-      "question": "What does typedef struct { int x, y; } Point; create?",
+      "question": "A programmer writes typedef struct { int x, y; } Point; and then declares Point p1; What has the typedef done?",
       "options": [
         "A function returning a structure",
         "A new structure variable named Point",
@@ -1277,7 +1277,7 @@
       "unit": 6,
       "unit_title": "Data modeling",
       "syllabus_ref": "6.4",
-      "question": "What is sp->roll equivalent to?",
+      "question": "A function receives struct Student *sp and must read the roll member through it. Which expression does the function use?",
       "options": [
         "&sp.roll",
         "sp.(*roll)",
@@ -1382,7 +1382,7 @@
       "unit": 7,
       "unit_title": "Advanced concepts",
       "syllabus_ref": "7.2",
-      "question": "Aliasing means:",
+      "question": "Two pointers in a program hold the address of the same block of memory. What is that situation called?",
       "options": [
         "Memory is freed twice",
         "An array has two dimensions",
@@ -1397,7 +1397,7 @@
       "unit": 7,
       "unit_title": "Advanced concepts",
       "syllabus_ref": "7.3",
-      "question": "In this course's terms, division by zero during execution is:",
+      "question": "A program divides by a variable that turns out to be zero while it runs, and the instruction itself fails. How is that event classified in this course?",
       "options": [
         "An interrupt",
         "A compile-time error",
@@ -1457,7 +1457,7 @@
       "unit": 7,
       "unit_title": "Advanced concepts",
       "syllabus_ref": "7.6",
-      "question": "Why must the value returned by fopen be checked?",
+      "question": "A program tries to open a file that does not exist and then passes the result straight to fscanf. Which check was missing?",
       "options": [
         "It is always NULL",
         "It returns the file size",
@@ -1472,7 +1472,7 @@
       "unit": 7,
       "unit_title": "Advanced concepts",
       "syllabus_ref": "7.6",
-      "question": "What does fclose do?",
+      "question": "A program has finished writing records and calls fclose on the stream. What does that call do?",
       "options": [
         "Flushes buffered data and releases the file",
         "Deletes the file",
@@ -1502,7 +1502,7 @@
       "unit": 7,
       "unit_title": "Advanced concepts",
       "syllabus_ref": "7.5",
-      "question": "Direct access file organisation requires that:",
+      "question": "A program must jump straight to record 500 of a data file without reading the first 499. What must the file organisation provide?",
       "options": [
         "The file is opened in text mode",
         "Records are stored as characters",

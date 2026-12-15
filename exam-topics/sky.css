@@ -396,3 +396,19 @@ main{view-transition-name:content}
   .qpick-btn span{font-size:11px}
   .qstart{min-height:56px;font-size:16px}
 }
+
+/* ---------- written + scenario questions ---------- */
+.q-task{margin-top:12px}
+.q-task b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:400;opacity:.7;margin-bottom:4px}
+.qw-lab{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-top:18px}
+.qw-ans{width:100%;margin-top:8px;padding:12px;border:1px solid rgba(120,53,29,.55);background:var(--paper);
+  font:inherit;font-size:15px;line-height:1.5;color:var(--ink);border-radius:0;min-height:132px;resize:vertical}
+.qw-h{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-top:18px}
+.qw-mp{margin:8px 0 0;padding-left:18px}
+.qw-mp li{margin:6px 0;font-size:15px;line-height:1.5}
+.qw-note{font-size:12px;opacity:.65;margin-top:16px}
+.chip.rev{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.qw-sol .why{margin-top:6px}
+
+.qset{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%;margin-top:10px}
+.qstep-inline{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}

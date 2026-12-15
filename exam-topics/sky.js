@@ -107,13 +107,26 @@
 
   var picks = items.map(function(){ return []; });
   var checked = items.map(function(){ return false; });
+  var attempts = items.map(function(){ return ''; });
+  var revealed = items.map(function(){ return false; });
   var unit = 'all';
   var mode = 'mcq';
   (window.QUIZ.written || []).forEach(function(q){
     items.push({id:q.id, unit:q.unit, ut:q.unit_title||q.topic||'', q:q.question||q.prompt, o:[],
-      a:[], why:q.solution||q.marking_points||q.answer||'', multi:false, w:true, marks:q.marks||null});
+      a:[], why:q.solution||'', mp:q.marking_points||[], multi:false, w:true, sc:false,
+      marks:q.marks||null, ref:q.syllabus_ref||''});
   });
+  (window.QUIZ.scenario || []).forEach(function(q){
+    items.push({id:q.id, unit:+String(q.unit).replace(/\D/g,''), ut:'Scenario' + (q.source ? ' \u00b7 ' + q.source : ''),
+      q:q.scenario||'', task:q.task||'', o:[], a:[], why:q.solution||'', mp:q.marking_points||[],
+      multi:false, w:true, sc:true, set:q.set||'b1', marks:q.marks||null, ref:q.syllabus_ref||''});
+  });
+  picks = items.map(function(){ return []; });
+  checked = items.map(function(){ return false; });
+  attempts = items.map(function(){ return ''; });
+  revealed = items.map(function(){ return false; });
   var want = 10;
+  var scset = 'all';
   var list = items.map(function(_, i){ return i; });
   var at = 0;
 
@@ -168,7 +181,8 @@
   function isRight(i){ return checked[i] && same(picks[i].slice().sort(), items[i].a); }
 
   function inMode(it){
-    if(mode === 'written') return !!it.w;
+    if(mode === 'written') return !!it.w && !it.sc;
+    if(mode === 'scenario'){ if(!it.sc) return false; if(scset !== 'all' && it.set !== scset) return false; return true; }
     if(it.w) return false;
     return true;
   }
@@ -188,10 +202,10 @@
   function syncLabels(available){
     var modeBox = document.getElementById('qmode');
     if(modeBox){
-      var n = {all:0, mcq:0, msq:0, written:0}, per = {all:0, mcq:0, msq:0, written:0};
+      var n = {all:0, mcq:0, msq:0, written:0, scenario:0}, per = {all:0, mcq:0, msq:0, written:0, scenario:0};
       items.forEach(function(it){
-        n.all++; if(it.w) n.written++; else if(it.multi) n.msq++; else n.mcq++;
-        if(unit === 'all' || it.unit === unit){ per.all++; if(it.w) per.written++; else if(it.multi) per.msq++; else per.mcq++; }
+        n.all++; if(it.sc) n.scenario++; else if(it.w) n.written++; else if(it.multi) n.msq++; else n.mcq++;
+        if(unit === 'all' || it.unit === unit){ per.all++; if(it.sc) per.scenario++; else if(it.w) per.written++; else if(it.multi) per.msq++; else per.mcq++; }
       });
       [].slice.call(modeBox.querySelectorAll('[data-mode]')).forEach(function(x){
         var m = x.getAttribute('data-mode');
@@ -227,13 +241,34 @@
         ci.disabled = available === 0;
         if(want > 0) ci.value = String(Math.min(want, available)); else ci.value = '';
       }
+      syncSetRow();
       var av = document.getElementById('qavail');
       if(av){
-        var label = mode === 'written' ? 'written answers' : 'single answer';
+        var label = mode === 'scenario' ? 'scenario problems' : (mode === 'written' ? 'written answers' : 'single answer');
         av.textContent = available + ' available \u00b7 ' + (unit === 'all' ? 'all units' : 'Unit ' + unit) +
           ' \u00b7 ' + label + (want > 0 && want < available ? ' \u00b7 this session ' + want : '');
       }
     }
+  }
+
+  var setBox = document.getElementById('qset');
+  if(document.readyState !== 'loading'){ /* noop */ }
+  function syncSetRow(){
+    if(!setBox) return;
+    setBox.hidden = (mode !== 'scenario');
+    [].slice.call(setBox.querySelectorAll('[data-set]')).forEach(function(x){
+      var on = x.getAttribute('data-set') === scset;
+      x.classList.toggle('now', on); x.setAttribute('aria-pressed', String(on));
+    });
+  }
+  if(setBox){
+    [].slice.call(setBox.querySelectorAll('[data-set]')).forEach(function(b2){
+      b2.addEventListener('click', function(){
+        scset = b2.getAttribute('data-set');
+        syncSetRow(); rebuildList(); at = 0;
+        host.hidden = false; render(); tally();
+      });
+    });
   }
 
   var custom = document.getElementById('qcustom');
@@ -273,7 +308,10 @@
     for(var k=0;k<list.length;k++){
       var i = list[k], cls = 'chip';
       if(k === at) cls += ' now';
-      if(checked[i]) cls += isRight(i) ? ' right' : ' wrong';
+      if(items[i].w){
+        if(revealed[i]) cls += ' rev';
+        else if(attempts[i]) cls += ' held';
+      } else if(checked[i]) cls += isRight(i) ? ' right' : ' wrong';
       else if(picks[i].length) cls += ' held';
       html += '<button class="' + cls + '" type="button" data-go="' + k + '" aria-label="Question ' + (k+1) +
               '"' + (k === at ? ' aria-current="true"' : '') + '>' + (k+1) + '</button>';
@@ -286,13 +324,16 @@
 
   function tally(){
     if(!readout) return;
-    var done = 0, right = 0;
+    var done = 0, right = 0, written = 0;
     for(var k=0;k<list.length;k++){
       var i = list[k];
+      if(items[i].w){ written++; if(revealed[i]) done++; continue; }
       if(!checked[i]) continue;
       done++; if(isRight(i)) right++;
     }
-    readout.textContent = done + ' of ' + list.length + ' checked' + (done ? ' \u00b7 ' + right + ' right' : '');
+    readout.textContent = written
+      ? done + ' of ' + list.length + ' revealed'
+      : done + ' of ' + list.length + ' checked' + (done ? ' \u00b7 ' + right + ' right' : '');
   }
 
   function paintOptions(){
@@ -321,7 +362,42 @@
   function render(){
     var i = list[at], it = items[i];
     if(pos) pos.textContent = 'Question ' + (at+1) + ' of ' + list.length;
-    if(kind) kind.textContent = it.multi ? 'Choose all that apply' : 'One answer';
+    if(kind) kind.textContent = it.w ? (it.marks ? it.marks + ' marks' : 'Written') : (it.multi ? 'Choose all that apply' : 'One answer');
+    if(it.w){
+      var w = '<section class="q qw">' +
+        '<div class="q-head"><span class="q-n">' + (at+1 < 10 ? '0' : '') + (at+1) + '</span>' +
+        '<span class="q-u">Unit ' + it.unit + (it.ut ? ' \u00b7 ' + esc(it.ut) : '') + '</span>' +
+        '<span class="q-u">' + (it.marks ? it.marks + ' mark' + (it.marks > 1 ? 's' : '') : 'written') + '</span></div>' +
+        '<p class="q-t">' + esc(it.q) + '</p>' +
+        (it.task ? '<p class="q-t q-task"><b>Your task</b> ' + esc(it.task) + '</p>' : '') +
+        '<label class="qw-lab" for="qw-ans">Your answer</label>' +
+        '<textarea id="qw-ans" class="qw-ans" rows="6" spellcheck="false" placeholder="Write your answer here. Nothing is graded automatically.">' + esc(attempts[i]) + '</textarea>' +
+        '<button class="msq-check qw-reveal" type="button">' + (revealed[i] ? 'Solution shown' : 'Show the worked solution') + '</button>' +
+        '<div class="qw-sol"' + (revealed[i] ? '' : ' hidden') + '>' +
+          '<p class="qw-h">Worked solution</p><p class="why">' + esc(it.why) + '</p>' +
+          (it.mp && it.mp.length ? '<p class="qw-h">Marking points \u00b7 ' + (it.marks || it.mp.length) + ' marks</p><ul class="qw-mp">' +
+            it.mp.map(function(p){ return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' : '') +
+        '</div>' +
+        '<p class="qw-note">Practice only, and nothing here is marked automatically. Compare your answer with the marking points above.</p>' +
+        '</section>';
+      host.innerHTML = w;
+      var ta = host.querySelector('#qw-ans');
+      if(ta){
+        ta.addEventListener('input', function(){ attempts[i] = ta.value; chips(); });
+      }
+      var rev = host.querySelector('.qw-reveal');
+      if(rev){
+        rev.disabled = revealed[i];
+        rev.addEventListener('click', function(){
+          revealed[i] = true; attempts[i] = ta ? ta.value : attempts[i];
+          render(); tally(); chips();
+        });
+      }
+      chips(); tally();
+      if(prev) prev.disabled = at === 0;
+      if(next) next.disabled = at === list.length - 1;
+      return;
+    }
     var html = '<section class="q">' +
       '<div class="q-head"><span class="q-n">' + (at+1 < 10 ? '0' : '') + (at+1) + '</span>' +
       '<span class="q-u">Unit ' + it.unit + ' \u00b7 ' + esc(it.ut) + '</span>' +
@@ -427,8 +503,26 @@
 
   if(finish) finish.addEventListener('click', function(){
     var mcq = 0, mcqRight = 0, msq = 0, msqRight = 0, rows = '';
+    var wrn = 0, scn = 0, revd = 0;
     list.forEach(function(i, k){
       var it = items[i], right = isRight(i);
+      if(it.w){
+        if(it.sc) scn++; else wrn++;
+        if(revealed[i]) revd++;
+        var mineW = attempts[i] ? esc(attempts[i]).replace(/\n/g, '<br>') : 'nothing written';
+        rows += '<section class="q rev qw' + (revealed[i] ? ' ok' : '') + '">' +
+          '<div class="q-head"><span class="q-n">' + (k+1 < 10 ? '0' : '') + (k+1) + '</span>' +
+          '<span class="q-u">Unit ' + it.unit + (it.ut ? ' \u00b7 ' + esc(it.ut) : '') + '</span>' +
+          '<span class="q-u">' + (it.marks ? it.marks + ' mark' + (it.marks > 1 ? 's' : '') : 'written') + '</span></div>' +
+          '<p class="q-t">' + esc(it.q) + '</p>' +
+          (it.task ? '<p class="q-t q-task"><b>Your task</b> ' + esc(it.task) + '</p>' : '') +
+          '<p class="q-ans">Your answer: <b>' + mineW + '</b></p>' +
+          '<p class="qw-h">Worked solution</p><p class="why">' + esc(it.why) + '</p>' +
+          (it.mp && it.mp.length ? '<p class="qw-h">Marking points</p><ul class="qw-mp">' +
+            it.mp.map(function(p){ return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' : '') +
+          '</section>';
+        return;
+      }
       if(it.multi){ msq++; if(right) msqRight++; } else { mcq++; if(right) mcqRight++; }
       var mine = picks[i].length ? picks[i].map(function(j){ return letters[j]; }).join(', ') : 'not answered';
       var theirs = it.a.map(function(j){ return letters[j]; }).join(', ');
@@ -441,8 +535,11 @@
         (checked[i] ? (right ? 'right' : 'wrong') : 'not checked') + '</p>' +
         '<p class="why">' + esc(it.why) + '</p></section>';
     });
-    var head = '<div class="section-heading"><h2>Review.</h2><p>' + mcqRight + ' of ' + mcq +
-      ' single-answer right \u00b7 ' + msqRight + ' of ' + msq + ' multiple-select fully right' +
+    var head = '<div class="section-heading"><h2>Review.</h2><p>' +
+      (wrn || scn
+        ? (revd + ' of ' + (wrn + scn) + ' revealed, with your answer and the marking points' +
+           (wrn ? ' \u00b7 ' + wrn + ' written' : '') + (scn ? ' \u00b7 ' + scn + ' scenario' : ''))
+        : (mcqRight + ' of ' + mcq + ' single-answer right' + (msq ? ' \u00b7 ' + msqRight + ' of ' + msq + ' multiple-select fully right' : ''))) +
       (unit === 'all' ? '' : ' \u00b7 Unit ' + unit + ' only') + '.</p></div>' +
       '<div class="toolbar"><span class="readout">Every question, your answer and the reason</span>' +
       '<button class="text-link plain" id="qback" type="button">Back to the questions</button></div>';

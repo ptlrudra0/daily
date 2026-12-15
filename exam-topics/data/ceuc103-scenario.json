@@ -1,0 +1,206 @@
+{
+  "meta": {
+    "subject": "CEUC103 Computer Programming Foundation",
+    "title": "Scenario practice batch",
+    "count": 12,
+    "marks_total": 52,
+    "basis": "Adapted from the CPF practical performas (1, 2, 3, 6, 7, 8) and the Unit 1 question bank in the CPF Classroom, plus the dynamic-memory task pattern he described. Scenarios are reworded and the answers are ours; no teacher answer key is reproduced.",
+    "source_map": "Performa 1 -> compilation stages and linker; Performa 2 -> registration module and test cases; Performa 3 -> increment trace table; Performa 6 -> weather station array operations and package search; Performa 7 -> password classification and first word extraction; Performa 8 -> function design types and call by value against reference; Unit 1 bank -> scenario wording style; his own example -> dynamic memory for a run-time count.",
+    "label": "Study practice only. Adapted from his course material, not an official paper, and no claim of exact source coverage."
+  },
+  "questions": [
+    {
+      "id": "scn-001",
+      "source": "Performa 6, task 1 (weather station array)",
+      "unit": "U3",
+      "syllabus_ref": "3.2",
+      "marks": 5,
+      "scenario": "A weather station stores the temperatures recorded during 24 hours in a one-dimensional array. The station software must answer three different needs: find the highest temperature, locate the position of one particular reading, and list all readings from highest to lowest.",
+      "task": "Name the array operation each need requires, then write the pseudocode or C loop that finds the highest temperature and the position where it occurs.",
+      "solution": "Highest temperature: traversal with a running maximum. Locate a reading: searching. Order all readings: sorting.\nint max = t[0], pos = 0;\nfor (int i = 1; i < 24; i++)\n    if (t[i] > max) { max = t[i]; pos = i; }\nprintf(\"Highest %.1f at hour %d\\n\", max, pos);\nThe loop visits every element once, so it is a traversal; keeping pos alongside max is what makes the position available.",
+      "marking_points": [
+        "1 mark for naming traversal, searching and sorting against the three needs",
+        "2 marks for the traversal loop with a running maximum",
+        "1 mark for initialising from the first element rather than zero",
+        "1 mark for tracking the position with the maximum"
+      ]
+    },
+    {
+      "id": "scn-002",
+      "source": "Performa 6, task 2 (warehouse package search)",
+      "unit": "U3",
+      "syllabus_ref": "3.2",
+      "marks": 5,
+      "scenario": "A warehouse stores the identification numbers of 40 packages in an array. When a number is entered at the counter, the system must report the position of that package, or say it is not in the warehouse.",
+      "task": "Write the search as pseudocode and then as a C loop. State how many comparisons the worst case takes and why.",
+      "solution": "Pseudocode: read requiredID; found = FALSE; for each position from 0 to 39: if a[position] == requiredID then found = TRUE and report position; end for; if found is FALSE report not found.\nint pos = -1;\nfor (int i = 0; i < 40; i++)\n    if (a[i] == id) { pos = i; break; }\nif (pos == -1) printf(\"Not in warehouse\\n\");\nelse printf(\"Package at position %d\\n\", pos);\nWorst case is 40 comparisons, when the item is last or absent, because every element is examined once.",
+      "marking_points": [
+        "2 marks for correct pseudocode including the not-found path",
+        "2 marks for the C loop with a sentinel position and break",
+        "1 mark for the 40-comparison worst case with the reason"
+      ]
+    },
+    {
+      "id": "scn-003",
+      "source": "Performa 7, task 1 (password character classification)",
+      "unit": "U3",
+      "syllabus_ref": "3.5",
+      "marks": 5,
+      "scenario": "A password system must report how many letters, how many digits and how many special characters a user's password contains, so the strength rules can be applied.",
+      "task": "Write a C program that reads the password and prints the three counts.",
+      "solution": "#include <stdio.h>\nint main(void) {\n    char p[100];\n    int letters = 0, digits = 0, special = 0;\n    scanf(\"%99s\", p);\n    for (int i = 0; p[i] != '\\0'; i++) {\n        char c = p[i];\n        if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')) letters++;\n        else if (c >= '0' && c <= '9') digits++;\n        else special++;\n    }\n    printf(\"Letters %d, Digits %d, Special %d\\n\", letters, digits, special);\n    return 0;\n}",
+      "marking_points": [
+        "1 mark for reading the password and initialising the three counters",
+        "1 mark for the letter test covering both cases",
+        "1 mark for the digit test",
+        "1 mark for counting everything else as special",
+        "1 mark for stopping at the null character"
+      ]
+    },
+    {
+      "id": "scn-004",
+      "source": "Performa 7, task 2 (extract the first word)",
+      "unit": "U3",
+      "syllabus_ref": "3.5",
+      "marks": 5,
+      "scenario": "A search application receives the sentence \"Data structures improve problem solving\" and must extract only the first word, so it can be used as a keyword.",
+      "task": "Write the logic that copies characters from the start of the sentence into a second array until the first space or the end of the string, then print the word.",
+      "solution": "#include <stdio.h>\nint main(void) {\n    char s[] = \"Data structures improve problem solving\";\n    char word[50];\n    int i = 0;\n    while (s[i] != '\\0' && s[i] != ' ') {\n        word[i] = s[i];\n        i++;\n    }\n    word[i] = '\\0';\n    printf(\"First word: %s\\n\", word);\n    return 0;\n}",
+      "marking_points": [
+        "1 mark for the loop that stops at a space or the null",
+        "1 mark for copying each character",
+        "1 mark for terminating the new string",
+        "1 mark for printing the word",
+        "1 mark for handling a sentence with no space"
+      ]
+    },
+    {
+      "id": "scn-005",
+      "source": "Performa 8, task 1 (billing application function design)",
+      "unit": "U4",
+      "syllabus_ref": "4.1",
+      "marks": 3,
+      "scenario": "A billing application performs three tasks: displaying the application title, calculating the total of two numbers, and displaying a customer's name. The team must decide, for each task, whether the function needs parameters and whether it returns a value.",
+      "task": "Match each task to one of the four function types (no parameters and no return, no parameters with return, parameters without return, parameters with return) and justify each choice.",
+      "solution": "Displaying the title: no parameters and no return value, because it needs no input and produces no value. Calculating the total: parameters with a return value, because it needs the two numbers and must hand back the result. Displaying the customer's name: parameters without a return value, because it needs the name but only prints it.",
+      "marking_points": [
+        "1 mark for the title mapping with its reason",
+        "1 mark for the total mapping with its reason",
+        "1 mark for the name mapping with its reason"
+      ]
+    },
+    {
+      "id": "scn-006",
+      "source": "Performa 8, task 2 (call by value against call by reference)",
+      "unit": "U4",
+      "syllabus_ref": "4.1",
+      "marks": 5,
+      "scenario": "A program has two functions. changeValue(value) adds 50 to its parameter and changeOriginal(REFERENCE value) adds 50 to the caller's variable. main sets x = 100 and calls each one in turn.",
+      "task": "Trace both calls, give the value of x after each, and write the C versions of both functions.",
+      "solution": "After changeValue(x), x is still 100: C passes a copy, and the copy is what becomes 150. After changeOriginal(&x), x is 150, because the function writes through the address.\nvoid changeValue(int v) { v = v + 50; }\nvoid changeOriginal(int *v) { *v = *v + 50; }\nCall them as changeValue(x); and changeOriginal(&x);",
+      "marking_points": [
+        "1 mark for x unchanged after the value call",
+        "1 mark for the copy explanation",
+        "1 mark for x becoming 150 after the reference call",
+        "1 mark for the pointer version of changeOriginal",
+        "1 mark for the correct call syntax with &"
+      ]
+    },
+    {
+      "id": "scn-007",
+      "source": "Performa 2, task 1 and 2 (student registration module)",
+      "unit": "U1",
+      "syllabus_ref": "1.1, 1.2",
+      "marks": 3,
+      "scenario": "A college builds a Student Registration Module: the applicant enters personal details and marks, the system checks eligibility, assigns a roll number and confirms the registration.",
+      "task": "Identify the input, process and output of the module, then break it into at least four sub-processes.",
+      "solution": "Input: personal details and marks typed by the applicant. Process: validating the details, checking eligibility against the cut-off, and assigning a roll number. Output: a confirmation with the roll number, or a rejection message.\nSub-processes: read the details, validate them, check eligibility, assign a roll number, display the result.",
+      "marking_points": [
+        "1 mark for input and output",
+        "1 mark for the process",
+        "1 mark for at least four sub-processes in a sensible order"
+      ]
+    },
+    {
+      "id": "scn-008",
+      "source": "Performa 2, task 4 (test cases before implementation)",
+      "unit": "U1",
+      "syllabus_ref": "1.5",
+      "marks": 3,
+      "scenario": "A marks field in a college form accepts values from 0 to 100. Before the module is written, the tester must prepare valid, invalid and boundary inputs.",
+      "task": "Give one valid, one invalid and two boundary inputs for this field, and say what the program must do with each.",
+      "solution": "Valid: 67, accepted and stored. Invalid: -10 or 150 or text, rejected with a message and the user asked again. Boundary: 0 and 100, the limits themselves, which must be accepted, and 1 and 99 confirm the edge is not off by one. The just-outside values -1 and 101 must be rejected.",
+      "marking_points": [
+        "1 mark for a valid input with the expected behaviour",
+        "1 mark for an invalid input with rejection",
+        "1 mark for the boundary values with the accept and reject behaviour distinguished"
+      ]
+    },
+    {
+      "id": "scn-009",
+      "source": "Performa 3, task 3 (increment trace table)",
+      "unit": "U3",
+      "syllabus_ref": "3.1",
+      "marks": 5,
+      "scenario": "A student is given int a = 5, b = 8; followed by these statements, one per line: a++; ++b; a = a + b--; b = --a + b;",
+      "task": "Complete a trace table showing a and b after every statement, and give the final printed values.",
+      "solution": "Start: a = 5, b = 8.\na++ leaves a = 6, b = 8.\n++b leaves a = 6, b = 9.\na = a + b-- gives a = 15, then b falls to 8.\nb = --a + b gives a = 14 first, then b = 14 + 8 = 22.\nFinal: a = 14, b = 22.",
+      "marking_points": [
+        "1 mark for the row a++ and ++b",
+        "1 mark for using the old b in a = a + b-- and then decrementing",
+        "1 mark for the pre-decrement of a before the addition",
+        "1 mark for the final b of 22",
+        "1 mark for a table that shows every statement, not just the end"
+      ]
+    },
+    {
+      "id": "scn-010",
+      "source": "Performa 1, task 1 and 3 (compilation stages and the linker)",
+      "unit": "U2",
+      "syllabus_ref": "2.3, 2.5, 2.6",
+      "marks": 5,
+      "scenario": "A student compiles a Hello World program on Linux and asks why so many stages run, and why the linker is needed at all for something this small.",
+      "task": "Name the stages in order, say what each produces, and explain what the linker adds to a Hello World program.",
+      "solution": "Preprocessing expands includes and macros. Compilation turns the preprocessed source into assembly. Assembly turns that into an object file containing machine code and unresolved references. Linking joins the object file with the C library and produces the executable. Loading copies it into memory and execution begins.\nHello World calls printf, which lives in the C library, not in the student's file. The linker is what resolves that call and produces a complete executable; without it the object file still has an unresolved reference.",
+      "marking_points": [
+        "1 mark for the five stages in order",
+        "1 mark for what preprocessing, compilation and assembly each produce",
+        "1 mark for linking producing the executable",
+        "1 mark for naming printf as the library call",
+        "1 mark for explaining the unresolved reference"
+      ]
+    },
+    {
+      "id": "scn-011",
+      "source": "Course task pattern: the bank example, dynamic memory",
+      "unit": "U5",
+      "syllabus_ref": "5.3, 5.6",
+      "marks": 5,
+      "scenario": "A bank must process the day's transactions, but the number of transactions is only known after the file is read: one day brings 20, another 2,000. The system also needs a running total and average, and must not leave memory allocated when it finishes.",
+      "task": "Write a C program that reads the count, allocates space for that many transaction amounts with malloc, reads them, prints the total and the average, and releases the memory. State what would go wrong if free were omitted.",
+      "solution": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int n; float *t, sum = 0;\n    scanf(\"%d\", &n);\n    t = (float *)malloc(n * sizeof(float));\n    if (t == NULL) { printf(\"Allocation failed\\n\"); return 1; }\n    for (int i = 0; i < n; i++) { scanf(\"%f\", &t[i]); sum += t[i]; }\n    printf(\"Total %.2f, Average %.2f\\n\", sum, sum / n);\n    free(t); t = NULL;\n    return 0;\n}\nWithout free, the block stays allocated after the totals are printed; in a system that runs this every day, the leak accumulates until allocation fails.",
+      "marking_points": [
+        "1 mark for reading the count before allocating",
+        "1 mark for malloc with n * sizeof(float)",
+        "1 mark for the NULL check",
+        "1 mark for reading and accumulating",
+        "1 mark for free and the leak consequence"
+      ]
+    },
+    {
+      "id": "scn-012",
+      "source": "Course task pattern: library records with structures",
+      "unit": "U6",
+      "syllabus_ref": "6.1, 6.3",
+      "marks": 3,
+      "scenario": "A small library keeps one record per book: title, author and price. The librarian wants the costliest book printed from a list of three.",
+      "task": "Define the structure, store three records, and print the costliest with its author.",
+      "solution": "struct Book { char title[40]; char author[30]; float price; };\nstruct Book b[3] = {{\"C Primer\", \"Prata\", 450}, {\"Let Us C\", \"Kanetkar\", 350}, {\"K&R\", \"Kernighan\", 600}};\nint k = 0;\nfor (int i = 1; i < 3; i++) if (b[i].price > b[k].price) k = i;\nprintf(\"%s by %s, %.2f\\n\", b[k].title, b[k].author, b[k].price);",
+      "marking_points": [
+        "1 mark for a structure with the three members",
+        "1 mark for an array of three initialised records",
+        "1 mark for the comparison loop and printing the costliest"
+      ]
+    }
+  ]
+}

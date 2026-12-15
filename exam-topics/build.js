@@ -160,23 +160,35 @@ function spread(q,i){
 
 const MCQ_DATA = JSON.parse(fs.readFileSync('data/ceuc103-mcq.json','utf8')).questions;
 const MSQ_DATA = []; /* multiple-select retired from active practice on Rudy's instruction; data/ceuc103-msq.json kept in the repo */
+const SCEN_DATA = (function(){
+  const load = f => { try { return JSON.parse(fs.readFileSync(f,'utf8')).questions.map(q => Object.assign({set:'b1'}, q)); } catch(e){ return []; } };
+  return load('data/ceuc103-scenario.json').concat(
+    (function(){ try { return JSON.parse(fs.readFileSync('data/ceuc103-scenario2.json','utf8')).questions.map(q => Object.assign({set:'b2'}, q)); } catch(e){ return []; } })());
+})();
 const WRITTEN_DATA = (function(){ try { return JSON.parse(fs.readFileSync('data/ceuc103-written.json','utf8')).questions; } catch(e){ return []; } })();
-const QUIZ_TOTAL = MCQ_DATA.length + MSQ_DATA.length + WRITTEN_DATA.length;
+const QUIZ_TOTAL = MCQ_DATA.length + MSQ_DATA.length + WRITTEN_DATA.length + SCEN_DATA.length;
 const UNIT_COUNTS = [1,2,3,4,5,6,7].map(u => [u,
-  MCQ_DATA.filter(q=>q.unit===u).length + MSQ_DATA.filter(q=>q.unit===u).length + WRITTEN_DATA.filter(q=>q.unit===u).length]);
+  MCQ_DATA.filter(q=>q.unit===u).length + MSQ_DATA.filter(q=>q.unit===u).length + WRITTEN_DATA.filter(q=>q.unit===u).length + SCEN_DATA.filter(q=>+String(q.unit).replace(/\D/g,'')===u).length]);
 
 const practice = head('Practice \u00b7 CEUC103',
   MCQ_DATA.length + ' single-answer MCQs on the CEUC103 syllabus. ' +
   'One question at a time, with a review at the end.','Practice') + `
   <div class="section-heading">
     <h2>Practice.</h2>
-    <p>${MCQ_DATA.length} single-answer MCQs${WRITTEN_DATA.length?' and '+WRITTEN_DATA.length+' longer written questions':''} across all seven units. Pick a question type, choose how many you want, and start. One question at a time, your answers stay where you left them. Study practice only: the paper's own format is not published, so nothing here claims the exam uses these.</p>
+    <p>${MCQ_DATA.length} single-answer MCQs, ${WRITTEN_DATA.length} longer written questions and ${SCEN_DATA.length} scenario problems across all seven units. Pick a question type, choose how many you want, and start. One question at a time, your answers stay where you left them. Study practice only: the paper's own format is not published, so nothing here claims the exam uses these.</p>
   </div>
   <section class="qsetup" id="qsetup" aria-label="Set up your practice">
     <p class="qstep">1 \u00b7 What kind of questions?</p>
     <div class="qpick" id="qmode" role="group" aria-label="Question type">
       <button class="qpick-btn now" type="button" data-mode="mcq" aria-pressed="true"><b>MCQ</b><span>One right answer</span><em class="cnt">${MCQ_DATA.length}</em></button>
-      <button class="qpick-btn" type="button" data-mode="written" aria-pressed="false"${WRITTEN_DATA.length?'':' disabled'}><b>Written</b><span>${WRITTEN_DATA.length?'Longer answers':'Coming next'}</span><em class="cnt">${WRITTEN_DATA.length||'\u2014'}</em></button>
+      <button class="qpick-btn" type="button" data-mode="written" aria-pressed="false"${WRITTEN_DATA.length?'':' disabled'}><b>Written</b><span>Longer answers</span><em class="cnt">${WRITTEN_DATA.length||'\u2014'}</em></button>
+      <button class="qpick-btn" type="button" data-mode="scenario" aria-pressed="false"${SCEN_DATA.length?'':' disabled'}><b>Scenarios</b><span>Apply it</span><em class="cnt">${SCEN_DATA.length||'\u2014'}</em></button>
+    </div>
+    <div class="qset" id="qset" role="group" aria-label="Which scenario set" hidden>
+      <span class="qstep-inline">Scenario set</span>
+      <button class="unit-chip now" type="button" data-set="all" aria-pressed="true">Both</button>
+      <button class="unit-chip" type="button" data-set="b1" aria-pressed="false">Batch 1 <span class="cnt">${SCEN_DATA.filter(q=>q.set==='b1').length}</span></button>
+      <button class="unit-chip" type="button" data-set="b2" aria-pressed="false">Batch 2 <span class="cnt">${SCEN_DATA.filter(q=>q.set==='b2').length}</span></button>
     </div>
     <p class="qstep">2 \u00b7 How many questions?</p>
     <div class="qlen" id="qlen" role="group" aria-label="How many questions">
@@ -217,7 +229,7 @@ ${UNIT_COUNTS.map(([u,n])=>`      <button class="unit-chip" type="button" data-u
     <button class="text-link plain" id="qreset" type="button">Start a new session</button>
   </div>
   <div id="qreview" hidden></div>
-  <script>window.QUIZ = {mcq: ${JSON.stringify(MCQ_DATA)}, written: ${JSON.stringify(WRITTEN_DATA)}};</script>
+  <script>window.QUIZ = {mcq: ${JSON.stringify(MCQ_DATA)}, written: ${JSON.stringify(WRITTEN_DATA)}, scenario: ${JSON.stringify(SCEN_DATA)}};</script>
 ` + foot('CEUC103 \u00b7 practice');
 
 /* ---------------- materials ---------------- */
@@ -227,7 +239,7 @@ const FILES=[
  ['CPF','Syntax and snippets bank','every construct the syllabus names, with the trap that costs marks · PDF · 229 KB · 8 pages','ceuc103-syntax-and-snippets.pdf'],
  ['CPF','What the question bank asks','counts from the 292-question bank: per-unit questions, marks and shapes. Not a prediction, not the paper format · PDF · 85 KB · 2 pages','ceuc103-question-bank-counts.pdf'],
  ['CPF','Mock paper: all seven units','v2, 50 marks, with key · PDF · 129 KB · 5 pages','ceuc103-mock-all-units.pdf'],
- ['CPF','Mock paper B: 1, 2, 3 and 5-mark sections','v2, corrected key, 50 marks, practice structure (not official) · PDF · 121 KB · 5 pages','ceuc103-mock-paper-b.pdf'],
+ ['CPF','Mock paper B: 1, 2, 3 and 5-mark sections','v3, scenario Section A, corrected key, 50 marks, practice structure (not official) · PDF · 121 KB · 5 pages','ceuc103-mock-paper-b.pdf'],
  ['CPF','Question bank: 50 marks','the full 50-mark paper, all seven units · PDF · 44 KB · 6 pages','ceuc103-question-bank-50-marks.pdf'],
  ['CPF','Revision notes: Units 1-7','one section per unit · PDF · 46 KB · 7 pages','ceuc103-revision-notes-units-1-7.pdf'],
  ['CPF','Most likely questions','top picks, a best guess · PDF · 72 KB · 1 page','ceuc103-most-likely-questions.pdf'],
