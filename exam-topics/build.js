@@ -70,14 +70,14 @@ const sky = ``;
 
 const home = head('Exam topics \u00b7 semester 1','Every topic for CEUC103 and EEUD101, each one a tap from a video, with every paper, mock and key in one place.','Home') + `
   <section class="hero" aria-label="Semester overview">
-    <div class="name-cell">
+    <div class="hero-copy">
       <p class="identity">Rudy / Semester 1 \u00b7 December 2026</p>
-      <h1 class="count">${total}<span>topics mapped to the syllabus</span></h1>
+      <h1 class="hero-h">Every topic.<br>Every paper.<br>One place.</h1>
+      <p class="hero-line">CEUC103 on Wednesday 16 December, EEUD101 on Friday. ${total} topics mapped to the syllabus, 21 files and 350 practice questions.</p>
+      <span class="hero-rule" aria-hidden="true"></span>
+      <a class="hero-pill" href="topics.html">Start with the topics</a>
     </div>
-    <div class="statement-cell">
-      <p>CPF on Wednesday.<br>BEEE on Friday.</p>
-      <p class="next" id="next" data-dates="2026-12-16:CPF,2026-12-18:BEEE">Next paper</p>
-    </div>${sky}
+    <div class="hero-mark" aria-hidden="true">${prMark()}</div>
   </section>
 
   <section class="papers" aria-label="Papers">
