@@ -56,7 +56,7 @@ const foot=(extra='')=>`
 </main>
 <footer>
   <p>Topic lines open a YouTube search in a new tab. The mocks are practice papers with worked keys, not official university papers.</p>
-  <p class="micro">${extra||'CEUC103 · EEUD101'}</p>
+  <p class="micro">${extra||'CEUC103 · EEUD101'} · <a href="https://github.com/ptlrudra0/daily/blob/main/exam-topics/NOTICES.md">notices</a></p>
 </footer>
 </div>
 <script src="sky.js?v=8"></script>
@@ -238,7 +238,7 @@ const practice = head('Practice \u00b7 CEUC103',
   <div class="pr-foot-mark">${prMark()}</div>
   <div class="pr-legal">
     <p>Study practice only. The mocks are practice papers with worked keys, not official university papers.</p>
-    <p class="micro">CEUC103 \u00b7 practice</p>
+    <p class="micro">CEUC103 \u00b7 practice \u00b7 <a href="https://github.com/ptlrudra0/daily/blob/main/exam-topics/NOTICES.md">notices</a></p>
   </div>
 </footer>
 </div>
