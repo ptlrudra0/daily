@@ -119,7 +119,7 @@
             '<button type="button" data-act="index">Index</button>'+
             '<button type="button" data-act="flag"'+(S.flags[q.id]?' class="on"':'')+'>'+(S.flags[q.id]?'Flagged':'Flag')+'</button>'+
             '<button type="button" data-act="home">Units</button></span></div>'+
-        '<article class="qcard">'+
+        '<article class="qcard '+(q.scenario.length<=90?'is-l1':q.scenario.length<=160?'is-l2':q.scenario.length<=260?'is-l3':'is-l4')+'">'+
         '<div class="qcard-top"><p class="qcard-k">Unit '+q.unit+' \u00b7 Q'+p2(q.unit_q||S.idx+1)+' \u00b7 '+esc(q.difficulty)+' \u00b7 '+q.marks+' mark'+(q.marks===1?'':'s')+'</p>'+
           '<span class="qs-count">'+p2(S.idx+1)+' / '+p2(total)+'</span></div>'+
         '<h2 class="qcard-h">'+esc(q.scenario)+'</h2>'+

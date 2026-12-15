@@ -1001,3 +1001,18 @@ body.practice-page .qcard-act{
   body.practice-page .qcard-act{position:static;border-radius:0}
   body.practice-page .qcard{padding-bottom:28px}
 }
+
+/* display size follows the scenario length: short ones read like the reference card, long ones stay usable */
+body.practice-page .qcard.is-l1 .qcard-h{font-size:38px;line-height:1.02}
+body.practice-page .qcard.is-l2 .qcard-h{font-size:32px;line-height:1.04}
+body.practice-page .qcard.is-l3 .qcard-h{font-size:27px;line-height:1.08}
+body.practice-page .qcard.is-l4 .qcard-h{font-size:24px;line-height:1.12}
+@media (min-width:900px){
+  body.practice-page .qcard.is-l1 .qcard-h{font-size:46px}
+  body.practice-page .qcard.is-l2 .qcard-h{font-size:40px}
+  body.practice-page .qcard.is-l3 .qcard-h{font-size:34px}
+  body.practice-page .qcard.is-l4 .qcard-h{font-size:30px}
+}
+@media (max-width:899px){
+  body.practice-page .qcard{padding-bottom:80px}
+}

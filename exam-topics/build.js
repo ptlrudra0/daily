@@ -247,7 +247,7 @@ ${PRMARK ? prMarkDefs() : ''}
 </footer>
 <script>window.PRAC = ${JSON.stringify(PRAC)};</script>
 <script src="assets/motion.min.js" defer></script>
-<script src="pr350.js?v=4" defer></script>
+<script src="pr350.js?v=5" defer></script>
 </body>
 </html>
 `;
