@@ -1190,3 +1190,9 @@ body.practice-page .s3-groups{gap:12px}
 body.practice-page #s3{padding:0 14px}
 @media (min-width:640px) and (max-width:899px){body.practice-page #s3{padding:0 20px}}
 @media (min-width:900px){body.practice-page #s3{padding:0 22px}}
+
+/* answer states keep their own ground, whatever the field colour is */
+body.practice-page .qcard-inset .qs-opt.is-ok{background:#171717;color:#FBF8F1}
+body.practice-page .qcard-inset .qs-opt.is-ok .qs-key{color:#FBF8F1}
+body.practice-page .qcard-inset .qs-opt.is-no,
+body.practice-page .qcard-inset .qs-opt.is-pick{background:#FBF8F1;color:#171717}

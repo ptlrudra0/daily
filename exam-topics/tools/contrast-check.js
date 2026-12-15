@@ -53,7 +53,8 @@ var SCRIPTS = {
   group: ['[data-act="set"][data-n="1"]', '[data-act="group"][data-g="mcq"]'],
   count: ['[data-act="set"][data-n="1"]', '[data-act="group"][data-g="mcq"]'],
   question: ['[data-act="set"][data-n="1"]', '[data-act="group"][data-g="mcq"]', 'START'],
-  revealed: ['[data-act="set"][data-n="1"]', '[data-act="group"][data-g="mcq"]', 'START', '.qcard-pill'],
+  revealed: ['[data-act="set"][data-n="1"]', '[data-act="group"][data-g="mcq"]', 'START', '.qs-opt', '.qcard-pill'],
+  written_revealed: ['[data-act="set"][data-n="1"]', '[data-act="group"][data-g="long"]', 'START', '.qcard-pill'],
   index: ['[data-act="set"][data-n="1"]', '[data-act="group"][data-g="mcq"]', 'START', '[data-act="index"]']
 };
 
