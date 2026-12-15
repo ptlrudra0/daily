@@ -226,7 +226,7 @@ const practice = `<!DOCTYPE html>
 <link rel="preload" href="assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/switzer-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/ios26-tokens.css?v=1">
-<link rel="stylesheet" href="practice.css?v=8">
+<link rel="stylesheet" href="practice.css?v=9">
 </head>
 <body class="practice-page">
 ${PRMARK ? prMarkDefs() : ''}
@@ -247,7 +247,7 @@ ${PRMARK ? prMarkDefs() : ''}
 </footer>
 <script>window.PRAC = ${JSON.stringify(PRAC)};</script>
 <script src="assets/motion.min.js" defer></script>
-<script src="pr350.js?v=2" defer></script>
+<script src="pr350.js?v=3" defer></script>
 </body>
 </html>
 `;

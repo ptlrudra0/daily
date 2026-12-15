@@ -917,3 +917,16 @@ body.practice-page .pr-foot{color:var(--ios-label-secondary-dark);font-size:var(
   }
   body.practice-page .qcard-p{font-size:11px;line-height:1.45}
 }
+
+/* ---- reference pass: rule under the kicker, solid pill, readable tip ---- */
+body.practice-page .qcard-top{
+  border-bottom:1px solid rgba(23,23,23,.16);
+  padding-bottom:10px;margin-bottom:2px;
+}
+body.practice-page .qcard-k{letter-spacing:.12em}
+body.practice-page .qcard-pill[disabled]{opacity:1;background:#fff;color:rgba(23,23,23,.34)}
+body.practice-page .qcard-p{font-size:13px;line-height:1.5;opacity:.82}
+@media (max-width:640px){
+  body.practice-page .qcard-p{font-size:13px;line-height:1.5}
+  body.practice-page .qcard-top{padding-bottom:9px}
+}

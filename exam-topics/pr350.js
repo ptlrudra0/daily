@@ -115,16 +115,16 @@
     }
     root.innerHTML =
       '<div class="qs"><article class="qcard">'+
-        '<div class="qcard-top"><p class="qcard-k">Unit '+q.unit+' \u00b7 Q'+p2(q.unit_q||S.idx+1)+' \u00b7 '+esc(q.difficulty)+'</p>'+
-          '<span class="qcard-tools"><span class="qs-count">'+p2(S.idx+1)+' / '+p2(total)+'</span>'+
-            '<button type="button" data-act="index">Index</button>'+
-            '<button type="button" data-act="flag"'+(S.flags[q.id]?' class="on"':'')+'>'+(S.flags[q.id]?'Flagged':'Flag')+'</button>'+
-            '<button type="button" data-act="home">Units</button></span></div>'+
+        '<div class="qcard-top"><p class="qcard-k">Unit '+q.unit+' \u00b7 Q'+p2(q.unit_q||S.idx+1)+' \u00b7 '+esc(q.difficulty)+'</p></div>'+
         '<h2 class="qcard-h">'+esc(q.scenario)+'</h2>'+
         '<p class="qcard-sub">'+q.marks+' mark'+(q.marks===1?'':'s')+' \u00b7 '+(isMcq?'one answer':'write it out')+'</p>'+
         inset+
         '<p class="qcard-p">'+esc(para)+'</p>'+
         '<div class="qcard-act">'+
+          '<span class="qcard-tools"><span class="qs-count">'+p2(S.idx+1)+' / '+p2(total)+'</span>'+
+            '<button type="button" data-act="index">Index</button>'+
+            '<button type="button" data-act="flag"'+(S.flags[q.id]?' class="on"':'')+'>'+(S.flags[q.id]?'Flagged':'Flag')+'</button>'+
+            '<button type="button" data-act="home">Units</button></span>'+
           '<button class="qcard-pill" type="button" data-act="'+act+'"'+dis+'>'+label+'</button>'+
         '</div>'+
       '</article></div>';
