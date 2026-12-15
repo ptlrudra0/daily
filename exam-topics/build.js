@@ -158,14 +158,31 @@ function spread(q,i){
   return {u:q.u, q:q.q, o:out, a:t, why:q.why};
 }
 
-const MCQ_DATA = JSON.parse(fs.readFileSync('data/ceuc103-mcq.json','utf8')).questions;
+/* A set is the base file plus any per-unit part files dropped into its parts folder.
+   A part file replaces whole units: units it carries take its items, units it does not carry
+   keep what the base file already had. Counts are always derived from what is loaded. */
+function readSet(base, partsDir){
+  let qs = [];
+  try { qs = JSON.parse(fs.readFileSync(base,'utf8')).questions || []; } catch(e){ qs = []; }
+  if(fs.existsSync(partsDir)){
+    fs.readdirSync(partsDir).filter(f => f.endsWith('.json')).sort().forEach(f => {
+      try {
+        const add = JSON.parse(fs.readFileSync(partsDir + '/' + f,'utf8')).questions || [];
+        const units = new Set(add.map(q => String(q.unit)));
+        qs = qs.filter(q => !units.has(String(q.unit))).concat(add);
+      } catch(e){ console.log('part skipped:', f, e.message); }
+    });
+  }
+  return qs;
+}
+const MCQ_DATA = readSet('data/ceuc103-mcq.json','data/mcq-parts');
 const MSQ_DATA = []; /* multiple-select retired from active practice on Rudy's instruction; data/ceuc103-msq.json kept in the repo */
 const SCEN_DATA = (function(){
   const load = f => { try { return JSON.parse(fs.readFileSync(f,'utf8')).questions.map(q => Object.assign({set:'b1'}, q)); } catch(e){ return []; } };
   return load('data/ceuc103-scenario.json').concat(
     (function(){ try { return JSON.parse(fs.readFileSync('data/ceuc103-scenario2.json','utf8')).questions.map(q => Object.assign({set:'b2'}, q)); } catch(e){ return []; } })());
 })();
-const WRITTEN_DATA = (function(){ try { return JSON.parse(fs.readFileSync('data/ceuc103-written.json','utf8')).questions; } catch(e){ return []; } })();
+const WRITTEN_DATA = readSet('data/ceuc103-written.json','data/written-parts');
 const QUIZ_TOTAL = MCQ_DATA.length + MSQ_DATA.length + WRITTEN_DATA.length + SCEN_DATA.length;
 const UNIT_COUNTS = [1,2,3,4,5,6,7].map(u => [u,
   MCQ_DATA.filter(q=>q.unit===u).length + MSQ_DATA.filter(q=>q.unit===u).length + WRITTEN_DATA.filter(q=>q.unit===u).length + SCEN_DATA.filter(q=>+String(q.unit).replace(/\D/g,'')===u).length]);
