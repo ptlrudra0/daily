@@ -158,134 +158,31 @@ function spread(q,i){
   return {u:q.u, q:q.q, o:out, a:t, why:q.why};
 }
 
-const MSQ = [
- {
-  "u": "Unit 1",
-  "q": "Which of these are boundary test cases for a field that accepts 1 to 12?",
-  "o": [
-   "0",
-   "1",
-   "12",
-   "13"
-  ],
-  "a": [
-   0,
-   1,
-   2,
-   3
-  ],
-  "why": "The boundary values are the edges of the accepted range and the values just outside it. 1 and 12 are the valid boundaries, 0 and 13 the invalid ones, and testing all four is what catches an off-by-one comparison."
- },
- {
-  "u": "Unit 2",
-  "q": "Which of these are compile-time errors in C?",
-  "o": [
-   "a missing semicolon",
-   "an undeclared variable",
-   "an unterminated string literal",
-   "division by zero while the program runs"
-  ],
-  "a": [
-   0,
-   1,
-   2
-  ],
-  "why": "The first three stop the compiler: a missing semicolon is a syntax error, an undeclared variable a semantic error, an unterminated string a lexical error. Division by zero happens while the program runs, so it is a run-time error."
- },
- {
-  "u": "Unit 3",
-  "q": "Which statements about arrays in C are true?",
-  "o": [
-   "the first element is at index 0",
-   "the array name used in an expression gives the address of the first element",
-   "the compiler checks every index against the bounds",
-   "a two-dimensional array is stored row by row"
-  ],
-  "a": [
-   0,
-   1,
-   3
-  ],
-  "why": "C numbers elements from 0 and does not check bounds at all, which is why an out-of-range index quietly reads or writes other memory. A 2-D array is laid out row by row, so the element after a[0][3] is a[1][0]."
- },
- {
-  "u": "Unit 4",
-  "q": "Which are true about passing data to functions in C?",
-  "o": [
-   "a plain parameter receives a copy of the value",
-   "a pointer parameter can change the caller's variable",
-   "passing a struct always passes it by reference",
-   "recursion needs a base case to stop"
-  ],
-  "a": [
-   0,
-   1,
-   3
-  ],
-  "why": "C passes everything by value. A pointer is itself passed by value, but writing through it reaches the caller's variable. A struct passed to a function is copied in full unless you pass a pointer to it. Recursion without a base case runs until the stack is exhausted."
- },
- {
-  "u": "Unit 5",
-  "q": "Which are true about memory obtained from malloc?",
-  "o": [
-   "it comes from the heap",
-   "it is released automatically when the function returns",
-   "free returns the block to the heap",
-   "malloc returns NULL when it cannot allocate"
-  ],
-  "a": [
-   0,
-   2,
-   3
-  ],
-  "why": "Heap memory lasts until it is freed, which is why a missing free is a leak. Stack memory is the kind that disappears when the function returns. malloc returns NULL on failure, so the return value must be checked before use."
- },
- {
-  "u": "Unit 6",
-  "q": "Which are true about struct and union?",
-  "o": [
-   "every member of a struct has its own storage",
-   "the members of a union share the same storage",
-   "a union is as large as its largest member",
-   "a struct never contains padding"
-  ],
-  "a": [
-   0,
-   1,
-   2
-  ],
-  "why": "A union holds one member at a time, all starting at the same address, so it is as large as its largest member. Padding and alignment can make a struct larger than the sum of its members."
- },
- {
-  "u": "Unit 7",
-  "q": "Which of these are standard C file operations?",
-  "o": [
-   "fopen",
-   "fclose",
-   "fscanf",
-   "malloc"
-  ],
-  "a": [
-   0,
-   1,
-   2
-  ],
-  "why": "fopen opens a stream, fclose closes it and fscanf reads formatted data from it. malloc allocates memory and has nothing to do with files."
- }
-];
+const MCQ_DATA = JSON.parse(fs.readFileSync('data/ceuc103-mcq.json','utf8')).questions;
+const MSQ_DATA = JSON.parse(fs.readFileSync('data/ceuc103-msq.json','utf8')).questions;
+const QUIZ_TOTAL = MCQ_DATA.length + MSQ_DATA.length;
+const UNIT_COUNTS = [1,2,3,4,5,6,7].map(u => [u,
+  MCQ_DATA.filter(q=>q.unit===u).length + MSQ_DATA.filter(q=>q.unit===u).length]);
 
-const practice = head('Practice \u00b7 CEUC103','Ten single-answer MCQs and seven multiple-select questions on the CEUC103 syllabus. Move between them with the numbers; your answers stay where you left them.','Practice') + `
+const practice = head('Practice \u00b7 CEUC103',
+  MCQ_DATA.length + ' single-answer MCQs and ' + MSQ_DATA.length + ' multiple-select questions on the CEUC103 syllabus. ' +
+  'One question at a time, with a question picker and a review at the end.','Practice') + `
   <div class="section-heading">
     <h2>Practice.</h2>
-    <p>Ten single-answer MCQs and seven multiple-select questions on the CEUC103 syllabus. Jump between them with the numbers at the top; an answer you give stays put when you move. Study practice only: the paper's own format is not published, so nothing here claims the exam uses these.</p>
+    <p>${MCQ_DATA.length} single-answer MCQs and ${MSQ_DATA.length} multiple-select questions across all seven units. One question at a time: use the numbers to jump anywhere, filter by unit, and your answers stay where you left them. Study practice only: the paper's own format is not published, so nothing here claims the exam uses these.</p>
   </div>
   <div class="toolbar">
-    <span class="readout" id="qscore" aria-live="polite">0 of ${QS.length + MSQ.length} checked</span>
+    <span class="readout" id="qscore" aria-live="polite">0 of ${QUIZ_TOTAL} checked</span>
     <button class="text-link plain" id="qreset" type="button">Start again</button>
   </div>
   <div class="quiz-bar" id="qbar">
-    <span class="readout" id="qpos">Question 1 of ${QS.length + MSQ.length}</span>
+    <span class="readout" id="qpos">Question 1 of ${QUIZ_TOTAL}</span>
     <span class="readout" id="qkind">One answer</span>
+    <div class="qfilter" id="qfilter" role="group" aria-label="Filter by unit">
+      <button class="unit-chip now" type="button" data-unit="all" aria-pressed="true">All ${QUIZ_TOTAL}</button>
+${UNIT_COUNTS.map(([u,n])=>`      <button class="unit-chip" type="button" data-unit="${u}" aria-pressed="false">U${u} ${n}</button>`).join('\n')}
+    </div>
+    <button class="qmap-toggle" id="qtoggle" type="button" aria-expanded="false">Question picker</button>
     <div class="qmap" id="qmap" role="group" aria-label="Jump to a question"></div>
     <span class="q-legend"><b class="fill">1</b>right <b>2</b>wrong <b style="border-style:dashed">3</b>not checked</span>
   </div>
@@ -296,7 +193,7 @@ const practice = head('Practice \u00b7 CEUC103','Ten single-answer MCQs and seve
     <button class="btn" id="qfinish" type="button">Finish and review</button>
   </div>
   <div id="qreview" hidden></div>
-  <script>window.QUIZ = {mcq: ${JSON.stringify(QS.map((q0,i)=>spread(q0,i)))}, msq: ${JSON.stringify(MSQ)}};</script>
+  <script>window.QUIZ = {mcq: ${JSON.stringify(MCQ_DATA)}, msq: ${JSON.stringify(MSQ_DATA)}};</script>
 ` + foot('CEUC103 \u00b7 practice');
 
 /* ---------------- materials ---------------- */

@@ -1,0 +1,482 @@
+{
+  "meta": {
+    "subject": "CEUC103 Computer Programming Foundation",
+    "title": "Multiple-select practice (MSQ)",
+    "count": 22,
+    "format": "Five options per question; exactly three are correct. Select all that apply.",
+    "label": "Study practice only. This set is written from the CEUC103 syllabus. It is not an official paper and it is not evidence that the exam contains multiple-select questions.",
+    "units_covered": [
+      "U1",
+      "U2",
+      "U3",
+      "U4",
+      "U5",
+      "U6",
+      "U7"
+    ]
+  },
+  "questions": [
+    {
+      "id": "msq-01",
+      "unit": 1,
+      "unit_title": "Problem solving and algorithmic reasoning",
+      "syllabus_ref": "1.1-1.6",
+      "question": "Which of these are required properties of an algorithm?",
+      "options": [
+        "It finishes after a finite number of steps",
+        "It must be written in C syntax",
+        "Every step must be unambiguous, with one clear meaning",
+        "It produces at least one output for valid input",
+        "It must depend on one particular compiler"
+      ],
+      "correct": [
+        0,
+        2,
+        3
+      ],
+      "correct_count": 3,
+      "explanation": "An algorithm is language-independent and finite: numbered steps, each with a single meaning, ending in a result. C syntax and a compiler belong to the program, not the algorithm, so options 2 and 5 are wrong."
+    },
+    {
+      "id": "msq-02",
+      "unit": 1,
+      "unit_title": "Problem solving and algorithmic reasoning",
+      "syllabus_ref": "1.5",
+      "question": "A program accepts marks from 0 to 100. Which inputs are boundary-value test cases?",
+      "options": [
+        "0",
+        "100",
+        "101",
+        "50",
+        "37"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "correct_count": 3,
+      "explanation": "Boundary testing uses the limits and the values just outside them: 0 and 100 are the limits, 101 is one above the upper limit (and must be rejected). 50 and 37 sit inside the range and test ordinary values, not boundaries."
+    },
+    {
+      "id": "msq-03",
+      "unit": 1,
+      "unit_title": "Problem solving and algorithmic reasoning",
+      "syllabus_ref": "1.4",
+      "question": "Which statements about flowchart symbols are correct?",
+      "options": [
+        "A diamond is a decision",
+        "A parallelogram is input or output",
+        "A rectangle is a decision",
+        "An oval marks the start and the end",
+        "Every flowchart must use C keywords"
+      ],
+      "correct": [
+        0,
+        1,
+        3
+      ],
+      "correct_count": 3,
+      "explanation": "Diamond decides, parallelogram reads or prints, oval starts and ends, rectangle is a process step. A rectangle never represents a decision, and a flowchart is language-independent, so C keywords are wrong."
+    },
+    {
+      "id": "msq-04",
+      "unit": 2,
+      "unit_title": "Programming paradigms and language processing",
+      "syllabus_ref": "2.3, 2.5",
+      "question": "As the syllabus lists them in 2.3, which of these are language processors?",
+      "options": [
+        "Preprocessor",
+        "Compiler",
+        "Assembler",
+        "Loader",
+        "Text editor"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "correct_count": 3,
+      "explanation": "Section 2.3 names the preprocessor, compiler, assembler and interpreter as language processors. The loader and linker belong to program execution in 2.5, and an editor is a programming tool from 2.4, not a processor."
+    },
+    {
+      "id": "msq-05",
+      "unit": 2,
+      "unit_title": "Programming paradigms and language processing",
+      "syllabus_ref": "2.7",
+      "question": "Which of these errors are caught at compile time?",
+      "options": [
+        "A missing semicolon",
+        "An undeclared variable",
+        "Division by zero while the program runs",
+        "Assigning a float to an int pointer without a cast",
+        "A wrong formula that gives the wrong average"
+      ],
+      "correct": [
+        0,
+        1,
+        3
+      ],
+      "correct_count": 3,
+      "explanation": "Missing semicolons are syntax errors; undeclared names and incompatible types are semantic errors; both are reported before the program runs. Division by zero happens at run time, and a wrong formula compiles cleanly and is a logical error caught only by testing."
+    },
+    {
+      "id": "msq-06",
+      "unit": 2,
+      "unit_title": "Programming paradigms and language processing",
+      "syllabus_ref": "2.6",
+      "question": "Which of these are phases of a compiler?",
+      "options": [
+        "Lexical analysis",
+        "Syntax analysis",
+        "Semantic analysis",
+        "Garbage collection",
+        "Linking"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "correct_count": 3,
+      "explanation": "The compiler phases run lexical (tokens), syntax (parse tree), semantic (type checking), then intermediate code, optimisation and code generation. Garbage collection is a run-time memory activity and linking is a separate step done by the linker after compilation."
+    },
+    {
+      "id": "msq-07",
+      "unit": 3,
+      "unit_title": "Programming constructs and modularization",
+      "syllabus_ref": "3.1",
+      "question": "With int a = 7, b = 2; which expressions evaluate to 3.5?",
+      "options": [
+        "(float)a / b",
+        "a / (float)b",
+        "(float)(a / b)",
+        "a / b",
+        "7.0 / 2"
+      ],
+      "correct": [
+        0,
+        1,
+        4
+      ],
+      "correct_count": 3,
+      "explanation": "Integer division truncates, so 7/2 is 3. One cast before the division forces real division: (float)a/b and 7.0/2 both give 3.5. Casting the result, as in (float)(a/b), converts 3 to 3.0 and is too late."
+    },
+    {
+      "id": "msq-08",
+      "unit": 3,
+      "unit_title": "Programming constructs and modularization",
+      "syllabus_ref": "3.2, 3.4",
+      "question": "For int a[5] = {1, 2}; which statements are true?",
+      "options": [
+        "The remaining three elements are set to 0",
+        "sizeof(a) / sizeof(a[0]) gives the number of elements",
+        "The array name used in an expression gives the address of a[0]",
+        "Valid indices run from 1 to 5",
+        "The compiler checks every index against the bounds at run time"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "correct_count": 3,
+      "explanation": "Partial initialisation zero-fills the rest, the sizeof ratio is the element count, and an array name decays to the address of its first element. Indices are 0 to 4, and C does no run-time bounds checking, which is why an out-of-range index is undefined behaviour rather than an error."
+    },
+    {
+      "id": "msq-09",
+      "unit": 3,
+      "unit_title": "Programming constructs and modularization",
+      "syllabus_ref": "3.3",
+      "question": "Which statements about row-major and column-major storage are true?",
+      "options": [
+        "In row-major order the elements of one row sit next to each other in memory",
+        "In column-major order the elements of one column sit next to each other",
+        "C stores a two-dimensional array in column-major order",
+        "Traversing in the order the elements are stored is friendlier to the cache",
+        "Row-major order always needs more memory than column-major order"
+      ],
+      "correct": [
+        0,
+        1,
+        3
+      ],
+      "correct_count": 3,
+      "explanation": "Row-major walks across each row before moving down; column-major walks down each column. C stores two-dimensional arrays in row-major order, so the column-major claim is the wrong one. Both orders store the same number of elements, so neither needs more memory, but the traversal order that matches storage is faster."
+    },
+    {
+      "id": "msq-10",
+      "unit": 3,
+      "unit_title": "Programming constructs and modularization",
+      "syllabus_ref": "3.5",
+      "question": "Which statements about C strings are true?",
+      "options": [
+        "strcpy copies characters up to and including the terminating null character",
+        "strcmp returns 0 when the two strings are equal",
+        "strcat appends one string to the end of another",
+        "strlen counts the terminating null character in its result",
+        "The character 'A' and the string \"A\" occupy the same number of bytes"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "correct_count": 3,
+      "explanation": "strcpy copies through the null terminator, strcmp returns 0 for equality, and strcat appends. strlen counts characters before the null, not including it, and \"A\" needs two bytes because of that null while 'A' needs one."
+    },
+    {
+      "id": "msq-11",
+      "unit": 4,
+      "unit_title": "Programming modularization",
+      "syllabus_ref": "4.1",
+      "question": "Which statements about parameter passing in C are true?",
+      "options": [
+        "A value parameter receives a copy of the argument",
+        "Changing a value parameter inside the function does not change the caller's variable",
+        "Passing an array name passes a copy of all its elements",
+        "Passing a pointer lets the function change the caller's variable",
+        "Calling a function with value parameters requires the & operator at the call"
+      ],
+      "correct": [
+        0,
+        1,
+        3
+      ],
+      "correct_count": 3,
+      "explanation": "C passes by value: the function works on a copy, so the caller's variable is untouched unless the address is passed. An array name decays to the address of its first element, so it behaves like a reference, and no & is written at the call for ordinary value parameters."
+    },
+    {
+      "id": "msq-12",
+      "unit": 4,
+      "unit_title": "Programming modularization",
+      "syllabus_ref": "4.3",
+      "question": "Which statements about recursion are true?",
+      "options": [
+        "Every recursive function needs a base case that stops the calls",
+        "Each recursive call uses its own stack frame",
+        "Recursion is always faster than iteration",
+        "Iteration avoids the overhead of function calls",
+        "A missing base case is reported by the compiler"
+      ],
+      "correct": [
+        0,
+        1,
+        3
+      ],
+      "correct_count": 3,
+      "explanation": "Recursion trades call overhead for shorter code: every call gets a stack frame, and iteration avoids that cost. Without a base case the calls never stop and the stack overflows at run time, which the compiler cannot detect."
+    },
+    {
+      "id": "msq-13",
+      "unit": 4,
+      "unit_title": "Programming modularization",
+      "syllabus_ref": "4.1",
+      "question": "Which statements about scope, visibility and storage classes are true?",
+      "options": [
+        "A static local variable keeps its value between calls",
+        "An automatic local variable is created on entry and destroyed on exit",
+        "A global variable is visible in another source file with no declaration there",
+        "The address of a register variable can be taken with &",
+        "A static global variable is visible only inside its own source file"
+      ],
+      "correct": [
+        0,
+        1,
+        4
+      ],
+      "correct_count": 3,
+      "explanation": "A static local survives between calls, an automatic local does not, and a static global is private to its file. Another file needs an extern declaration to see a global, and a register variable has no address that & can return."
+    },
+    {
+      "id": "msq-14",
+      "unit": 5,
+      "unit_title": "Data organization and memory management",
+      "syllabus_ref": "5.1, 5.2",
+      "question": "For int a[5]; int *p = a; which statements are true?",
+      "options": [
+        "p + 1 points to a[1]",
+        "*(a + 2) is the same element as a[2]",
+        "a[i] is the same element as *(a + i)",
+        "sizeof(p) equals sizeof(a)",
+        "p++ moves p forward by one byte"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "correct_count": 3,
+      "explanation": "Pointer arithmetic moves in units of the pointed-to type, so p+1 is a[1] and p++ moves by the size of one int. The bracket form is defined as *(a + i). sizeof(p) is the size of a pointer while sizeof(a) is the whole array, so the sizeof claim is false."
+    },
+    {
+      "id": "msq-15",
+      "unit": 5,
+      "unit_title": "Data organization and memory management",
+      "syllabus_ref": "5.3, 5.6",
+      "question": "Which statements about malloc, calloc, realloc and free are true?",
+      "options": [
+        "malloc returns memory that is not initialised",
+        "calloc returns memory set to zero",
+        "realloc never moves the block to a new address",
+        "free sets the pointer variable to NULL by itself",
+        "A block that is allocated and then loses its last pointer can never be freed"
+      ],
+      "correct": [
+        0,
+        1,
+        4
+      ],
+      "correct_count": 3,
+      "explanation": "malloc leaves the bytes as they were, calloc zeroes them, and realloc may move the block, which is why its return value must be kept. free cannot change your pointer, so the pointer must be set to NULL by hand, and a block whose address is lost is a leak."
+    },
+    {
+      "id": "msq-16",
+      "unit": 5,
+      "unit_title": "Data organization and memory management",
+      "syllabus_ref": "5.3",
+      "question": "Which statements about the stack and the heap are true?",
+      "options": [
+        "Local variables and function frames live on the stack",
+        "Heap memory must be released explicitly",
+        "The stack grows and shrinks automatically as functions are called and return",
+        "Reading through a pointer after free is safe because the data is still there",
+        "The heap is always faster than the stack"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "correct_count": 3,
+      "explanation": "The stack is managed for you: frames are pushed on entry and popped on return. The heap is requested and released by the program. Reading freed memory is undefined behaviour even when the old bytes appear intact, and the stack is faster than the heap, not the other way round."
+    },
+    {
+      "id": "msq-17",
+      "unit": 6,
+      "unit_title": "Data modeling",
+      "syllabus_ref": "6.1",
+      "question": "Which statements about struct and union are true?",
+      "options": [
+        "A struct gives each member its own storage",
+        "A union stores all its members in one shared block",
+        "A union's size is the sum of its members' sizes",
+        "At any moment only one union member holds a valid value",
+        "A struct's size is always the exact sum of its members' sizes"
+      ],
+      "correct": [
+        0,
+        1,
+        3
+      ],
+      "correct_count": 3,
+      "explanation": "Struct members sit side by side, union members overlap, so only the last one written is meaningful. A union is as large as its largest member, not the sum, and a struct is usually larger than the sum because of padding."
+    },
+    {
+      "id": "msq-18",
+      "unit": 6,
+      "unit_title": "Data modeling",
+      "syllabus_ref": "6.2",
+      "question": "For struct S { char c; double d; int i; }; which statements are true?",
+      "options": [
+        "d starts at offset 8",
+        "sizeof(struct S) is 13",
+        "Padding exists so each member starts at an address its type can read efficiently",
+        "Reordering the members can change the size of the struct",
+        "An array of this struct stores its elements with gaps between them"
+      ],
+      "correct": [
+        0,
+        2,
+        3
+      ],
+      "correct_count": 3,
+      "explanation": "One char occupies offset 0, then seven padding bytes so the double can start at offset 8, then the int at 16, giving 24 after the tail padding. So the size is 24, not 13. Members can be reordered to shrink the struct, and an array of structs is contiguous."
+    },
+    {
+      "id": "msq-19",
+      "unit": 6,
+      "unit_title": "Data modeling",
+      "syllabus_ref": "6.3, 6.4, 6.6",
+      "question": "Which statements about composite data are true?",
+      "options": [
+        "An array of structures keeps one record's fields together in memory",
+        "A structure of arrays suits a loop that processes one field across all records",
+        "With struct Student *sp, sp->roll is the same as (*sp).roll",
+        "A structure can contain another structure as a member",
+        "An array of structures and a structure of arrays always have the same memory layout"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "correct_count": 3,
+      "explanation": "The two layouts differ: records together favours record-by-record work, fields together favours field-by-field work. The arrow operator is shorthand for a dereference plus a dot, and nesting structures is how hierarchical grouping is built."
+    },
+    {
+      "id": "msq-20",
+      "unit": 7,
+      "unit_title": "Advanced concepts",
+      "syllabus_ref": "7.2",
+      "question": "Which statements about low-level memory errors are true?",
+      "options": [
+        "A memory leak happens when allocated memory's address is lost",
+        "A dangling pointer points to memory that has already been freed",
+        "Freeing the same block twice is safe because free checks",
+        "Aliasing means two pointers name the same block",
+        "Every memory leak is reported by the compiler"
+      ],
+      "correct": [
+        0,
+        1,
+        3
+      ],
+      "correct_count": 3,
+      "explanation": "A leak is lost ownership, a dangling pointer is use after free, and aliasing is two names for one block, which is what makes a double free possible. A double free is undefined behaviour, and the compiler does not detect leaks."
+    },
+    {
+      "id": "msq-21",
+      "unit": 7,
+      "unit_title": "Advanced concepts",
+      "syllabus_ref": "7.6, 7.7",
+      "question": "Which statements about file handling are true?",
+      "options": [
+        "fopen returns NULL when the file cannot be opened",
+        "Mode \"w\" empties the file if it already exists",
+        "Mode \"a\" appends and creates the file if it does not exist",
+        "Data written with fwrite reaches the disk even if fclose is never called",
+        "feof becomes true as soon as the last record has been read"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "correct_count": 3,
+      "explanation": "fopen returns NULL on failure, so the check comes first. \"w\" truncates, \"a\" appends and creates. Buffered writes are flushed by fclose, so skipping it can lose data, and feof only turns true after a read has already tried to go past the end."
+    },
+    {
+      "id": "msq-22",
+      "unit": 7,
+      "unit_title": "Advanced concepts",
+      "syllabus_ref": "7.3",
+      "question": "Which statements about exceptions and interrupts are true?",
+      "options": [
+        "An exception is raised by the instruction being executed",
+        "An interrupt comes from outside the processor, such as a timer or a key press",
+        "Both transfer control to a handler routine",
+        "Division by zero is an interrupt",
+        "Interrupts can only occur between two programs, never during one"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "correct_count": 3,
+      "explanation": "Exceptions are synchronous: the instruction itself fails, so the point is known. Interrupts are asynchronous and come from devices. Both hand control to a handler, and division by zero is the classic exception, not an interrupt."
+    }
+  ]
+}
