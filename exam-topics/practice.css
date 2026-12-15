@@ -1196,3 +1196,44 @@ body.practice-page .qcard-inset .qs-opt.is-ok{background:#171717;color:#FBF8F1}
 body.practice-page .qcard-inset .qs-opt.is-ok .qs-key{color:#FBF8F1}
 body.practice-page .qcard-inset .qs-opt.is-no,
 body.practice-page .qcard-inset .qs-opt.is-pick{background:#FBF8F1;color:#171717}
+
+/* ---- one field per screen: options on the field, tip inside the card, setup anchored ---- */
+body.practice-page .qcard-inset{background:transparent;padding:0;margin-top:26px}
+body.practice-page .qcard-inset.is-answer{
+  border-top:1px solid rgba(23,23,23,.16);padding-top:18px;margin-top:24px;
+}
+body.practice-page .qcard-inset .qs-opt{
+  min-height:52px;padding:14px 4px;border-radius:12px;background:transparent;
+}
+body.practice-page .qcard-inset .qs-opt + .qs-opt{margin-top:2px}
+body.practice-page .qcard-inset .qs-opt.is-pick,
+body.practice-page .qcard-inset .qs-opt.is-ok{
+  background:#171717;color:#FBF8F1;padding-left:16px;padding-right:16px;
+}
+body.practice-page .qcard-inset .qs-opt.is-no{
+  background:#FBF8F1;color:#171717;padding-left:16px;padding-right:16px;
+}
+body.practice-page .qcard-tip{
+  margin:26px 0 0;padding-top:18px;border-top:1px solid rgba(23,23,23,.16);
+}
+body.practice-page .qcard-tip-k{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.72;margin:0;font-weight:600}
+body.practice-page .qcard-tip-p{font-size:14px;line-height:1.45;margin:8px 0 0;opacity:.88;max-width:60ch}
+
+/* count screen: the primary action owns the bottom edge */
+body.practice-page #s3:has(.s3-lens){display:flex;flex-direction:column;min-height:100svh;
+  padding-bottom:max(18px,env(safe-area-inset-bottom))}
+body.practice-page #s3:has(.s3-lens) .s3-lens{margin-bottom:0}
+body.practice-page #s3:has(.s3-lens) .s3-start{margin-top:auto;margin-bottom:0}
+
+/* unit picker: the two cards carry the top two thirds */
+body.practice-page .s3-group-card{min-height:clamp(148px,22vh,210px);align-content:start}
+body.practice-page .s3-groups{gap:14px}
+@media (min-width:900px){
+  body.practice-page .qcard-tip-p{font-size:15px}
+  body.practice-page .qcard-inset .qs-opt{min-height:56px;padding:16px 6px}
+}
+body.practice-page #s3:has(.s3-lens) #s3view{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+body.practice-page #s3:has(.s3-lens) .s3-lens{margin-bottom:0}
+body.practice-page #s3:has(.s3-lens) .s3-start{margin-top:auto}
+body.practice-page .s3-bar{justify-content:flex-start}
+body.practice-page .s3-bar:has(.s3-count){justify-content:space-between}

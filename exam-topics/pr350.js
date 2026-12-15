@@ -42,7 +42,8 @@
     var s = set();
     var mcqMarks = s.mcqs.reduce(function(a,q){return a+q.marks;},0);
     var longMarks = s.long.reduce(function(a,q){return a+q.marks;},0);
-    root.innerHTML = '<button class="s3-backtop" type="button" data-act="home">\u2190 Units</button>'+header('Unit '+s.unit, esc(s.unit_title), '')+
+    var totals = (s.mcqs.length + s.long.length) + ' questions \u00b7 ' + (mcqMarks + longMarks) + ' marks';
+    root.innerHTML = '<button class="s3-backtop" type="button" data-act="home">\u2190 Units</button>'+header('Unit '+s.unit, esc(s.unit_title), totals)+
       '<div class="s3-groups">'+
       '<button class="s3-group-card" type="button" data-act="group" data-g="mcq"><span class="s3-g-t">MCQs</span>'+
         '<span class="s3-g-m">'+s.mcqs.length+' questions · 1 mark each · '+mcqMarks+' marks</span></button>'+
@@ -125,13 +126,11 @@
         '<h2 class="qcard-h">'+esc(q.scenario)+'</h2>'+
         '<p class="qcard-sub">'+esc(q.task)+'</p>'+
         (isMcq||shown ? inset : '')+
+        '<div class="qcard-tip"><p class="qcard-tip-k">Tip</p><p class="qcard-tip-p">'+esc(para)+'</p></div>'+
         '<div class="qcard-act">'+
           '<button class="qcard-pill" type="button" data-act="'+act+'"'+dis+'>'+label+'</button>'+
         '</div>'+
-      '</article>'+
-      '<aside class="tipcard" data-field="'+((S.idx+1)%4)+'" aria-label="Tip">'+
-        '<p class="tipcard-k">Tip</p><p class="tipcard-p">'+esc(para)+'</p></aside>'+
-      '</div>';
+      '</article></div>';
   }
 
   function index(){
