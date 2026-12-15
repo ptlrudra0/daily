@@ -1,0 +1,512 @@
+[
+ {
+  "name": "Maths",
+  "code": "MSUD103",
+  "date": "Monday 14 December",
+  "slug": "msud103",
+  "units": [
+   {
+    "unit": "Unit 1",
+    "id": "maths-u1",
+    "items": [
+     {
+      "t": "successive differentiation",
+      "u": "https://www.youtube.com/results?search_query=successive+differentiation+engineering+mathematics+first+year"
+     },
+     {
+      "t": "nth derivative of standard functions",
+      "u": "https://www.youtube.com/results?search_query=nth+derivative+of+standard+functions+engineering+mathematics+first+year"
+     },
+     {
+      "t": "Leibnitz theorem",
+      "u": "https://www.youtube.com/results?search_query=Leibnitz+theorem+engineering+mathematics+first+year"
+     },
+     {
+      "t": "Taylor series",
+      "u": "https://www.youtube.com/results?search_query=Taylor+series+engineering+mathematics+first+year"
+     },
+     {
+      "t": "Maclaurin series",
+      "u": "https://www.youtube.com/results?search_query=Maclaurin+series+engineering+mathematics+first+year"
+     }
+    ]
+   },
+   {
+    "unit": "Unit 2",
+    "id": "maths-u2",
+    "items": [
+     {
+      "t": "partial differentiation",
+      "u": "https://www.youtube.com/results?search_query=partial+differentiation+engineering+mathematics+first+year"
+     },
+     {
+      "t": "Euler theorem, homogeneous functions",
+      "u": "https://www.youtube.com/results?search_query=Euler%27s+theorem+homogeneous+functions+engineering+mathematics+first+year"
+     },
+     {
+      "t": "modified Euler theorem",
+      "u": "https://www.youtube.com/results?search_query=modified+Euler+theorem+engineering+mathematics+first+year"
+     },
+     {
+      "t": "chain rule, implicit functions",
+      "u": "https://www.youtube.com/results?search_query=chain+rule+implicit+differentiation+engineering+mathematics+first+year"
+     },
+     {
+      "t": "total differential",
+      "u": "https://www.youtube.com/results?search_query=total+differential+engineering+mathematics+first+year"
+     },
+     {
+      "t": "tangent plane and normal",
+      "u": "https://www.youtube.com/results?search_query=tangent+plane+and+normal+line+engineering+mathematics+first+year"
+     },
+     {
+      "t": "errors and approximation",
+      "u": "https://www.youtube.com/results?search_query=errors+and+approximations+differentiation+engineering+mathematics+first+year"
+     },
+     {
+      "t": "maxima minima, two variables",
+      "u": "https://www.youtube.com/results?search_query=maxima+and+minima+of+two+variables+engineering+mathematics+first+year"
+     },
+     {
+      "t": "Lagrange multipliers",
+      "u": "https://www.youtube.com/results?search_query=Lagrange+multipliers+engineering+mathematics+first+year"
+     },
+     {
+      "t": "Taylor, Maclaurin for two variables",
+      "u": "https://www.youtube.com/results?search_query=Taylor+Maclaurin+series+two+variables+engineering+mathematics+first+year"
+     }
+    ]
+   },
+   {
+    "unit": "Unit 3",
+    "id": "maths-u3",
+    "items": [
+     {
+      "t": "formation of ODE",
+      "u": "https://www.youtube.com/results?search_query=formation+of+differential+equation+engineering+mathematics+first+year"
+     },
+     {
+      "t": "order and degree",
+      "u": "https://www.youtube.com/results?search_query=order+and+degree+of+differential+equation+engineering+mathematics+first+year"
+     },
+     {
+      "t": "first order first degree",
+      "u": "https://www.youtube.com/results?search_query=first+order+first+degree+differential+equation+engineering+mathematics+first+year"
+     },
+     {
+      "t": "linear differential equation",
+      "u": "https://www.youtube.com/results?search_query=linear+differential+equation+engineering+mathematics+first+year"
+     },
+     {
+      "t": "Bernoulli equation",
+      "u": "https://www.youtube.com/results?search_query=Bernoulli+differential+equation+engineering+mathematics+first+year"
+     },
+     {
+      "t": "exact differential equation",
+      "u": "https://www.youtube.com/results?search_query=exact+differential+equation+engineering+mathematics+first+year"
+     },
+     {
+      "t": "integrating factor",
+      "u": "https://www.youtube.com/results?search_query=integrating+factor+differential+equation+engineering+mathematics+first+year"
+     },
+     {
+      "t": "general and particular solution, initial value problems",
+      "u": "https://www.youtube.com/results?search_query=general+and+particular+solution+initial+value+problem+engineering+mathematics+first+year"
+     }
+    ]
+   },
+   {
+    "unit": "Unit 4",
+    "id": "maths-u4",
+    "items": [
+     {
+      "t": "higher order linear ODE",
+      "u": "https://www.youtube.com/results?search_query=higher+order+linear+differential+equation+engineering+mathematics+first+year"
+     },
+     {
+      "t": "complementary function",
+      "u": "https://www.youtube.com/results?search_query=complementary+function+differential+equation+engineering+mathematics+first+year"
+     },
+     {
+      "t": "particular integral",
+      "u": "https://www.youtube.com/results?search_query=particular+integral+differential+equation+engineering+mathematics+first+year"
+     },
+     {
+      "t": "variation of parameters",
+      "u": "https://www.youtube.com/results?search_query=variation+of+parameters+engineering+mathematics+first+year"
+     },
+     {
+      "t": "undetermined coefficients",
+      "u": "https://www.youtube.com/results?search_query=method+of+undetermined+coefficients+engineering+mathematics+first+year"
+     },
+     {
+      "t": "Cauchy-Euler equation",
+      "u": "https://www.youtube.com/results?search_query=Cauchy+Euler+equation+engineering+mathematics+first+year"
+     },
+     {
+      "t": "Legendre equation",
+      "u": "https://www.youtube.com/results?search_query=Legendre+equation+engineering+mathematics+first+year"
+     },
+     {
+      "t": "applications of ODEs in computer science",
+      "u": "https://www.youtube.com/results?search_query=applications+of+differential+equations+in+computer+science+first+year+engineering"
+     }
+    ]
+   },
+   {
+    "unit": "Unit 5",
+    "id": "maths-u5",
+    "items": [
+     {
+      "t": "relational algebra",
+      "u": "https://www.youtube.com/results?search_query=relational+algebra+DBMS+first+year+engineering"
+     },
+     {
+      "t": "selection, projection, join",
+      "u": "https://www.youtube.com/results?search_query=selection+projection+join+relational+algebra+first+year+engineering"
+     },
+     {
+      "t": "division",
+      "u": "https://www.youtube.com/results?search_query=division+operator+relational+algebra+first+year+engineering"
+     },
+     {
+      "t": "query optimization",
+      "u": "https://www.youtube.com/results?search_query=query+optimization+in+DBMS+first+year+engineering"
+     },
+     {
+      "t": "propositional logic",
+      "u": "https://www.youtube.com/results?search_query=propositional+logic+first+year+engineering"
+     },
+     {
+      "t": "predicate logic",
+      "u": "https://www.youtube.com/results?search_query=predicate+logic+first+year+engineering"
+     },
+     {
+      "t": "rules of inference",
+      "u": "https://www.youtube.com/results?search_query=rules+of+inference+discrete+mathematics+first+year+engineering"
+     },
+     {
+      "t": "graph theory basics",
+      "u": "https://www.youtube.com/results?search_query=graph+theory+basics+first+year+engineering"
+     },
+     {
+      "t": "control flow graph",
+      "u": "https://www.youtube.com/results?search_query=control+flow+graph+first+year+engineering"
+     },
+     {
+      "t": "algebraic simplification of expressions",
+      "u": "https://www.youtube.com/results?search_query=algebraic+simplification+of+expressions+discrete+mathematics+first+year+engineering"
+     },
+     {
+      "t": "relations and partial orders",
+      "u": "https://www.youtube.com/results?search_query=relations+and+partial+orders+discrete+mathematics+first+year+engineering"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "CPF",
+  "code": "CEUC103",
+  "date": "Wednesday 16 December",
+  "slug": "ceuc103",
+  "units": [
+   {
+    "unit": "Unit 1",
+    "id": "cpf-u1",
+    "items": [
+     {
+      "t": "problem solving",
+      "u": "https://www.youtube.com/results?search_query=problem+solving+techniques+in+programming"
+     },
+     {
+      "t": "algorithm, flowchart, pseudocode",
+      "u": "https://www.youtube.com/results?search_query=algorithm+flowchart+pseudocode"
+     },
+     {
+      "t": "test cases",
+      "u": "https://www.youtube.com/results?search_query=test+cases+in+software+testing"
+     },
+     {
+      "t": "debugging",
+      "u": "https://www.youtube.com/results?search_query=debugging+in+C"
+     },
+     {
+      "t": "dry run",
+      "u": "https://www.youtube.com/results?search_query=dry+run+in+programming"
+     },
+     {
+      "t": "problem decomposition",
+      "u": "https://www.youtube.com/results?search_query=problem+decomposition+in+C+programming+first+year+engineering"
+     },
+     {
+      "t": "step-wise refinement",
+      "u": "https://www.youtube.com/results?search_query=stepwise+refinement+in+C+programming+first+year+engineering"
+     }
+    ]
+   },
+   {
+    "unit": "Unit 2",
+    "id": "cpf-u2",
+    "items": [
+     {
+      "t": "programming paradigms",
+      "u": "https://www.youtube.com/results?search_query=programming+paradigms"
+     },
+     {
+      "t": "language processors",
+      "u": "https://www.youtube.com/results?search_query=language+processors+compiler+interpreter+assembler"
+     },
+     {
+      "t": "compiler phases",
+      "u": "https://www.youtube.com/results?search_query=phases+of+compiler"
+     },
+     {
+      "t": "linker, loader",
+      "u": "https://www.youtube.com/results?search_query=linker+and+loader"
+     },
+     {
+      "t": "types of errors",
+      "u": "https://www.youtube.com/results?search_query=types+of+errors+in+C+programming"
+     },
+     {
+      "t": "language hierarchy",
+      "u": "https://www.youtube.com/results?search_query=language+hierarchy+programming+languages+first+year+engineering"
+     },
+     {
+      "t": "programming tools and IDE",
+      "u": "https://www.youtube.com/results?search_query=programming+tools+and+IDE+first+year+engineering"
+     },
+     {
+      "t": "code optimization",
+      "u": "https://www.youtube.com/results?search_query=code+optimization+in+C+first+year+engineering"
+     },
+     {
+      "t": "coding practices",
+      "u": "https://www.youtube.com/results?search_query=coding+practices+in+C+first+year+engineering"
+     }
+    ]
+   },
+   {
+    "unit": "Unit 3",
+    "id": "cpf-u3",
+    "items": [
+     {
+      "t": "data types",
+      "u": "https://www.youtube.com/results?search_query=data+types+in+C"
+     },
+     {
+      "t": "operators and expressions",
+      "u": "https://www.youtube.com/results?search_query=operators+and+expressions+in+C"
+     },
+     {
+      "t": "if else",
+      "u": "https://www.youtube.com/results?search_query=if+else+in+C"
+     },
+     {
+      "t": "loops",
+      "u": "https://www.youtube.com/results?search_query=loops+in+C"
+     },
+     {
+      "t": "arrays",
+      "u": "https://www.youtube.com/results?search_query=arrays+in+C"
+     },
+     {
+      "t": "row major, column major",
+      "u": "https://www.youtube.com/results?search_query=row+major+and+column+major+order"
+     },
+     {
+      "t": "pointers basics",
+      "u": "https://www.youtube.com/results?search_query=pointers+in+C"
+     },
+     {
+      "t": "strings in C",
+      "u": "https://www.youtube.com/results?search_query=strings+in+C"
+     },
+     {
+      "t": "searching and sorting",
+      "u": "https://www.youtube.com/results?search_query=searching+and+sorting+in+C+first+year+engineering"
+     }
+    ]
+   },
+   {
+    "unit": "Unit 4",
+    "id": "cpf-u4",
+    "items": [
+     {
+      "t": "functions in C",
+      "u": "https://www.youtube.com/results?search_query=functions+in+C"
+     },
+     {
+      "t": "scope",
+      "u": "https://www.youtube.com/results?search_query=scope+of+variables+in+C"
+     },
+     {
+      "t": "call by value vs call by reference",
+      "u": "https://www.youtube.com/results?search_query=call+by+value+and+call+by+reference+in+C"
+     },
+     {
+      "t": "recursion",
+      "u": "https://www.youtube.com/results?search_query=recursion+in+C"
+     },
+     {
+      "t": "debugger memory visualization",
+      "u": "https://www.youtube.com/results?search_query=debugger+memory+visualization+first+year+engineering"
+     },
+     {
+      "t": "recursion vs iteration",
+      "u": "https://www.youtube.com/results?search_query=recursion+vs+iteration+in+C+first+year+engineering"
+     }
+    ]
+   },
+   {
+    "unit": "Unit 5",
+    "id": "cpf-u5",
+    "items": [
+     {
+      "t": "pointer arithmetic",
+      "u": "https://www.youtube.com/results?search_query=pointer+arithmetic+in+C"
+     },
+     {
+      "t": "stack vs heap",
+      "u": "https://www.youtube.com/results?search_query=stack+vs+heap+memory"
+     },
+     {
+      "t": "double and triple pointers",
+      "u": "https://www.youtube.com/results?search_query=double+pointer+and+triple+pointer+in+C"
+     },
+     {
+      "t": "dynamic memory, malloc calloc",
+      "u": "https://www.youtube.com/results?search_query=dynamic+memory+allocation+malloc+calloc+realloc"
+     },
+     {
+      "t": "garbage collection and deallocation",
+      "u": "https://www.youtube.com/results?search_query=garbage+collection+and+deallocation+in+C+first+year+engineering"
+     }
+    ]
+   },
+   {
+    "unit": "Unit 6",
+    "id": "cpf-u6",
+    "items": [
+     {
+      "t": "structures in C",
+      "u": "https://www.youtube.com/results?search_query=structures+in+C"
+     },
+     {
+      "t": "padding and alignment",
+      "u": "https://www.youtube.com/results?search_query=structure+padding+and+alignment+in+C"
+     },
+     {
+      "t": "array of structures",
+      "u": "https://www.youtube.com/results?search_query=array+of+structures+in+C"
+     },
+     {
+      "t": "union and enum",
+      "u": "https://www.youtube.com/results?search_query=union+and+enum+in+C"
+     },
+     {
+      "t": "trade-off analysis",
+      "u": "https://www.youtube.com/results?search_query=trade+off+analysis+in+C+structures+first+year+engineering"
+     }
+    ]
+   },
+   {
+    "unit": "Unit 7",
+    "id": "cpf-u7",
+    "items": [
+     {
+      "t": "file handling in C",
+      "u": "https://www.youtube.com/results?search_query=file+handling+in+C"
+     },
+     {
+      "t": "fopen, fread, fwrite",
+      "u": "https://www.youtube.com/results?search_query=fopen+fread+fwrite+in+C"
+     },
+     {
+      "t": "error handling",
+      "u": "https://www.youtube.com/results?search_query=error+handling+in+C+file+operations"
+     },
+     {
+      "t": "compile time vs run time memory",
+      "u": "https://www.youtube.com/results?search_query=compile+time+vs+run+time+memory+allocation"
+     },
+     {
+      "t": "memory leaks, overflow, aliasing",
+      "u": "https://www.youtube.com/results?search_query=memory+leaks+overflow+aliasing+in+C+first+year+engineering"
+     },
+     {
+      "t": "exception and interrupt handling",
+      "u": "https://www.youtube.com/results?search_query=exception+and+interrupt+handling+in+C+first+year+engineering"
+     },
+     {
+      "t": "file types and organization",
+      "u": "https://www.youtube.com/results?search_query=file+types+and+organization+in+C+first+year+engineering"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "BEEE",
+  "code": "EEUD101",
+  "date": "Friday 18 December",
+  "slug": "eeud101",
+  "units": [
+   {
+    "unit": "Topics",
+    "id": "beee-topics",
+    "items": [
+     {
+      "t": "Ohm's law",
+      "u": "https://www.youtube.com/results?search_query=Ohm%27s+law+basic+electrical+engineering+college"
+     },
+     {
+      "t": "network theorems, KVL KCL",
+      "u": "https://www.youtube.com/results?search_query=KVL+and+KCL+network+theorems+basic+electrical+engineering+college"
+     },
+     {
+      "t": "electrostatics and capacitors",
+      "u": "https://www.youtube.com/results?search_query=electrostatics+and+capacitors+basic+electrical+engineering+college"
+     },
+     {
+      "t": "magnetic circuits and reluctance",
+      "u": "https://www.youtube.com/results?search_query=magnetic+circuits+and+reluctance+basic+electrical+engineering+college"
+     },
+     {
+      "t": "electromagnetic induction",
+      "u": "https://www.youtube.com/results?search_query=electromagnetic+induction+basic+electrical+engineering+college"
+     },
+     {
+      "t": "AC fundamentals: RMS, average, form factor",
+      "u": "https://www.youtube.com/results?search_query=RMS+average+value+form+factor+AC+fundamentals+basic+electrical+engineering+college"
+     },
+     {
+      "t": "single phase RLC series circuits",
+      "u": "https://www.youtube.com/results?search_query=single+phase+RLC+series+circuit+basic+electrical+engineering+college"
+     },
+     {
+      "t": "resonance",
+      "u": "https://www.youtube.com/results?search_query=resonance+in+series+RLC+circuit+basic+electrical+engineering+college"
+     },
+     {
+      "t": "three phase star delta",
+      "u": "https://www.youtube.com/results?search_query=three+phase+star+delta+connection+basic+electrical+engineering+college"
+     },
+     {
+      "t": "diodes",
+      "u": "https://www.youtube.com/results?search_query=diodes+basics+basic+electrical+engineering+college"
+     },
+     {
+      "t": "transistors",
+      "u": "https://www.youtube.com/results?search_query=transistors+basics+basic+electrical+engineering+college"
+     },
+     {
+      "t": "DC machines",
+      "u": "https://www.youtube.com/results?search_query=DC+machines+basic+electrical+engineering+college"
+     }
+    ]
+   }
+  ]
+ }
+]
