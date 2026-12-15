@@ -184,5 +184,14 @@
     else if(a==='again'){ S.picks={}; S.flags={}; S.revealed={}; go({screen:'run', idx:0}); }
   });
 
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var origRender = render;
+  render = function(){
+    origRender();
+    var card = root.querySelector('.s3-card');
+    if(card && window.Motion && !reduce){
+      window.Motion.animate(card, {opacity:[0,1], transform:['translateY(8px)','translateY(0)']}, {duration:0.2, easing:[0.2,0,0,1]});
+    }
+  };
   render();
 })();

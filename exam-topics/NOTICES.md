@@ -20,6 +20,15 @@ The mark in the header, the favicon and the practice surfaces is this site's own
 traced from a supplied reference image and its eyes are drawn geometrically. It is not the studio's
 logo file, and no studio artwork, photography or typeface is hosted here.
 
+## Motion
+
+**Motion One 10.18.0** (https://motion.dev, https://github.com/motiondivision/motionone), MIT.
+Self-hosted as the single file `assets/motion.min.js` (24,607 bytes, UMD build, no build step), licence
+text kept beside it in `assets/MOTION-LICENSE.md`. It owns the timing, easing and sequencing of the
+practice page's card and panel transitions, which were previously hand-written CSS transitions and
+`cubic-bezier` values in `practice.css`. It replaces nothing else: hover, focus, pressed and disabled
+states stay CSS, because those are state styles rather than sequenced animation.
+
 ## Code reviewed but not adopted
 
 - `github.com/ptlrudra0/website-craft` (MIT for original text and code). All 73 files reviewed. The

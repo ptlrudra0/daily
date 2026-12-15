@@ -231,7 +231,8 @@ const practice = head('Practice \u00b7 CEUC103',
     <div id="s3view"></div>
   </section>
   <script>window.PRAC = ${JSON.stringify(PRAC)};</script>
-  <script src="pr350.js?v=1"></script>
+  <script src="assets/motion.min.js" defer></script>
+  <script src="pr350.js?v=1" defer></script>
 ` + `
 </main>
 <footer>
