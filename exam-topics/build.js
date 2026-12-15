@@ -209,37 +209,44 @@ const UNIT_COUNTS = [1,2,3,4,5,6,7].map(u => [u,
   MCQ_DATA.filter(q=>q.unit===u).length + MSQ_DATA.filter(q=>q.unit===u).length + WRITTEN_DATA.filter(q=>q.unit===u).length + SCEN_DATA.filter(q=>+String(q.unit).replace(/\D/g,'')===u).length]);
 
 
-const practice = head('Practice \u00b7 CEUC103',
-  PRAC.meta.count + ' scenario questions across seven unit sets, one question at a time, with an index and a marking scheme.','Practice',
-  {css:'practice.css?v=6', bodyClass:'practice-page'}) + `
-  ${PRMARK ? prMarkDefs() : ''}
+/* practice.html is a standalone product page: its own document shell, its own
+   stylesheet, no site header, nav or footer. Only the fonts and the mark are
+   shared with the study site, plus one quiet link back. */
+const practice = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171717">
+<title>Practice Round \u00b7 CEUC103</title>
+<meta name="description" content="${esc(PRAC.meta.count + ' CEUC103 scenario questions in seven unit sets: one question at a time, four field colours, an index, flags and marking points.')}">
+<meta name="application-name" content="Practice Round">
+<link rel="icon" href="assets/favicon-practice.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/switzer-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="practice.css?v=7">
+</head>
+<body class="practice-page">
+${PRMARK ? prMarkDefs() : ''}
+<main id="main">
   <section class="pr-open" aria-label="Practice">
-    <div class="pr-lock"><p class="pr-lock-w">Practice<br>CEUC103</p>${PRMARK}</div>
-    <p class="pr-open-line">One question at a time, and your answer stays where you left it.</p>
+    <p class="pr-open-top"><a class="pr-home" href="index.html">Exam topics</a></p>
+    <div class="pr-lock"><p class="pr-lock-w">Practice<br>Round</p>${PRMARK}</div>
+    <p class="pr-open-line">One question at a time.<br>Your answer stays where you left it.</p>
     <a class="pr-open-cta" href="#s3">Set your round</a>
   </section>
-  <nav class="s3-route" aria-label="Sections">
-    <a href="topics.html">Topics</a>
-    <a href="practice.html" aria-current="page">Practice</a>
-    <a href="materials.html">Materials</a>
-  </nav>
-  <section class="s3" id="s3" aria-label="Practice">
+  <section class="s3" id="s3" aria-label="Practice questions">
     <div id="s3view"></div>
   </section>
-  <script>window.PRAC = ${JSON.stringify(PRAC)};</script>
-  <script src="assets/motion.min.js" defer></script>
-  <script src="pr350.js?v=2" defer></script>
-` + `
 </main>
-<footer>
-  <div class="pr-foot-mark">${prMark()}</div>
-  <div class="pr-legal">
-    <p>Study practice only. The mocks are practice papers with worked keys, not official university papers.</p>
-    <p class="micro">CEUC103 \u00b7 practice \u00b7 <a href="https://github.com/ptlrudra0/daily/blob/main/exam-topics/NOTICES.md">notices</a></p>
-  </div>
+<footer class="pr-foot">
+  <p>Study practice only. The paper\u2019s own format is not published, so nothing here claims the exam uses these.</p>
+  <p class="micro">CEUC103 \u00b7 practice \u00b7 <a href="https://github.com/ptlrudra0/daily/blob/main/exam-topics/NOTICES.md">notices</a></p>
 </footer>
-</div>
-<script src="sky.js?v=8"></script>
+<script>window.PRAC = ${JSON.stringify(PRAC)};</script>
+<script src="assets/motion.min.js" defer></script>
+<script src="pr350.js?v=2" defer></script>
 </body>
 </html>
 `;
@@ -312,6 +319,8 @@ if(LEGACY){ fs.writeFileSync('index.html',home); fs.writeFileSync('topics.html',
 const favBody = (prMark.sym.match(/^<svg[^>]*>([\s\S]*)<\/svg>$/) || [,''])[1]
   .replace(/<symbol id="prMark"[^>]*>/,'<g>').replace(/<\/symbol>/,'</g>');
 fs.writeFileSync('assets/favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 121 130"><rect width="121" height="130" fill="#FFE064"/><g>'+favBody+'</g></svg>');
+fs.writeFileSync('assets/favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 121 130"><rect width="121" height="130" fill="#FFE064"/><g>'+favBody+'</g></svg>');
+fs.writeFileSync('assets/favicon-practice.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 121 130"><rect width="121" height="130" fill="#171717"/><g fill="#FFE064">'+favBody+'</g></svg>');
 if(LEGACY) fs.writeFileSync('materials.html',materials);
 fs.writeFileSync('practice.html',practice);
 fs.writeFileSync('links.html',links);

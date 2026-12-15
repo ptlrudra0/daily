@@ -776,3 +776,74 @@ body.practice-page .qcard-pill:focus-visible{outline:2px solid #171717;outline-o
   body.practice-page .qcard-pill{height:40px;padding:0 18px;font-size:12px}
   body.practice-page .qs-links{gap:12px}
 }
+
+/* ============================================================
+   Standalone shell: practice.html is its own product page.
+   No site header, nav or footer. Own ground, own reset.
+   ============================================================ */
+@font-face{font-family:Fraunces;src:url(assets/fonts/fraunces.woff2) format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
+body.practice-page{margin:0;padding:0;background:#171717;color:#171717;font-family:Switzer,Arial,sans-serif;letter-spacing:0}
+body.practice-page *,body.practice-page *::before,body.practice-page *::after{box-sizing:border-box}
+body.practice-page .pr-open{
+  min-height:100svh;border:0;background:#FFE064;padding:0 22px 26px;
+  display:flex;flex-direction:column;
+}
+body.practice-page .pr-open-top{margin:0;padding:18px 0 0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;line-height:1.2}
+body.practice-page .pr-home{color:#171717;text-decoration:none;opacity:.7;min-height:44px;display:inline-flex;align-items:center}
+body.practice-page .pr-home:hover{opacity:1}
+body.practice-page .pr-home:focus-visible{outline:2px solid #171717;outline-offset:3px}
+body.practice-page .pr-foot{background:#171717;color:rgba(255,255,255,.66);padding:22px 22px 28px;font-size:12px;line-height:1.5}
+body.practice-page .pr-foot p{margin:0}
+body.practice-page .pr-foot .micro{margin:8px 0 0;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+body.practice-page .pr-foot a{color:inherit}
+body.practice-page .s3{min-height:100svh}
+
+/* opening panel: stack, no overlap, mark scaled to the viewport */
+body.practice-page .pr-open{
+  min-height:100svh;display:grid;grid-template-rows:auto 1fr auto auto;
+  gap:clamp(14px,2.6vh,30px);padding:0 clamp(20px,4vw,56px) clamp(24px,4vh,40px);
+  background:#FFE064;border:0;
+}
+body.practice-page .pr-lock{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(10px,2.2vh,26px);min-height:0;padding:0}
+body.practice-page .pr-lock-w{font-family:Switzer,Arial,sans-serif;font-weight:700;font-size:clamp(26px,6.2vw,40px);line-height:.94;letter-spacing:-.03em;margin:0}
+body.practice-page .pr-lock svg{width:auto;height:auto;max-width:min(80vw,460px);max-height:42vh;display:block;margin:0}
+body.practice-page .pr-open-line{font-size:clamp(18px,4.4vw,26px);font-weight:700;line-height:1.16;letter-spacing:-.02em;margin:0;max-width:28ch}
+body.practice-page .pr-open-cta{justify-self:start;margin:0}
+
+/* card top row: kicker left, quiet tools right, nothing else in the card */
+body.practice-page .qcard-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+body.practice-page .qcard-tools{display:flex;gap:12px;align-items:baseline;font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;font-variant-numeric:tabular-nums;opacity:.62}
+body.practice-page .qcard-tools button{background:none;border:0;padding:4px 0;font:inherit;letter-spacing:.1em;
+  text-transform:uppercase;color:inherit;opacity:1;cursor:pointer}
+body.practice-page .qcard-tools button.on{text-decoration:underline;text-underline-offset:4px;opacity:1}
+body.practice-page .qcard-tools button:focus-visible{outline:2px solid #171717;outline-offset:2px}
+body.practice-page .qcard-act{justify-content:flex-end}
+body.practice-page .qs-links{display:none}
+
+/* opening panel against the reference: regular-weight copy, mark centred */
+body.practice-page .pr-open-line{font-weight:400;font-size:clamp(15px,3.9vw,18px);line-height:1.45;letter-spacing:0;max-width:30ch}
+body.practice-page .pr-lock{align-items:center}
+body.practice-page .pr-lock-w{align-self:flex-start}
+body.practice-page .pr-lock svg{max-width:min(84vw,470px);max-height:40vh}
+body.practice-page .pr-open-cta{height:44px;padding:0 22px;font-size:12.5px;font-weight:600;letter-spacing:0;
+  text-transform:none;background:#171717;color:#FFE064;border:0;border-radius:999px;display:inline-flex;align-items:center}
+
+/* card type: regular body, small caps labels, small pill — matches the reference card */
+body.practice-page .qcard{font-weight:400}
+body.practice-page .qcard-sub{font-size:11.5px;font-weight:500;opacity:.75;margin-top:8px}
+body.practice-page .qcard-h{font-size:clamp(22px,6.1vw,30px);line-height:1.07;margin-top:10px}
+body.practice-page .qcard-inset{background:rgba(23,23,23,.05)}
+body.practice-page .qcard-task{font-size:13.5px;font-weight:500;line-height:1.4}
+body.practice-page .qcard-task span{font-size:9.5px;letter-spacing:.12em;opacity:.55}
+body.practice-page .qs-opt{font-size:14px;font-weight:400}
+body.practice-page .qs-key{font-size:11px}
+body.practice-page .qcard-p{font-size:11.5px;line-height:1.45;opacity:.75}
+body.practice-page .qcard-pill{height:34px;padding:0 15px;font-size:11.5px;font-weight:700}
+body.practice-page .qcard-tools{font-size:9.5px}
+@media (max-width:640px){
+  body.practice-page .qcard{padding:20px}
+  body.practice-page .qcard-pill{height:34px;padding:0 14px;font-size:11px}
+  body.practice-page .qs-opt{font-size:13.5px;padding:6px 9px}
+  body.practice-page .qcard-p{font-size:11px}
+}
