@@ -18,7 +18,7 @@ function head(title,desc,current){
 <meta name="description" content="${esc(desc)}">
 <link rel="preload" href="assets/fonts/space.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="sky.css?v=5">
+<link rel="stylesheet" href="sky.css?v=6">
 </head>
 <body>
 <div class="site">
@@ -37,7 +37,7 @@ const foot=(extra='')=>`
   <p class="micro">${extra||'CEUC103 · EEUD101'}</p>
 </footer>
 </div>
-<script src="sky.js?v=5"></script>
+<script src="sky.js?v=6"></script>
 </body>
 </html>
 `;
@@ -81,7 +81,7 @@ const topicsBody = P.map(p=>{
       n++;
       return `      <div class="row" data-id="${p.slug}-${n}" data-t="${esc(it.t.toLowerCase())}">
         <a class="t" href="${it.u}" target="_blank" rel="noopener"><span class="i num">${pad(n)}</span><span>${esc(it.t)}</span><span class="x" aria-hidden="true">↗</span></a>
-        <button class="tick" type="button" aria-pressed="false" aria-label="Mark ${esc(it.t)} as done"><svg viewBox="0 0 24 24" fill="none" stroke="#E6F1FA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></button>
+        <button class="tick" type="button" aria-pressed="false" aria-label="Mark ${esc(it.t)} as done"><svg viewBox="0 0 24 24" fill="none" stroke="#FBF8F1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></button>
       </div>`;
     }).join('\n');
     return `    <div class="unit-block">
@@ -169,41 +169,52 @@ const practice = head('Practice \u00b7 CEUC103',
   'One question at a time, with a question picker and a review at the end.','Practice') + `
   <div class="section-heading">
     <h2>Practice.</h2>
-    <p>${MCQ_DATA.length} single-answer MCQs and ${MSQ_DATA.length} multiple-select questions across all seven units. One question at a time: use the numbers to jump anywhere, filter by unit, and your answers stay where you left them. Study practice only: the paper's own format is not published, so nothing here claims the exam uses these.</p>
+    <p>${MCQ_DATA.length} single-answer MCQs and ${MSQ_DATA.length} multiple-select questions across all seven units. Pick a question type, choose how many you want, and start. One question at a time, your answers stay where you left them. Study practice only: the paper's own format is not published, so nothing here claims the exam uses these.</p>
   </div>
-  <div class="toolbar">
-    <span class="readout" id="qscore" aria-live="polite">0 of ${QUIZ_TOTAL} checked</span>
-    <button class="text-link plain" id="qreset" type="button">Start again</button>
-  </div>
-  <div class="quiz-bar" id="qbar">
-    <span class="readout" id="qpos">Question 1 of ${QUIZ_TOTAL}</span>
-    <span class="readout" id="qkind">One answer</span>
-    <div class="qmode" id="qmode" role="group" aria-label="Question type">
-      <button class="unit-chip now" type="button" data-mode="all" aria-pressed="true">All types ${QUIZ_TOTAL}</button>
-      <button class="unit-chip" type="button" data-mode="mcq" aria-pressed="false">Single answer ${MCQ_DATA.length}</button>
-      <button class="unit-chip" type="button" data-mode="msq" aria-pressed="false">Multiple select ${MSQ_DATA.length}</button>
+  <section class="qsetup" id="qsetup" aria-label="Set up your practice">
+    <p class="qstep">1 \u00b7 What kind of questions?</p>
+    <div class="qpick" id="qmode" role="group" aria-label="Question type">
+      <button class="qpick-btn now" type="button" data-mode="mcq" aria-pressed="true"><b>MCQ</b><span>One right answer</span><em class="cnt">${MCQ_DATA.length}</em></button>
+      <button class="qpick-btn" type="button" data-mode="msq" aria-pressed="false"><b>MSQ</b><span>Pick three</span><em class="cnt">${MSQ_DATA.length}</em></button>
+      <button class="qpick-btn" type="button" data-mode="all" aria-pressed="false"><b>Both</b><span>Mixed</span><em class="cnt">${QUIZ_TOTAL}</em></button>
     </div>
-    <div class="qlen" id="qlen" role="group" aria-label="How many questions this session">
-      <span class="qlen-l">Practise</span>
-      <button class="unit-chip" type="button" data-len="10">10</button>
+    <p class="qstep">2 \u00b7 How many questions?</p>
+    <div class="qlen" id="qlen" role="group" aria-label="How many questions">
+      <button class="unit-chip" type="button" data-len="5">5</button>
+      <button class="unit-chip now" type="button" data-len="10" aria-pressed="true">10</button>
       <button class="unit-chip" type="button" data-len="20">20</button>
       <button class="unit-chip" type="button" data-len="50">50</button>
-      <button class="unit-chip now" type="button" data-len="0" aria-pressed="true">All</button>
-      <span class="qlen-n" id="qavail"></span>
+      <button class="unit-chip" type="button" data-len="0">All</button>
+      <label class="qlen-c" for="qcustom">or type a number <input id="qcustom" type="number" min="1" max="${QUIZ_TOTAL}" step="1" inputmode="numeric" value="10"></label>
     </div>
+    <p class="qstep">3 \u00b7 Which units? <span class="qstep-opt">optional</span></p>
     <div class="qfilter" id="qfilter" role="group" aria-label="Filter by unit">
-      <button class="unit-chip now" type="button" data-unit="all" aria-pressed="true">All ${QUIZ_TOTAL}</button>
-${UNIT_COUNTS.map(([u,n])=>`      <button class="unit-chip" type="button" data-unit="${u}" aria-pressed="false">U${u} ${n}</button>`).join('\n')}
+      <button class="unit-chip now" type="button" data-unit="all" aria-pressed="true">All units</button>
+${UNIT_COUNTS.map(([u,n])=>`      <button class="unit-chip" type="button" data-unit="${u}" aria-pressed="false">Unit ${u} <span class="cnt">${n}</span></button>`).join('\n')}
     </div>
-    <button class="qmap-toggle" id="qtoggle" type="button" aria-expanded="false">Question picker</button>
-    <div class="qmap" id="qmap" role="group" aria-label="Jump to a question"></div>
-    <span class="q-legend"><b class="fill">1</b>right <b>2</b>wrong <b style="border-style:dashed">3</b>not checked</span>
+    <p class="qavail-line" id="qavail"></p>
+    <button class="qstart" id="qstart" type="button">Start practice</button>
+  </section>
+  <div class="qrun" id="qrun" hidden>
+    <div class="quiz-bar" id="qbar">
+      <span class="readout" id="qpos">Question 1 of 10</span>
+      <span class="readout" id="qkind">MCQ</span>
+      <span class="readout" id="qscore" aria-live="polite">0 checked</span>
+      <button class="text-link plain" id="qsetup-back" type="button">Change setup</button>
+      <button class="text-link plain" id="qfinish" type="button">Finish and review</button>
+      <button class="qmap-toggle" id="qtoggle" type="button" aria-expanded="false">Jump to a question</button>
+      <div class="qmap" id="qmap" role="group" aria-label="Jump to a question"></div>
+      <span class="q-legend"><b class="fill">1</b>right <b>2</b>wrong <b style="border-style:dashed">3</b>not checked</span>
+    </div>
+    <div id="qstage"></div>
+    <div class="quiz-nav">
+      <button class="btn" id="qprev" type="button">Back</button>
+      <button class="btn" id="qnext" type="button">Next</button>
+    </div>
   </div>
-  <div id="qstage"></div>
-  <div class="quiz-nav">
-    <button class="btn" id="qprev" type="button">Back</button>
-    <button class="btn" id="qnext" type="button">Next</button>
-    <button class="btn" id="qfinish" type="button">Finish and review</button>
+  <div class="toolbar" id="qresettools" hidden>
+    <span class="readout">Session finished</span>
+    <button class="text-link plain" id="qreset" type="button">Start a new session</button>
   </div>
   <div id="qreview" hidden></div>
   <script>window.QUIZ = {mcq: ${JSON.stringify(MCQ_DATA)}, msq: ${JSON.stringify(MSQ_DATA)}};</script>

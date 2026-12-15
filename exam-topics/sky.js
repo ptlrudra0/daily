@@ -108,8 +108,8 @@
   var picks = items.map(function(){ return []; });
   var checked = items.map(function(){ return false; });
   var unit = 'all';
-  var mode = 'all';
-  var want = 0;
+  var mode = 'mcq';
+  var want = 10;
   var list = items.map(function(_, i){ return i; });
   var at = 0;
 
@@ -123,6 +123,24 @@
   var readout = document.getElementById('qscore');
   var reset = document.getElementById('qreset');
   var filter = document.getElementById('qfilter');
+  var setupPanel = document.getElementById('qsetup');
+  var runPanel = document.getElementById('qrun');
+  var startBtn = document.getElementById('qstart');
+  var setupBack = document.getElementById('qsetup-back');
+  var resettools = document.getElementById('qresettools');
+  function showSetup(){
+    if(setupPanel) setupPanel.hidden = false;
+    if(runPanel) runPanel.hidden = true;
+    if(review){ review.hidden = true; review.innerHTML = ''; }
+    if(resettools) resettools.hidden = true;
+    window.scrollTo({top: (setupPanel ? setupPanel.getBoundingClientRect().top + window.pageYOffset - 70 : 0), behavior:'smooth'});
+  }
+  function showRun(){
+    if(setupPanel) setupPanel.hidden = true;
+    if(runPanel) runPanel.hidden = false;
+    if(review){ review.hidden = true; review.innerHTML = ''; }
+    if(resettools) resettools.hidden = true;
+  }
   var toggle = document.getElementById('qtoggle');
   if(toggle) toggle.addEventListener('click', function(){
     var bar = document.getElementById('qbar');
@@ -166,10 +184,9 @@
         n.all++; if(it.multi) n.msq++; else n.mcq++;
         if(unit === 'all' || it.unit === unit){ per.all++; if(it.multi) per.msq++; else per.mcq++; }
       });
-      var txt = {all:'All types', mcq:'Single answer', msq:'Multiple select'};
       [].slice.call(modeBox.querySelectorAll('[data-mode]')).forEach(function(x){
         var m = x.getAttribute('data-mode');
-        x.textContent = txt[m] + ' ' + per[m];
+        var c = x.querySelector('.cnt'); if(c) c.textContent = per[m];
         x.disabled = (m !== 'all' && per[m] === 0);
       });
       if(filter){
@@ -181,7 +198,7 @@
         [].slice.call(filter.querySelectorAll('[data-unit]')).forEach(function(x){
           var u = x.getAttribute('data-unit');
           var k = (u === 'all') ? 'all' : +u;
-          x.textContent = (u === 'all' ? 'All' : 'U' + u) + ' ' + (counts[k] || 0);
+          var c2 = x.querySelector('.cnt'); if(c2) c2.textContent = (counts[k] || 0);
           x.disabled = (u !== 'all' && !counts[k]);
         });
       }
@@ -195,6 +212,12 @@
           x.disabled = (v !== 0 && v > available);
         });
       }
+      var ci = document.getElementById('qcustom');
+      if(ci){
+        ci.max = String(available);
+        ci.disabled = available === 0;
+        if(want > 0) ci.value = String(Math.min(want, available)); else ci.value = '';
+      }
       var av = document.getElementById('qavail');
       if(av){
         var label = mode === 'msq' ? 'multiple select' : (mode === 'mcq' ? 'single answer' : 'all types');
@@ -202,6 +225,24 @@
           ' \u00b7 ' + label + (want > 0 && want < available ? ' \u00b7 this session ' + want : '');
       }
     }
+  }
+
+  var custom = document.getElementById('qcustom');
+  if(custom){
+    var applyCustom = function(){
+      var v = parseInt(custom.value, 10);
+      if(isNaN(v) || v < 1){ want = 0; }
+      else { var mx = +custom.max || 0; want = Math.min(v, mx || v); }
+      rebuildList(); at = 0;
+      if(review){ review.hidden = true; review.innerHTML = ''; }
+      host.hidden = false; render(); tally();
+    };
+    custom.addEventListener('change', applyCustom);
+    custom.addEventListener('input', function(){
+      if(custom.value === '') return;
+      var v = parseInt(custom.value, 10), mx = +custom.max || 0;
+      if(!isNaN(v) && v >= 1 && (!mx || v <= mx)) applyCustom();
+    });
   }
 
   var lenBox2 = document.getElementById('qlen');
@@ -330,6 +371,14 @@
     window.scrollTo({top: host.getBoundingClientRect().top + window.pageYOffset - 80, behavior:'smooth'});
   }
 
+  if(startBtn) startBtn.addEventListener('click', function(){
+    rebuildList(); at = 0;
+    if(!list.length) return;
+    showRun(); render(); tally();
+    window.scrollTo({top: (runPanel ? runPanel.getBoundingClientRect().top + window.pageYOffset - 70 : 0), behavior:'smooth'});
+  });
+  if(setupBack) setupBack.addEventListener('click', showSetup);
+
   if(prev) prev.addEventListener('click', function(){ goTo(at-1); });
   if(next) next.addEventListener('click', function(){ goTo(at+1); });
 
@@ -390,9 +439,11 @@
       '<button class="text-link plain" id="qback" type="button">Back to the questions</button></div>';
     review.innerHTML = head + '<div class="sheet">' + rows + '</div>';
     review.hidden = false;
+    if(runPanel) runPanel.hidden = true;
+    if(resettools) resettools.hidden = false;
     host.hidden = true;
     var back = document.getElementById('qback');
-    if(back) back.addEventListener('click', function(){ goTo(at); });
+    if(back) back.addEventListener('click', function(){ showRun(); goTo(at); });
     window.scrollTo({top: review.getBoundingClientRect().top + window.pageYOffset - 80, behavior:'smooth'});
   });
 
@@ -400,9 +451,9 @@
     picks = items.map(function(){ return []; });
     checked = items.map(function(){ return false; });
     at = 0;
-    if(review){ review.hidden = true; review.innerHTML = ''; }
     host.hidden = false;
-    render(); tally();
+    rebuildList();
+    showSetup(); render(); tally();
   });
 
   rebuildList();
