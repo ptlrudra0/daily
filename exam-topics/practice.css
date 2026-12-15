@@ -702,7 +702,7 @@ body.practice-page .qs{
 body.practice-page .qcard{
   width:100%;max-width:780px;box-sizing:border-box;
   background:var(--field,#F7F4F0);color:#171717;border-radius:16px;
-  padding:clamp(20px,2.4vw,34px);display:flex;flex-direction:column;
+  padding:clamp(20px,2.1vw,28px);display:flex;flex-direction:column;
   transition:background-color .2s ease-out;
 }
 body.practice-page .qcard-k{
@@ -711,15 +711,15 @@ body.practice-page .qcard-k{
 }
 body.practice-page .qcard-h{
   margin:12px 0 0;font-family:Fraunces,Georgia,serif;font-weight:600;
-  font-size:clamp(23px,2.55vw,34px);line-height:1.06;letter-spacing:-.015em;text-wrap:pretty;
+  font-size:clamp(23px,2.3vw,30px);line-height:1.07;letter-spacing:-.015em;text-wrap:pretty;
 }
 body.practice-page .qcard-sub{
   margin:10px 0 0;font-size:13.5px;font-weight:600;letter-spacing:-.01em;line-height:1.3;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 body.practice-page .qcard-inset{
-  margin:clamp(16px,2vh,22px) 0 0;border-radius:12px;background:rgba(23,23,23,.055);
-  padding:clamp(12px,1.4vw,18px);
+  margin:clamp(14px,1.8vh,18px) 0 0;border-radius:12px;background:rgba(23,23,23,.055);
+  padding:clamp(12px,1.2vw,16px);
 }
 body.practice-page .qcard-task{margin:0;font-size:15px;font-weight:600;line-height:1.35;letter-spacing:-.01em}
 body.practice-page .qcard-task span{
@@ -745,9 +745,9 @@ body.practice-page .qs-fb{margin:12px 0 0}
 body.practice-page .qs-fb-t{margin:0 0 4px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
 body.practice-page .qs-fb-b{margin:0;font-size:15px;line-height:1.45}
 body.practice-page .qs-mp{margin:4px 0 0;padding-left:16px;font-size:15px;line-height:1.45}
-body.practice-page .qcard-p{margin:clamp(12px,1.6vh,16px) 0 0;font-size:12.5px;line-height:1.45;opacity:.85;max-width:62ch}
+body.practice-page .qcard-p{margin:clamp(10px,1.4vh,14px) 0 0;font-size:12.5px;line-height:1.45;opacity:.85;max-width:62ch}
 body.practice-page .qcard-act{
-  margin:clamp(14px,2vh,20px) 0 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  margin:clamp(12px,1.6vh,16px) 0 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
 }
 body.practice-page .qs-links{display:flex;gap:14px;align-items:center;font-variant-numeric:tabular-nums}
 body.practice-page .qs-links .qs-count{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
