@@ -38,6 +38,7 @@ function head(title,desc,current,opts){
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/switzer-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="sky.css?v=8">${opts.css ? '\n<link rel="stylesheet" href="' + opts.css + '">' : ''}

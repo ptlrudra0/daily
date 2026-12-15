@@ -6,6 +6,7 @@
    ============================================================ */
 
 
+@font-face{font-family:Fraunces;src:url(assets/fonts/fraunces.woff2) format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
 @font-face{font-family:Switzer;src:url(assets/fonts/switzer-400.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;letter-spacing:-.03em}
 @font-face{font-family:Switzer;src:url(assets/fonts/switzer-500.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:Switzer;src:url(assets/fonts/switzer-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
@@ -20,6 +21,7 @@
   --menta:#B2EAB2;
   --palo-rosa:#FFE3F6;
   --line:rgba(23,23,23,.18);
+  --display:Fraunces,Georgia,serif;
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 
@@ -63,13 +65,13 @@ nav a:hover::after,nav a[aria-current]::after{transform:scaleX(1)}
 .hero{display:grid}
 .name-cell{padding:28px 20px 24px}
 .identity{font-size:14px;margin-bottom:28px}
-.count{font-size:clamp(96px,32vw,190px);font-weight:700;letter-spacing:-.08em;line-height:.8;
+.count{font-family:var(--display);font-size:clamp(96px,32vw,190px);font-weight:700;letter-spacing:-.08em;line-height:.8;
   font-variant-numeric:tabular-nums}
 .count span{display:block;font-size:13px;font-weight:400;letter-spacing:.09em;
   text-transform:uppercase;line-height:1.4;margin-top:18px}
 .statement-cell{padding:22px 20px 28px;border-top:1px solid var(--ink);
   display:flex;flex-direction:column;justify-content:flex-start;gap:24px}
-.statement-cell>p{font-size:27px;line-height:1.15;letter-spacing:-.03em}
+.statement-cell>p{font-family:var(--display);font-weight:600;letter-spacing:-.02em;font-size:27px;line-height:1.15;letter-spacing:-.03em}
 .statement-cell>p.next{font-size:12px;letter-spacing:.09em;text-transform:uppercase;line-height:1.4}
 .text-link{display:inline-flex;gap:22px;justify-content:space-between;align-items:center;
   min-height:48px;border-bottom:1px solid currentColor;font-size:15px}

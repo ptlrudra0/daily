@@ -429,7 +429,7 @@ body.practice-page .pr-foot-mark{--pr-field:var(--y)}
 .s3 *{box-sizing:border-box}
 .s3-head{max-width:70ch;margin:0 auto var(--s4)}
 .s3-kicker{margin:0 0 var(--s1);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
-.s3 h1{margin:0;font-size:clamp(30px,4.4vw,48px);font-weight:700;letter-spacing:-.03em;line-height:.98;text-wrap:balance}
+.s3 h1{margin:0;font-family:Fraunces,Georgia,serif;font-size:clamp(32px,4.6vw,52px);font-weight:600;letter-spacing:-.02em;line-height:1;text-wrap:balance}
 
 .s3-count,.s3-mk,.s3-cell,.s3-set-n,.s3-row-n,.s3-score-b,.s3-len,.s3-g-m{font-variant-numeric:tabular-nums}
 .s3-sub{margin:var(--s2) 0 0;font-size:clamp(15px,1.5vw,18px);line-height:1.5;max-width:62ch;opacity:.82}
@@ -512,7 +512,7 @@ body.practice-page .pr-foot-mark{--pr-field:var(--y)}
   border:0;border-radius:var(--r);
 }
 .s3-meta{margin:0 0 var(--s2);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
-.s3-scen{margin:0;font-size:clamp(18px,2.1vw,22px);line-height:1.45;letter-spacing:-.01em;max-width:64ch}
+.s3-scen{margin:0;font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.01em;font-size:clamp(19px,2.2vw,24px);line-height:1.45;letter-spacing:-.01em;max-width:64ch}
 .s3-task{margin:var(--s3) 0 0;font-size:clamp(16px,1.8vw,19px);line-height:1.45;font-weight:700;max-width:64ch}
 .s3-task-k{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin-bottom:var(--s1);font-weight:700}
 
