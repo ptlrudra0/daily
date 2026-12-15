@@ -17,7 +17,7 @@
 body.practice-page{
   --ink:#111111;
   --ground:#F3F2ED;
-  --y1:#F8DC5C;   /* sampled from the reference field, not the printed hex */
+  --y1:#FFE064;   /* sampled from the reference field, not the printed hex */
   --y2:#E7D44A;
   --grn:#4BA85B;
   --mint:#6FD3A8;
@@ -40,7 +40,7 @@ body.practice-page header{
   background:var(--y1);border-bottom:2px solid var(--ink);padding:16px 22px;
   position:sticky;top:0;z-index:20
 }
-body.practice-page .wordmark{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.02em}
+body.practice-page .wordmark{font-family:'Viaoda Libre','Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.02em}
 body.practice-page header nav a{font-size:13px;padding-bottom:3px;border-bottom:2px solid transparent}
 body.practice-page header nav a[aria-current="page"],
 body.practice-page header nav a:hover{border-bottom-color:var(--ink)}
@@ -50,7 +50,7 @@ body.practice-page .pr-display,
 body.practice-page .pr-lock-w,
 body.practice-page .pr-hero-h,
 body.practice-page #qreview .section-heading h2{
-  font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:.88;
+  font-family:'Viaoda Libre','Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:.88;
   margin:0
 }
 
@@ -61,7 +61,7 @@ body.practice-page .pr-open{
   min-height:calc(100svh - 66px)
 }
 body.practice-page .pr-open-top{
-  font-family:'Instrument Serif',Georgia,serif;font-size:19px;line-height:1;letter-spacing:-.01em
+  font-family:'Viaoda Libre','Instrument Serif',Georgia,serif;font-size:19px;line-height:1;letter-spacing:-.01em
 }
 body.practice-page .pr-lock{display:block;padding:0;flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-start}
 body.practice-page .pr-lock svg{width:min(92vw,600px);max-height:48vh;height:auto;color:var(--ink);
@@ -88,7 +88,7 @@ body.practice-page .pr-panel-brand{
 body.practice-page .pr-panel-brand svg{width:min(46vw,190px);height:auto;color:var(--ink)}
 body.practice-page .pr-panel-lead{background:var(--off);padding:32px 22px 34px}
 body.practice-page .pr-panel-lead h2{
-  font-family:'Instrument Serif',Georgia,serif;font-size:clamp(38px,9.4vw,54px);line-height:.94;letter-spacing:-.015em;
+  font-family:'Viaoda Libre','Instrument Serif',Georgia,serif;font-size:clamp(38px,9.4vw,54px);line-height:.94;letter-spacing:-.015em;
   max-width:15ch
 }
 body.practice-page .pr-lead-p{font-size:14px;line-height:1.5;max-width:38ch;margin:18px 0 0}
@@ -113,18 +113,18 @@ body.practice-page .qpick-btn{
 }
 body.practice-page .qpick-btn:nth-child(2){background:var(--cel)}
 body.practice-page .qpick-btn:nth-child(3){background:var(--lblu)}
-body.practice-page .qpick-btn::before{
+body.practice-page .qpick-btn::before{content:none!important;display:none!important;background:none!important;
   content:"";position:absolute;left:10px;top:14px;bottom:14px;width:20px;
   background-image:radial-gradient(circle at 50% 50%, var(--ink) 0 3.4px, transparent 3.6px);
   background-size:20px 22px;background-repeat:repeat-y
 }
 body.practice-page .qpick-btn b{
-  font-family:'Instrument Serif',Georgia,serif;font-size:clamp(34px,8.6vw,46px);font-weight:400;
+  font-family:'Viaoda Libre','Instrument Serif',Georgia,serif;font-size:clamp(34px,8.6vw,46px);font-weight:400;
   line-height:.9;letter-spacing:-.01em
 }
 body.practice-page .qpick-btn span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
 body.practice-page .qpick-btn .cnt{
-  font-family:'Instrument Serif',Georgia,serif;font-style:normal;font-size:clamp(46px,12vw,64px);
+  font-family:'Viaoda Libre','Instrument Serif',Georgia,serif;font-style:normal;font-size:clamp(46px,12vw,64px);
   line-height:.9;margin-top:auto
 }
 body.practice-page .qpick-btn.now{background:var(--ink);color:var(--off)}
@@ -186,10 +186,10 @@ body.practice-page .q{background:var(--off);padding:0 0 34px;border:0}
 body.practice-page .q-head{
   background:var(--y1);padding:22px 22px 18px;border-bottom:2px solid var(--ink);gap:8px 16px
 }
-body.practice-page .q-n{font-family:'Instrument Serif',Georgia,serif;font-size:19px;letter-spacing:0}
+body.practice-page .q-n{font-family:'Viaoda Libre','Instrument Serif',Georgia,serif;font-size:19px;letter-spacing:0}
 body.practice-page .q-u{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
 body.practice-page .q-t{
-  font-family:'Instrument Serif',Georgia,serif;font-size:clamp(30px,7.6vw,44px);line-height:.98;
+  font-family:'Viaoda Libre','Instrument Serif',Georgia,serif;font-size:clamp(30px,7.6vw,44px);line-height:.98;
   letter-spacing:-.015em;margin:24px 22px 0
 }
 body.practice-page .q-task{
@@ -203,7 +203,7 @@ body.practice-page .opt{
   border:2px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);
   padding:14px 20px;min-height:56px;font-size:15px;text-align:left
 }
-body.practice-page .opt .k{font-family:'Instrument Serif',Georgia,serif;font-size:16px;margin-right:12px}
+body.practice-page .opt .k{font-family:'Viaoda Libre','Instrument Serif',Georgia,serif;font-size:16px;margin-right:12px}
 body.practice-page .opt.correct{background:var(--ink);color:var(--off)}
 body.practice-page .opt.wrong{opacity:.5;text-decoration:line-through}
 body.practice-page .opt[aria-pressed="true"]{background:var(--ink);color:var(--off)}
@@ -246,7 +246,7 @@ body.practice-page #qreview .section-heading{
   background:var(--ink);color:var(--off);border-bottom:2px solid var(--ink);padding:30px 22px 34px
 }
 body.practice-page #qreview .section-heading h2{
-  font-family:'Instrument Serif',Georgia,serif;font-size:clamp(44px,11vw,72px);line-height:.88;color:var(--off)
+  font-family:'Viaoda Libre','Instrument Serif',Georgia,serif;font-size:clamp(44px,11vw,72px);line-height:.88;color:var(--off)
 }
 body.practice-page #qreview .section-heading p{font-size:12px;letter-spacing:.06em;margin-top:12px;max-width:52ch;opacity:.85}
 body.practice-page #qreview .sheet{background:var(--off)}
@@ -312,8 +312,9 @@ body.practice-page{
   --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px;
   --r:14px; --hair:1px; --gut:20px;
   --ease:cubic-bezier(.4,0,.2,1); --t:200ms var(--ease);
-  --y:#F8DC5C; --grn:#4BA85B; --pnk:#E68FD3; --blu:#3D6AE0; --cel:#E0E6F9;
-  --mnt:#6FD3A8; --plm:#6E2B58; --off:#F3F2ED; --ink:#111; --near:#F7F7F5;
+  --y:#FFE064; --grn:#5EA562; --pnk:#EFA8E0; --blu:#6884EF; --cel:#D6EDF3;
+  --mnt:#B2EAB2; --plm:#6C374A; --off:#F7F4F0; --ink:#171717; --near:#F7F7F5;
+  --azul:#1D3760; --vosc:#123D24; --palo:#FFE3F6; --gris:#ECEBF1;
   --mute:#5A5A56;
   -webkit-font-smoothing:antialiased;
 }
@@ -403,3 +404,17 @@ body.practice-page .qpick-btn{list-style:none;padding-left:var(--s3)}
 body.practice-page .qpick-btn::before,body.practice-page .qpick-btn::marker{content:none;display:none}
 body.practice-page .qpick-btn li{list-style:none}
 body.practice-page .qpick{list-style:none}
+
+/* hero containment: mark cropped by the band, never over the next section */
+body.practice-page .pr-open{overflow:hidden;position:relative}
+body.practice-page .pr-lock{overflow:hidden}
+body.practice-page .pr-lock svg{max-height:min(38vh,420px)}
+@media (min-width:900px){
+  body.practice-page .pr-lock{max-height:min(52vh,520px);overflow:hidden}
+  body.practice-page .pr-lock svg{width:min(30vw,420px);max-height:min(52vh,520px)}
+}
+/* Viaoda Libre, self-hosted, OFL 1.1: display serif standing in for Henrietta Condensed */
+@font-face{
+  font-family:'Viaoda Libre';font-style:normal;font-weight:400;font-display:swap;
+  src:url('assets/fonts/viaoda-libre.woff2') format('woff2')
+}
