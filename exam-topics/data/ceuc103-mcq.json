@@ -392,7 +392,7 @@
       "unit": 3,
       "unit_title": "Programming constructs and modularization",
       "syllabus_ref": "3.1",
-      "question": "In the expression 2 + 3 * 4 the multiplication is carried out before the addition. Which rule explains that order?",
+      "question": "A student writes printf(\"%d\", 2 + 3 * 4) and gets 14, though they expected 20. Which rule decided that order?",
       "options": [
         "* over +",
         "+ over *",
@@ -647,7 +647,7 @@
       "unit": 4,
       "unit_title": "Programming modularization",
       "syllabus_ref": "4.1",
-      "question": "What is the purpose of a function prototype?",
+      "question": "A team calls a function that is defined further down the same file, and the build only succeeds because a line above the call declares it. What did that line give the compiler?",
       "options": [
         "To link the function from a library",
         "To tell the compiler the return type and parameter types before the function is defined",
@@ -1022,7 +1022,7 @@
       "unit": 5,
       "unit_title": "Data organization and memory management",
       "syllabus_ref": "5.5",
-      "question": "What does int (*fp)(int, int); declare?",
+      "question": "A team needs to choose at run time between two operations that both take two ints and return an int, so it stores the chosen operation in a variable. Which declaration holds it?",
       "options": [
         "A pointer to an array of ints",
         "A function returning a pointer to int",
@@ -1157,7 +1157,7 @@
       "unit": 6,
       "unit_title": "Data modeling",
       "syllabus_ref": "6.1",
-      "question": "The size of a union is:",
+      "question": "A record must hold either an int, a float or a ten-character code for the same field, never two at once, so the team uses a union. How big is that union?",
       "options": [
         "The size of its smallest member",
         "Always four bytes",
@@ -1232,7 +1232,7 @@
       "unit": 6,
       "unit_title": "Data modeling",
       "syllabus_ref": "6.1",
-      "question": "What does s2 = s1; do when both are the same structure type?",
+      "question": "An office keeps one student record and needs a second copy to hold a corrected mark while the original stays unchanged, so it writes s2 = s1; What does that statement do?",
       "options": [
         "Copies every member of s1 into s2",
         "Copies only the first member",
@@ -1322,7 +1322,7 @@
       "unit": 7,
       "unit_title": "Advanced concepts",
       "syllabus_ref": "7.1",
-      "question": "Compile-time memory management refers to memory whose size is:",
+      "question": "A program has a fixed table of seven day names and a list of readings whose length the user chooses. Which part of that memory is compile-time memory?",
       "options": [
         "Stored in a file",
         "Allocated by the user at run time",
@@ -1427,7 +1427,7 @@
       "unit": 7,
       "unit_title": "Advanced concepts",
       "syllabus_ref": "7.4",
-      "question": "Which fopen mode fails if the file does not already exist?",
+      "question": "A viewer must open a file that should already exist, and the team wants the open to fail rather than create an empty file. Which mode does that?",
       "options": [
         "\"w+\"",
         "\"r\"",
@@ -1487,7 +1487,7 @@
       "unit": 7,
       "unit_title": "Advanced concepts",
       "syllabus_ref": "7.6",
-      "question": "What does fgetc return when the end of the file is reached?",
+      "question": "A read loop calls fgetc until it cannot read any more. What does the last call return?",
       "options": [
         "0",
         "EOF",
@@ -1517,7 +1517,7 @@
       "unit": 7,
       "unit_title": "Advanced concepts",
       "syllabus_ref": "7.7",
-      "question": "When fopen fails, the correct handling is to:",
+      "question": "A program opens a settings file that is missing on one machine. What should the program do with the value fopen returned?",
       "options": [
         "Continue and use the NULL pointer",
         "Retry forever without a message",

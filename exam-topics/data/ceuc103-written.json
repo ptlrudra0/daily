@@ -21,8 +21,8 @@
     "format": "Each item: id, unit, unit_title, syllabus_ref, marks (2, 3 or 5), question, solution (a worked model answer), marking_points (one string per mark, each saying what earns it). Show the question and mark value first, reveal the solution and points after an attempt.",
     "label": "Study practice only. Written from the CEUC103 syllabus. Not an official paper, and no claim about the exam's real format.",
     "ids": "wq-001 to wq-100, in unit order.",
-    "scenario_ready": 66,
-    "scenario_pending": 34
+    "scenario_ready": 100,
+    "scenario_pending": 0
   },
   "questions": [
     {
@@ -1168,16 +1168,18 @@
       "unit_title": "Data organization and memory management",
       "syllabus_ref": "5.6",
       "marks": 5,
-      "question": "Write a program that allocates an array with calloc, fills it, then grows it with realloc and prints the new elements.",
-      "solution": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int n = 3;\n    int *p = (int *)calloc(n, sizeof(int));\n    if (p == NULL) return 1;\n    for (int i = 0; i < n; i++) p[i] = i + 1;\n    int *q = (int *)realloc(p, 5 * sizeof(int));\n    if (q == NULL) { free(p); return 1; }\n    p = q;\n    for (int i = n; i < 5; i++) p[i] = i + 1;\n    for (int i = 0; i < 5; i++) printf(\"%d \", p[i]);\n    printf(\"\\n\");\n    free(p);\n    return 0;\n}",
+      "question": "Write the C program that allocates for three marks with calloc, fills them, grows the block to five with realloc, prints all five and releases the memory.",
+      "solution": "int n = 3; int *p = (int *)calloc(n, sizeof(int));\nif (p == NULL) return 1;\nfor (int i = 0; i < n; i++) p[i] = i + 1;\nint *q = (int *)realloc(p, 5 * sizeof(int));\nif (q == NULL) { free(p); return 1; }\np = q;\nfor (int i = n; i < 5; i++) p[i] = i + 1;\nfor (int i = 0; i < 5; i++) printf(\"%d \", p[i]);\nfree(p);\ncalloc zeroes the first three, realloc may move the block so its result is kept through q, and the block is freed once at the end.",
       "marking_points": [
-        "1 mark for calloc with count and size",
-        "1 mark for filling the first elements",
+        "1 mark for calloc with a count and a size",
+        "1 mark for filling the first three",
         "1 mark for realloc to the larger size",
-        "1 mark for keeping the returned pointer safely through a temporary",
+        "1 mark for keeping the result through a temporary and checking it",
         "1 mark for freeing at the end"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 5.3 and 5.6. A results program does not know how many marks it will hold until the user says so, and the count may grow later in the same run.",
+      "task": "Write the C program that allocates for three marks with calloc, fills them, grows the block to five with realloc, prints all five and releases the memory."
     },
     {
       "id": "wq-068",
@@ -1185,13 +1187,15 @@
       "unit_title": "Data organization and memory management",
       "syllabus_ref": "5.6",
       "marks": 2,
-      "question": "A program allocates blocks in a loop and never releases them, and the machine slows down over time. What does free do, and why must every allocated block be freed?",
-      "solution": "free returns a block of heap memory to the allocator so it can be reused. Without it the block stays reserved for the rest of the run even though nothing can reach it, which is a memory leak that grows in a long-running program.",
+      "question": "Explain what is happening, what free does, and what the service must do about it.",
+      "solution": "Each request allocates a block and loses the only pointer to it, so the block stays reserved for the rest of the run and nothing can reuse it. That is a leak, and the process's heap grows until allocation fails. free returns a block to the allocator so it can be reused; the service must free every block it allocates, set the pointer to NULL afterwards, and free on the error paths as well as the normal one.",
       "marking_points": [
-        "1 mark for returning memory to the allocator",
-        "1 mark for the leak consequence"
+        "1 mark for identifying the leak, why it grows and what free returns",
+        "1 mark for the discipline: one free per block, pointer set to NULL, and freed on error paths"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 5.3 and 5.6. A long-running service allocates a block on every request and never releases it; after a few hours the machine slows and then refuses new allocations.",
+      "task": "Explain what is happening, what free does, and what the service must do about it."
     },
     {
       "id": "wq-069",
@@ -1199,14 +1203,16 @@
       "unit_title": "Data organization and memory management",
       "syllabus_ref": "5.5",
       "marks": 3,
-      "question": "Explain a pointer to a function with its declaration and a call.",
-      "solution": "A pointer to a function stores the address of a function: int (*fp)(int, int); declares a pointer to a function taking two ints and returning an int. If add is such a function, fp = add; then fp(2, 3) calls it through the pointer. This lets a program choose the function to run at run time.",
+      "question": "Explain how a pointer to a function supports that, give the declaration, and show the call.",
+      "solution": "The address of each operation is stored, and the one selected by the configuration is called through its pointer, so the code that performs the operation does not need to know which one was chosen. int (*op)(int); declares a pointer to a function taking an int and returning an int. Assign op = increase; or op = decrease; then call op(value); The declaration needs the parentheses, otherwise it would declare a function returning a pointer.",
       "marking_points": [
-        "1 mark for the declaration with the correct parentheses",
-        "1 mark for assigning a function name",
-        "1 mark for calling through the pointer"
+        "1 mark for the idea of choosing behaviour at run time",
+        "1 mark for the correct declaration with parentheses",
+        "1 mark for the assignment and the call through the pointer"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 5.19. A device can run either an increase or a decrease operation on a value, and the choice is made at run time from a configuration setting.",
+      "task": "Explain how a pointer to a function supports that, give the declaration, and show the call."
     },
     {
       "id": "wq-070",
@@ -1214,16 +1220,18 @@
       "unit_title": "Data organization and memory management",
       "syllabus_ref": "5.1",
       "marks": 5,
-      "question": "Write a function that receives an array through a pointer and returns how many elements are even, then call it from main.",
-      "solution": "#include <stdio.h>\nint countEven(int *a, int n) {\n    int c = 0;\n    for (int i = 0; i < n; i++)\n        if (*(a + i) % 2 == 0) c++;\n    return c;\n}\nint main(void) {\n    int n, a[50];\n    printf(\"Enter n: \");\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    printf(\"Even count = %d\\n\", countEven(a, n));\n    return 0;\n}",
+      "question": "Write the function that receives the array through a pointer and its size, returns the count of even values, and call it from main.",
+      "solution": "int countEven(int *a, int n) { int c = 0; for (int i = 0; i < n; i++) if (*(a + i) % 2 == 0) c++; return c; }\nmain reads n and the values into an array, then prints countEven(a, n). The array name passes the address of the first element, so nothing is copied, and the size has to travel separately because sizeof inside the function measures the pointer.",
       "marking_points": [
         "1 mark for the pointer parameter and the size",
-        "1 mark for the traversal by pointer arithmetic",
+        "1 mark for the traversal by offset",
         "1 mark for the even test",
-        "1 mark for passing the array name and the size",
+        "1 mark for passing the array and its size at the call",
         "1 mark for printing the count"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 5.1 and 5.13. A lab report needs the count of even readings from a list of any length, and the function must work on the caller's array without copying it.",
+      "task": "Write the function that receives the array through a pointer and its size, returns the count of even values, and call it from main."
     },
     {
       "id": "wq-071",
@@ -1231,13 +1239,15 @@
       "unit_title": "Data modeling",
       "syllabus_ref": "6.1",
       "marks": 2,
-      "question": "Define a structure and give a declaration for a student with a name, roll number and marks.",
-      "solution": "A structure groups variables of different types under one name, so one record can be handled as a single object. Declaration: struct Student { char name[20]; int roll; float marks; };",
+      "question": "Define the structure and declare two student variables with initial values.",
+      "solution": "struct Student { char name[20]; int roll; float marks; };\nstruct Student s1 = {\"Aarav\", 7, 78.5f}, s2 = {\"Diya\", 8, 84.0f};\nThe structure groups values of different types under one name, so each record is handled as a single object and can be passed or copied whole.",
       "marking_points": [
-        "1 mark for the definition",
-        "1 mark for a correct declaration"
+        "1 mark for the structure with three members of sensible types",
+        "1 mark for two declared variables with initial values"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 6.1. A college office keeps one record per student: name, roll number and marks. The three values have different types and belong together.",
+      "task": "Define the structure and declare two student variables with initial values."
     },
     {
       "id": "wq-072",
@@ -1245,14 +1255,16 @@
       "unit_title": "Data modeling",
       "syllabus_ref": "6.1",
       "marks": 3,
-      "question": "Explain the difference between a structure and a union, including their sizes.",
-      "solution": "In a structure each member has its own storage, so the size is at least the sum of the members plus padding. In a union all members share one block, so the size is that of the largest member, and only the member written most recently holds a valid value.",
+      "question": "Explain the difference between a structure and a union for this case, and compare their sizes.",
+      "solution": "A structure gives each member its own storage, so a struct holding both an int and a char array would reserve space for both, even though only one is used. A union makes the members share one block, so its size is that of the largest member, and only the member written most recently is valid. For this record a union saves space and states the either-or intent, but the program must track which member is live.",
       "marking_points": [
         "1 mark for separate storage in a structure",
-        "1 mark for shared storage in a union",
-        "1 mark for the size comparison"
+        "1 mark for shared storage in a union and the largest-member size",
+        "1 mark for the either-or consequence and the need to track which member is valid"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 6.1. A record needs either a roll number or an ID card number for the same student, but never both at the same time, and the office wants to know how much space each option takes.",
+      "task": "Explain the difference between a structure and a union for this case, and compare their sizes."
     },
     {
       "id": "wq-073",
@@ -1260,16 +1272,18 @@
       "unit_title": "Data modeling",
       "syllabus_ref": "6.3",
       "marks": 5,
-      "question": "Write a program that stores three books (title, author, price) in an array of structures and prints the costliest.",
-      "solution": "#include <stdio.h>\nstruct Book { char title[30]; char author[20]; float price; };\nint main(void) {\n    struct Book b[3];\n    for (int i = 0; i < 3; i++) {\n        printf(\"Title author price: \");\n        scanf(\"%29s %19s %f\", b[i].title, b[i].author, &b[i].price);\n    }\n    int k = 0;\n    for (int i = 1; i < 3; i++)\n        if (b[i].price > b[k].price) k = i;\n    printf(\"Costliest: %s by %s, %.2f\\n\", b[k].title, b[k].author, b[k].price);\n    return 0;\n}",
+      "question": "Write the program that stores the three records and prints the costliest book with its author.",
+      "solution": "struct Book { char title[40]; char author[30]; float price; };\nstruct Book b[3] = {{\"C Primer\", \"Prata\", 450}, {\"Let Us C\", \"Kanetkar\", 350}, {\"K&R\", \"Kernighan\", 600}};\nint k = 0; for (int i = 1; i < 3; i++) if (b[i].price > b[k].price) k = i;\nprintf(\"%s by %s, %.2f\\n\", b[k].title, b[k].author, b[k].price);",
       "marking_points": [
         "1 mark for the structure definition",
         "1 mark for the array of three records",
-        "1 mark for reading each record with the dot operator",
         "1 mark for the comparison loop",
-        "1 mark for printing the costliest book"
+        "1 mark for printing title, author and price",
+        "1 mark for correct initialisation"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 6.3. A library desk keeps three books on file, each with a title, an author and a price, and must name the costliest.",
+      "task": "Write the program that stores the three records and prints the costliest book with its author."
     },
     {
       "id": "wq-074",
@@ -1277,14 +1291,16 @@
       "unit_title": "Data modeling",
       "syllabus_ref": "6.3",
       "marks": 3,
-      "question": "Explain an array of structures with a declaration and one access example.",
-      "solution": "An array of structures holds several complete records one after another in memory: struct Student s[3]; Each element is a full structure, so a field is reached with the dot: s[0].roll = 1; and the records can be processed in a loop.",
+      "question": "Explain an array of structures for that case, give the declaration, and show one field being read in a loop.",
+      "solution": "struct Student s[40]; declares 40 complete records, one after another in memory. The loop for (int i = 0; i < 40; i++) printf(\"%s %d\\n\", s[i].name, s[i].roll); reads one record per pass, using the dot on the indexed element. Because the records are contiguous, the report reads memory in order.",
       "marking_points": [
         "1 mark for the declaration",
-        "1 mark for the dot access on an element",
-        "1 mark for the loop processing idea"
+        "1 mark for the dot access on an indexed element",
+        "1 mark for the loop that processes one record per pass"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 6.3. A class teacher must hold 40 students' records and process them one at a time in a report.",
+      "task": "Explain an array of structures for that case, give the declaration, and show one field being read in a loop."
     },
     {
       "id": "wq-075",
@@ -1292,16 +1308,18 @@
       "unit_title": "Data modeling",
       "syllabus_ref": "6.4",
       "marks": 5,
-      "question": "Write a structure for a student and a function that receives a pointer to it and adds 5 marks, then show the effect in main.",
-      "solution": "#include <stdio.h>\nstruct Student { char name[20]; int roll; float marks; };\nvoid addGrace(struct Student *sp) {\n    sp->marks += 5;\n}\nint main(void) {\n    struct Student s = {\"Aarav\", 7, 68.0f};\n    printf(\"Before: %.1f\\n\", s.marks);\n    addGrace(&s);\n    printf(\"After: %.1f\\n\", s.marks);\n    return 0;\n}",
+      "question": "Write the structure, the function that takes a pointer to it and adds 5 marks, and show in main that the original changed.",
+      "solution": "struct Student { char name[20]; int roll; float marks; };\nvoid addGrace(struct Student *sp) { sp->marks += 5; }\nint main(void) { struct Student s = {\"Aarav\", 7, 68.0f}; printf(\"%.1f\\n\", s.marks); addGrace(&s); printf(\"%.1f\\n\", s.marks); return 0; }\nThe pointer carries the address, so the function updates the caller's record; only an address is copied, not the record.",
       "marking_points": [
         "1 mark for the structure definition",
         "1 mark for the function taking a structure pointer",
-        "1 mark for updating through the arrow operator",
+        "1 mark for updating through the arrow",
         "1 mark for passing the address",
         "1 mark for printing before and after"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 6.4. A result-processing function must add grace marks to a student's record that main owns, without copying the whole record.",
+      "task": "Write the structure, the function that takes a pointer to it and adds 5 marks, and show in main that the original changed."
     },
     {
       "id": "wq-076",
@@ -1309,14 +1327,16 @@
       "unit_title": "Data modeling",
       "syllabus_ref": "6.1",
       "marks": 3,
-      "question": "A student writes struct Student { ... }; at every declaration and is told to use typedef instead. Explain what typedef does with structures and why it is used.",
-      "solution": "typedef gives a type another name, so the structure type can be written without the struct keyword: typedef struct { char name[20]; int roll; } Student; Now Student s1; declares a variable. It shortens declarations and keeps the type name in one place.",
+      "question": "Explain what typedef does for a structure, give the rewritten declaration, and say what changes for the compiler.",
+      "solution": "typedef struct { char name[20]; int roll; } Student; lets the type be written as Student s1; instead of struct Student s1;. It is an alias for the same type, so nothing changes for the compiler's type checking and no new type is created; it only shortens every declaration and keeps the type name in one place.",
       "marking_points": [
-        "1 mark for the typedef syntax with a structure",
-        "1 mark for declaring a variable with the new name",
-        "1 mark for the reason it helps"
+        "1 mark for the typedef declaration",
+        "1 mark for showing a variable declared with the new name",
+        "1 mark for saying it is an alias, not a new type"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 6.1. A student writes struct Student at every declaration and is told to use typedef so the type has a shorter name.",
+      "task": "Explain what typedef does for a structure, give the rewritten declaration, and say what changes for the compiler."
     },
     {
       "id": "wq-077",
@@ -1324,16 +1344,18 @@
       "unit_title": "Data modeling",
       "syllabus_ref": "6.3",
       "marks": 5,
-      "question": "Write a program with a structure holding a name and an array of five subject marks, and print each student's average.",
-      "solution": "#include <stdio.h>\nstruct Student { char name[20]; int m[5]; float avg; };\nint main(void) {\n    struct Student s[2];\n    for (int i = 0; i < 2; i++) {\n        printf(\"Name: \");\n        scanf(\"%19s\", s[i].name);\n        int sum = 0;\n        for (int j = 0; j < 5; j++) { scanf(\"%d\", &s[i].m[j]); sum += s[i].m[j]; }\n        s[i].avg = sum / 5.0f;\n    }\n    for (int i = 0; i < 2; i++)\n        printf(\"%s: %.2f\\n\", s[i].name, s[i].avg);\n    return 0;\n}",
+      "question": "Write the program with a structure holding the name and an array of five marks, and print each student's average.",
+      "solution": "struct Student { char name[20]; int m[5]; float avg; };\nfor each student: read the name, then in an inner loop read the five marks and accumulate the sum; avg = sum / 5.0f; then print name and avg with %.2f. The division must be by 5.0f so the fractional part survives, and the average is stored in the record so the print loop stays simple.",
       "marking_points": [
         "1 mark for the structure with an array member",
-        "1 mark for reading the marks in a nested loop",
+        "1 mark for reading the marks in an inner loop",
         "1 mark for accumulating the sum",
         "1 mark for the float average",
-        "1 mark for printing each average"
+        "1 mark for printing each student's average"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 6.3. A class teacher holds each student's name and five subject marks in one record and needs each student's average.",
+      "task": "Write the program with a structure holding the name and an array of five marks, and print each student's average."
     },
     {
       "id": "wq-078",
@@ -1341,14 +1363,16 @@
       "unit_title": "Data modeling",
       "syllabus_ref": "6.2",
       "marks": 3,
-      "question": "Explain padding and alignment using struct { char c; int i; } with a 4-byte int.",
-      "solution": "Each member starts at an address aligned for its type. The char sits at offset 0, three bytes of padding follow so the int can start at offset 4, and the int occupies 4 to 7, so the size is 8 rather than 5. The padding bytes hold no data.",
+      "question": "Explain the padding and give the offsets, the gaps and the total size.",
+      "solution": "The char sits at offset 0. The int must start on a 4-byte boundary, so three padding bytes follow at offsets 1 to 3 and the int occupies 4 to 7, giving a size of 8. The padding bytes hold no member data; they exist so the int is aligned for efficient access.",
       "marking_points": [
         "1 mark for the alignment rule",
-        "1 mark for the offsets 0 and 4",
-        "1 mark for the size 8 with the padding explained"
+        "1 mark for the offsets 0 and 4 with the gap",
+        "1 mark for the total size 8"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 6.2. A team is checking why a structure of one char and one int occupies more bytes than the two members need, on a machine with a 4-byte int.",
+      "task": "Explain the padding and give the offsets, the gaps and the total size."
     },
     {
       "id": "wq-079",
@@ -1356,16 +1380,18 @@
       "unit_title": "Data modeling",
       "syllabus_ref": "6.3",
       "marks": 5,
-      "question": "Write a program that passes an array of structures to a function which prints the students scoring above the class average.",
-      "solution": "#include <stdio.h>\nstruct Student { char name[20]; float marks; };\nvoid aboveAvg(struct Student s[], int n) {\n    float total = 0;\n    for (int i = 0; i < n; i++) total += s[i].marks;\n    float avg = total / n;\n    printf(\"Average %.2f\\n\", avg);\n    for (int i = 0; i < n; i++)\n        if (s[i].marks > avg) printf(\"%s %.1f\\n\", s[i].name, s[i].marks);\n}\nint main(void) {\n    struct Student s[3] = {{\"Aarav\", 78}, {\"Diya\", 88}, {\"Kabir\", 65}};\n    aboveAvg(s, 3);\n    return 0;\n}",
+      "question": "Write the function that takes the array of records and its count and prints those students, and call it from main.",
+      "solution": "void aboveAvg(struct Student s[], int n) { float total = 0; for (int i = 0; i < n; i++) total += s[i].marks; float avg = total / n; printf(\"Average %.2f\\n\", avg); for (int i = 0; i < n; i++) if (s[i].marks > avg) printf(\"%s %.1f\\n\", s[i].name, s[i].marks); }\nmain holds three records and calls aboveAvg(s, 3). The average must be computed first, which is why the function makes two passes.",
       "marking_points": [
-        "1 mark for the structure and the array of three",
         "1 mark for the function taking the array and the count",
-        "1 mark for computing the average",
+        "1 mark for computing the average first",
         "1 mark for the above-average test",
-        "1 mark for printing the matching students"
+        "1 mark for printing the matching students",
+        "1 mark for the call from main"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 6.3 and 6.6. A department wants a report listing only the students who scored above the class average.",
+      "task": "Write the function that takes the array of records and its count and prints those students, and call it from main."
     },
     {
       "id": "wq-080",
@@ -1373,14 +1399,16 @@
       "unit_title": "Data modeling",
       "syllabus_ref": "6.3",
       "marks": 3,
-      "question": "Explain a structure within a structure with an access example.",
-      "solution": "When a structure contains another structure, access uses one dot per level. For struct Student { char name[20]; struct Address addr; } s; the city is s.addr.city: the first dot reaches the inner structure and the second reaches its member.",
+      "question": "Explain the nesting, give the declarations, and show the access that reads the city.",
+      "solution": "struct Address { char city[20]; int pin; }; struct Student { char name[20]; struct Address addr; };\nReading the city from a variable s is s.addr.city: the first dot reaches the nested structure, the second reaches its member. The inner type must be declared before the outer one uses it.",
       "marking_points": [
-        "1 mark for the nesting idea",
+        "1 mark for the nested declarations",
         "1 mark for the two-level access",
-        "1 mark for a correct example"
+        "1 mark for the inner type being declared first"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 6.3. A student record must include a postal address with a city and a PIN, and the office wants to read the city from a student variable.",
+      "task": "Explain the nesting, give the declarations, and show the access that reads the city."
     },
     {
       "id": "wq-081",
@@ -1388,13 +1416,15 @@
       "unit_title": "Data modeling",
       "syllabus_ref": "6.1",
       "marks": 2,
-      "question": "What is the size of a union with members int, float and char[10]?",
-      "solution": "The size of the largest member, which is char[10] at 10 bytes, so the union is 10 bytes (rounded up to the strictest alignment). All members share that one block.",
+      "question": "State the size of that union and explain how it is decided.",
+      "solution": "The size is that of the largest member, the ten-character array, so ten bytes rounded up to the strictest alignment. All three members share that one block, which is why only the member written last holds a valid value.",
       "marking_points": [
-        "1 mark for the largest member rule",
-        "1 mark for naming 10 bytes"
+        "1 mark for the largest-member rule",
+        "1 mark for naming the ten-byte member and the rounded size"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 6.1. A record must hold either an int, a float or a ten-character code for the same field, never two at once, and the team needs the size.",
+      "task": "State the size of that union and explain how it is decided."
     },
     {
       "id": "wq-082",
@@ -1402,16 +1432,18 @@
       "unit_title": "Data modeling",
       "syllabus_ref": "6.6",
       "marks": 5,
-      "question": "Using typedef, write a program that finds the topper among three students with a function that returns the record.",
-      "solution": "#include <stdio.h>\ntypedef struct { char name[20]; float marks; } Student;\nStudent topper(Student s[], int n) {\n    Student best = s[0];\n    for (int i = 1; i < n; i++)\n        if (s[i].marks > best.marks) best = s[i];\n    return best;\n}\nint main(void) {\n    Student s[3] = {{\"Aarav\", 78}, {\"Diya\", 88}, {\"Kabir\", 65}};\n    Student t = topper(s, 3);\n    printf(\"Topper: %s %.1f\\n\", t.name, t.marks);\n    return 0;\n}",
+      "question": "Using typedef, write the program with a function that returns the topper, and print it in main.",
+      "solution": "typedef struct { char name[20]; float marks; } Student;\nStudent topper(Student s[], int n) { Student best = s[0]; for (int i = 1; i < n; i++) if (s[i].marks > best.marks) best = s[i]; return best; }\nmain holds three records, calls Student t = topper(s, 3); and prints t.name and t.marks. A structure can be returned by value, so the whole record travels back.",
       "marking_points": [
         "1 mark for the typedef structure",
         "1 mark for the function returning a structure",
         "1 mark for the comparison loop",
         "1 mark for copying the best record",
-        "1 mark for printing it"
+        "1 mark for printing it in main"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 6.3 and 6.4. A department needs the topper from three student records, and the function must hand the whole record back.",
+      "task": "Using typedef, write the program with a function that returns the topper, and print it in main."
     },
     {
       "id": "wq-083",
@@ -1419,14 +1451,16 @@
       "unit_title": "Data modeling",
       "syllabus_ref": "6.1",
       "marks": 3,
-      "question": "What happens when one structure variable is assigned to another, and how does that differ from two pointers to one structure?",
-      "solution": "Assignment copies every member, so the two variables hold equal but independent data: changing one afterwards leaves the other unchanged. Two pointers to one structure both hold the same address, so a write through either is visible through the other.",
+      "question": "Explain what s2 = s1 does, what happens to the two records afterwards, and how that differs from two pointers to one record.",
+      "solution": "Structure assignment copies every member, including arrays inside it, so s2 holds equal but separate data. A later change to s2 does not touch s1. Two pointers to one record are different: both hold the same address, so a write through either is visible through the other.",
       "marking_points": [
         "1 mark for the member-by-member copy",
-        "1 mark for the independence after copying",
-        "1 mark for the shared object through pointers"
+        "1 mark for the independence of the copy",
+        "1 mark for the shared object through two pointers"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 6.1. An office keeps one student record, then needs a second copy to hold a corrected marks value while the original stays unchanged.",
+      "task": "Explain what s2 = s1 does, what happens to the two records afterwards, and how that differs from two pointers to one record."
     },
     {
       "id": "wq-084",
@@ -1434,14 +1468,16 @@
       "unit_title": "Data modeling",
       "syllabus_ref": "6.4",
       "marks": 3,
-      "question": "Explain passing a structure to a function by value against passing a pointer to it.",
-      "solution": "Passing by value copies the whole structure, so the function works on a copy and changes are lost when it returns; the cost grows with the structure's size. Passing a pointer copies only the address, so the function can modify the original and no large copy is made.",
+      "question": "Compare passing the structure by value with passing a pointer to it, and say which version suits each of the two jobs.",
+      "solution": "By value copies the whole record, so the function works on a copy, cannot affect the caller, and pays the copying cost on every call; that suits the inspection job when the record is small. By pointer copies only the address, so the function can change the original and no large copy is made; that suits the correction job and any large record.",
       "marking_points": [
-        "1 mark for the copy in by-value passing",
+        "1 mark for the copy and its cost",
         "1 mark for changes not reaching the caller",
-        "1 mark for the pointer alternative and its cost advantage"
+        "1 mark for the pointer alternative and matching each job"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 6.4. A function must inspect a large record and, in a second version, correct one field in the caller's record.",
+      "task": "Compare passing the structure by value with passing a pointer to it, and say which version suits each of the two jobs."
     },
     {
       "id": "wq-085",
@@ -1449,15 +1485,17 @@
       "unit_title": "Data modeling",
       "syllabus_ref": "6.6",
       "marks": 5,
-      "question": "Explain the trade-off between an array of structures and a structure of arrays, with an example of when each is better.",
-      "solution": "An array of structures keeps all the fields of one record together, so processing record by record reads contiguous memory: struct Student s[100]; suits printing a report of each student. A structure of arrays keeps one field across all records together: struct { char name[100][20]; float marks[100]; } d; suits a loop that averages marks, because the marks are contiguous and the cache is used well. The total memory is the same; the difference is locality and how the code traverses the data.",
+      "question": "Explain the trade-off between an array of structures and a structure of arrays, and say which layout suits each report.",
+      "solution": "An array of structures keeps each record's fields together, so printing a full record reads contiguous memory; that suits the first report. A structure of arrays keeps one field across all records together, so averaging a subject walks contiguous memory; that suits the second. The total memory is the same; what changes is locality, and the layout that matches the access pattern is the faster one.",
       "marking_points": [
-        "1 mark for the layout of an array of structures",
-        "1 mark for the layout of a structure of arrays",
-        "1 mark for a correct use case for each",
-        "2 marks for explaining locality or cache behaviour as the reason"
+        "1 mark for the array-of-structures layout and its matching report",
+        "1 mark for the structure-of-arrays layout and its matching report",
+        "2 marks for explaining locality as the reason",
+        "1 mark for noting the memory total is unchanged"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 6.6. A department must produce two reports from the same data: one that prints each student's full record, and one that averages one subject across the whole class.",
+      "task": "Explain the trade-off between an array of structures and a structure of arrays, and say which layout suits each report."
     },
     {
       "id": "wq-086",
@@ -1465,13 +1503,15 @@
       "unit_title": "Advanced concepts",
       "syllabus_ref": "7.1",
       "marks": 2,
-      "question": "Differentiate compile-time and run-time memory allocation.",
-      "solution": "Compile-time allocation fixes the memory when the program is compiled: globals, statics and fixed-size locals, whose size cannot change during the run. Run-time allocation takes memory from the heap while the program executes, so the size can depend on input.",
+      "question": "Explain which of the two uses compile-time memory and which needs run-time allocation, and why.",
+      "solution": "The day-name table has a size known when the program is compiled, so it can be a fixed array in static or automatic storage. The readings depend on the user's count, which is unknown until the program runs, so the space must come from the heap at run time, typically with malloc, and be released with free. Allocating a fixed maximum instead would either waste memory or impose a limit that a larger input breaks.",
       "marking_points": [
-        "1 mark for compile-time allocation",
-        "1 mark for run-time allocation and its flexibility"
+        "1 mark for the fixed table and compile-time memory",
+        "1 mark for the readings and run-time allocation, with the reason"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 7.1. A program has a fixed table of seven day names and also reads a list of readings whose length the user chooses.",
+      "task": "Explain which of the two uses compile-time memory and which needs run-time allocation, and why."
     },
     {
       "id": "wq-087",
@@ -1479,14 +1519,16 @@
       "unit_title": "Advanced concepts",
       "syllabus_ref": "7.2",
       "marks": 3,
-      "question": "Explain a memory leak with a code example.",
-      "solution": "A memory leak is allocated memory whose address is lost, so it can never be freed: int *p = malloc(10 * sizeof(int)); p = NULL; The block is still reserved but nothing can reach it. In a long-running program the leaks accumulate until allocation fails.",
+      "question": "Explain what has happened, show the faulty lines, and give the correction.",
+      "solution": "The block was allocated and then its only address was lost, so nothing can free it: int *p = malloc(100 * sizeof(int)); p = NULL; return; That is a leak, and repeated calls accumulate. The correction is to free the block before the pointer is discarded: free(p); p = NULL;",
       "marking_points": [
-        "1 mark for the definition",
-        "1 mark for correct example code",
-        "1 mark for the growing-consumption consequence"
+        "1 mark for naming the leak and why it cannot be freed",
+        "1 mark for the faulty lines",
+        "1 mark for the corrected order: free, then NULL"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 7.2. A function allocates a temporary buffer, then overwrites the pointer with NULL before returning, and the process's memory use climbs with every call.",
+      "task": "Explain what has happened, show the faulty lines, and give the correction."
     },
     {
       "id": "wq-088",
@@ -1494,14 +1536,16 @@
       "unit_title": "Advanced concepts",
       "syllabus_ref": "7.2",
       "marks": 3,
-      "question": "Explain a buffer overflow with a code example.",
-      "solution": "A buffer overflow writes past the end of an array, corrupting whatever is stored next: int a[3]; a[5] = 10; writes outside the array. C does not check bounds, so nothing stops the write; the result is corrupted data or a crash.",
+      "question": "Explain what has gone wrong, show the code shape, and say why the compiler did not stop it.",
+      "solution": "The loop writes past the end of the array: int a[5]; for (int i = 0; i < 10; i++) a[i] = i; The last five writes land in memory that belongs to something else, corrupting it, which is why the failure often appears later and somewhere unrelated. C does not check array bounds, so nothing in the language stops the write; the guard has to be in the loop condition.",
       "marking_points": [
-        "1 mark for the definition",
-        "1 mark for correct example code",
-        "1 mark for the consequence and the missing bounds check"
+        "1 mark for the overflow and the corrupted neighbours",
+        "1 mark for the code shape",
+        "1 mark for the missing bounds check and the guard"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 7.2. A loop writes ten readings into an array declared for five, and the program crashes or prints corrupted values later.",
+      "task": "Explain what has gone wrong, show the code shape, and say why the compiler did not stop it."
     },
     {
       "id": "wq-089",
@@ -1509,13 +1553,15 @@
       "unit_title": "Advanced concepts",
       "syllabus_ref": "7.2",
       "marks": 2,
-      "question": "Two pointers in a program point at the same block, and freeing through one leaves the other unusable. What is aliasing, and why is it dangerous?",
-      "solution": "Aliasing is having two pointers that name the same block of memory. It is dangerous because freeing through one leaves the other dangling, and freeing twice is undefined behaviour.",
+      "question": "Explain what the second pointer now is, why the read is unsafe, and how the code should have been written.",
+      "solution": "The second pointer is dangling: it still holds the old address, but the block no longer belongs to the program. Reading through it is undefined behaviour even when the bytes look unchanged, because the allocator may have reused or unmapped that memory. The code should free once, then set every pointer to that block to NULL, and check before use.",
       "marking_points": [
-        "1 mark for the definition",
-        "1 mark for the dangling or double-free danger"
+        "1 mark for the dangling pointer and why the read is unsafe",
+        "1 mark for the single free and nulling every alias"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 7.2. Two pointers in a program hold the same block, and after one of them is freed the other is used to read the data.",
+      "task": "Explain what the second pointer now is, why the read is unsafe, and how the code should have been written."
     },
     {
       "id": "wq-090",
@@ -1523,14 +1569,16 @@
       "unit_title": "Advanced concepts",
       "syllabus_ref": "7.3",
       "marks": 3,
-      "question": "Differentiate an exception from an interrupt.",
-      "solution": "An exception is raised by the instruction being executed, so it is synchronous with the program: division by zero or a bad address. An interrupt comes from outside the processor, such as a timer or the keyboard, is asynchronous, and can arrive between any two instructions. Both transfer control to a handler.",
+      "question": "Differentiate the two events and say how each reaches a handler.",
+      "solution": "Division by zero is an exception: it is raised by the instruction being executed, so it is synchronous with the program and happens at a known point. The timer is an interrupt: it comes from outside the processor, is asynchronous, and can arrive between any two instructions. Both transfer control to a handler routine, but the exception is tied to the failing instruction while the interrupt is tied to the device.",
       "marking_points": [
         "1 mark for the exception and its synchronous nature",
         "1 mark for the interrupt and its asynchronous nature",
         "1 mark for the common handling by a handler routine"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 7.3. A program stops because of a division by zero in an instruction, and separately a timer fires while the program is running.",
+      "task": "Differentiate the two events and say how each reaches a handler."
     },
     {
       "id": "wq-091",
@@ -1538,16 +1586,18 @@
       "unit_title": "Advanced concepts",
       "syllabus_ref": "7.6",
       "marks": 5,
-      "question": "Write a program that writes five integers to a file and then reads them back and prints them.",
-      "solution": "#include <stdio.h>\nint main(void) {\n    FILE *fp = fopen(\"data.txt\", \"w\");\n    if (fp == NULL) { printf(\"Cannot open file\\n\"); return 1; }\n    for (int i = 1; i <= 5; i++) fprintf(fp, \"%d\\n\", i * 10);\n    fclose(fp);\n    fp = fopen(\"data.txt\", \"r\");\n    if (fp == NULL) { printf(\"Cannot open file\\n\"); return 1; }\n    int v;\n    while (fscanf(fp, \"%d\", &v) == 1) printf(\"%d \", v);\n    fclose(fp);\n    printf(\"\\n\");\n    return 0;\n}",
+      "question": "Write the program, checking fopen in both directions and stopping cleanly if either open fails.",
+      "solution": "FILE *fp = fopen(\"data.txt\", \"w\");\nif (fp == NULL) { printf(\"Cannot open for writing\\n\"); return 1; }\nfor (int i = 1; i <= 5; i++) fprintf(fp, \"%d\\n\", i * 10);\nfclose(fp);\nfp = fopen(\"data.txt\", \"r\");\nif (fp == NULL) { printf(\"Cannot open for reading\\n\"); return 1; }\nint v; while (fscanf(fp, \"%d\", &v) == 1) printf(\"%d \", v);\nfclose(fp);\nWrite mode creates the file, the second open can still fail, and the read loop stops when fscanf no longer returns 1.",
       "marking_points": [
         "1 mark for opening in write mode with a NULL check",
         "1 mark for writing the five values",
-        "1 mark for closing and reopening in read mode",
-        "1 mark for reading until fscanf stops",
+        "1 mark for closing and reopening in read mode with its own check",
+        "1 mark for the read loop",
         "1 mark for printing the values"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 7.6. A program must save five integers to a text file and read them back, and the file may not exist the first time it runs.",
+      "task": "Write the program, checking fopen in both directions and stopping cleanly if either open fails."
     },
     {
       "id": "wq-092",
@@ -1555,14 +1605,16 @@
       "unit_title": "Advanced concepts",
       "syllabus_ref": "7.4",
       "marks": 3,
-      "question": "Explain the fopen modes r, w and a with one example of when each is used.",
-      "solution": "r opens an existing file for reading and fails if the file is missing, used to read stored data. w creates the file or empties it if it exists, used to write a fresh file. a opens for appending, creating the file if needed and writing at the end, used to add records without losing the old ones.",
+      "question": "Explain the three modes and match each tool to one.",
+      "solution": "r opens an existing file for reading and fails if it is missing: the viewer. w creates the file or empties it: the logging tool, which wants a fresh start each run. a opens for appending, creating the file if needed and writing at the end: the report tool, which must not destroy earlier entries.",
       "marking_points": [
-        "1 mark for r and its failure case",
+        "1 mark for r with its failure case",
         "1 mark for w and truncation",
-        "1 mark for a and appending"
+        "1 mark for a and appending, with the three tools matched"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 7.4. A logging tool must start a fresh log each run, a report tool must add to an existing file, and a viewer must read one.",
+      "task": "Explain the three modes and match each tool to one."
     },
     {
       "id": "wq-093",
@@ -1570,13 +1622,15 @@
       "unit_title": "Advanced concepts",
       "syllabus_ref": "7.7",
       "marks": 2,
-      "question": "What does fopen return when it fails, and how should the program respond?",
-      "solution": "It returns NULL. The program should test for NULL, print a message the user can act on, and not use the stream at all.",
+      "question": "State what fopen returns in that case, what the program must do, and what happens if it does not.",
+      "solution": "fopen returns NULL. The program must test for it, report that the settings file could not be opened, and either stop or continue with defaults. If it does not, the NULL stream is passed to fscanf or fclose, which is undefined behaviour and usually a crash.",
       "marking_points": [
-        "1 mark for NULL",
-        "1 mark for testing and reporting"
+        "1 mark for NULL and the check",
+        "1 mark for reporting and continuing safely, and what happens without the check"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 7.7. A program opens a settings file at start-up and, on one machine, the file is missing.",
+      "task": "State what fopen returns in that case, what the program must do, and what happens if it does not."
     },
     {
       "id": "wq-094",
@@ -1584,14 +1638,16 @@
       "unit_title": "Advanced concepts",
       "syllabus_ref": "7.4",
       "marks": 3,
-      "question": "A program stores the same student marks twice, once as digits in a text file and once as raw bytes. Differentiate text and binary files.",
-      "solution": "A text file stores characters, so numbers appear as digits and the file can be read and edited in any editor. A binary file stores the bytes as they sit in memory, which is compact and exact for structures and numbers but not readable as text. Text mode may translate line endings; binary mode writes the bytes unchanged.",
+      "question": "Explain the difference between the two files, and say which one an editor can be used to check.",
+      "solution": "The text file stores characters, so a mark of 78 appears as the two characters 7 and 8 and can be read and edited in any editor. The binary file stores the bytes as they sit in memory, so an int takes its full width and the file cannot be read as text; it is compact and exact for structures but needs the same program to read it back. The text file is the one to check in an editor.",
       "marking_points": [
-        "1 mark for text files and readability",
-        "1 mark for binary files and exactness",
-        "1 mark for the newline translation difference"
+        "1 mark for text storage and readability",
+        "1 mark for binary storage and exactness",
+        "1 mark for naming the text file as the editable one"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 7.4. A program saves the same marks twice, once as digits in a text file and once with fwrite, and the two files differ in size and readability.",
+      "task": "Explain the difference between the two files, and say which one an editor can be used to check."
     },
     {
       "id": "wq-095",
@@ -1599,8 +1655,8 @@
       "unit_title": "Advanced concepts",
       "syllabus_ref": "7.6",
       "marks": 5,
-      "question": "Write a program that counts the characters and lines in a text file.",
-      "solution": "#include <stdio.h>\nint main(void) {\n    FILE *fp = fopen(\"input.txt\", \"r\");\n    if (fp == NULL) { printf(\"Cannot open file\\n\"); return 1; }\n    int ch, chars = 0, lines = 0;\n    while ((ch = fgetc(fp)) != EOF) {\n        chars++;\n        if (ch == '\\n') lines++;\n    }\n    fclose(fp);\n    printf(\"Characters %d, Lines %d\\n\", chars, lines);\n    return 0;\n}",
+      "question": "Write the program, checking the open and reading until the end of the file.",
+      "solution": "FILE *fp = fopen(\"input.txt\", \"r\");\nif (fp == NULL) { printf(\"Cannot open file\\n\"); return 1; }\nint ch, chars = 0, lines = 0;\nwhile ((ch = fgetc(fp)) != EOF) { chars++; if (ch == '\\n') lines++; }\nfclose(fp);\nprintf(\"Characters %d, Lines %d\\n\", chars, lines);\nThe read is tested in the loop condition, so the last character is not processed twice.",
       "marking_points": [
         "1 mark for opening with a NULL check",
         "1 mark for the fgetc loop that stops at EOF",
@@ -1608,7 +1664,9 @@
         "1 mark for counting newlines",
         "1 mark for closing and printing"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 7.6 and 7.7. A word-count tool must report how many characters and how many lines a text file holds, and the file may not exist.",
+      "task": "Write the program, checking the open and reading until the end of the file."
     },
     {
       "id": "wq-096",
@@ -1616,14 +1674,16 @@
       "unit_title": "Advanced concepts",
       "syllabus_ref": "7.5",
       "marks": 3,
-      "question": "One program must read a file of 500 records in order, and another must jump straight to record 400. Explain sequential and direct file organisation for these two cases.",
-      "solution": "Sequential organisation stores records one after another, so a record is found by reading from the start; adding a record means writing at the end. Direct, or random, organisation gives every record the same fixed length so its position can be computed, letting a program jump straight to record n and update it in place.",
+      "question": "Explain the file organisation each needs, and why the second one has a requirement the first does not.",
+      "solution": "The first needs sequential organisation: records are read one after another from the start, which suits a full pass. The second needs direct, or random, access: every record has the same fixed length so the position of record 400 can be computed and the program jumps straight to it. Fixed-length records are the requirement the sequential reader does not have, because direct access cannot compute a position otherwise.",
       "marking_points": [
-        "1 mark for sequential organisation",
-        "1 mark for direct organisation and fixed-length records",
-        "1 mark for the access consequence"
+        "1 mark for sequential organisation and the full pass",
+        "1 mark for direct access with computed positions",
+        "1 mark for the fixed-length requirement and why"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 7.5. One program must process a 500-record file from the first record to the last, and another must update record 400 without reading the first 399.",
+      "task": "Explain the file organisation each needs, and why the second one has a requirement the first does not."
     },
     {
       "id": "wq-097",
@@ -1631,13 +1691,15 @@
       "unit_title": "Advanced concepts",
       "syllabus_ref": "7.6",
       "marks": 2,
-      "question": "A program writes several records and then calls fclose. What does that call do?",
-      "solution": "It flushes any buffered output to the file and releases the stream, after which the FILE pointer must not be used.",
+      "question": "Explain what fclose does, and what can be lost if the call is left out.",
+      "solution": "fclose flushes any buffered output to the file and releases the stream, after which the FILE pointer must not be used. Output is buffered, so leaving the call out can lose the records still sitting in the buffer when the program ends, especially if it exits abruptly.",
       "marking_points": [
-        "1 mark for flushing",
-        "1 mark for releasing the stream"
+        "1 mark for flushing and releasing",
+        "1 mark for what is lost without it"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 7.6. A program has written several records and is about to exit, and it calls fclose on the stream.",
+      "task": "Explain what fclose does, and what can be lost if the call is left out."
     },
     {
       "id": "wq-098",
@@ -1645,16 +1707,18 @@
       "unit_title": "Advanced concepts",
       "syllabus_ref": "7.6",
       "marks": 5,
-      "question": "Write a program that appends two records to a file in append mode and then prints the whole file.",
-      "solution": "#include <stdio.h>\nint main(void) {\n    FILE *fp = fopen(\"students.txt\", \"a\");\n    if (fp == NULL) { printf(\"Cannot open for appending\\n\"); return 1; }\n    fprintf(fp, \"Aarav 78\\n\");\n    fprintf(fp, \"Diya 88\\n\");\n    fclose(fp);\n    fp = fopen(\"students.txt\", \"r\");\n    if (fp == NULL) { printf(\"Cannot open for reading\\n\"); return 1; }\n    char line[100];\n    while (fgets(line, sizeof(line), fp) != NULL) printf(\"%s\", line);\n    fclose(fp);\n    return 0;\n}",
+      "question": "Write the program in append mode, close before reopening, and print every line.",
+      "solution": "FILE *fp = fopen(\"students.txt\", \"a\");\nif (fp == NULL) { printf(\"Cannot open for appending\\n\"); return 1; }\nfprintf(fp, \"Aarav 78\\n\"); fprintf(fp, \"Diya 88\\n\");\nfclose(fp);\nfp = fopen(\"students.txt\", \"r\");\nif (fp == NULL) { printf(\"Cannot open for reading\\n\"); return 1; }\nchar line[100]; while (fgets(line, sizeof(line), fp) != NULL) printf(\"%s\", line);\nfclose(fp);\nAppend mode writes at the end and creates the file if needed, and closing before reopening makes sure the new records are on disk before they are read.",
       "marking_points": [
         "1 mark for append mode with a NULL check",
         "1 mark for writing the two records",
         "1 mark for closing before reopening",
-        "1 mark for reading with fgets until NULL",
+        "1 mark for the fgets loop",
         "1 mark for printing the lines"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 7.6. A register program must add two new students to an existing file without losing the entries already there, then print the whole file.",
+      "task": "Write the program in append mode, close before reopening, and print every line."
     },
     {
       "id": "wq-099",
@@ -1662,14 +1726,16 @@
       "unit_title": "Advanced concepts",
       "syllabus_ref": "7.7",
       "marks": 3,
-      "question": "A program opens a file that does not exist and then calls fscanf on the result anyway. Explain error handling for file operations with one example.",
-      "solution": "Every file call that can fail is checked and the failure is reported instead of being ignored. For example: FILE *fp = fopen(\"a.txt\", \"r\"); if (fp == NULL) { printf(\"File not found\\n\"); return 1; } Without the check, the NULL pointer would be passed to fscanf or fclose, which is undefined behaviour.",
+      "question": "Explain what went wrong, what the program should have done, and what a good error path looks like.",
+      "solution": "The open failed and returned NULL, and fscanf was given that NULL stream, which is undefined behaviour, so the failure depends on the machine and the run. The program should have checked the return of fopen, reported that the file could not be opened, and skipped the read. A good error path reports the problem in words the user can act on, closes any stream already open, and returns a non-zero status.",
       "marking_points": [
-        "1 mark for checking the return value",
-        "1 mark for reporting the failure",
-        "1 mark for saying what goes wrong without the check"
+        "1 mark for the NULL stream and undefined behaviour",
+        "1 mark for the missing check and the report",
+        "1 mark for cleaning up and returning an error status"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 7.7. A program opens a file that does not exist and then calls fscanf on the result, and it crashes on that machine only.",
+      "task": "Explain what went wrong, what the program should have done, and what a good error path looks like."
     },
     {
       "id": "wq-100",
@@ -1677,13 +1743,15 @@
       "unit_title": "Advanced concepts",
       "syllabus_ref": "7.6",
       "marks": 2,
-      "question": "What is EOF, and how is it detected in a read loop?",
-      "solution": "EOF is the value returned by input functions such as fgetc when the end of the file has been reached. It is detected by testing the function's return value in the loop condition, as in while ((ch = fgetc(fp)) != EOF), rather than by testing feof before the read.",
+      "question": "Explain what EOF is, how it should be detected, and what the program was doing wrong.",
+      "solution": "EOF is the value an input function returns when it cannot read any more, so it signals the end only after a read has tried to go past the last record. The loop should test the read's own return value, as in while (fscanf(fp, \"%d\", &v) == 1) or while ((ch = fgetc(fp)) != EOF). Testing feof before the read is the bug: the flag is not set until a read has already failed, so the last record is processed once more.",
       "marking_points": [
-        "1 mark for what EOF is",
-        "1 mark for testing the return value in the loop"
+        "1 mark for what EOF is and that the read's return value is the test",
+        "1 mark for the feof-before-read bug and its effect"
       ],
-      "scenario_status": "pending"
+      "scenario_status": "ready",
+      "scenario": "Bank 7.6. A program reads a file in a loop and processes the last record twice on one machine.",
+      "task": "Explain what EOF is, how it should be detected, and what the program was doing wrong."
     }
   ]
 }
