@@ -145,7 +145,7 @@
       '<span class="s3-count">'+done+' of '+items.length+' answered</span></div>'+
       header('Unit '+set().unit, 'All questions', '')+
       '<div class="s3-grid">'+cells+'</div>'+
-      '<p class="s3-hint">Green right, guinda wrong, grey answered, dot flagged.</p>';
+      '<p class="s3-hint">Tick for right, cross for wrong, a dot for answered, a corner dot for flagged.</p>';
   }
 
   function review(){
@@ -167,7 +167,7 @@
   }
 
   function render(){
-    if(document.body) document.body.classList.toggle('is-playing', S.screen==='run');
+    if(document.body) document.body.classList.toggle('is-playing', S.screen!=='pick');
     if(S.screen==='pick') return pick();
     if(S.screen==='group') return group();
     if(S.screen==='length') return length();

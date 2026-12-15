@@ -1016,3 +1016,42 @@ body.practice-page .qcard.is-l4 .qcard-h{font-size:24px;line-height:1.12}
 @media (max-width:899px){
   body.practice-page .qcard{padding-bottom:80px}
 }
+
+/* ---- index screen on the dark ground: four-colour question cards, same anatomy as the question card ---- */
+body.practice-page .s3{background:#171717;color:#F7F4F0;min-height:100svh}
+body.practice-page .s3-bar{
+  background:transparent;border:0;color:rgba(255,255,255,.7);display:flex;align-items:center;
+  justify-content:space-between;gap:12px;padding:14px 16px 6px;flex-wrap:wrap;
+}
+body.practice-page .s3-mini{
+  background:none;border:0;padding:0;font:inherit;font-size:12px;letter-spacing:.02em;color:rgba(255,255,255,.78);
+  min-height:44px;display:inline-flex;align-items:center;cursor:pointer;
+}
+body.practice-page .s3-mini:hover{color:#fff}
+body.practice-page .s3-count{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+body.practice-page .s3-head{padding:6px 16px 14px;max-width:900px;margin:0 auto}
+body.practice-page .s3-head h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:34px;line-height:1.02;letter-spacing:-.02em;margin:6px 0 0;color:#F7F4F0}
+body.practice-page .s3-kicker{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);margin:0}
+body.practice-page .s3-sub{font-size:14px;line-height:1.4;color:rgba(255,255,255,.7);margin:8px 0 0}
+body.practice-page .s3-grid{
+  grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:12px;padding:4px 16px 24px;max-width:900px;
+}
+body.practice-page .s3-cell{
+  background:var(--cellbg,#FFE064);color:#171717;border:0;border-radius:16px;position:relative;
+  aspect-ratio:1/1;display:flex;align-items:flex-start;justify-content:flex-start;padding:12px;
+  font-family:Fraunces,Georgia,serif;font-weight:600;font-size:26px;line-height:1;
+  transition:transform 150ms cubic-bezier(.34,1.56,.64,1);
+}
+body.practice-page .s3-cell:nth-child(4n+1){--cellbg:#FFE064}
+body.practice-page .s3-cell:nth-child(4n+2){--cellbg:#EFA8E0}
+body.practice-page .s3-cell:nth-child(4n+3){--cellbg:#6884EF}
+body.practice-page .s3-cell:nth-child(4n+4){--cellbg:#5EA562}
+body.practice-page .s3-cell:hover{transform:scale(1.02)}
+body.practice-page .s3-cell:active{transform:scale(.97)}
+body.practice-page .s3-cell:focus-visible{outline:2px solid #fff;outline-offset:3px}
+body.practice-page .s3-cell.now{outline:2px solid #F7F4F0;outline-offset:3px}
+body.practice-page .s3-cell.ok::after{content:'\2713';position:absolute;right:10px;bottom:8px;font-family:Switzer,Arial,sans-serif;font-size:13px;font-weight:700}
+body.practice-page .s3-cell.no::after{content:'\00d7';position:absolute;right:10px;bottom:8px;font-family:Switzer,Arial,sans-serif;font-size:15px;font-weight:700}
+body.practice-page .s3-cell.done::after{content:'';position:absolute;right:12px;bottom:12px;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.55}
+body.practice-page .s3-cell.flag::after{content:'';position:absolute;top:10px;right:10px;width:6px;height:6px;border-radius:50%;background:#171717}
+body.practice-page .s3-hint{color:rgba(255,255,255,.45);font-size:11px;letter-spacing:.02em;padding:0 16px 28px;max-width:900px;margin:0 auto}
