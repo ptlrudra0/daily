@@ -6,6 +6,10 @@
    ============================================================ */
 
 body.practice-page{
+  /* retarget the site tokens inside this page only, so no rule inherited from
+     sky.css can leak the old brown ink or the blue field into Practice */
+  --ink:#111111;
+  --ground:#F3F2ED;
   --pr-yellow:#EFD84A;
   --pr-green:#4CA75E;
   --pr-pink:#E68FD3;
