@@ -109,6 +109,10 @@
   var checked = items.map(function(){ return false; });
   var unit = 'all';
   var mode = 'mcq';
+  (window.QUIZ.written || []).forEach(function(q){
+    items.push({id:q.id, unit:q.unit, ut:q.unit_title||q.topic||'', q:q.question||q.prompt, o:[],
+      a:[], why:q.solution||q.marking_points||q.answer||'', multi:false, w:true, marks:q.marks||null});
+  });
   var want = 10;
   var list = items.map(function(_, i){ return i; });
   var at = 0;
@@ -159,8 +163,8 @@
   function isRight(i){ return checked[i] && same(picks[i].slice().sort(), items[i].a); }
 
   function inMode(it){
-    if(mode === 'mcq' && it.multi) return false;
-    if(mode === 'msq' && !it.multi) return false;
+    if(mode === 'written') return !!it.w;
+    if(it.w) return false;
     return true;
   }
 
@@ -179,15 +183,15 @@
   function syncLabels(available){
     var modeBox = document.getElementById('qmode');
     if(modeBox){
-      var n = {all:0, mcq:0, msq:0}, per = {all:0, mcq:0, msq:0};
+      var n = {all:0, mcq:0, msq:0, written:0}, per = {all:0, mcq:0, msq:0, written:0};
       items.forEach(function(it){
-        n.all++; if(it.multi) n.msq++; else n.mcq++;
-        if(unit === 'all' || it.unit === unit){ per.all++; if(it.multi) per.msq++; else per.mcq++; }
+        n.all++; if(it.w) n.written++; else if(it.multi) n.msq++; else n.mcq++;
+        if(unit === 'all' || it.unit === unit){ per.all++; if(it.w) per.written++; else if(it.multi) per.msq++; else per.mcq++; }
       });
       [].slice.call(modeBox.querySelectorAll('[data-mode]')).forEach(function(x){
         var m = x.getAttribute('data-mode');
-        var c = x.querySelector('.cnt'); if(c) c.textContent = per[m];
-        x.disabled = (m !== 'all' && per[m] === 0);
+        var c = x.querySelector('.cnt'); if(c) c.textContent = per[m] || '\u2014';
+        x.disabled = (m !== 'all' && !per[m]);
       });
       if(filter){
         var counts = {all:0};
@@ -220,7 +224,7 @@
       }
       var av = document.getElementById('qavail');
       if(av){
-        var label = mode === 'msq' ? 'multiple select' : (mode === 'mcq' ? 'single answer' : 'all types');
+        var label = mode === 'written' ? 'written answers' : 'single answer';
         av.textContent = available + ' available \u00b7 ' + (unit === 'all' ? 'all units' : 'Unit ' + unit) +
           ' \u00b7 ' + label + (want > 0 && want < available ? ' \u00b7 this session ' + want : '');
       }

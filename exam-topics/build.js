@@ -159,24 +159,24 @@ function spread(q,i){
 }
 
 const MCQ_DATA = JSON.parse(fs.readFileSync('data/ceuc103-mcq.json','utf8')).questions;
-const MSQ_DATA = JSON.parse(fs.readFileSync('data/ceuc103-msq.json','utf8')).questions;
-const QUIZ_TOTAL = MCQ_DATA.length + MSQ_DATA.length;
+const MSQ_DATA = []; /* multiple-select retired from active practice on Rudy's instruction; data/ceuc103-msq.json kept in the repo */
+const WRITTEN_DATA = (function(){ try { return JSON.parse(fs.readFileSync('data/ceuc103-written.json','utf8')).questions; } catch(e){ return []; } })();
+const QUIZ_TOTAL = MCQ_DATA.length + MSQ_DATA.length + WRITTEN_DATA.length;
 const UNIT_COUNTS = [1,2,3,4,5,6,7].map(u => [u,
-  MCQ_DATA.filter(q=>q.unit===u).length + MSQ_DATA.filter(q=>q.unit===u).length]);
+  MCQ_DATA.filter(q=>q.unit===u).length + MSQ_DATA.filter(q=>q.unit===u).length + WRITTEN_DATA.filter(q=>q.unit===u).length]);
 
 const practice = head('Practice \u00b7 CEUC103',
-  MCQ_DATA.length + ' single-answer MCQs and ' + MSQ_DATA.length + ' multiple-select questions on the CEUC103 syllabus. ' +
-  'One question at a time, with a question picker and a review at the end.','Practice') + `
+  MCQ_DATA.length + ' single-answer MCQs on the CEUC103 syllabus. ' +
+  'One question at a time, with a review at the end.','Practice') + `
   <div class="section-heading">
     <h2>Practice.</h2>
-    <p>${MCQ_DATA.length} single-answer MCQs and ${MSQ_DATA.length} multiple-select questions across all seven units. Pick a question type, choose how many you want, and start. One question at a time, your answers stay where you left them. Study practice only: the paper's own format is not published, so nothing here claims the exam uses these.</p>
+    <p>${MCQ_DATA.length} single-answer MCQs${WRITTEN_DATA.length?' and '+WRITTEN_DATA.length+' longer written questions':''} across all seven units. Pick a question type, choose how many you want, and start. One question at a time, your answers stay where you left them. Study practice only: the paper's own format is not published, so nothing here claims the exam uses these.</p>
   </div>
   <section class="qsetup" id="qsetup" aria-label="Set up your practice">
     <p class="qstep">1 \u00b7 What kind of questions?</p>
     <div class="qpick" id="qmode" role="group" aria-label="Question type">
       <button class="qpick-btn now" type="button" data-mode="mcq" aria-pressed="true"><b>MCQ</b><span>One right answer</span><em class="cnt">${MCQ_DATA.length}</em></button>
-      <button class="qpick-btn" type="button" data-mode="msq" aria-pressed="false"><b>MSQ</b><span>Pick three</span><em class="cnt">${MSQ_DATA.length}</em></button>
-      <button class="qpick-btn" type="button" data-mode="all" aria-pressed="false"><b>Both</b><span>Mixed</span><em class="cnt">${QUIZ_TOTAL}</em></button>
+      <button class="qpick-btn" type="button" data-mode="written" aria-pressed="false"${WRITTEN_DATA.length?'':' disabled'}><b>Written</b><span>${WRITTEN_DATA.length?'Longer answers':'Coming next'}</span><em class="cnt">${WRITTEN_DATA.length||'\u2014'}</em></button>
     </div>
     <p class="qstep">2 \u00b7 How many questions?</p>
     <div class="qlen" id="qlen" role="group" aria-label="How many questions">
@@ -217,7 +217,7 @@ ${UNIT_COUNTS.map(([u,n])=>`      <button class="unit-chip" type="button" data-u
     <button class="text-link plain" id="qreset" type="button">Start a new session</button>
   </div>
   <div id="qreview" hidden></div>
-  <script>window.QUIZ = {mcq: ${JSON.stringify(MCQ_DATA)}, msq: ${JSON.stringify(MSQ_DATA)}};</script>
+  <script>window.QUIZ = {mcq: ${JSON.stringify(MCQ_DATA)}, written: ${JSON.stringify(WRITTEN_DATA)}};</script>
 ` + foot('CEUC103 \u00b7 practice');
 
 /* ---------------- materials ---------------- */
