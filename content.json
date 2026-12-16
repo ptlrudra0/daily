@@ -2,6 +2,384 @@
   "paper": "The Daily Draft",
   "issues": [
     {
+      "number": 60,
+      "date": "2026-12-16",
+      "items": [
+        {
+          "id": "2026-12-16-1",
+          "kind": "AI NEWS",
+          "headline": "Scientists Built 22 Fake Universes and the Best Model Solved Half of Them",
+          "short": "Half The Worlds",
+          "deck": "A Simons Foundation and NYU team gave 16 language models simulated worlds with invented physics. The strongest model in the first batch solved 11 of the 22, and only 26 percent of those on its first attempt.",
+          "lead": "Researchers at the Simons Foundation's Flatiron Institute and New York University built 22 simulated universes, some with dark matter, hidden extra dimensions or physical laws that kept changing, then asked 16 large language models to work out the rules by running experiments inside them. Even the best performer of the first batch, Claude Opus 4.7, solved only half of the worlds, and only 26 percent of those on its first try.",
+          "ptrs": [
+            "The 22 worlds were not all copies of ours. Some had laws of physics that differ staggeringly from the real thing, and the models were given no explanation of what those laws were.",
+            "The game was the scientific method itself: probe the world, look at what came back, form a rule, then design an experiment that could break that rule.",
+            "Simple gravity-like forces were easy. An expanding universe stumped many models. Dark matter and extra dimensions were harder still, even though both are well documented in the literature.",
+            "In the first batch Claude Opus 4.7 solved 11 of 22 worlds. OpenAI's GPT-5.5 came second with eight. The nonproprietary models struggled.",
+            "The weak models shared a failure: they picked poor experiments and stayed attached to a wrong idea even when the evidence contradicted it. Pavel Izmailov of NYU calls it confirmation bias.",
+            "The stronger models did the opposite. They worked out what data would refute their own hypothesis, and changed their minds when the data did.",
+            "Results presented at NeurIPS in Sydney on 10 December put newer models on top: Claude Fable 5 first, Claude Opus 5.5 second, each clearing nearly three quarters of the worlds. The biggest gap showed in a world with several particle types following different physics.",
+            "The leaderboard as of 7 November 2026 read claude-fable-5, claude-opus-5-5, claude-sonnet-5-5, claude-opus-4-7, gpt-5.5 at the top.",
+            "The preprint is led by Princeton doctoral students Lindsay Smith and Matt Wiemann, with Carolina Cuesta-Lazaro of the Flatiron Institute's Center for Computational Astrophysics and Izmailov as co-leads.",
+            "The point is our own universe. Astrophysicists cannot place two stars and watch what happens, so the hope is that a model that can plan experiments will help with the flood of cosmology data coming over the next decade."
+          ],
+          "why": "The test was not whether a model knows physics. It was whether it can be wrong out loud and then correct itself. That habit is worth copying: ask for the check that could kill your idea, then actually run it.",
+          "body": "Researchers at the Simons Foundation's Flatiron Institute and New York University built 22 simulated universes, some with dark matter, hidden extra dimensions or physical laws that kept changing, then asked 16 large language models to work out the rules by running experiments inside them. Even the best performer of the first batch, Claude Opus 4.7, solved only half of the worlds, and only 26 percent of those on its first try.\n\nThe design is what makes the result interesting. Each world was a physics engine with rules the model had never seen, and the only way in was to experiment: change something, observe, build a hypothesis, then try to break it. Models that treated their first guess as settled did badly. Models that designed experiments to disprove themselves did better, which is the behaviour a scientist would recognise.\n\nThe leaderboard as of 7 November 2026 had claude-fable-5 on top, then claude-opus-5-5, claude-sonnet-5-5, claude-opus-4-7 and gpt-5.5. By the NeurIPS presentation on 10 December, the two leaders were clearing nearly three quarters of the worlds. Dark matter and extra dimensions still separate the field. Smith, one of the lead authors, is candid that the problems are hard: she says she would struggle with them too.",
+          "plain": "The researchers wrote physics engines for made-up universes, hid the rules, and let each model poke at the world with experiments until it could describe those rules. It is about as close as you can get to a lab test of scientific creativity without a lab.",
+          "example": "Next time you ask a model to explain something surprising, ask it first for the observation that would prove it wrong, then have it check that. In this study the models that hunted for disconfirming evidence were the ones that solved worlds.",
+          "questions": [
+            {
+              "q": "What were the models asked to do?",
+              "a": "Work out the hidden laws of a simulated universe by running experiments inside it, with no explanation of the rules."
+            },
+            {
+              "q": "How many worlds did the best model solve?",
+              "a": "Claude Opus 4.7 solved 11 of 22, and only 26 percent of those on its first attempt. GPT-5.5 came second with eight."
+            },
+            {
+              "q": "Did the newer models do better?",
+              "a": "Yes. Results presented at NeurIPS on 10 December put Claude Fable 5 first and Claude Opus 5.5 second, each clearing nearly three quarters of the worlds."
+            }
+          ],
+          "source_name": "Simons Foundation",
+          "source_url": "https://www.simonsfoundation.org/2026/12/15/can-ai-models-think-creatively-scientists-fed-them-fake-universes-to-find-out/",
+          "reading_time": 4,
+          "image": "img/2026-12-16-1.jpg",
+          "image_alt": "Cut-paper plate on white: one large ink-outlined square split exactly in half, the left half filled solid vermilion, the right half empty.",
+          "image_caption": "Left half filled, right half empty. That is 11 of the 22 simulated worlds, what Claude Opus 4.7 solved in the first batch, and only 26 percent of those on its first try.",
+          "info_image": "",
+          "info_alt": "",
+          "info_caption": "",
+          "info_labels": [],
+          "accent": "#E8480C",
+          "accents": [
+            "#E8480C",
+            "#141412"
+          ]
+        },
+        {
+          "id": "2026-12-16-2",
+          "kind": "AI NEWS",
+          "headline": "Google's New Model Does Not Write an Answer, It Scores One",
+          "short": "Decisions, Not Prose",
+          "deck": "Gemini Decision 2 takes one input plus fixed questions and returns a probability for each option in a single step, at 120 to 170 milliseconds and the same $0.10 per million input tokens as before.",
+          "lead": "Google released Gemini Decision 2 on 15 December, a model that does not generate text. You send it one input, text, images, audio, video or a PDF, together with a fixed list of questions, and it returns probability scores for every option in a single step, with nothing charged for output tokens.",
+          "ptrs": [
+            "It ties for the top of the Artificial Analysis Decision Index at 79, up 13 points on Decision 1.",
+            "The shape is different from a chatbot. No words are generated, so you can fire hundreds of yes/no, multiple-choice or rubric-scoring questions at the same input in milliseconds.",
+            "Google reports end-to-end latency of 120 to 170 milliseconds and the same price as Decision 1: $0.10 per million input tokens, $0 output tokens.",
+            "Context runs to 256K tokens, enough for dozens of compliance and rubric checks over contracts, PDFs and multi-turn agent histories in one request.",
+            "Since the Decisions API launched last month, teams inside Google and outside it have scored more than 30 billion decisions through it.",
+            "The gains Google claims are concentrated in multi-step reasoning, the 256K long-context evaluation, rubric scoring, multilingual work and native multimodal input.",
+            "The practical cases are judgement calls: an agent checking what is on screen before it clicks, scoring video frames, grading technical content, routing a query to a cheaper model, deciding when a tool is needed.",
+            "It is available now in Google AI Studio, and in public preview in Gemini for business. The release note is credited to Felix Yu, a principal scientist, and product manager Sarah McCarthy, both at Google DeepMind."
+          ],
+          "why": "Most of your work is not writing, it is judging: is this good, is this finished, is this the right call. A model priced per decision instead of per word changes the arithmetic on every automated check you might build.",
+          "body": "Google released Gemini Decision 2 on 15 December, a model that does not generate text. You send it one input, text, images, audio, video or a PDF, together with a fixed list of questions, and it returns probability scores for every option in a single step, with nothing charged for output tokens.\n\nThe difference is in the plumbing. A generative model writes an answer one token at a time and bills you for those tokens. A decision model reads the input once, scores the options, and stops, which is why a hundred questions about the same document cost one pass rather than a hundred conversations. Google says the model ties for the top of the Artificial Analysis Decision Index at 79, up 13 points on the previous version, and reports 120 to 170 milliseconds end to end.\n\nBecause the output is a score rather than a sentence, the natural uses are checks rather than drafts: compliance passes over long contracts, rubric scoring on technical content, an agent confirming the screen state before it clicks, a router deciding whether a query needs the big model or the cheap one. The company says more than 30 billion decisions have gone through the API since it opened last month.",
+          "plain": "A decision model is a scorer, not a writer. You give it one thing to look at and a list of questions, and it answers with a probability for each option, which is fast because there is nothing to type out.",
+          "example": "Take a long document you would normally send to a model for review. Write ten yes/no questions about it and score all ten in one request instead of ten separate prompts.",
+          "questions": [
+            {
+              "q": "What is a decision model?",
+              "a": "A model that takes one input plus fixed questions and returns a probability for each option in a single step, instead of writing out an answer."
+            },
+            {
+              "q": "How fast, and how much?",
+              "a": "Google reports 120 to 170 milliseconds end to end, at $0.10 per million input tokens with no charge for output, the same price as Decision 1."
+            },
+            {
+              "q": "What is it good for?",
+              "a": "Rubric and compliance checks over long documents, judging images and video frames, and letting agents route work or decide when to call a tool."
+            }
+          ],
+          "source_name": "Google",
+          "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+          "reading_time": 3,
+          "image": "img/2026-12-16-2.jpg",
+          "image_alt": "Cut-paper plate: a large torn cobalt sheet in the centre with vermilion and amber squares flying outward from it and thin ink speed lines between them.",
+          "image_caption": "One sheet in the middle, squares flying off it in every direction, speed lines between. That is the shape of a decision model: a single input, hundreds of questions scored against it at once.",
+          "info_image": "img/2026-12-16-2-schematic.jpg",
+          "info_alt": "Schematic: a torn cobalt sheet with three ink question marks beside it, an arrow into a grid of amber squares, and an arrow out to one vermilion diamond.",
+          "info_caption": "Diagram: one input, a sheet of fixed questions scored at once, and a single answer coming out the other side.",
+          "info_labels": [
+            {
+              "t": "the input",
+              "x": 18,
+              "y": 30
+            },
+            {
+              "t": "every question scored",
+              "x": 58,
+              "y": 20
+            },
+            {
+              "t": "one answer",
+              "x": 87,
+              "y": 70
+            }
+          ],
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#F2C200",
+            "#E8480C"
+          ]
+        },
+        {
+          "id": "2026-12-16-3",
+          "kind": "AI TIP",
+          "headline": "Before You Hand an Agent the Keys, Do These Five Things",
+          "short": "Flag Before Work",
+          "deck": "VS Code's own agent guidance is a checklist for the first run: a trusted project, one bounded task, manual approvals, and the knowledge that a checkpoint will not undo what already ran.",
+          "lead": "Microsoft's documentation for AI in VS Code spends its first half on something duller than capability: picking the right tool for the job and setting the job up so you can tell whether the agent did it. The five steps below are the ones that decide whether the first run teaches you anything.",
+          "ptrs": [
+            "Match the tool to the size of the job. Inline suggestions for staying in flow, inline chat for one targeted edit, the agent for multi-file work that needs tool calls and tests, and the Plan role when the approach is still unclear.",
+            "Commit or stash unrelated work first. That way any diff you see is the agent's, not a mix of yours and its.",
+            "Choose a small task with an observable result, and put the files, the errors, the constraints and the existing test command in the prompt. The docs' example asks for empty-state text in one view, with changes limited to that view and its tests.",
+            "Keep Manual permissions for the first task and read every approval request as it arrives.",
+            "When it stops, open every changed file and run the tests yourself. Commit only what you meant to change.",
+            "The line worth memorising: stopping a request does not undo completed actions. Checkpoints restore workspace files and chat history, but they do not reverse terminal commands, deployments or changes to external services.",
+            "Change one setting at a time, so that when the result improves you know which change did it.",
+            "If the result is wrong, give focused feedback or restore a checkpoint instead of rewriting the prompt from scratch."
+          ],
+          "why": "An agent is only as safe as the blast radius you hand it. The checklist is boring on purpose: trusted project, small task, test you run yourself, and a clear idea of what a checkpoint cannot save.",
+          "body": "Microsoft's documentation for AI in VS Code spends its first half on something duller than capability: picking the right tool for the job and setting the job up so you can tell whether the agent did it. The five steps below are the ones that decide whether the first run teaches you anything.\n\nThe sequence is deliberate. You start in a project you know, with unrelated work committed so the diff is clean. You pick a task small enough to describe in one sentence and concrete enough to check. You hand over the context a colleague would need: the files, the error text, the constraints, the command that runs the tests. You leave permissions on manual so every action passes in front of you. Then you read the diff and run the tests before anything gets committed.\n\nThe warning in the docs is the part people skip. A checkpoint is a save point for files and chat, not a time machine for the terminal. Commands that already ran, deployments that already went out, and changes made in some external service all survive the rollback, so the recovery plan has to include the other system's own undo.",
+          "plain": "A checkpoint in VS Code restores your files and the conversation. It does not take back a command you already ran, a deploy that already shipped, or an edit made on a website, so those need their own undo.",
+          "example": "Before your next agent task: commit, write one sentence describing what done looks like, paste the test command into the prompt, and leave permissions on manual for the whole run.",
+          "questions": [
+            {
+              "q": "What does a checkpoint actually save?",
+              "a": "Workspace files and chat history. It does not reverse terminal commands, deployments or changes made in external services."
+            },
+            {
+              "q": "What should a first agent task look like?",
+              "a": "A small task in a project you know, with an observable result, the relevant files and errors, the existing test command, and manual approvals on."
+            },
+            {
+              "q": "Which tool for which job?",
+              "a": "Inline suggestions for flow, inline chat for a targeted edit, the agent for multi-file work, and Plan when the approach is still unclear."
+            }
+          ],
+          "source_name": "VS Code Docs",
+          "source_url": "https://code.visualstudio.com/docs/agents/best-practices",
+          "reading_time": 4,
+          "image": "img/2026-12-16-3.jpg",
+          "image_alt": "Cut-paper plate on white: a small cobalt paintbrush, a medium vermilion chisel and a large amber mallet standing in a row on a single ink line, each with a small shadow.",
+          "image_caption": "A brush, a chisel, a mallet, in that order of size. The first rule in the docs is the same one: pick the tool that matches the job, then set the job up before you start.",
+          "info_image": "img/2026-12-16-3-schematic.jpg",
+          "info_alt": "Schematic: a dark switchboard with three levers in cobalt, vermilion and amber, each with an arrow leading to a square of the same colour, small to large.",
+          "info_caption": "Diagram: three settings fixed before the work starts, each one deciding how large a result comes back.",
+          "info_labels": [
+            {
+              "t": "set it first",
+              "x": 20,
+              "y": 14
+            },
+            {
+              "t": "one change at a time",
+              "x": 20,
+              "y": 88
+            },
+            {
+              "t": "size of the result",
+              "x": 82,
+              "y": 88
+            }
+          ],
+          "accent": "#F2C200",
+          "accents": [
+            "#F2C200",
+            "#2B4BE0",
+            "#E8480C"
+          ]
+        },
+        {
+          "id": "2026-12-16-4",
+          "kind": "DESIGN",
+          "headline": "Basel Bent One Letter Into Its River and Built a City Around It",
+          "short": "The River Mark",
+          "deck": "Made Identity took the bend the Rhine makes through Basel, put it in the B of the wordmark, then used that same curve to hold a city's worth of competing logos together.",
+          "lead": "Basel has a new city brand by Zurich agency Made Identity, launched on 5 December, and the whole system turns on one physical fact: the Rhine bends as it curves through the city, and that bend is now the top of the B in the wordmark.",
+          "ptrs": [
+            "The problem was not recognition, it was plurality. A city of about 177,600 people was being represented by a tourist office logo, logos for the canton's various initiatives, and countless variations beyond those.",
+            "The B carries the bend as a swoop at the top: obvious once you know what you are looking at, and subtle enough that it does not read as a gimmick.",
+            "The same curve returns as a secondary device across the system, including a campaign ribbon made of the wordmark repeated over and over.",
+            "The playfulness is balanced by a strict grid that leaves a lot of space for photography, which is where most of the visual work happens.",
+            "Basel sits on the Rhine at the border triangle of Switzerland, France and Germany, which is the other reason the river is the right motif: it is the one thing in the system nobody can claim to own.",
+            "The move is a borrowing, not an invention. The agency took a measured feature of the place and let it deform exactly one element."
+          ],
+          "why": "One measured feature from the subject, pushed into one element, then a rigid grid to stop it turning into decoration. That is a repeatable recipe for a mark that reads as specific rather than generic, and it costs nothing but attention.",
+          "body": "Basel has a new city brand by Zurich agency Made Identity, launched on 5 December, and the whole system turns on one physical fact: the Rhine bends as it curves through the city, and that bend is now the top of the B in the wordmark.\n\nThe brief was consolidation. Basel had been speaking in a dozen graphical voices, with separate marks for the tourist office, for the canton's initiatives and for plenty else, which is a problem every city has and almost no city solves. Made Identity's answer was to find a motif that could belong to everyone and to no one: the river. The B takes the curve, and the curve then reappears as a secondary graphic, most visibly as a ribbon of repeated wordmarks in the campaign work.\n\nWhat keeps it from becoming wallpaper is the grid. The system holds a strict structure and leaves generous space for photography, so the swoop in the letter stays the one loose thing in a tight layout.",
+          "plain": "A wordmark is the name of a place or company drawn as a shape rather than typed. Here the letter B was redrawn so its top curve follows the bend the river makes through the city.",
+          "example": "Find the one physical feature of your subject that someone who lives there would name without thinking, a bend, a slope, a notch in the skyline, and put it in a single letter or a single repeating line. Keep every other decision rigid.",
+          "questions": [
+            {
+              "q": "Where does the curve in the B come from?",
+              "a": "The bend the Rhine makes as it curves through Basel."
+            },
+            {
+              "q": "What problem was the identity solving?",
+              "a": "A city speaking in a dozen logos: the tourist office, canton initiatives and countless variations, each with its own mark."
+            },
+            {
+              "q": "Who made it?",
+              "a": "Zurich agency Made Identity, launched on 5 December."
+            }
+          ],
+          "source_name": "Creative Boom",
+          "source_url": "https://www.creativeboom.com/news/made-identity-brings-the-bend-of-the-rhine-into-basels-new-city-brand/",
+          "reading_time": 3,
+          "image": "img/2026-12-16-4.jpg",
+          "image_alt": "Cut-paper plate: a thin vermilion band and a thick cobalt band running as two parallel waves across the frame, over a fine ink grid, with a dark leaf at the lower left, an amber disc at the upper right and a cobalt half disc at the lower right.",
+          "image_caption": "The bend, drawn twice: a thin vermilion band and a thick cobalt one, running over a strict ink grid, with a leaf and a sun for company. The grid is the part that makes the curve look decided rather than accidental.",
+          "info_image": "img/2026-12-16-4-schematic.jpg",
+          "info_alt": "Schematic: a scatter of loose shapes, ink circle, vermilion triangle, amber square, ink star and vermilion pentagon, an arrow into a single cobalt wavy arrow carrying four amber circles.",
+          "info_caption": "Diagram: the loose shapes a city already owns, and the one curve that pulls them into a single route.",
+          "info_labels": [
+            {
+              "t": "everything a city owns",
+              "x": 18,
+              "y": 12
+            },
+            {
+              "t": "one curve",
+              "x": 74,
+              "y": 22
+            }
+          ],
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#E8480C",
+            "#F2C200"
+          ]
+        },
+        {
+          "id": "2026-12-16-5",
+          "kind": "ON SCREEN",
+          "headline": "They Shot the Hard Scenes in a Computer Before the Sets Were Built",
+          "short": "Previs First",
+          "deck": "Cinematographer Greig Fraser on Project Hail Mary's virtual-arts department, a puppet instead of pixels, and the problem of making space look black without looking empty.",
+          "lead": "Greig Fraser, the cinematographer behind both Dune films and The Batman, shot Project Hail Mary with directors Phil Lord and Christopher Miller, and his account of how they prepared is a lesson in moving decisions earlier: the team previsualised scenes in 3D every day, before the sets existed.",
+          "ptrs": [
+            "With VFX supervisors Paul Lambert and Mags Sarnowska and production designer Charles Wood, the production built what Fraser calls a virtual-arts department: the set in 3D, a virtual camera, and a capture stage.",
+            "The example he gives is Rocky arriving on Grace's ship. Working the move out in advance told them the cabinet behind Rocky had to be movable, because the Technocrane needed room to pull back.",
+            "The point was to clear technical problems off the shooting day so the day could belong to performance, which is the only thing Fraser says matters on set.",
+            "Rocky is a physical puppet, performed by James Ortiz and his puppeteers, whom he calls the Rocketeers, rather than a digital character. Some of the dance scene was improvised, and Fraser says the small failures in it are what make it feel found.",
+            "Outer space was its own problem. With advice from NASA astronauts including the photographer Don Pettit, they tuned star exposure as the ship moved outward, because too many stars reads as unreal and none reads as empty black.",
+            "Lord and Miller brought a colour bible from their animation background so the ship's rooms stay recognisable every time you return to them.",
+            "The film has passed half a billion dollars at the box office and screened in competition at this year's TorunCAMERIMAGE."
+          ],
+          "why": "Previs is not decoration, it is decisions moved earlier. Every technical question answered before the shoot is a question that does not eat the day you are paying for, and the answer usually changes something physical, like whether a cabinet has to move.",
+          "body": "Greig Fraser, the cinematographer behind both Dune films and The Batman, shot Project Hail Mary with directors Phil Lord and Christopher Miller, and his account of how they prepared is a lesson in moving decisions earlier: the team previsualised scenes in 3D every day, before the sets existed.\n\nThe mechanism was a virtual-arts department built with VFX supervisors Paul Lambert and Mags Sarnowska and production designer Charles Wood. A set existed as a 3D model and a virtual camera could move through it, so a shot could be solved months before it was built. Fraser's example is concrete: previsualising Rocky's arrival on Grace's ship established that a cabinet had to be movable, because the camera move needed space behind it.\n\nHe is equally clear that the plan is not the point. On the day, the playbook gets thrown out and the work responds to what the actors do, which is why the film uses a physical puppet for Rocky rather than a digital double. Fraser also talks about the blackness of space, and the balance between too many stars and none, as something they argued about with astronauts before shooting a frame.",
+          "plain": "Previs, short for previsualisation, means building the shot in 3D first, camera, set and move, so the crew knows what the day requires before anything is built.",
+          "example": "Before your next shoot, draw the move: the camera path, what is in frame, and what has to be movable to allow it. If you cannot draw it, you do not yet know what to build.",
+          "questions": [
+            {
+              "q": "What is previs?",
+              "a": "Previsualisation: the shot built in 3D first, with camera and set, so the move is decided before anything is built."
+            },
+            {
+              "q": "Is Rocky a digital character?",
+              "a": "No. Rocky is a physical puppet, performed by James Ortiz and his puppeteers, which Fraser says gives the performance something found that VFX rarely manages."
+            },
+            {
+              "q": "How did they handle the blackness of space?",
+              "a": "They worked with NASA astronauts including photographer Don Pettit and tuned star exposure as the ship moved outward, because too many stars reads as fake and none reads as empty."
+            }
+          ],
+          "source_name": "The Film Stage",
+          "source_url": "https://thefilmstage.com/greig-fraser-on-the-complex-cinematography-of-project-hail-mary-and-shooting-four-beatles-films/",
+          "reading_time": 4,
+          "image": "img/2026-12-16-5.jpg",
+          "image_alt": "Cut-paper plate: an amber studio lamp on a tripod throwing a yellow beam across vermilion set walls with a window, a framed picture and a doorway, a chair and a table inside, a plant, and a dark film camera on a dolly sitting on a cobalt circular track.",
+          "image_caption": "A set, a lamp, a chair and a camera on a dolly riding a circular track. The plate is the idea: the shot is worked out in the model before anyone builds the wall.",
+          "info_image": "img/2026-12-16-5-schematic.jpg",
+          "info_alt": "Schematic: a vermilion clapperboard, a dark miniature set model, a cobalt film camera and a yellow sheet of four storyboard frames, joined by four ink arrows in a loop.",
+          "info_caption": "Diagram: board, set in 3D, camera, shots, and back round again. That loop ran daily, before the sets were built.",
+          "info_labels": [
+            {
+              "t": "the board",
+              "x": 18,
+              "y": 50
+            },
+            {
+              "t": "the set in 3D",
+              "x": 48,
+              "y": 14
+            },
+            {
+              "t": "the camera",
+              "x": 84,
+              "y": 50
+            },
+            {
+              "t": "the shots",
+              "x": 48,
+              "y": 90
+            }
+          ],
+          "accent": "#E8480C",
+          "accents": [
+            "#E8480C",
+            "#2B4BE0",
+            "#F2C200"
+          ]
+        },
+        {
+          "id": "2026-12-16-6",
+          "kind": "TRY THIS",
+          "headline": "Steal the Bend, Not the Logo",
+          "short": "Steal A Bend",
+          "deck": "Two stories today ran on the same move: take one measurable feature of the subject, push it into exactly one element, and let a strict grid carry everything else.",
+          "lead": "Basel's new brand takes the Rhine's bend and puts it in one letter. The Hail Mary team took a camera move and settled it in a model before a wall was built. Same move both times: measure something real about the subject, then let that measurement decide one thing.",
+          "ptrs": [
+            "Step one: name one measurable feature of the thing you are working on. A curve on a map, a notch, a step, the width of a door, the length of a shadow at noon.",
+            "Step two: put it in one element only. A letter, a rule, a corner, a single repeated line. One is the whole trick, because two turns it into a pattern.",
+            "Step three: hold everything else rigid. Same grid, same margins, same type. The strictness is what makes the stolen feature read as a decision instead of a wobble.",
+            "Step four: test it small. If the move only works at poster size, it is decoration and it will vanish on a phone.",
+            "The Basel version: the bend of the Rhine in the B, a strict grid around it, and the curve repeated once as a ribbon.",
+            "The film version: the camera move settled in 3D first, so the shooting day only had to answer for performance."
+          ],
+          "why": "You already own the raw material. It is the feature of your subject that someone close to it would name without thinking, and borrowing the move rather than the shape is what keeps the result yours.",
+          "body": "Basel's new brand takes the Rhine's bend and puts it in one letter. The Hail Mary team took a camera move and settled it in a model before a wall was built. Same move both times: measure something real about the subject, then let that measurement decide one thing.\n\nIt works because a measurement is specific by definition. A curve copied from the actual river belongs to this city and nowhere else, while a style copied from a portfolio could belong to anyone. The discipline is in the restraint: one element carries the stolen feature and the rest of the page stays on a grid, which is what makes the loose part look intentional.\n\nDo it once today. Take the feature, put it in one element of one page, and leave everything else alone. If it does not read at thumbnail size, it was decoration and you can drop it.",
+          "plain": "A stolen feature is a physical fact about your own subject used as a design decision. It is not a copy of someone's style, it is a measurement of your own thing.",
+          "example": "Pick one number or curve from your subject, put it in a single element of a single page, and hold the rest to a grid you do not break for the whole exercise.",
+          "questions": [
+            {
+              "q": "What counts as a stealable feature?",
+              "a": "Something measurable about your own subject: a curve on a map, a notch, a step, a width, a length of shadow."
+            },
+            {
+              "q": "Why only one element?",
+              "a": "One borrowed feature reads as a decision. Repeated across the page it reads as a pattern, and the point disappears."
+            },
+            {
+              "q": "What stops it looking generic?",
+              "a": "A strict grid around it. The rigid parts are what make the loose part look deliberate."
+            }
+          ],
+          "source_name": "-",
+          "source_url": "-",
+          "reading_time": 3,
+          "image": "img/2026-12-16-6.jpg",
+          "image_alt": "Cut-paper plate on white: an orange pennant on a dark pole planted in a green mound at the left, a line of eight small cobalt dots running right to a large amber disc.",
+          "image_caption": "A flag, eight dots, one disc, and nothing else on the page. One measured route drawn once is the whole exercise.",
+          "info_image": "",
+          "info_alt": "",
+          "info_caption": "",
+          "info_labels": [],
+          "accent": "#F2C200",
+          "accents": [
+            "#F2C200",
+            "#E8480C",
+            "#2B4BE0"
+          ]
+        }
+      ]
+    },
+    {
       "number": 59,
       "date": "2026-12-15",
       "items": [
