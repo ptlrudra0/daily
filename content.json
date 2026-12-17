@@ -2,6 +2,367 @@
   "paper": "The Daily Draft",
   "issues": [
     {
+      "number": 61,
+      "date": "2026-12-17",
+      "items": [
+        {
+          "id": "2026-12-17-1",
+          "kind": "AI NEWS",
+          "headline": "Agents Now Read Most of the Tokens, and They Read Them Cheap",
+          "short": "Agents Take Over",
+          "deck": "OpenRouter's year in 3.13 quadrillion tokens: agents went from a fifth of the traffic to 79 percent of it, open-weight models took the token majority, and a million tokens got 84 percent cheaper.",
+          "lead": "OpenRouter's State of AI 2026 report, built from 3.13 quadrillion tokens and 209 billion requests between December 2025 and November 2026, says the platform crossed a line in February: agents started using more tokens than humans, and by November they were sending 79 percent of them.",
+          "ptrs": [
+            "Volume first: total tokens rose 25 times over, from 127 trillion to 3.13 quadrillion, while paid spend rose 8.4 times. Nearly half of the year's tokens arrived in the last eight full weeks.",
+            "The agent share went from about 19 percent of tokens in December 2025 to 79 percent in November 2026, and from a fifth of spend to 54 percent, all while making only 21 percent of requests.",
+            "Agents read differently: the average agentic request carried 86,200 tokens in October against about 3,500 for human keys, a gap of roughly 24 times, because an agent sends its earlier work back at every step.",
+            "Price fell because of traffic, not price cuts: blended cost per million paid tokens went from $0.88 in January to $0.14 in late November, and caching explained 33 of the 84 points, as cached input rose from 28 to 85 percent of paid input.",
+            "Open-weight models went from 31 percent of tokens to 78 percent by the week of 23 November, but closed models still took nearly three quarters of the money, because the cheap models are much cheaper.",
+            "OpenRouter is candid about the limits: this is one API, not the market. Traffic sent directly to the labs and models run in-house never shows up in these numbers."
+          ],
+          "why": "If agents are most of the tokens, the skill worth building is not prompting, it is context hygiene. Every turn an agent re-reads its own work, so the people who keep that context small and cached will run more work for less money than everyone else.",
+          "body": "OpenRouter's State of AI 2026 report, built from 3.13 quadrillion tokens and 209 billion requests between December 2025 and November 2026, says the platform crossed a line in February: agents started using more tokens than humans, and by November they were sending 79 percent of them.\n\nThe report is the best public look at how AI is actually used rather than how it is demoed. Agents are the story. They call a model many times to finish one job, so their requests are enormous, averaging 86,200 tokens in October against 3,500 for human keys, and they re-read their own earlier work at every step. That re-reading is why caching became the biggest single driver of the year's price collapse: the blended price of a million paid tokens fell from $0.88 in January to $0.14 in late November, and 33 of those 84 points came from traffic moving onto cached input.\n\nOpen-weight models took the token majority, reaching 78 percent by the week of 23 November, up from 31 percent a year earlier, though closed models still collected nearly three quarters of the spending. OpenRouter notes its own limits: this is one API, and direct traffic to the labs and in-house models are absent, so treat the shape as directional and the ratios as its own book.",
+          "plain": "A token is the unit models are billed in, roughly three quarters of a word. An agent is a program that keeps calling the model, handing back everything it has read so far each time, which is why one agent task can cost thousands of times more tokens than one chat message, and why caching that repeated text became the cheapest optimisation in the industry.",
+          "example": "Watch your own chats for one day: every time you start a fresh thread and paste the same long document again, you are paying to read it from scratch. Keeping one long thread, or letting the tool cache the document, is the same trick that took agentic cache rates from 55 to 91 percent.",
+          "questions": [
+            {
+              "q": "What share of tokens came from agents?",
+              "a": "79 percent by November 2026, up from about 19 percent in December 2025. Agents also took 54 percent of spend while making 21 percent of requests."
+            },
+            {
+              "q": "Why did prices fall so far?",
+              "a": "Mostly the traffic mix, not list-price cuts: cached input rose from 28 to 85 percent of paid input, traffic moved to open-weight models, and requests became more input-heavy. Blended price per million paid tokens fell from $0.88 to $0.14."
+            },
+            {
+              "q": "Is this the whole AI market?",
+              "a": "No. It is OpenRouter's own traffic across 3.13 quadrillion tokens, and traffic sent directly to model labs or run in-house is not counted."
+            }
+          ],
+          "source_name": "OpenRouter",
+          "source_url": "https://openrouter.ai/state-of-ai/2026",
+          "reading_time": 4,
+          "image": "img/2026-12-17-1.jpg",
+          "image_alt": "Cut-paper infographic plate on white: one large ink-outlined square split by a vertical divider, the left four fifths filled solid vermilion, the right fifth empty.",
+          "image_caption": "Left four fifths filled, right fifth empty. That is 79 of every 100 tokens on OpenRouter coming from agents in November 2026, up from about 19 in December 2025.",
+          "info_image": "",
+          "info_alt": "",
+          "info_caption": "",
+          "info_labels": [],
+          "accent": "#E8480C",
+          "accents": [
+            "#E8480C",
+            "#141412"
+          ]
+        },
+        {
+          "id": "2026-12-17-2",
+          "kind": "AI NEWS",
+          "headline": "A Developer Ran a 35B Model Locally and Nearly Matched the Paid One",
+          "short": "Local, Almost",
+          "deck": "Mikael Lundin ran one real task through Qwen4 35B A3B on his own machine and through Copilot's paid model. The local plan was nearly as good, the code needed six more corrections, and the bill was zero.",
+          "lead": "Mikael Lundin, writing on his Klabbet blog, took one real work task, a feature with both frontend and backend, and ran it twice: once through Qwen4 35B A3B on his own machine and once through Copilot's paid model. The local model planned almost as well, took 89 minutes against 58, and cost nothing in tokens.",
+          "ptrs": [
+            "Planning: Qwen4 finished in 4 minutes 30 seconds against 5 minutes for the paid model, and the plan was close but left out security requirements.",
+            "Implementation: 89 minutes and 10 corrections for the local model, 58 minutes and 4 corrections for the paid one. Generation speed was comparable, so the gap was not speed, it was guessing what he had left unsaid.",
+            "A code review pass then found 0 issues in the paid model's code and 2 security issues in the local model's, both traceable to the missing security step in its plan.",
+            "The money: about $2 of credits for the paid run, and nothing for the local one beyond the machine, which he describes as a $6,000 laptop.",
+            "His conclusion is a split, not a switch: use the frontier model to plan and the local model to implement, which he estimates would cut token spend by around 80 percent.",
+            "Hardware reality for a 16GB RAM, 6GB VRAM machine: 35 billion parameters at 4-bit is roughly 17 to 20GB of weights before any context, so this model does not fit the current setup, and the 32GB upgrade alone would not fix it because 6GB of VRAM still pushes most of the model onto the CPU. A 7B or 8B model at 4-bit is about 4 to 5GB and does fit the 6GB card.",
+            "On Hacker News the post drew 514 points and 431 comments, and much of the argument was about electricity: whether running old desktops around the clock is worth what it saves in tokens."
+          ],
+          "why": "Local models are not a moral position, they are a line item. The useful part of this test is the split, pay for the planning and run the implementation on hardware you already own, and you can try that split this week without buying anything.",
+          "body": "Mikael Lundin, writing on his Klabbet blog, took one real work task, a feature with both frontend and backend, and ran it twice: once through Qwen4 35B A3B on his own machine and once through Copilot's paid model. The local model planned almost as well, took 89 minutes against 58, and cost nothing in tokens.\n\nThe detail worth keeping is where the difference showed up. Qwen4 generated code at a comparable speed, but it needed 10 corrections against 4, because his prompt assumed things he had not written down and the paid model was better at filling those blanks. That gap then compounded: the local plan skipped the security requirements, so the code skipped them too, and a review pass found two security issues in the local result and none in the paid one.\n\nHis answer is not to pick a side. Use the frontier model for the plan, he argues, and the local model for the implementation, which he reckons would cut token spend by about 80 percent. On Hacker News the post drew 514 points and 431 comments, with a long argument about electricity and whether running old machines all day is a saving or a bill.",
+          "plain": "35B A3B means the model stores 35 billion parameters but only switches on about 3 billion of them for each token, which makes it fast. At 4-bit precision each parameter takes about half a byte, so 35 billion parameters need roughly 17 to 20GB of memory before the conversation even starts.",
+          "example": "Try the split on the machine you have now: ask a frontier model to write the plan for a small feature, then hand that plan to a 7B or 8B local model at 4-bit, which fits in 6GB of VRAM, and count how many corrections it takes.",
+          "questions": [
+            {
+              "q": "Did the local model plan as well as the paid one?",
+              "a": "Nearly. It was slightly faster and close in quality, but it left security requirements out of the plan, and that omission carried into the code."
+            },
+            {
+              "q": "What did the two runs cost?",
+              "a": "About $2 of credits for the paid model and nothing in tokens for the local one, though the local run used his own laptop and electricity."
+            },
+            {
+              "q": "Would this model run on a 16GB, 6GB-VRAM PC?",
+              "a": "No. 35B parameters at 4-bit is roughly 17 to 20GB of weights before context, so it exceeds both the RAM and the VRAM, and the 32GB upgrade alone would not change the 6GB card."
+            }
+          ],
+          "source_name": "Klabbet",
+          "source_url": "https://blog.klabbet.com/",
+          "reading_time": 4,
+          "image": "img/2026-12-17-2.jpg",
+          "image_alt": "Cut-paper plate: a cobalt computer tower with an amber fan on its front, a thick ink cable looping out of the back, and a small vermilion square tag hanging from the cable.",
+          "image_caption": "One box, one cable, no cloud in sight. The local run cost nothing in tokens and 31 extra minutes of corrections.",
+          "info_image": "img/2026-12-17-2-schematic.jpg",
+          "info_alt": "Schematic: a cobalt laptop on the left, a long dashed cobalt route looping up through an ink cloud to a square on the right, and a short solid vermilion route going straight to the same square.",
+          "info_caption": "Diagram: the long way through a cloud and the short way through your own machine, both ending at the same piece of code.",
+          "info_labels": [
+            {
+              "t": "the cloud route",
+              "x": 30,
+              "y": 34
+            },
+            {
+              "t": "your machine",
+              "x": 44,
+              "y": 74
+            },
+            {
+              "t": "same result",
+              "x": 78,
+              "y": 30
+            }
+          ],
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#141412"
+          ]
+        },
+        {
+          "id": "2026-12-17-3",
+          "kind": "AI TIP",
+          "headline": "Your AI Rules Belong in the Setup, Not in the Prompt",
+          "short": "Move The Rules",
+          "deck": "Anthropic's Claude Code team says the best practices moved from what you type to how the session is configured: trim the instruction file, let a classifier approve commands, and make the hard rules deterministic.",
+          "lead": "Lydia Hallie's post for the Claude Code team, published on 16 December, opens with an admission that the old advice is out of date. Best practices used to be about prompting well; now, with sessions that run for hours unattended, they are about the setup around the model.",
+          "ptrs": [
+            "Old instruction habits now work against you: all-caps IMPORTANT and MUST get applied too widely, think-hard and be-thorough are effort settings now, folder-structure descriptions go stale, and step-by-step instructions stop the model choosing better steps.",
+            "A new /doctor prompt-audit command reads your instruction files against the model you are running and proposes cuts, changing nothing until you agree, and it is worth re-running whenever you switch models.",
+            "Keep only what the model cannot see in the code: the exact test command, or a legacy service that nothing references directly.",
+            "Auto mode has been the default permission mode since August: a separate classifier model approves safe commands and blocks things like a force push or git reset --hard unless you asked for them.",
+            "The number to remember: in an August study with 1,053 paid testers, only about 14 percent of people caught a deliberately planted dangerous command, while auto mode blocked 89 percent of the same commands.",
+            "Auto mode lowers risk without removing it, so anything that truly cannot happen belongs in a deny rule, a hook or a CI check, and old allow rules from years of yes-and-don't-ask-again clicks are worth reviewing."
+          ],
+          "why": "Every rule you write in a prompt is a suggestion and every rule you put in a hook or a CI check is a fact. Moving the second kind out of prose is the highest-leverage hour you can spend on an agent setup, and it is the difference between hoping it behaves and knowing it cannot misbehave in that one way.",
+          "body": "Lydia Hallie's post for the Claude Code team, published on 16 December, opens with an admission that the old advice is out of date. Best practices used to be about prompting well; now, with sessions that run for hours unattended, they are about the setup around the model.\n\nThe first surprise is subtraction. Instructions written for older models now hurt: an all-caps IMPORTANT gets applied in places you never meant, think-hard has been replaced by an effort setting, and step-by-step instructions stop a model that could pick better steps. A new /doctor prompt-audit command reads your instruction files against the model you are actually running and proposes what to cut, and the guidance is to re-run it whenever you change models.\n\nThe second is about who approves commands. Auto mode has been the default since August, with a separate classifier model deciding what is safe, and the team's own study is the argument for it: in a test with 1,053 paid participants, only about 14 percent of people caught a dangerous command that had been planted in the middle of their session, while auto mode blocked 89 percent of the same commands. The honest caveat is in the post too, that this lowers risk rather than removing it, which is why the rules that really cannot break should be hooks, deny rules or CI checks.",
+          "plain": "A hook is a small check the tool runs at a fixed moment, such as just before a command executes. If the hook says no, the command does not run. That is a lock rather than a request, which is why a rule that matters belongs there instead of in a sentence asking the model to be careful.",
+          "example": "Open your own instruction file and mark every line containing never, always or must. Anything that truly cannot happen should become a deny rule, a hook or a CI check today, and come out of the prose entirely.",
+          "questions": [
+            {
+              "q": "Why remove IMPORTANT and MUST from the instruction file?",
+              "a": "Newer models apply all-caps emphasis too widely, using a rule in places you never intended. Writing the rule as a normal sentence with a reason works better."
+            },
+            {
+              "q": "How good is auto mode at catching a bad command?",
+              "a": "In the team's August study with 1,053 paid testers, only about 14 percent of people caught a planted dangerous command, while auto mode blocked 89 percent of the same commands."
+            },
+            {
+              "q": "What should stay in the instruction file?",
+              "a": "Only what the model cannot see in the code, such as the exact command that runs your tests or a legacy service that is not referenced directly."
+            }
+          ],
+          "source_name": "claude.dev",
+          "source_url": "https://claude.dev/blog/rethinking-claude-code-best-practices/",
+          "reading_time": 4,
+          "image": "img/2026-12-17-3.jpg",
+          "image_alt": "Cut-paper plate: a tall fanned stack of white sheets on the left, a bold ink arrow, and one single short sheet on the right, with cobalt, vermilion and amber shapes behind them.",
+          "image_caption": "A tall stack cut down to one sheet. That is the audit: most of what we wrote for older models is no longer doing any work.",
+          "info_image": "img/2026-12-17-3-schematic.jpg",
+          "info_alt": "Schematic: an upper path that waves through six ink gate posts to a vermilion square, and a lower straight path with a single gate post to the same square.",
+          "info_caption": "Diagram: the old run stopped at every gate for approval, the new one passes one gate and goes.",
+          "info_labels": [
+            {
+              "t": "before",
+              "x": 20,
+              "y": 22
+            },
+            {
+              "t": "after",
+              "x": 20,
+              "y": 72
+            },
+            {
+              "t": "same code",
+              "x": 80,
+              "y": 22
+            }
+          ],
+          "accent": "#141412",
+          "accents": [
+            "#141412",
+            "#2B4BE0",
+            "#F2C200"
+          ]
+        },
+        {
+          "id": "2026-12-17-4",
+          "kind": "DESIGN",
+          "headline": "Coca-Cola's New Look Runs on a Square It First Used in 1969",
+          "short": "One Old Square",
+          "deck": "Four months into its biggest visual overhaul in decades, Coke says the numbers are moving, and the centrepiece is a device from 1969 that carries three brand assets at once.",
+          "lead": "The centre of Coca-Cola's 2026 rebrand is not a new idea. It is the Arden Square, a red-and-white square first used in 1969, brought back as the brand's main mark because it holds three of the company's assets in one shape.",
+          "ptrs": [
+            "In the late 1960s Coca-Cola hired Lippincott & Margulies to fix a logo that had multiplied across products, ads and signage, and the firm chose to condense rather than invent, with written rules for how each asset could be used.",
+            "The square encodes three things at once, the brand colours, the Spencerian script logo and the Dynamic Ribbon flourish, which is why Coca-Cola's global vice president of design Rapha Abreu calls it the triple threat.",
+            "The 2026 update came from agency JKR, and executives say the older conserving approach gave clarity about what the brand should be now.",
+            "On results, Arnab Roy, president of the global trademark category, says that in every market where the new system has rolled out, growth for Coca-Cola Zero Sugar accelerated. That is the company's own account, not an independent audit, and the rebrand has also taken plenty of criticism.",
+            "Four months in, the company is releasing a limited merch collection that translates the square onto clothing, which is the usual test of whether a mark survives leaving a can.",
+            "The reusable lesson is asset economy: one device that holds three existing elements means fewer decisions every time something new has to be made."
+          ],
+          "why": "For a channel or an agency, this is the cheapest kind of design work there is. Stop inventing new assets and build one container that carries three you already own, because recognition compounds and novelty does not.",
+          "body": "The centre of Coca-Cola's 2026 rebrand is not a new idea. It is the Arden Square, a red-and-white square first used in 1969, brought back as the brand's main mark because it holds three of the company's assets in one shape.\n\nThe history explains the logic. Coca-Cola hired Lippincott & Margulies in the late 1960s to sort out a logo that had spun into dozens of versions, and the firm answered by condensing everything to its simplest forms and writing rules for use. The square that came out of that work packs the brand colours, the Spencerian script and the Dynamic Ribbon into one device, which the company's design chief calls the triple threat.\n\nFour months into the 2026 version, made with agency JKR, executives are claiming commercial momentum: growth for Coca-Cola Zero Sugar accelerated in every market where the new system has run, according to the president of the global trademark category. That is the company marking its own homework, and the rebrand has had loud critics, but the design argument stands on its own, one old container doing three jobs at once.",
+          "plain": "A wordmark is the brand name drawn as a shape, and a brand mark is the symbol that stands in for it. The Arden Square is a frame that can carry the name, the ribbon and the colours at the same time, so a single small mark does the work of three.",
+          "example": "List the three assets you use most, maybe a colour, a shape and a typeface. Then design one frame that can hold all three, and make that frame the default for every new post you publish for a month.",
+          "questions": [
+            {
+              "q": "When did the Arden Square first appear?",
+              "a": "In 1969, when Coca-Cola hired Lippincott & Margulies to unify a logo that had multiplied across products, ads and signage."
+            },
+            {
+              "q": "What does the square contain?",
+              "a": "Three brand assets at once: the red-and-white brand colours, the Spencerian script logo and the Dynamic Ribbon flourish."
+            },
+            {
+              "q": "What does Coca-Cola claim about results?",
+              "a": "That growth for Coca-Cola Zero Sugar accelerated in every market where the new system has rolled out, according to its president of global trademark category. It is the company's own claim."
+            }
+          ],
+          "source_name": "Fast Company",
+          "source_url": "https://www.fastcompany.com/91657314/coke-rebrand-detail-arden-square",
+          "reading_time": 3,
+          "image": "img/2026-12-17-4.jpg",
+          "image_alt": "Cut-paper plate: a single vermilion square tile with a wide white ribbon curving across it from corner to corner, and a small amber ring resting on its top edge.",
+          "image_caption": "A square, a ribbon, a ring: three elements locked into one tile. That is the whole argument for bringing back a 1969 device instead of drawing a new one.",
+          "info_image": "img/2026-12-17-4-schematic.jpg",
+          "info_alt": "Schematic: a vermilion square, a cobalt wavy ribbon and an amber ring on the left, three ink arrows converging on one large ink-outlined square on the right that holds all three.",
+          "info_caption": "Diagram: three assets you already own, one frame that carries all of them.",
+          "info_labels": [
+            {
+              "t": "three assets",
+              "x": 20,
+              "y": 22
+            },
+            {
+              "t": "one frame",
+              "x": 78,
+              "y": 22
+            }
+          ],
+          "accent": "#E8480C",
+          "accents": [
+            "#E8480C"
+          ]
+        },
+        {
+          "id": "2026-12-17-5",
+          "kind": "ON SCREEN",
+          "headline": "Three Timelines, One Film Stock, and a Designer Who Read the Script Twice",
+          "short": "Layers First",
+          "deck": "Roger Bellés built Los Javis' Spanish Civil War epic on 35mm, which meant testing every fabric before it reached the frame, and layering history, art and memory into each set.",
+          "lead": "La Bola Negra, Los Javis' Spanish Civil War drama, spans three timelines and was shot on 35mm. Production designer Roger Bellés says his first move was to read the script as if he were not the person who had to build it.",
+          "ptrs": [
+            "He reads the script once as a stranger, all the way to the end, imagining that someone else has already shot it, and only then starts planning.",
+            "Then he works in layers: landscape and weather first, crossing Spain north to south and finding the different Spains inside Spain, then the history, then the art of the period, then remembrance, how a sensitive eye of the time saw the world.",
+            "The research was physical. At the Lorca Foundation they handled the pages to understand their weight, and they worked from photographic archives, newspapers and fashion magazines of the period rather than from summaries.",
+            "35mm changed the design process: it catches mistakes, so he tested fabrics before they were ever on camera, an intimacy with materials he says digital work lets you skip.",
+            "The balance he describes is between Lorca's simple symbolic images and the village audiences remember from school, choosing scene by scene which of the two gets the weight.",
+            "The destroyed Saint Sebastian statue is his example, a bold image inside real horror, and it landed in the first week of shooting."
+          ],
+          "why": "Read the brief as a stranger before you design anything, then build in layers and let the medium set the rules. The 35mm constraint forced fabric tests the way a phone screen forces you to design for a thumb, and both make the work better than freedom would.",
+          "body": "La Bola Negra, Los Javis' Spanish Civil War drama, spans three timelines and was shot on 35mm. Production designer Roger Bellés says his first move was to read the script as if he were not the person who had to build it.\n\nWhat follows is a layering method worth stealing. Landscape and weather come first, because the film crosses Spain from north to south and needs the different Spains inside Spain. Then the historical record, then the art of the period, then the harder layer, remembrance, how a person of that time with a sensitive eye would have seen the world. The research was physical: at the Lorca Foundation the team handled the actual pages to feel their weight, and they worked from photographic archives, newspapers and fashion magazines rather than secondhand summaries.\n\nThe film stock then rewrote some of the process. Because 35mm catches errors, Bellés tested fabrics before they went in front of the camera, and he says that intimacy with materials is something digital work allows you to skip. What he is balancing throughout is Lorca's simple symbolic image against the historically accurate village, deciding scene by scene which one carries the moment.",
+          "plain": "Production design is the built world of a film, the sets, the objects, the textures an actor stands inside. Shooting on 35mm film means each frame costs real money and mistakes show, so the design department tests things like fabric and paint long before the shooting day.",
+          "example": "Before your next project, do the stranger read: go through the brief once without planning anything, then write the layers you would add, from the biggest (the world it lives in) to the smallest (the object in someone's hand).",
+          "questions": [
+            {
+              "q": "What is the first thing Bellés does with a script?",
+              "a": "He reads it as if he were not responsible for building it, all the way to the end, as though someone else had already shot it."
+            },
+            {
+              "q": "What did shooting on 35mm change?",
+              "a": "It forced fabric tests before anything reached the camera, because the format catches mistakes, and it made the department more deliberate about textures and how light hits them."
+            },
+            {
+              "q": "What is he balancing in the sets?",
+              "a": "Between Lorca's simple symbolic images and a historically accurate village the audience recognises, deciding scene by scene which one carries the moment."
+            }
+          ],
+          "source_name": "What's on Netflix",
+          "source_url": "https://www.whats-on-netflix.com/interviews/la-bola-negra-production-designer-roger-belles-on-building-three-worlds-layer-by-layer/",
+          "reading_time": 3,
+          "image": "img/2026-12-17-5.jpg",
+          "image_alt": "Cut-paper plate: three tall panels in vermilion, cobalt and amber standing at different depths like stage flats, with a small dark studio lamp on a tripod throwing a pale beam across them.",
+          "image_caption": "Three panels, three timelines, one lamp. The layers stay separate until the light decides which one you are looking at.",
+          "info_image": "img/2026-12-17-5-schematic.jpg",
+          "info_alt": "Schematic: three panels in vermilion, cobalt and amber floating apart on the left, three ink arrows, and the same three panels stacked into one block beside a small amber lamp on the right.",
+          "info_caption": "Diagram: the layers apart while you research, then stacked into one set when the camera arrives.",
+          "info_labels": [
+            {
+              "t": "the layers",
+              "x": 20,
+              "y": 22
+            },
+            {
+              "t": "one set",
+              "x": 72,
+              "y": 22
+            },
+            {
+              "t": "the light",
+              "x": 80,
+              "y": 70
+            }
+          ],
+          "accent": "#E8480C",
+          "accents": [
+            "#E8480C",
+            "#F2C200",
+            "#2B4BE0"
+          ]
+        },
+        {
+          "id": "2026-12-17-6",
+          "kind": "TRY THIS",
+          "headline": "Dig Out One Retired Asset and Give It a Job",
+          "short": "Unretire One",
+          "deck": "Coke's centrepiece this year is a device from 1969, not a new invention. Spend twenty minutes finding out what you shelved that still works.",
+          "lead": "The strongest thing in Coca-Cola's new identity is 57 years old, and the sets in La Bola Negra lean on archives and period sources rather than fresh invention. Today's exercise is the same move at your own scale: dig up one thing you retired and give it exactly one job.",
+          "ptrs": [
+            "Step one: open your archive, the old logos, colourways, formats and templates, and pick one you retired for a reason you can no longer fully remember.",
+            "Step two: give it one job rather than a revival. Coke's square works because it is a container for three existing elements, not decoration on top of them.",
+            "Step three: test it at the smallest size you publish at. If it dies on a phone it is a scale problem, and that is worth knowing before you redraw anything.",
+            "Step four: write one sentence of rules for it, because the 1969 work was rules as much as shapes, and rules are what keep a revived asset from drifting.",
+            "If it fails, leave it retired and write down why, so that next year you do not dig it up again."
+          ],
+          "why": "You already own more design assets than you use, and reviving one costs nothing while reading as more distinctive than anything generated today. The constraint is the gift: one asset, one job, twenty minutes.",
+          "body": "The strongest thing in Coca-Cola's new identity is 57 years old, and the sets in La Bola Negra lean on archives and period sources rather than fresh invention. Today's exercise is the same move at your own scale: dig up one thing you retired and give it exactly one job.\n\nWork in four short steps. Open the archive and choose one retired asset, a logo, a colourway, a format, a template, that you stopped using for a reason you can no longer fully explain. Give it a single job rather than a revival: Coke's square works because it carries three existing elements, not because it is handsome. Test it at the smallest size you publish at, since an asset that dies on a phone is a scale problem rather than a bad asset. Then write one sentence of rules for it, because the 1969 document was rules as much as shapes and rules are what stop a revived asset drifting.\n\nIf it fails, leave it retired and write down why. That note is the part that saves you next year.",
+          "plain": "An asset is anything reusable you have made, a logo, a colour rule, a template, a format. Retiring one does not delete it, it just means you stopped using it, so it is still there when you need a cheaper answer than inventing again.",
+          "example": "Today: pick one retired asset and give it one job on one page. Twenty minutes, no new tools, and a one-sentence rule at the end.",
+          "questions": [
+            {
+              "q": "What counts as a retired asset?",
+              "a": "Anything reusable you stopped using: a logo, a colourway, a template, a format. The reason you retired it is worth re-reading before you decide."
+            },
+            {
+              "q": "Why give it only one job?",
+              "a": "A revived asset earns its place by doing something specific, the way the Arden Square carries three existing elements instead of decorating around them."
+            },
+            {
+              "q": "What should you do if it does not work?",
+              "a": "Leave it retired and write down why, so you do not repeat the experiment next year."
+            }
+          ],
+          "source_name": "-",
+          "source_url": "-",
+          "reading_time": 3,
+          "image": "img/2026-12-17-6.jpg",
+          "image_alt": "Cut-paper plate: a wooden crate with three empty slots, one vermilion tile being lifted out of it on a thin ink hook, and a small amber disc resting beside the crate.",
+          "image_caption": "One tile out of the crate. The exercise is the lift, not the redesign: find the retired thing, then give it a single job.",
+          "info_image": "",
+          "info_alt": "",
+          "info_caption": "",
+          "info_labels": [],
+          "accent": "#E8480C",
+          "accents": [
+            "#E8480C",
+            "#141412",
+            "#2B4BE0"
+          ]
+        }
+      ]
+    },
+    {
       "number": 60,
       "date": "2026-12-16",
       "items": [
