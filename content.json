@@ -2,6 +2,380 @@
   "paper": "The Daily Draft",
   "issues": [
     {
+      "number": 62,
+      "date": "2026-12-18",
+      "items": [
+        {
+          "id": "2026-12-18-1",
+          "kind": "AI NEWS",
+          "headline": "Google's Security Model Found 100 Zero-Days in 48 Hours",
+          "short": "Titanium Bugs",
+          "deck": "Gemini Titanium scored 92.2 percent on SEC-bench Pro and beat its own siblings by a mile on live pentesting. It also handed five researchers more bugs than anyone can fix quickly, and Google won't say what the run cost.",
+          "lead": "Google introduced Gemini Titanium on Wednesday: a frontier model trained for malware reverse engineering, enterprise security operations and AI red teaming, priced at $6 per million input tokens and $30 per million output.",
+          "ptrs": [
+            "In the headline test, five security researchers and research groups had 48 hours of early access and came back with more than 100 zero-day vulnerabilities, now working through responsible disclosure.",
+            "The benchmark numbers: 92.2 percent pass@1 on vulnerability discovery in SEC-bench Pro, 63.5 percent on ExploitBench PLUS, and leading results on CWE-bench v2, which measures patching.",
+            "On a pentest benchmark Google DeepMind built with Wiz, 42 simulated environments drawn from real-world scenarios, Titanium averaged 76.19 percent across three runs against 46.03 percent for Gemini 4 Neon and 11.90 percent for Gemini 4 Carbon.",
+            "Chrome's security team ran it through CodeMender, Google's autonomous security agent, on the Chromium multi-process C++ codebase and got five times as many verified vulnerabilities as comparable models, including 140 previously unknown flaws, some from interactions between components that earlier models missed.",
+            "It is also harder to hijack: attack success on Gray Swan's Indirect Prompt Injection Benchmark 2.0 fell from 2.3 percent for Gemini 4 Neon to 0.3 percent at 15 attempts.",
+            "Access sits behind Fairwind Beacon, a new tier of Google's security program for critical infrastructure operators, allied governments and authorised researchers, with phishing-resistant multifactor authentication, employee access tracking and background checks.",
+            "The awkward part is downstream. Chainguard, an early partner, says the bad news is that everyone now has a lot more bugs to fix in everything they scanned, and Google has not disclosed the inference cost of the 48-hour run, how many of those zero-days are patched, or the regression rate of its generated fixes."
+          ],
+          "why": "Finding bugs just became cheap and fixing them did not, so every team that adopts a model like this is really signing up for a remediation queue. The number that matters is not 92.2 percent. It is how many of those 140 Chrome flaws are fixed by the time you read this.",
+          "body": "Google introduced Gemini Titanium on Wednesday, and the pitch from Sundar Pichai is a model built for the hardest security tasks. It extends Google's earlier security work with specialised training in malware reverse engineering, enterprise security operations and AI red teaming, and it is priced like a frontier model at $6 per million input tokens and $30 per million output.\n\nThe evidence is a mixture of benchmarks and a stunt with real consequences. Five security researchers and research groups got 48 hours of early access and reported more than 100 zero-day vulnerabilities between them, now working through responsible disclosure. On paper Titanium scores 92.2 percent pass@1 for vulnerability discovery on SEC-bench Pro and 63.5 percent on ExploitBench PLUS, and on a pentest benchmark built with Wiz, 42 simulated environments based on real scenarios, it averaged 76.19 percent against 46.03 percent for Gemini 4 Neon and 11.90 percent for Gemini 4 Carbon. Run through CodeMender on Chromium's C++ codebase, Chrome's security team says it found five times as many verified vulnerabilities as comparable models, including 140 previously unknown flaws.\n\nThe honest part of the announcement is what comes after the finding. A patch can pass a build and still break something the regression tests do not cover, fixes in open source dependencies need upstream maintainers to ship them, and Chainguard's testimonial says plainly that everyone now has a lot more bugs to fix in everything they scanned. Google has not said what the 48-hour exercise cost in inference, how many of the reported zero-days have since been patched, or how often its generated fixes regress, which leaves the cost per successful remediation unknown.",
+          "plain": "A zero-day is a security flaw that nobody outside the vendor knows about yet, so there is no patch and no warning. pass@1 means the model got the task right on its first attempt, with no retries.",
+          "example": "Take the oldest service you still run and count the open vulnerabilities it has today. Then count how many your team could realistically patch this month. The gap between those two numbers is the real story of this announcement.",
+          "questions": [
+            {
+              "q": "What is Gemini Titanium?",
+              "a": "A Google model trained specifically for security work: malware reverse engineering, security operations and AI red teaming. It costs $6 per million input tokens and $30 per million output."
+            },
+            {
+              "q": "How much better is it than Google's other models?",
+              "a": "On the Wiz pentest benchmark of 42 simulated environments, Titanium averaged 76.19 percent pass@1 against 46.03 percent for Gemini 4 Neon and 11.90 percent for Gemini 4 Carbon."
+            },
+            {
+              "q": "Can anyone use it?",
+              "a": "No. API access runs through Fairwind Beacon, limited to approved critical infrastructure operators, allied governments and authorised researchers. Everyone else can still use CodeMender with publicly available Gemini models."
+            }
+          ],
+          "source_name": "The New Stack",
+          "source_url": "https://thenewstack.io/gemini-titanium-cybersecurity-model/",
+          "reading_time": 4,
+          "image": "img/2026-12-18-1.jpg",
+          "image_alt": "Cut-paper plate: six equal blocks on a single ink baseline, five filled vermilion and the sixth left as a bare ink outline.",
+          "image_caption": "Five of six blocks filled, a hand-cut stand-in for 92.2 percent on SEC-bench Pro. The plate is a shape for the number, not a chart of it.",
+          "info_image": "",
+          "info_alt": "",
+          "info_caption": "",
+          "info_labels": [],
+          "accent": "#E8480C",
+          "accents": [
+            "#E8480C",
+            "#141412"
+          ]
+        },
+        {
+          "id": "2026-12-18-2",
+          "kind": "AI NEWS",
+          "headline": "Anthropic Is Paying Labs to Test 270 Guesses Its AI Made About Biology",
+          "short": "Conjecture Catalog",
+          "deck": "Two months, thousands of Claude agents, tens of thousands of candidate discoveries, 270 published, up to $100 million in grants to find out which ones are true. None of them has been peer-reviewed.",
+          "lead": "Anthropic launched Claude Conjectures on Thursday: an open catalog of potential biology discoveries that its molecular biology team's agents found while working through public genome and protein structure data, plus grants for academics to test them.",
+          "ptrs": [
+            "The word is deliberate. A conjecture is a claim with strong evidence behind it that no experiment has yet confirmed, and every listing carries its evidence, why it might matter and suggestions for what to test next.",
+            "Volume first: thousands of agents ran for two months and turned up tens of thousands of candidates. Anthropic's own scientists chose 270 for the launch catalog, and none has been peer-reviewed.",
+            "The boldest one challenges a basic rule. Cells normally read genetic code three letters at a time, and Claude found signs that some viruses may read eight letters as a single group.",
+            "Others include a previously overlooked gene active in the human brain and a new family of smell receptors in sharks, plus a chapter on naturally occurring gene editors that Anthropic thinks could be turned into medicine.",
+            "One method is called genome gazing: give Claude up to 64,000 letters of raw DNA and ask it to spot noteworthy patterns without specialist software. Other agents then check promising leads against published research and try to reproduce the analysis.",
+            "Testing has started in Anthropic's own biology lab, and it says it has preliminary evidence for four, including a new family of RNA-guided enzymes that cut DNA and what could be the first self-splicing proteins described in animals.",
+            "The money: up to $100 million, awarded as $120,000 in cash plus $100,000 in Claude credits per project, one grant per conjecture, academic and nonprofit labs only, with results shared publicly within six months even when a conjecture does not hold up.",
+            "Anthropic concedes that some will prove false and others may already be known to scientists. Applications are open with no fixed deadline, review starts in the first week of January, and applicants need access to Claude through an Enterprise or Team plan."
+          ],
+          "why": "This is the first large attempt to make an AI's guesses testable rather than authoritative: a public list, a named owner for each claim, and money for the person who might prove it wrong. The grants are as much a publishing format as they are funding.",
+          "body": "Anthropic launched Claude Conjectures on Thursday, and the framing is careful in a way that matters. The catalog holds potential biology discoveries that its molecular biology team's agents found while working across public genome and protein structure data, and the company calls them conjectures rather than findings: claims with strong evidence behind them that no experiment has yet confirmed.\n\nThe method is the interesting part. Thousands of agents ran for two months and turned up tens of thousands of candidates, and Anthropic's scientists narrowed that to 270 for launch. One technique, genome gazing, hands Claude up to 64,000 letters of raw DNA and asks it to identify noteworthy patterns without specialist software, after which other agents check promising leads against published research and attempt to reproduce the analysis. Among the results are signs that some viruses may read eight genetic letters as a single group rather than the usual three, a previously overlooked gene active in the human brain, a new family of smell receptors in sharks, and a chapter on naturally occurring gene editors.\n\nNone of it has been peer-reviewed, and Anthropic says some conjectures will turn out false while others may already be known. What it has done is put up to $100 million behind testing them, at $120,000 in cash plus $100,000 in Claude credits per project and one grant per conjecture, restricted to academic and nonprofit labs, with results published within six months including the failures. Preliminary evidence from its own lab supports four, among them a new family of RNA-guided enzymes that cut DNA and what could be the first self-splicing proteins described in animals.",
+          "plain": "Peer review means other scientists examined the work before publication and found it sound. A conjecture skips that step by design, which is why every entry arrives with its evidence and a suggested test rather than a conclusion.",
+          "example": "Open the catalog and read one entry end to end. Notice how it separates the evidence, the reason it matters and the experiment that would settle it. That three-part shape is worth copying for your own speculative work.",
+          "questions": [
+            {
+              "q": "What counts as a conjecture here?",
+              "a": "A claim with strong evidence behind it that no experiment has confirmed. Anthropic publishes the evidence and a suggested test for each one, and none has been peer-reviewed."
+            },
+            {
+              "q": "Who can get a grant?",
+              "a": "Academic and nonprofit researchers, at $120,000 in cash plus $100,000 in Claude credits per project, one grant per conjecture, with results shared publicly within six months."
+            },
+            {
+              "q": "Has any of it been confirmed?",
+              "a": "No. Anthropic says it has preliminary evidence supporting four of them in its own lab, and concedes that some will prove false or turn out to be already known."
+            }
+          ],
+          "source_name": "SiliconANGLE",
+          "source_url": "https://siliconangle.com/2026/12/17/anthropic-launches-claude-conjectures-biology-catalog-with-up-to-100m-in-grants/",
+          "reading_time": 4,
+          "image": "img/2026-12-18-2.jpg",
+          "image_alt": "Cut-paper plate: a dense field of cobalt, vermilion, amber and ink dots funnelling into a dark cone, with three paper cards and one vermilion tag on the right.",
+          "image_caption": "Many dots, one funnel, a few tagged cards. That is the shape of the announcement: tens of thousands of candidates in, 270 out with a label on them.",
+          "info_image": "img/2026-12-18-2-schematic.jpg",
+          "info_alt": "Schematic: a wide field of small dots flowing into a dark funnel, with three stacked paper cards and a vermilion tag emerging on the right.",
+          "info_caption": "Diagram: many candidates go in, a checking stage sits in the middle, a short labelled list comes out.",
+          "info_labels": [
+            {
+              "t": "thousands in",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "t": "reproduce",
+              "x": 47,
+              "y": 20
+            },
+            {
+              "t": "270 tagged",
+              "x": 78,
+              "y": 62
+            }
+          ],
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#141412",
+            "#F2C200"
+          ]
+        },
+        {
+          "id": "2026-12-18-3",
+          "kind": "AI TIP",
+          "headline": "Four Letters by Hand, Then the Agent Draws 482 Glyphs",
+          "short": "Draw With Rules",
+          "deck": "A type studio set its metrics as tokens, named every artboard after its character, and handed the rest to Claude through MCP. The agent drew most of a variable font, and the failures are the useful part.",
+          "lead": "The team behind Mittel Grotesk, writing on Codrops, made a signage-inspired typeface without opening a type editor until the very end. They drew the control letters by hand in Paper; Claude worked in the same file through MCP and did the rest, including the engineering.",
+          "ptrs": [
+            "Before a single letter they turned the vertical metrics into named tokens in Paper's Theme panel: 1,000 units per em, ascender and cap height at 717, x-height 521, descender at minus 190, main stem 95. The agent could read them instead of guessing.",
+            "Every glyph artboard was 1,000 pixels tall with guides locked to those lines, so 1 pixel on the canvas was 1 font unit and there was no scaling maths between the drawing and the font file.",
+            "Each artboard was named after its character, A, a, ampersand. That housekeeping turned out to be the glue, because it told the agent which shape belonged to which character.",
+            "Repeated parts such as bowls, stems and serifs were drawn once and duplicated so the geometry stayed consistent, and the width of each artboard simply became the letter's advance width, which removed the sidebearing maths entirely.",
+            "Claude studied the four control letters and drew the rest of basic Latin on new artboards, then built the accented and Central European letters directly in Glyphs, which is how each font landed at 482 glyphs.",
+            "It caught a mismatch that would have cost a day: Paper's origin sits at the top left and a font's sits on the baseline, so it flipped the y-axis before writing each outline into its glyph, then set advance widths, checked contour directions and flagged stray open paths.",
+            "The export was 60 static OTFs across five widths and three weights, each with rounded and italic versions, plus a variable font with weight, width and rounded axes, built from 30 masters.",
+            "Two failures are worth stealing. Every join where strokes overlapped came out with a notch in the rounded styles until the strokes were merged into one outline in every master before rounding, and the italic accents arrived unslanted and 30 to 80 units off because Glyphs stores the italic angle somewhere the helper script was not looking."
+          ],
+          "why": "Nothing here is clever prompting. The file was made legible, with named artboards, metrics as tokens and a canvas sized to the em square, and then the agent had nothing left to guess. That is the whole lesson, and it transfers to any asset you want an agent to help you produce.",
+          "body": "Mittel Grotesk is a signage-inspired grotesk made by a small team who did not open a type editor until the very end. Their account on Codrops splits the work deliberately: they drew the letters that set the character of the face by hand in Paper, and Claude worked in the same file through MCP drawing the remaining glyphs, the variations and the engineering. Their job became review, fixing what it got wrong.\n\nThe preparation is the reason it worked. Vertical metrics went into Paper's Theme panel as named tokens, 1,000 units per em, cap height 717, x-height 521, descender minus 190, stem 95, and every artboard was 1,000 pixels tall with guides locked to those lines, so the canvas and the font shared a scale. Each artboard was named after its character, which told the agent which shape belonged to which glyph, and repeated parts were duplicated rather than redrawn.\n\nClaude then ran the pipeline: it read the tokens, created a font with matching metrics, mapped artboard names to Unicode values, pulled the paths, flipped the y-axis because Paper's origin is top left while a font's sits on the baseline, set advance widths from the artboard widths and exported 60 static OTFs plus a variable font from 30 masters. It also got things wrong in instructive ways. Rounded styles came out with notches at every overlapping join until strokes were merged before rounding, and the Central European letters went into the italic file as if it were upright, leaving accents unslanted and 30 to 80 units off, because Glyphs stores the italic angle where the helper script was not looking.",
+          "plain": "Units per em is the invisible grid a font is drawn on, so at 1,000 units per em every measurement in the file is a fraction of that square. A variable font is one file that holds a range of weights and widths, so a slider picks a style instead of loading a separate file.",
+          "example": "Open your design file and name every frame after the thing inside it, then move your key measurements into named variables. Hand that file to an agent and watch how much less it gets wrong.",
+          "questions": [
+            {
+              "q": "How much did the agent actually draw?",
+              "a": "Most of it. The team drew the control letters H, O, n and o by hand, and Claude drew the rest of basic Latin, the widths, the weights and the rounded styles, and handled the export."
+            },
+            {
+              "q": "What made the biggest difference?",
+              "a": "Structure rather than prompting: metrics stored as tokens, artboards named after their characters and a canvas sized to the em square, so the agent had nothing to guess."
+            },
+            {
+              "q": "What went wrong?",
+              "a": "Rounded styles came out with notches at every overlapping join until the strokes were merged first, and the italic accents were unslanted and 30 to 80 units off because of where Glyphs stores the italic angle."
+            }
+          ],
+          "source_name": "Codrops",
+          "source_url": "https://tympanus.net/codrops/2026/12/17/mittel-grotesk-variable-font/",
+          "reading_time": 4,
+          "image": "img/2026-12-18-3.jpg",
+          "image_alt": "Cut-paper plate: a thick ink square frame with a thin guide grid inside, holding separate vermilion, cobalt, amber and ink shapes spaced apart.",
+          "image_caption": "A measured field with separate pieces laid on it, which is roughly how the font was made: rules first, shapes second, nothing touching until you want it to.",
+          "info_image": "img/2026-12-18-3-schematic.jpg",
+          "info_alt": "Schematic: four separate shapes on a light guide grid on the left, an ink arrow, and a dense cobalt checkered field on the right.",
+          "info_caption": "Diagram: four drawn controls on the left, repetition on the right, and one set of rules carrying the distance between them.",
+          "info_labels": [
+            {
+              "t": "four controls",
+              "x": 20,
+              "y": 24
+            },
+            {
+              "t": "repeat",
+              "x": 48,
+              "y": 80
+            },
+            {
+              "t": "482 glyphs",
+              "x": 79,
+              "y": 28
+            }
+          ],
+          "accent": "#E8480C",
+          "accents": [
+            "#E8480C",
+            "#141412",
+            "#2B4BE0"
+          ]
+        },
+        {
+          "id": "2026-12-18-4",
+          "kind": "DESIGN",
+          "headline": "Seven Restaurants, Seven Identities, One Blue Blackletter",
+          "short": "Seven Into One",
+          "deck": "Byron was a brand identity car crash: seven remaining sites, seven different looks. Interstate's fix is a weighty Blackletter wordmark, a B device, Yves Klein-ish blue and a harlequin pattern borrowed from Victorian hallways.",
+          "lead": "Byron opened on Kensington High Street in 2007 as one of the first British gourmet burger chains. Several owners and successive rebrands later it had seven restaurants left and seven different visual identities, which is where Interstate started.",
+          "ptrs": [
+            "Niyamo Capital acquired the business in 2025 and brought in the London agency to rethink it from the ground up: a new positioning, a coherent personality and a platform for expansion.",
+            "The centrepiece is a weighty Blackletter wordmark, the style usually reserved for metal bands, hip hop or worse, deployed here so cleanly that it reads as fresh rather than historical.",
+            "Beside it sits a separate Byron B device that looks as if it has been around for centuries, and a palette that is almost entirely blues, black and white, with one rich Yves Klein-ish blue doing most of the work.",
+            "Four supporting typefaces mix and overlap: Meso from Sociotype with wedge-shaped serifs, Belmonte Ballpoint from Typeheist doing convincing handwriting, Remix B by Out of the Dark for something editorial, and Wingman by Taylor Penton taking its cue from 1950s poster lettering.",
+            "Fletcher Sibthorp's loose, old-school restaurant illustrations carry the lightness the Blackletter cannot, and a blue-and-white harlequin pattern on wrappers and coasters borrows from Victorian tiled hallways and traditional enamel dinnerware.",
+            "The details do the rest: plates with small messages revealed once the food is moved, a receipt, a takeaway bag, a name badge. Recognisably British without bunting, bulldogs or red, white and blue."
+          ],
+          "why": "The lesson is subtraction and nerve in the same identity. Seven identities do not get fixed by adding a better seventh; they get fixed by one device, one blue and a set of typefaces with rules about which one does what.",
+          "body": "Byron was one of the early pioneers of the British gourmet burger scene when it opened on Kensington High Street in 2007. By the time Niyamo Capital acquired it in 2025 it had been through several owners and successive rebrands, and its seven remaining restaurants were operating under seven different visual identities, which BP&O fairly calls a brand identity car crash. Interstate was brought in to rethink the brand from the ground up.\n\nThe centrepiece is a Blackletter wordmark used with wit. The style carries associations with metal bands, hip hop and worse, and the joke is deploying it on a burger chain with enough confidence that it reads as modern, helped by a separate B device that feels centuries old and a palette that is essentially blues, black and white with one rich Yves Klein-ish blue in charge. Around that sit four supporting typefaces, Meso, Belmonte Ballpoint, Remix B and Wingman, mixing and overlapping, plus Fletcher Sibthorp's loose restaurant illustrations and a blue-and-white harlequin pattern on wrappers and coasters taken from Victorian tiled hallways and enamel dinnerware.\n\nWhat makes it hold together is what it refuses. Britishness here does not mean bunting and bulldogs, and a burger brand does not need Americana, so the work sits on typography, one blue and small jokes on the plates rather than on flags and props.",
+          "plain": "Blackletter is the dense, angular script of medieval manuscripts and newspaper mastheads. It carries a lot of historical weight, which is why using it on a burger chain is a joke, and why it works when everything around it stays quiet.",
+          "example": "Count how many visual identities your own organisation is running right now: website, deck, invoice, signage, social. If the number is above one, the fix is usually one device and one colour, not another template.",
+          "questions": [
+            {
+              "q": "What was wrong with Byron?",
+              "a": "After successive rebrands its seven remaining restaurants were operating under seven different visual identities, so the brand had no coherent personality left."
+            },
+            {
+              "q": "What is the new identity built on?",
+              "a": "A Blackletter wordmark, a separate B device, a limited palette of rich blue, black and white, four supporting typefaces and a blue-and-white harlequin pattern."
+            },
+            {
+              "q": "Who did the work?",
+              "a": "Interstate, the London agency, brought in by Niyamo Capital after it acquired Byron in 2025."
+            }
+          ],
+          "source_name": "BP&O",
+          "source_url": "https://bpando.org/2026/12/17/byron-burgers-britishness-interstate/",
+          "reading_time": 3,
+          "image": "img/2026-12-18-4.jpg",
+          "image_alt": "Cut-paper plate: a burger built from flat shapes, an amber bun, a cobalt sauce layer, a vermilion patty, white lettuce and a second amber bun on white.",
+          "image_caption": "A stack cut from paper: bun, blue, patty, lettuce, bun. The new Byron is mostly one blue doing a lot of work, which is the whole argument of the identity.",
+          "info_image": "img/2026-12-18-4-schematic.jpg",
+          "info_alt": "Schematic: separate vermilion, amber and ink shapes on the left with three ink arrows converging into a single cobalt square on the right.",
+          "info_caption": "Diagram: seven looks on the left, three arrows in, one blue square on the right.",
+          "info_labels": [
+            {
+              "t": "seven looks",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "t": "converge",
+              "x": 48,
+              "y": 80
+            },
+            {
+              "t": "one blue",
+              "x": 78,
+              "y": 30
+            }
+          ],
+          "accent": "#F2C200",
+          "accents": [
+            "#F2C200",
+            "#E8480C",
+            "#2B4BE0"
+          ]
+        },
+        {
+          "id": "2026-12-18-5",
+          "kind": "ON SCREEN",
+          "headline": "They Built Their Own Water Tank, Then Flooded a Village That Doesn't Exist",
+          "short": "Build Then Flood",
+          "deck": "Under Salt Marsh needed a Welsh village it could drown for the finale. Production designer Stevie Herbert and supervising art director Pilar Foy on 50 square metres of set, a tank they built themselves, and Ordnance Survey maps stuck together.",
+          "lead": "Claire Oakley's six-part drama follows a former detective who finds a child's body in a ditch, and the finale required flooding several sets. Herbert's first answer to how was honest: I don't know yet.",
+          "ptrs": [
+            "The list grew: cellars, marshes, kitchens and tanks. Working with a 50 square metre set, no water tank in the country was going to be big enough, so the team built their own.",
+            "Water turned out to be the hard part. You are containing the weight of it, talking to the water board and the fire service, and building so the water is not contaminated, because it has to go back into the national water system.",
+            "Locations were scattered across South Wales, North Wales and Anglesey, so Herbert designed the fictional village of Morfa Halen by sticking Ordnance Survey maps of the real areas together and marking where every location sat.",
+            "That map kept the geography consistent on camera: sea on the left, mountains on the right, every time. Foy calls it subliminal, the thing an audience only notices when it is wrong.",
+            "The police base is a disused ice-cream parlour with faded pink walls, a deliberate reminder that children once ran up and down that beach.",
+            "What they kept was the ordinary furniture of a seaside town: the battered garage, the chippy you go to on a Friday night, the butcher's that has been there for 150 years.",
+            "Herbert and Foy have worked together for decades, finishing each other's sentences in the interview, and were nominated in the production design category at the 2026 RTS Craft and Design Awards."
+          ],
+          "why": "Every constraint here is a design decision in disguise. No tank big enough meant building one, which meant learning water's weight, its contamination rules and how it behaves on a set, and the result is a village that looks like it has been losing to the sea for a century.",
+          "body": "Under Salt Marsh centres on a former detective, played by Kelly Reilly, who finds a child's body in a ditch, and across six episodes the landscape dwarfs the village. Creator Claire Oakley works in place, which made the look of the show essential, and the finale needed multiple sets flooded. Production designer Stevie Herbert's answer when the director asked how was that she did not know yet.\n\nThe solution turned out to be less location work and more building. The team had cellars, marshes, kitchens and tanks to deliver on a 50 square metre set, and no existing tank was large enough, so they built their own. Water, Foy says, gets everywhere and is difficult to work in. Herbert describes the rest: containing the tremendous weight of it, coordinating with the water board and the fire service, and building so the water cannot be contaminated because it returns to the national water system.\n\nThe geography was spread across South Wales, North Wales and Anglesey, so Herbert designed the fictional village of Morfa Halen on paper, sticking Ordnance Survey maps of the real areas together and marking every location on them. That gave the show a fixed compass, sea on camera left and mountains on camera right, consistent enough to be subliminal. Inside, a disused ice-cream parlour with faded pink walls became the police base, and the ordinary buildings of a working seaside town, the battered garage, the chippy, the butcher's that has been there 150 years, were kept rather than styled away.",
+          "plain": "A production designer decides what the world of a show looks like and how it gets built: sets, locations, colours, the objects in shot. A supervising art director runs the art department that makes it happen.",
+          "example": "Watch the flooded episode and look for where the tank ends and the real coast begins. Then watch a scene in the pink ice-cream parlour and notice how much of the story is being told by a wall colour.",
+          "questions": [
+            {
+              "q": "Why did they build a water tank?",
+              "a": "The show needed several sets flooded, and on a 50 square metre stage no existing tank was large enough, so the team built their own."
+            },
+            {
+              "q": "What made the water difficult?",
+              "a": "Its weight, the approvals from the water board and the fire service, and the requirement that it not be contaminated, because it returns to the national water system."
+            },
+            {
+              "q": "How did they keep the fictional village consistent?",
+              "a": "Herbert stuck Ordnance Survey maps of the real Welsh locations together, marked where each one sat, and fixed the layout so the sea was always on camera left and mountains on camera right."
+            }
+          ],
+          "source_name": "Royal Television Society",
+          "source_url": "https://rts.org.uk/article/director-asked-how-we-were-going-do-it-and-i-told-her-i-don-t-know-yet-production-designer",
+          "reading_time": 4,
+          "image": "img/2026-12-18-5.jpg",
+          "image_alt": "Cut-paper plate: a small house with a vermilion roof and amber wall standing in a wide field of cobalt water with white wave shapes.",
+          "image_caption": "A house standing in flat blue water, cut from paper. The show's answer to a flooded village was not a location but a set they built and then filled.",
+          "info_image": "img/2026-12-18-5-schematic.jpg",
+          "info_alt": "Schematic: six separate cobalt, vermilion and amber tiles on the left, ink arrows, and a joined patchwork of twelve tiles on the right.",
+          "info_caption": "Diagram: separate locations on the left, stitched into one map on the right.",
+          "info_labels": [
+            {
+              "t": "scattered sites",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "t": "one map",
+              "x": 78,
+              "y": 34
+            },
+            {
+              "t": "fixed horizon",
+              "x": 78,
+              "y": 74
+            }
+          ],
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#E8480C",
+            "#F2C200"
+          ]
+        },
+        {
+          "id": "2026-12-18-6",
+          "kind": "TRY THIS",
+          "headline": "Measure Before You Draw: Set the Rules, Then Make the Thing",
+          "short": "Measure First",
+          "deck": "The font story is really a workflow: settle the numbers, draw the few shapes that set the character, then let the rules carry everything else. Try it on something small today.",
+          "lead": "Mittel Grotesk worked because the measurements were decided before a single letter was drawn. Today's exercise is the same move on something you have been putting off: pick the rules, then make the thing.",
+          "ptrs": [
+            "Step one: write down the numbers that will not change. For the font it was 1,000 units per em, cap height 717, x-height 521 and a 95 unit stem. For a poster it might be one margin, one type size and one column width.",
+            "Step two: draw the smallest set that sets the character, four control letters in the font's case, and judge everything else against them. Get the controls right and the rest becomes craft instead of taste.",
+            "Step three: name every piece after what it is. The artboards were named A, a, ampersand, and that naming is what let an agent do the boring 80 percent without guessing.",
+            "Step four: reuse the repeated parts rather than redrawing them, and let the frame decide the spacing instead of nudging each element by hand.",
+            "Step five: test the result at the smallest size it will be seen at, then write one sentence of rules so the next person does not have to reverse-engineer your decisions."
+          ],
+          "why": "The difference between work that holds together and work that merely looks finished is usually a page of numbers nobody sees. Setting them first costs twenty minutes and saves every argument after.",
+          "body": "The font story on today's front page is really a workflow wearing a typeface. Before a single letter was drawn, the numbers were fixed: units per em, cap height, x-height, stem width, all stored as named values, with every artboard sized to match. Only then did the drawing start, and only four shapes were drawn by hand to set the character of the face. Everything after that was judged against rules rather than re-decided.\n\nThat order is what made the rest of the work delegable. Because the measurements were named and the artboards were named after their characters, another pair of hands, in this case an agent's, could produce most of the glyphs without guessing what belonged where. The failures, the notches at overlapping joins and the unslanted italic accents, were all fixable by pointing at a cropped screenshot, because there was a rule to point back to.\n\nAt your scale the same five steps take an afternoon. Write the numbers, draw the controls, name the pieces, reuse the repeated parts, test at the smallest size. What you get is work that looks deliberate, and a set of decisions you can hand to somebody else.",
+          "plain": "A control letter is the shape you draw first because it fixes the proportions everything else has to agree with. In a typeface that is usually H, O, n and o: the straight, the round, the lowercase stem and the lowercase bowl.",
+          "example": "Pick the next thing you have to make and spend the first twenty minutes writing its numbers instead of drawing it. Then draw the four shapes that set its character and let the rules carry the rest.",
+          "questions": [
+            {
+              "q": "Why decide the numbers before drawing?",
+              "a": "Because every later choice becomes a check against a fixed rule instead of a fresh opinion, which is what makes a set of pieces look like they belong together."
+            },
+            {
+              "q": "How many control pieces do you need?",
+              "a": "Very few. The font used four letters to fix its proportions, and everything else was judged against them."
+            },
+            {
+              "q": "What does naming have to do with it?",
+              "a": "Named artboards told the agent which shape belonged to which character, which is why it could draw the rest without guessing."
+            }
+          ],
+          "source_name": "-",
+          "source_url": "-",
+          "reading_time": 3,
+          "image": "img/2026-12-18-6.jpg",
+          "image_alt": "Cut-paper plate: a tall dark ruler with amber tick marks standing on a thin ink baseline, with a single vermilion square beside it and two ink rules running right.",
+          "image_caption": "A measured rule and one block sitting against it. Decide the scale first and the drawing becomes a matter of following it.",
+          "info_image": "",
+          "info_alt": "",
+          "info_caption": "",
+          "info_labels": [],
+          "accent": "#141412",
+          "accents": [
+            "#141412",
+            "#E8480C",
+            "#F2C200"
+          ]
+        }
+      ]
+    },
+    {
       "number": 61,
       "date": "2026-12-17",
       "items": [
