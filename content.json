@@ -2,6 +2,328 @@
   "paper": "The Daily Draft",
   "issues": [
     {
+      "number": 63,
+      "date": "2026-12-19",
+      "items": [
+        {
+          "id": "2026-12-19-1",
+          "kind": "AI NEWS",
+          "headline": "Google's New Workhorse Cuts Coding Costs and Says So Out Loud",
+          "short": "Helium Cuts Cost",
+          "deck": "Gemini Helium is pitched at the boring work: bug fixes, multi-step office tasks, code review. Google says it is 20 to 30 percent cheaper on some coding tasks, twice as fast per turn as Gemini Hydrogen, and 25 percent cheaper than comparable OpenAI and Anthropic models.",
+          "lead": "Google released Gemini Helium on Friday, two days after its vetted-partners-only security model, and pitched it as the workhorse rather than the star: a model for high-volume work such as fixing bugs and handling multistep office tasks.",
+          "ptrs": [
+            "The numbers are Google's own, from internal tests: 20 to 30 percent lower cost on some coding tasks, coding turns up to twice as fast as Gemini Hydrogen, and edits cancelled or reversed 40 percent less often than its predecessor's.",
+            "It is priced 25 percent below what OpenAI and Anthropic charge for their comparable models, and it is rolling out to developers, paying Gemini app subscribers, Search and Workspace, with some free Gemini app users getting it too.",
+            "The design idea is a relay team: in Antigravity, Google's coding platform, a larger model plans the project while several Helium instances work smaller tasks at once, fixing bugs and reviewing code.",
+            "Google says Helium makes fewer unnecessary changes and asks for clarification when instructions are unclear, which is the behaviour that decides whether an agent's diff gets kept or reverted.",
+            "There are signs the bet is landing: at the end of November, Google topped daily spending on OpenRouter, the model marketplace, for the first time this year, ahead of OpenAI and Anthropic.",
+            "Melvin Johnson, who leads post-training for Gemini, is blunt about the turnaround: a year ago Gemini 3 was strong but agentic coding exposed real gaps, so Google overhauled its coding data and how it trains and evaluates, and it now draws on daily feedback from more than 100,000 employees using its AI tools.",
+            "His line worth keeping: what is broken today becomes training tasks for tomorrow."
+          ],
+          "why": "The model is being sold on cost per finished task rather than on a leaderboard, and that is the number that decides whether anything you build with agents ships. It is also the one number you can measure yourself this week instead of trusting a press release.",
+          "body": "Google released Gemini Helium on Friday, two days after introducing the vetted-partners-only Gemini Titanium, and the pitch is deliberately unglamorous: a workhorse for high-volume work like fixing bugs and handling multistep office tasks. Google says it cuts the cost of some coding tasks by 20 to 30 percent, completes coding turns up to twice as fast as Gemini Hydrogen, and is priced 25 percent below what OpenAI and Anthropic charge for comparable models, all from internal tests comparing its own models.\n\nThe interesting design choice is how it is meant to be used. In Antigravity, Google's coding platform, a larger model plans a complex project while several Helium instances work smaller tasks at once, fixing bugs or reviewing code. Google also says it makes fewer unnecessary changes and asks for clarification when instructions are unclear, and that developers cancelled or reversed its edits 40 percent less often than its predecessor's, which is the number that actually shows up in a team's week.\n\nGoogle's own people describe the shift as a correction. Melvin Johnson, who leads post-training for Gemini, says that a year ago Gemini 3 was strong but agentic coding exposed real gaps, and that the company overhauled its coding data and its training and evaluation in response, drawing on daily feedback from more than 100,000 employees. His summary is the most quotable thing in the announcement: what is broken today becomes training tasks for tomorrow.",
+          "plain": "A workhorse model is the cheap, fast one you point at volume jobs while a bigger model handles the planning. Think of a kitchen: one chef designs the menu, and several line cooks plate the same dish all night.",
+          "example": "Take one repetitive task you already hand to a model, such as renaming variables across a repo, and run it ten times on your current model. Count how often you revert the edit. That revert rate, not the benchmark, is what a cheaper model has to beat.",
+          "questions": [
+            {
+              "q": "What is Gemini Helium?",
+              "a": "A Google model built for high-volume work such as fixing bugs and handling multistep office tasks, released on 18 December and priced 25 percent below comparable models from OpenAI and Anthropic."
+            },
+            {
+              "q": "How much cheaper is it?",
+              "a": "Google estimates 20 to 30 percent lower cost on some coding tasks, with coding turns up to twice as fast as Gemini Hydrogen, based on its own internal tests."
+            },
+            {
+              "q": "Why does Antigravity matter?",
+              "a": "In Google's coding platform a larger model plans while several Helium instances do smaller tasks at once, which is how a lower price per token turns into more finished work."
+            }
+          ],
+          "source_name": "CNBC",
+          "source_url": "https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html",
+          "reading_time": 4,
+          "image": "img/2026-12-19-1.jpg",
+          "image_alt": "Cut-paper plate: a tall stack of eight cobalt blocks and a shorter stack of four vermilion blocks standing on a thin ink baseline.",
+          "image_caption": "Left, eight blocks for Gemini Hydrogen's time per coding turn; right, four for Helium, which is Google's own claim of up to twice as fast. The blocks stand for the ratio, not for a measurement of your work.",
+          "info_image": "",
+          "info_alt": "",
+          "info_caption": "",
+          "info_labels": [],
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#E8480C",
+            "#141412"
+          ]
+        },
+        {
+          "id": "2026-12-19-2",
+          "kind": "AI TIP",
+          "headline": "The Benchmark Is Not the Model, and the Gap Can Be 34 Points",
+          "short": "Read The Harness",
+          "deck": "Hamel Husain's audit of AI benchmarks found graders that overwrite a model's tests, answer keys carrying the bug they penalise, scores that hid timeouts, and a 34-point swing from changing nothing but the harness.",
+          "lead": "Hamel Husain's post, published on 17 December, walks through public benchmark failures one at a time, and the lesson for anyone who picks a model off a leaderboard is uncomfortable: much of what a score measures is the setup around the model.",
+          "ptrs": [
+            "The failures are specific. One grader overwrites the test file a model wrote, so a solution that passes all 52 hidden tests scores zero because the leftover files no longer compile. Another answer key contains the same bug the model was penalised for fixing. Harnesses disagree about whether to report a task as infeasible, so two models can behave correctly and score 0 and 1.",
+            "Variance gets averaged away: on one GDPx trading task, Claude Opus 5.5 scored 0, 1.0 and 0.034 across three attempts, and the published average of 0.345 hides both the perfect run and the near-zero ones.",
+            "Reporting can lose the story too: Gemini 4 Argon runs in GDPx ran 477 to 480 minutes against an 8-hour limit and exited, while the published metadata records timedOut as false.",
+            "The size of the harness effect is measured, not argued: in controlled scaffold comparisons, Zhang et al. found a 34-point swing for Claude Sonnet 4.5 on SWE-bench Verified Mini, from 34 percent to 68 percent, from changing the harness alone.",
+            "Contamination shows up as behaviour: in Vals AI's audit of Xiaomi's MiMo v2.6, reference fixes survived as unreachable Git objects in 67 percent of 2,698 released coding tasks, and when the harness blocked Git commands the model wrote its own pack-file parser to find them.",
+            "Follow the money: Cognition runs FrontierCode, Cursor publishes CursorBench, Zapier runs AutomationBench, and Arena sells evaluation analytics to labs while its public leaderboard moves markets, so vendors often score the game they are also playing.",
+            "What to do instead, in his advice: prioritise tasks with high variance across repeated runs, look for harness misconfiguration such as incomplete tool specifications, and build a small benchmark from your own product's work rather than borrowing a general one."
+          ],
+          "why": "You will pick models on evidence like this for years, and the difference between a good and a bad pick is usually whether you tested your work or theirs. Five tasks from your own week, run in the same wrapper, beat any leaderboard you cannot inspect, and it costs an afternoon.",
+          "body": "Hamel Husain's post, published on 17 December, is a tour of public benchmark failures, and it is unusually concrete. A grader overwrites the test file a model wrote, so a solution that passes all 52 hidden tests still scores zero because the leftover files no longer compile. An answer key carries the same bug the model was penalised for fixing. Harnesses disagree on whether to report a task as infeasible, so two models behave reasonably and one scores 0 while the other scores 1.\n\nThe variance is the part that should worry you most. On a GDPx trading task, Claude Opus 5.5 scored 0, 1.0 and 0.034 across three attempts, and publishing the average of 0.345 tells you nothing about the perfect attempt or the two that were nearly nothing. Elsewhere, Gemini 4 Argon runs hit 477 to 480 minutes against an 8-hour limit and exited, while the published metadata says timedOut is false. And the harness itself is not a rounding error: in controlled scaffold comparisons, Zhang et al. measured a 34-point swing for Claude Sonnet 4.5 on SWE-bench Verified Mini, from 34 percent to 68 percent, from changing the harness alone.\n\nHis practical advice is the useful part. Prioritise tasks with high variance across repeated runs, because that is where the information is. Look for harness misconfiguration such as incomplete tool specifications before you believe a low score. And build a small benchmark from your own product's work, since a general benchmark has to make tradeoffs for everyone, which means it is making them for you too.",
+          "plain": "A benchmark is a fixed set of tasks with automatic marking, and a harness is the software wrapper that feeds the model the task, gives it tools and reads its answer. Change the wrapper and the score moves without the model changing at all.",
+          "example": "Write down five tasks you actually do, with the answer you would accept for each, and run three models on them this week in the same wrapper. Save every output and decide on your own results rather than the leaderboard.",
+          "questions": [
+            {
+              "q": "What is a harness?",
+              "a": "The software around a model that presents the task, supplies tools and reads the answer. Changing it alone moved Claude Sonnet 4.5 by 34 points on SWE-bench Verified Mini in Zhang et al.'s comparisons."
+            },
+            {
+              "q": "Why can an average mislead?",
+              "a": "On one GDPx trading task Claude Opus 5.5 scored 0, 1.0 and 0.034 across three attempts, and the published average of 0.345 hides both the perfect run and the near-zero ones."
+            },
+            {
+              "q": "What should I do instead?",
+              "a": "Build a small benchmark from your own product's tasks, favour tasks with high variance across runs, and check the harness for misconfiguration before trusting a score."
+            }
+          ],
+          "source_name": "Hamel's Blog",
+          "source_url": "https://hamel.dev/blog/posts/benchmarks/",
+          "reading_time": 5,
+          "image": "img/2026-12-19-2.jpg",
+          "image_alt": "Cut-paper plate: a large vermilion circle resting on a stack of offset cobalt, amber and ink sheets, with one ink sheet sliding out to the right.",
+          "image_caption": "The score sits on a stack you cannot see from the leaderboard: the harness, the grader, the answer key and the environment. Slide one sheet out and the circle moves.",
+          "info_image": "img/2026-12-19-2-schematic.jpg",
+          "info_alt": "Schematic: a single amber shape on the left with three ink arrows fanning out to three result boxes of different sizes on the right.",
+          "info_caption": "Diagram: one model on the left, three different setups in the middle, three different scores on the right.",
+          "info_labels": [
+            {
+              "t": "one model",
+              "x": 18,
+              "y": 24
+            },
+            {
+              "t": "three setups",
+              "x": 47,
+              "y": 82
+            },
+            {
+              "t": "three scores",
+              "x": 78,
+              "y": 50
+            }
+          ],
+          "accent": "#E8480C",
+          "accents": [
+            "#E8480C",
+            "#141412",
+            "#2B4BE0"
+          ]
+        },
+        {
+          "id": "2026-12-19-3",
+          "kind": "DESIGN",
+          "headline": "A Contract Brand That Rules Materials In and Glass Out",
+          "short": "Sigil And Rules",
+          "deck": "AREA 17 rebranded Spellbook by deciding what its world is made of: contract, print and metal, with glass deliberately excluded. The sigil that came out of it has four readings and now signals every automated action in the product.",
+          "lead": "Spellbook began as a Microsoft Word add-in for contract drafting and has grown into an AI platform used by more than 5,000 in-house teams and law firms. AREA 17 was brought in to rebrand it across strategy, identity and product, with motion design by Thru.",
+          "ptrs": [
+            "The strategic move was a category shift: out of legal AI, where prestige law lives in suits, steakhouses and the billable hour, and into contract AI, aimed at everyone in a business who touches a contract, from sales and procurement to finance.",
+            "The numbers the agency used to argue it: contracts are where 99 percent of law happens inside enterprises, it takes 3,000 agreements to launch a rocket and 400 to run an NBA game, and the reframe became one line, that the world runs on contracts.",
+            "The identity's discipline is a materials list. Contract and print honour the history Spellbook is reinventing, metal stands for modern infrastructure, and glass was a deliberate no.",
+            "The Spellbook Sigil has four readings at once: a double diamond for two parties coming to an agreement, a hidden hourglass for businesses moving faster, an S for Spellbook, and blackletter for a renaissance in contracts.",
+            "Typography splits the job: Spellbook Sans is the neutral workhorse, while Spellbook Scribe, made with Sharp Type, is a Rotunda blackletter drawn from historic contracts and chosen because its rounder forms and fine hairlines read more modern than the angular Textura and Fraktur styles most people picture.",
+            "The palette mixes old paper and ink with metals, Ore, Copper, Iron and Pewter, and a vibrant go-ahead green as the hero colour, picked to suggest replacing red tape with green lights.",
+            "In the product the sigil is the signal for every agentic action: the two diamonds meet to show a comparison against market data, or pass through the centre during automated intake and review, with the green taking over active states."
+          ],
+          "why": "This is what a mature identity looks like from the inside: not a logo and a palette but a materials list and a rule about what is out. Deciding that glass is not in the world is the constraint that makes everything else look like it belongs, and it costs nothing to copy on your own project.",
+          "body": "Spellbook started life as a Microsoft Word add-in for contract drafting and review, and it is now an AI platform used by more than 5,000 in-house teams and law firms. AREA 17, whose earlier AI clients include OpenAI and ElevenLabs, was commissioned to rebrand it across strategy, identity and product, with motion design by Thru, and the first decision was a category shift from legal AI to contract AI.\n\nThat shift changed the audience. Contracts are where 99 percent of law happens inside enterprises, and the agency's reframe is that the world runs on contracts: 3,000 agreements to launch a rocket, 400 to run an NBA game. The identity that came out of it is disciplined about materials. Contract and print honour the history being reinvented, metal stands for modern infrastructure, and glass was a deliberate no, which is the sort of exclusion that keeps a system from drifting.\n\nThe Spellbook Sigil carries four readings at once: a double diamond for two parties coming to an agreement, a hidden hourglass for businesses moving faster, an S for Spellbook, and blackletter for a renaissance in contracts. Spellbook Sans is the neutral workhorse and Spellbook Scribe, made with Sharp Type, is a Rotunda blackletter drawn from historic contracts. In the product the sigil became a motion language for every agentic action, and a go-ahead green took over active states.",
+          "plain": "A brand's materials are the textures and objects it is allowed to look like. If a brand says its world is paper, ink and metal, a glossy glass surface is off-brand even when it looks nice, and that one rule keeps a hundred small decisions consistent.",
+          "example": "Write a three-line materials list for the thing you are designing, such as paper, ink and metal, or screen, cloth and wood, and add one material you are ruling out. Apply it to the next five choices you make and notice how much faster they get.",
+          "questions": [
+            {
+              "q": "What is the Spellbook Sigil?",
+              "a": "A mark with four readings: a double diamond for two parties agreeing, a hidden hourglass for speed, an S for Spellbook, and blackletter for a renaissance in contracts."
+            },
+            {
+              "q": "What was deliberately left out?",
+              "a": "Glass. The world is built from contract and print for history and metal for modern infrastructure, and glass was excluded on purpose."
+            },
+            {
+              "q": "How is the identity used in the product?",
+              "a": "The sigil's shapes became a motion language: the diamonds meet to show a comparison against market data or pass through the centre during automated intake and review, with green for active states."
+            }
+          ],
+          "source_name": "The Brand Identity",
+          "source_url": "https://the-brandidentity.com/project/area-17-draws-on-the-history-of-contracts-for-spellbooks-identity",
+          "reading_time": 4,
+          "image": "img/2026-12-19-3.jpg",
+          "image_alt": "Cut-paper plate: two overlapping vermilion diamonds with ink outlines forming one mark, a cobalt diamond inside holding an amber circle and a rolled paper scroll.",
+          "image_caption": "Two diamonds meeting with a circle at the centre: the shape AREA 17 built Spellbook's world around, where the double diamond stands for two parties reaching an agreement.",
+          "info_image": "img/2026-12-19-3-schematic.jpg",
+          "info_alt": "Schematic: three shapes entering an ink frame along arrows, with a fourth pale shape crossed out and turned away.",
+          "info_caption": "Diagram: three materials make it into the world, one is crossed out before it gets there.",
+          "info_labels": [
+            {
+              "t": "materials",
+              "x": 16,
+              "y": 28
+            },
+            {
+              "t": "glass out",
+              "x": 16,
+              "y": 80
+            },
+            {
+              "t": "the world",
+              "x": 80,
+              "y": 34
+            }
+          ],
+          "accent": "#E8480C",
+          "accents": [
+            "#E8480C",
+            "#141412",
+            "#2B4BE0"
+          ]
+        },
+        {
+          "id": "2026-12-19-4",
+          "kind": "ON SCREEN",
+          "headline": "Blade Runner Without the Rain: Building Sunshine Noir",
+          "short": "Sunshine Noir",
+          "deck": "Blade Runner 2099 is set 50 years after the films and lit like a 1970s crime picture. Its production designers on a Los Angeles built in Prague, a police tower that shapes its own interior, and a cell modelled on a Stasi prison.",
+          "lead": "Chloe Arbiture and Paul Inglis designed the Prime Video series, in which a runaway human disguises herself as a replicant. They had to keep the DNA of two films while making a version of the world nobody had seen.",
+          "ptrs": [
+            "The brief from creator Silka Luisa was sunshine noir: the original film looked back to 1940s noir and the sequel to a 1960s Cold War mood, so the pair went to 1970s cinema, Serpico and The French Connection, to find a way to make sunshine feel oppressive.",
+            "Los Angeles was built at Barrandov Studios in Prague, with the LA streets on the studio backlot and locations across the Czech Republic and Spain, on the argument that Blade Runner's city is a parallel universe you can make wherever the story needs it.",
+            "The LAPD is a circular tower because a tower lets you look out over the whole city, and the interior answers it: a big spotter wall of camera feeds curves to echo the building's cylindrical form, so inside and outside read as one place.",
+            "The holding-cell corridor started about three feet wide and was narrowed again and again after a full-size mock-up on stage, once the director and the DOP decided the confinement was the fun of the scene.",
+            "The cell itself is modelled on a Stasi prison cell from East Germany, and its leather padding gives it a facelessness that makes you realise it exists so the walls can be cleaned.",
+            "The Mexico City house was found in Barcelona, and its restraint is the point: the designers argue that minimalism reads as wealth because the very rich can obtain whatever they need at any moment.",
+            "With eight episodes the pair varied the world on purpose so the audience would not glaze over by episode three, and in the finale Ray's office is almost empty, a 1970s used-car-salesman room with a desk, a big fan and a wall of monitors playing a Nexus-1 ad."
+          ],
+          "why": "One decision, like a circular tower, can generate the interior, the camera logic and the audience's sense of where they are. That is the whole trick of world-building: constraints that echo each other are what make a place feel real instead of assembled.",
+          "body": "Blade Runner 2099 is set 50 years after the films, and its production designers Chloe Arbiture and Paul Inglis had to keep the DNA of both while making something nobody had seen. Creator Silka Luisa's term for the look was sunshine noir: the original film looked back to 1940s noir and Denis Villeneuve's sequel to a 1960s Cold War mood, so the pair went to 1970s cinema, Serpico and The French Connection, to find a way to make bright light feel oppressive.\n\nLos Angeles was built at Barrandov Studios in Prague, with the LA streets on the backlot and locations across the Czech Republic and Spain. The LAPD is a circular tower because a tower gives a view over the whole city, and the interior answers it with a curved spotter wall of camera feeds that echoes the building's form, so the audience always knows where it is. The holding-cell corridor began about three feet wide and was narrowed again and again after a mock-up on stage, and the cell is modelled on a Stasi prison, its leather padding making it look like a room designed to be cleaned.\n\nVariation was deliberate. With eight episodes the pair moved the world around so the audience would keep discovering it, and the Mexico City house, found in Barcelona, is minimalist on the argument that restraint reads as wealth. In the finale, Ray's office is nearly bare, a 1970s room with a desk, a fan and a wall of monitors, and the designers admit they were anxious about stripping the universe back that far.",
+          "plain": "Production design is the built world of a show: the sets, the buildings, the rooms and what is in them. Sunshine noir means shooting in bright daylight while keeping the mood threatening, instead of hiding the story in rain and shadow.",
+          "example": "Pick one shape in something you are making, such as a rounded corner or a circle, and let it decide three other things: a window, a layout and a border. Then notice whether the whole thing starts to feel like one place.",
+          "questions": [
+            {
+              "q": "Why is the LAPD a circular tower?",
+              "a": "A tower gives a view over the whole city, and the interior's curved spotter wall of camera feeds echoes the cylinder so the building reads as one coherent place."
+            },
+            {
+              "q": "Where was the show's Los Angeles built?",
+              "a": "At Barrandov Studios in Prague, with the LA streets on the studio backlot, plus locations in the Czech Republic and Spain."
+            },
+            {
+              "q": "What is sunshine noir?",
+              "a": "The creator's term for the show's look: 1970s crime cinema rather than rain and darkness, using bright light that still feels oppressive."
+            }
+          ],
+          "source_name": "The Credits",
+          "source_url": "https://www.motionpictures.org/2026/12/into-the-light-how-blade-runner-2099-production-designers-chloe-arbiture-and-paul-inglis-reinvented-sci-fi-noir/",
+          "reading_time": 4,
+          "image": "img/2026-12-19-4.jpg",
+          "image_alt": "Cut-paper plate: a dense skyline of ink, cobalt and vermilion blocks under a white sky, with a wide amber beam of light cutting diagonally from the upper right.",
+          "image_caption": "A city in flat blocks with one hard beam of light across it: sunshine noir, where the sun is the threat rather than the rain.",
+          "info_image": "img/2026-12-19-4-schematic.jpg",
+          "info_alt": "Schematic: an amber lamp at the upper left casting a beam onto a vermilion block, and an ink arrow from the block to a small frame holding a cobalt dot.",
+          "info_caption": "Diagram: one light, one set, one camera, and the beam doing the storytelling.",
+          "info_labels": [
+            {
+              "t": "light source",
+              "x": 18,
+              "y": 22
+            },
+            {
+              "t": "the set",
+              "x": 58,
+              "y": 82
+            },
+            {
+              "t": "the camera",
+              "x": 80,
+              "y": 34
+            }
+          ],
+          "accent": "#141412",
+          "accents": [
+            "#141412",
+            "#E8480C",
+            "#2B4BE0"
+          ]
+        },
+        {
+          "id": "2026-12-19-5",
+          "kind": "TRY THIS",
+          "headline": "Build a Five-Task Test Before You Trust a Model",
+          "short": "Five Task Test",
+          "deck": "The benchmark audit and the Helium launch say the same thing from opposite sides: the score that matters is the one you produce on your own work. Build it this afternoon.",
+          "lead": "Google is selling a model on cost per finished task, and Hamel Husain's audit shows how much of a public score comes from the setup rather than the model. Today's exercise is to stop borrowing other people's tests and make five of your own.",
+          "ptrs": [
+            "Step one: write down five tasks you genuinely repeat, such as summarising a paper into five bullets, renaming variables across a file, drafting a reply, fixing a failing test, or turning notes into a slide outline.",
+            "Step two: for each task, write the answer you would accept in one line. If you cannot say what good looks like, the task is not ready to be a test.",
+            "Step three: run two or three models on the same five tasks, in the same wrapper, with the same prompt, and save every output with the model name in the filename.",
+            "Step four: mark them blind, without looking at which model produced which, and count passes rather than scoring vibes.",
+            "Step five: keep the test and re-run it when a new model lands, because a five-task test you trust beats a leaderboard you cannot inspect, and keeping it current takes an hour."
+          ],
+          "why": "Every model release this year will arrive with a chart, and the chart will be true about somebody else's work. The five tasks you write this week are the only benchmark that answers your actual question: does this make my work better, and at what cost.",
+          "body": "Today's two stories point the same way. Google is selling Gemini Helium on cost per finished task rather than on a benchmark score, and Hamel Husain's audit of public benchmarks shows how much of any score comes from the harness, the grader and the answer key rather than the model. The conclusion for anyone choosing a model is to stop borrowing other people's tests.\n\nThe exercise is small enough to finish in an hour. Write five tasks you actually repeat, and for each one write the answer you would accept in a single line. Run two or three models on the same five tasks in the same wrapper, save every output with the model name in the filename, and then mark them blind, counting passes rather than grading vibes.\n\nKeep the test. A five-task test you trust is worth more than a leaderboard you cannot inspect, because it is measured on your work, in your setup, with your idea of good, and it takes an hour to keep current when the next model lands.",
+          "plain": "A blind test means you judge the output without knowing which model made it, so your expectations cannot vote. Five tasks with written pass marks is enough to catch a model that is confidently wrong on the things you do every day.",
+          "example": "Give each of your five tasks a pass mark in one sentence today, then run your current model on all five and record the score, so the next model release has something honest to beat.",
+          "questions": [
+            {
+              "q": "Why write the pass mark first?",
+              "a": "Because a test without a written standard measures your mood. One line per task is enough, and it makes blind marking possible."
+            },
+            {
+              "q": "How many models should I compare?",
+              "a": "Two or three is plenty. The point is a like-for-like comparison in the same wrapper, not a survey."
+            },
+            {
+              "q": "How long does this take?",
+              "a": "About an hour for five tasks, and the test keeps working for every model release after that."
+            }
+          ],
+          "source_name": "-",
+          "source_url": "-",
+          "reading_time": 3,
+          "image": "img/2026-12-19-5.jpg",
+          "image_alt": "Cut-paper plate: five paper tiles in a row, four with ink outlines and one filled vermilion, with a thin ink arrow curving back to the marked tile.",
+          "image_caption": "Five tiles, one marked and an arrow back to the row: five tasks you repeat, run again every time a new model lands.",
+          "info_image": "img/2026-12-19-5-schematic.jpg",
+          "info_alt": "Schematic: five cobalt squares in a row, a long ink arrow to a single vermilion square, and a shorter arrow curving back.",
+          "info_caption": "Diagram: five tasks run once, one score kept, and the loop back for the next model.",
+          "info_labels": [
+            {
+              "t": "five tasks",
+              "x": 18,
+              "y": 30
+            },
+            {
+              "t": "one score",
+              "x": 74,
+              "y": 30
+            },
+            {
+              "t": "re-run",
+              "x": 45,
+              "y": 80
+            }
+          ],
+          "accent": "#E8480C",
+          "accents": [
+            "#E8480C",
+            "#141412"
+          ]
+        }
+      ]
+    },
+    {
       "number": 62,
       "date": "2026-12-18",
       "items": [
