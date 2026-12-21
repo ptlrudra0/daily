@@ -2,6 +2,325 @@
   "paper": "The Daily Draft",
   "issues": [
     {
+      "number": 65,
+      "date": "2026-12-21",
+      "items": [
+        {
+          "id": "2026-12-21-1",
+          "kind": "AI NEWS",
+          "headline": "Anthropic Will Block Its Own Model From Teaching You to Build One",
+          "short": "Blocking Pretraining",
+          "deck": "The next Claude Opus will refuse work on pretraining, the first stage of building a model. Anthropic says it is about compute multipliers and dangerous models; hundreds of replies across X, Hacker News and Reddit called it anti-competitive.",
+          "lead": "Anthropic co-founder Sam McCandlish announced the change on Friday and predicted it would be unpopular. By one engineer's count of 374 responses across X, Hacker News and Reddit, it was: 291 against, eight for.",
+          "ptrs": [
+            "The mechanic is narrow and specific: in the next version of Opus, Anthropic will block research on pretraining, the first stage of building a large language model. Users are told when their work is blocked and can continue that work using an older model.",
+            "It is not all AI research. McCandlish says work like financial modelling or fraud prevention should not be blocked, while conceding the blocks will not be perfect and may flag work Anthropic did not mean to block, especially anything related to LLM training.",
+            "The stated aim is to keep these models from advancing substantially beyond the capabilities of Claude Opus 5.5 on AI research, alongside previously announced restrictions on training Claude Fable.",
+            "His reasoning is about compute multipliers: a model that helps find ways to do the same work with fewer chips could spread dangerous models, accelerate development beyond human control, or let China close the gap. He says he does not want Claude to feed an intelligence explosion humans cannot control, or help authoritarian governments catch up.",
+            "Anthropic says it is acting voluntarily, but would prefer laws that apply to every frontier developer, with waiting periods of perhaps 60 to 90 days and government power to block training runs or model releases.",
+            "The context is not flattering. The announcement follows viral accusations that Anthropic was sabotaging users' work, and McCandlish admits the company previously launched a safeguard that weakened Claude's responses without telling users when it affected their requests, calling the invisible triggering the wrong choice.",
+            "The criticism is specific rather than vague. Epic Games CEO Tim Sweeney wrote that this is absolutely not a safety feature, David Sacks argued that once racing is defined as a safety problem every anti-competitive move becomes a safety measure by definition, and biologist Carl Bergstrom called it obvious anti-competitive activity. Anthropic also points to a survey of 490,074 Claude and Claude Code users where the biggest request was to develop AI more safely."
+          ],
+          "why": "Read this as a case study rather than a verdict: a company restricting its own product, a plausible safety argument, a plausible competition argument, and a commentariat that has already chosen sides. Whatever you end up building, this is the shape of the argument you will be standing inside.",
+          "body": "Anthropic co-founder Sam McCandlish announced on Friday that the next version of Claude Opus will block research on pretraining, the first stage of building a large language model. He opened by predicting the reaction would be unpopular, and one AI engineer's tally of 374 responses across X, Hacker News and Reddit found 291 against and eight in favour, so the prediction was accurate.\n\nThe restrictions are narrower than the outrage suggests. Users are told when work is blocked and can continue on an older model, and McCandlish says financial modelling or fraud prevention should not be caught, though he admits the blocks will not be perfect and may flag work related to LLM training. The aim is to keep these models from advancing substantially beyond Claude Opus 5.5 on AI research, and the argument behind it is compute multipliers: a model that helps someone do the same work with fewer chips could spread dangerous models, accelerate development beyond human control, or let China close the gap. Anthropic says it would rather have laws applying to every frontier developer, with waiting periods of 60 to 90 days and government power to block training runs.\n\nThe timing is what makes it a fight. The announcement follows viral accusations that Anthropic was sabotaging users' work, and McCandlish concedes the company once launched a safeguard that weakened responses without telling users when it applied, which he calls the wrong choice. Critics answered in kind: Tim Sweeney said it is absolutely not a safety feature, David Sacks said defining competition as a safety problem makes every anti-competitive move a safety measure, and Carl Bergstrom called it obvious anti-competitive activity.",
+          "plain": "Pretraining is the first stage of building a model, where it reads enormous amounts of text and learns general patterns before any fine-tuning. Blocking pretraining research means the model will refuse to help someone plan or run that stage, the way a tool might refuse to help build a competing tool.",
+          "example": "Next time a tool you rely on refuses a request, read its published policy before deciding it is broken, and notice which of the two explanations, safety or competition, the wording actually supports. That habit saves an argument.",
+          "questions": [
+            {
+              "q": "What exactly is blocked?",
+              "a": "Research on pretraining, the first stage of building a large language model, in the next version of Claude Opus, with users told when work is blocked and able to continue on an older model."
+            },
+            {
+              "q": "What is Anthropic's stated reason?",
+              "a": "Compute multipliers: a model that finds ways to do the same work with fewer chips could spread dangerous models, accelerate development beyond human control, or let China close the gap."
+            },
+            {
+              "q": "What do critics say?",
+              "a": "That it is anti-competitive: Tim Sweeney said it is not a safety feature, and David Sacks argued that defining competition as a safety problem turns every anti-competitive move into a safety measure."
+            }
+          ],
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
+          "reading_time": 5,
+          "image": "img/2026-12-21-1.jpg",
+          "image_alt": "Cut-paper plate: a heavy ink padlock with a cobalt keyhole and a thick amber bar pushed through its shackle.",
+          "image_caption": "A padlock with a bar through its shackle: the change is a refusal built into the model, aimed at one stage of the work rather than all of it.",
+          "info_image": "",
+          "info_alt": "",
+          "info_caption": "",
+          "info_labels": [],
+          "accent": "#141412",
+          "accents": [
+            "#141412",
+            "#F2C200",
+            "#2B4BE0"
+          ]
+        },
+        {
+          "id": "2026-12-21-2",
+          "kind": "AI TIP",
+          "headline": "A Free 30B Model You Can Run Yourself, If You Have the Memory",
+          "short": "Local 30B Model",
+          "deck": "Meta released Muse Glimmer 1.5 under Apache 2.0 with a million-token context and video input. The setup is easy; the memory maths is where your machine gets a vote, and a 30B model does not fit a 6GB card.",
+          "lead": "Meta released Muse Glimmer 1.5 on 18 December under Apache 2.0: a 30B dense open-weight model built for local coding and multi-step agent work, with a native context of 1,048,576 tokens, video input, text-only output, and named reasoning effort levels.",
+          "ptrs": [
+            "What changed from 1.0: the same 30B dense decoder with new weights, a new vision encoder and a new chat template, distilled from Muse Wonder instead of Muse Spark, using the Muse Spark Open chat format with low, medium, high and xhigh reasoning effort and parallel tool calls.",
+            "It ships as 4-bit checkpoints trained for 4-bit precision, INT4 for Apple Silicon, older NVIDIA cards, AMD, Intel and CPUs, and NVFP4 for NVIDIA Blackwell cards, each with a small 2.8B DFlash-2 drafter that guesses tokens ahead for the main model to verify.",
+            "Sizes, from Meta's model card: the GGUF build is 15.7 GB plus 1.7 GB for vision and 1.9 GB for the drafter, the Apple Silicon text-only build is 16.2 GB, NVFP4 is 17.4 GB, and full BF16 is 59.6 GB. Meta lists about 22.1 GiB for INT4 weights plus a full 1M-token 4-bit cache, before 2.5 to 3.5 GiB of runtime buffers.",
+            "That lands around 25 to 26 GiB before the operating system, which is why the guidance tiers machines: 32 GB of VRAM is comfortable, 24 GB is tight at long context, and a 12 or 16 GB card works only by splitting layers between VRAM and system RAM with llama.cpp, or on CPU with 32 GB of system RAM, where token generation drops sharply once layers spill.",
+            "Your setup, straight: a 6GB RTX 4050 with 16GB of RAM does not hold this model. Offloading nearly all of it to system RAM leaves too little for the model and the rest of Windows, so this one depends on the 32GB upgrade, and even then it would be memory-bound rather than fast.",
+            "The easy path is Ollama, which runs muse-glimmer-1.5 in a single command on Windows, macOS and Linux, with Meta's own muse-inference runner and llama.cpp as the other routes.",
+            "Speeds in the guide are Meta's own from an M5 Max: 55.6 tokens per second at 128 input tokens and 45.8 at 128K, and Meta has published no speed numbers for earlier Apple chips."
+          ],
+          "why": "The interesting part is not the model, it is the arithmetic: a free download turns into a memory budget, and your machine decides what you can actually run. Learning to read the checkpoint table before the launch post is the skill, and it saves an evening every time a model drops.",
+          "body": "Meta released Muse Glimmer 1.5 on 18 December under Apache 2.0, a 30B dense open-weight model built for local coding and multi-step agent work, with a native context of 1,048,576 tokens, video input, text-only output and named reasoning effort levels. It keeps the same 30B decoder as version 1.0 with new weights, a new vision encoder and a new chat template, distilled from Muse Wonder and using the Muse Spark Open chat format with parallel tool calls.\n\nThe download is the easy part. The 4-bit checkpoints come in an INT4 flavour for Apple Silicon, older NVIDIA cards, AMD, Intel and CPUs, and an NVFP4 flavour for Blackwell cards, each paired with a small 2.8B drafter. Sizes run from a 15.7 GB GGUF build plus 1.7 GB for vision and 1.9 GB for the drafter, up to 59.6 GB for full BF16, and Meta lists about 22.1 GiB for the INT4 weights plus a full million-token 4-bit cache, before 2.5 to 3.5 GiB of runtime buffers.\n\nThat is why the guidance tiers machines rather than promising a single answer. Thirty-two gigabytes of VRAM is comfortable, 24 GB is tight at long context, and a 12 or 16 GB card only works by splitting layers between VRAM and system RAM with llama.cpp, or running on CPU with 32 GB of system RAM, where token generation drops sharply once layers spill. On a 6GB card with 16GB of RAM this model does not fit, which puts it behind the 32GB upgrade rather than in this week's experiments.",
+          "plain": "Dense means every parameter in the model is used for every token, so a 30B dense model needs memory for all 30 billion of them at once. Quantising to 4 bits shrinks each number, which is how a 60 GB model becomes a 16 GB download, and why the RAM and VRAM numbers decide whether it runs.",
+          "example": "Before downloading a local model, add three numbers: the quantised file size, the context cache you want, and about 3 GB of runtime. If the total is bigger than your VRAM, plan on llama.cpp layer offloading and expect slow tokens rather than a fast assistant.",
+          "questions": [
+            {
+              "q": "What is Muse Glimmer 1.5?",
+              "a": "A 30B dense open-weight model from Meta released 18 December under Apache 2.0, built for local coding and multi-step agent work, with a 1,048,576-token context and video input."
+            },
+            {
+              "q": "How big is it on disk?",
+              "a": "The GGUF build is 15.7 GB plus 1.7 GB for vision and 1.9 GB for the drafter, the Apple Silicon text build is 16.2 GB, NVFP4 is 17.4 GB and full BF16 is 59.6 GB."
+            },
+            {
+              "q": "Will it run on a 6GB card with 16GB of RAM?",
+              "a": "No. The guidance puts 32 GB of VRAM in the comfortable tier and 12 to 16 GB cards in the offload-or-CPU tier, so this model depends on the 32GB upgrade and would still be memory-bound."
+            }
+          ],
+          "source_name": "flaviocopes.com",
+          "source_url": "https://flaviocopes.com/muse-glimmer-1-5/",
+          "reading_time": 5,
+          "image": "img/2026-12-21-2.jpg",
+          "image_alt": "Cut-paper plate: a tall stack of amber layers standing in a low ink box with the top of the stack spilling over the edge, and a small cobalt cube beside it.",
+          "image_caption": "A stack of layers half sunk in a box: the weights that do not fit in video memory get pushed into system memory, and every layer that spills makes the model slower.",
+          "info_image": "img/2026-12-21-2-schematic.jpg",
+          "info_alt": "Schematic: a small ink box holding three amber layers, an arrow to a tall cobalt column holding five layers, and an arrow to a flat vermilion disc holding two.",
+          "info_caption": "Diagram: layers move from video memory to system RAM to disk as the model outgrows the card.",
+          "info_labels": [
+            {
+              "t": "VRAM",
+              "x": 18,
+              "y": 30
+            },
+            {
+              "t": "system RAM",
+              "x": 50,
+              "y": 22
+            },
+            {
+              "t": "disk",
+              "x": 84,
+              "y": 30
+            }
+          ],
+          "accent": "#141412",
+          "accents": [
+            "#141412",
+            "#F2C200",
+            "#E8480C"
+          ]
+        },
+        {
+          "id": "2026-12-21-3",
+          "kind": "DESIGN",
+          "headline": "One Small Cut, Carried Across an Entire Publisher",
+          "short": "One Cut Travels",
+          "deck": "Eps51 built Swiss publisher Niggli's identity around Niggli Sans, where a single ink trap, a cut where a curve meets a stem, becomes the detail that identifies the brand on a spine, an order form and a catalogue page.",
+          "lead": "Eps51 developed Niggli's identity around a custom alphabet, and the studio's case shows how a handful of decisions about individual letters travel from the publisher's name to a book spine, an order form and a full page of catalogue listings.",
+          "ptrs": [
+            "The signature detail is an ink trap: a small cut where the bowl of the b meets its stem opens a little pocket of white at the join, and the enlarged b and g show exactly what it does.",
+            "It repeats in smaller ways too: a curved tail carries the Q past its outline, and the lower-case a ends with a smaller turn that the specimen circles in red.",
+            "A compact mark pairs a capital N with a raised stroke, because the full name would have to shrink to fit at the foot of a narrow book spine, which is a physical constraint deciding a logo rather than a style deciding it.",
+            "In the catalogue, titles take up most of the width, small book covers act as entry points, and publication details sit in columns below the large type.",
+            "The work is filed as typography for a publishing client, published on 18 December."
+          ],
+          "why": "A typeface is a system you can point at: make one decision at the letter level and it repeats for free on every page, spine and form. That is the cheapest way to make a body of work look deliberate, and it scales from a school project to a publisher.",
+          "body": "Eps51 built the identity of the Swiss publisher Niggli around a custom alphabet, Niggli Sans, and the studio's case study is really about how far one decision can travel. The signature is an ink trap, a small cut where the bowl of the b meets its stem, which opens a pocket of white at the join and shows up wherever those letters appear.\n\nThe smaller decisions are just as deliberate. A curved tail carries the Q past its outline, the lower-case a ends with a smaller turn that the specimen circles in red, and a compact mark pairs a capital N with a raised stroke because the full name would have to shrink to fit at the foot of a narrow spine. That is a physical constraint choosing a logo, rather than a taste choosing one.\n\nThe alphabet then does the work across formats. In the catalogue, titles take up most of the width, small book covers act as entry points, and publication details sit in columns underneath the large type, which means a single typeface carries the identity from the publisher's name to an order form without a second system being invented.",
+          "plain": "An ink trap is a small notch cut into a letter where two strokes meet, originally to stop ink pooling when type was printed. On screen it becomes a signature detail, because it repeats in exactly the same place every time the letter appears.",
+          "example": "Pick one letter in the name of something you are making and change one joint on it, a notch, a cut or an extended tail. Then check that the change survives at the smallest size you will use, because a detail nobody can see is not a detail.",
+          "questions": [
+            {
+              "q": "What is the signature detail of Niggli Sans?",
+              "a": "An ink trap, a small cut where the bowl of the b meets its stem, which opens a pocket of white at the join and repeats wherever those letters appear."
+            },
+            {
+              "q": "Why a compact N mark?",
+              "a": "Because a narrow book spine cannot fit the full name at a readable size, so the identity includes a compact mark that pairs a capital N with a raised stroke."
+            },
+            {
+              "q": "What does the case show about the system?",
+              "a": "That one decision at the letter level travels to a spine, an order form and a catalogue layout without being redrawn for each."
+            }
+          ],
+          "source_name": "D1S1",
+          "source_url": "https://d1s1.com/studio/Eps51/niggli",
+          "reading_time": 3,
+          "image": "img/2026-12-21-3.jpg",
+          "image_alt": "Cut-paper plate: one vermilion arch shape with a wedge cut into its lower right edge, repeated three times at three different sizes in a diagonal row.",
+          "image_caption": "One arch with a wedge cut out of it, repeated at three sizes: a single decision about a joint, carried across everything the publisher prints.",
+          "info_image": "img/2026-12-21-3-schematic.jpg",
+          "info_alt": "Schematic: a small vermilion arch with a wedge cut, three ink arrows out to a narrow vertical strip, a wide horizontal form and a large square page.",
+          "info_caption": "Diagram: one detail at the letter level, three formats that inherit it.",
+          "info_labels": [
+            {
+              "t": "one detail",
+              "x": 18,
+              "y": 30
+            },
+            {
+              "t": "spine",
+              "x": 62,
+              "y": 20
+            },
+            {
+              "t": "catalogue",
+              "x": 72,
+              "y": 78
+            }
+          ],
+          "accent": "#E8480C",
+          "accents": [
+            "#E8480C",
+            "#141412"
+          ]
+        },
+        {
+          "id": "2026-12-21-4",
+          "kind": "ON SCREEN",
+          "headline": "Ray Gunn's City Is Art Deco That Never Stopped",
+          "short": "Deco Never Ended",
+          "deck": "Brad Bird's Ray Gunn imagines a future where the Second World War never happened and Art Deco kept going: mile-high towers with rounded corners, pitted streets and overflowing bins, and a flying car for every character.",
+          "lead": "Ray Gunn, which Bird first thought up 30 years ago, is set in Metropia, a metropolis that merges the optimistic Moderne geometry of the 1939 New York World's Fair with the shadowy underworld of film noir, and it debuted on Netflix on 18 December.",
+          "ptrs": [
+            "Bird's premise, in his own framing: what if the war had not happened and Art Deco just kept going, with everything becoming the Chrysler Building, buildings a mile tall, flying cars and goons, Buck Rogers colliding with The Maltese Falcon.",
+            "Art director Wendell Luebbe describes the recipe as monumental Hugh Ferriss buildings meeting Streamline Moderne, long and horizontal but clean and with curves, plus a kind of Oz Deco that looks like upside-down test tubes with rounded tops: mile-high buildings with rounded corners.",
+            "Production designer Paul Felix added the lived-in layer, because the city is a sort of utopia but had to feel used: streets pitted and rutted, overflowing trash cans, curling linoleum in Ray's crummy office, and technical gewgaws that fit the atmosphere.",
+            "Vehicle designer Eddie Del Rio built a whole fleet, and describes designing a car and knowing mid-drawing that it was a particular character's car, with interior buttons that had specific jobs in his head.",
+            "Costume work was led by Neysa Bove alongside head of character design Tony Fucile, and the detail that matters is fabric behaviour: Fucile says CG clothing often looked like fake fondant icing, and Bove's knowledge of how cloth moves and catches light is what fixes it.",
+            "One costume is pure storytelling: an elaborate beaded gown for one scene and a simpler dress with fewer beads for the stand-in, so the audience knows which character matters more.",
+            "Bird's reference point for the crew is the pirate sensibility of the chefs in Ratatouille, working with a captain who is sure of the course."
+          ],
+          "why": "Every world here is two references held in tension, monumental Deco and lived-in noir, and the believability comes from the second one. That is the lesson for anything you build: the polished idea gets you the look, and three flaws get you the world.",
+          "body": "Ray Gunn began as an idea Brad Bird had 30 years ago, before The Iron Giant, and it arrived on Netflix on 18 December set in Metropia, a city that merges the optimistic Moderne geometry of the 1939 New York World's Fair with the shadowy underworld of film noir. His premise is a future where the Second World War never happened and Art Deco kept going, so everything became the Chrysler Building, buildings run a mile tall, and Buck Rogers collides with The Maltese Falcon.\n\nArt director Wendell Luebbe describes the recipe as monumental Hugh Ferriss buildings meeting Streamline Moderne, long and horizontal but clean and with curves, plus an Oz Deco that looks like upside-down test tubes with rounded tops. Production designer Paul Felix added the layer that makes it believable: streets pitted and rutted, overflowing trash cans, curling linoleum in Ray's crummy office, because the city is a utopia that had to feel used.\n\nThe smaller departments carry the same logic. Vehicle designer Eddie Del Rio built a fleet and describes knowing mid-drawing that a car belonged to a particular character, with interior buttons that had specific jobs. Costume work, led by Neysa Bove with character design by Tony Fucile, fixes the thing that has dogged CG clothing for years, the fake fondant icing look, by knowing how fabric moves and catches light, and one gown was deliberately made simpler for a stand-in so the audience could tell which character mattered.",
+          "plain": "Art Deco is the geometric, optimistic style of the 1920s and 1930s, all stepped towers, rounded corners and shiny metal. Streamline Moderne is its later, smoother cousin, where edges curve instead of stepping, like the shape of a 1930s train.",
+          "example": "Take something you have designed and add three flaws on purpose: a scuff, a crooked edge, a worn patch. Then look at whether it reads as used, because used is what makes an invented world believable.",
+          "questions": [
+            {
+              "q": "What is Metropia built from?",
+              "a": "Monumental Hugh Ferriss buildings merged with Streamline Moderne, plus an Oz Deco of rounded tops, so mile-high towers have rounded corners."
+            },
+            {
+              "q": "Why add flaws to a utopia?",
+              "a": "Because production designer Paul Felix wanted the city to feel lived in, with pitted streets, overflowing bins and curling linoleum, so the caricature still has human scale."
+            },
+            {
+              "q": "What does the costume example teach?",
+              "a": "That costume is storytelling: an elaborate beaded gown for one scene and a simpler dress for the stand-in tells the audience which character is more important."
+            }
+          ],
+          "source_name": "Netflix Tudum",
+          "source_url": "https://www.netflix.com/tudum/features/ray-gunn-animation-art-of",
+          "reading_time": 4,
+          "image": "img/2026-12-21-4.jpg",
+          "image_alt": "Cut-paper plate: three mile-high towers with rounded corners built from stacked ink and cobalt blocks, a wide amber band behind them and one small vermilion car shape crossing the sky.",
+          "image_caption": "Rounded towers over a wide band of light with one small car crossing the sky: the optimistic geometry of the 1939 fair, kept going for another century.",
+          "info_image": "img/2026-12-21-4-schematic.jpg",
+          "info_alt": "Schematic: a straight-edged ink tower and a curved cobalt tube on the left, arrows merging into one rounded tower built from both on the right.",
+          "info_caption": "Diagram: two influences, one tower, which is the whole recipe for Metropia.",
+          "info_labels": [
+            {
+              "t": "straight Deco",
+              "x": 18,
+              "y": 22
+            },
+            {
+              "t": "streamline",
+              "x": 18,
+              "y": 74
+            },
+            {
+              "t": "one city",
+              "x": 82,
+              "y": 40
+            }
+          ],
+          "accent": "#141412",
+          "accents": [
+            "#141412",
+            "#F2C200",
+            "#2B4BE0"
+          ]
+        },
+        {
+          "id": "2026-12-21-5",
+          "kind": "TRY THIS",
+          "headline": "Add Three Flaws Before You Show Anyone",
+          "short": "Add Three Flaws",
+          "deck": "Ray Gunn's city is a utopia that reads as real because its streets are rutted and its bins overflow. Take something you made and wear it down on purpose.",
+          "lead": "The most useful line in the Ray Gunn production notes is the least glamorous: the city is a sort of utopia, but it had to feel lived in, so the crew put pitted streets, overflowing trash cans and curling linoleum in it. Today's exercise is to do that to something of yours.",
+          "ptrs": [
+            "Step one: pick one thing you made that looks finished but flat, a poster, a page, a reel, a small brand, and look for the places where everything is too clean.",
+            "Step two: add exactly three flaws, and make them specific rather than decorative: a scuff where a hand would touch, a crooked edge where it would be handled, a stain where something would spill.",
+            "Step three: put each flaw where use would actually put it, because a random scratch reads as noise and a scratch on a handle reads as history.",
+            "Step four: check the flaws do not fight the message. The Ray Gunn crew kept the world believable rather than broken, and the point was human scale, not damage.",
+            "Step five: show both versions to someone and ask which one feels like a real place, then keep the answer rather than your preference."
+          ],
+          "why": "Clean work looks made; used work looks found. The three flaws cost ten minutes and they change the question the viewer asks, from how was this made to where is this from, which is the question you want.",
+          "body": "The most useful line in the Ray Gunn production notes is the least glamorous. The city is a sort of utopia, but it had to feel lived in, so the crew put pitted streets, overflowing trash cans and curling linoleum in Ray's office, and that is what makes an invented place believable.\n\nThe exercise is the same at your scale. Pick something you made that looks finished but flat, find the places where everything is too clean, and add exactly three specific flaws where use would put them: a scuff where a hand touches, a crooked edge where something is handled, a stain where something spills.\n\nThen check the flaws against the message. The point is a world that looks used rather than damaged, so keep the believable ones and drop the ones that read as mistakes. Show both versions to someone and keep their answer rather than your preference.",
+          "plain": "Lived-in design means adding signs that people have already been there, like a scuffed corner or a slightly crooked poster. It works because real places are never perfectly clean, so a small imperfection reads as evidence rather than as a mistake.",
+          "example": "Take a poster you have already finished and add one scuff at a corner, one slightly crooked element and one small stain near the bottom edge, then compare the two versions side by side.",
+          "questions": [
+            {
+              "q": "Why exactly three flaws?",
+              "a": "Because one reads as a mistake and three read as a place, and a specific number stops you from either overdoing it or skipping it."
+            },
+            {
+              "q": "Where should a flaw go?",
+              "a": "Where use would put it, such as a scuff on a handle or a crooked edge on something handled, because random damage reads as noise rather than history."
+            },
+            {
+              "q": "What is the limit?",
+              "a": "The flaws should keep the world believable rather than broken, which is what the Ray Gunn crew did with pitted streets and full bins."
+            }
+          ],
+          "source_name": "-",
+          "source_url": "-",
+          "reading_time": 3,
+          "image": "img/2026-12-21-5.jpg",
+          "image_alt": "Cut-paper plate: a flat vermilion block with a thin ink crack, a chipped corner and one small ink stain, with a tiny amber spark near the chip.",
+          "image_caption": "A clean block with a crack, a chipped corner and one stain: three specific flaws, added where use would put them.",
+          "info_image": "img/2026-12-21-5-schematic.jpg",
+          "info_alt": "Schematic: a clean vermilion square, an arrow to the same square carrying a crack, a chip and a stain, and an arrow to three objects made from it.",
+          "info_caption": "Diagram: clean, flawed, used, in that order.",
+          "info_labels": [
+            {
+              "t": "clean",
+              "x": 18,
+              "y": 30
+            },
+            {
+              "t": "three flaws",
+              "x": 50,
+              "y": 22
+            },
+            {
+              "t": "used",
+              "x": 84,
+              "y": 40
+            }
+          ],
+          "accent": "#E8480C",
+          "accents": [
+            "#E8480C",
+            "#141412"
+          ]
+        }
+      ]
+    },
+    {
       "number": 64,
       "date": "2026-12-20",
       "items": [
