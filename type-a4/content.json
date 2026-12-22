@@ -2,6 +2,326 @@
   "paper": "The Daily Draft",
   "issues": [
     {
+      "number": 66,
+      "date": "2026-12-22",
+      "items": [
+        {
+          "id": "2026-12-22-1",
+          "kind": "AI NEWS",
+          "headline": "Claude Opus 5.6 Took the Top Spot and Cut the Bill",
+          "short": "Opus 5.6 Ships",
+          "deck": "Anthropic shipped Opus 5.6 and Sonnet 5.6 at the same per-token prices on Monday, with better spatial reasoning, a new 3D Builds format, and a cost per task that Artificial Analysis measured at about a tenth of the model it now outranks.",
+          "lead": "Anthropic released Claude Opus 5.6 and Sonnet 5.6 on 21 December without raising per-token prices, and Sonnet 5.6 replaces its predecessor as the default model on the free plan.",
+          "ptrs": [
+            "Opus 5.6 took first place on the Artificial Analysis Intelligence Index v5.1 with 65 points at its highest effort setting, ahead of Claude Fable 5.2 on 62 and GPT-6.3 Astra on 61, and 10 points clear of Opus 5.5 on 55. Sonnet 5.6 scored 59, up from 52.",
+            "The cost per task fell even though the per-token price did not: on the xhigh setting Opus 5.6 matched Fable 5.2 on max at about 10 percent of the cost, $3.35 against $32.63, and Sonnet 5.6 on xhigh scored two points above Opus 5.5 on max at roughly 23 percent of the cost, $2.80 against $12.22.",
+            "The headline capability is spatial: given the same puzzle and the same time limit, Opus 5.6 solved it in all five runs at 13 to 17 minutes each, while Opus 5.5 failed all five. It also edged GPT-6.3 Astra on OSWorld, a computer-use benchmark, 89.9 to 87.4.",
+            "Anthropic introduced a new artifact format called 3D Builds, in beta for Pro, Max and Ultra subscribers since 21 December: describe, create and refine a 3D object, simulate how it behaves, and export it for construction or 3D printing.",
+            "Opus still has no image or video generation. Every visual it makes is written as code, including a demo that zooms continuously from a forest of giant sequoias down to individual atoms with a scale bar.",
+            "Sonnet 5.6 is the document and design reviewer: across 540 pages of documents it caught 94 percent of planted errors, up from 65 percent for Sonnet 5.5, applied all 1,048 marked-up edits to a slide deck where its predecessor missed 44, and fixed 34 percent more design flaws, including 10 of 11 in one example with some as small as two pixels.",
+            "The gains are not uniform. On AA-Omniscience its hallucination rate fell to 31 percent from 50 percent, but both new models slipped behind their predecessors on AA-Briefcase, with Opus 5.6 dropping from 1,789 to 1,758 Elo, a fall outside the confidence interval."
+          ],
+          "why": "The free tier just got a model that beats last month's flagship at a fraction of the cost, and 3D Builds is the first artifact type you can print. If you sketch objects for a reel or a poster, describe one in 3D, simulate it, and you have a real prop to light instead of a picture of one.",
+          "body": "Anthropic released Claude Opus 5.6 and Sonnet 5.6 on 21 December at the same per-token prices as their predecessors, with Sonnet 5.6 replacing its predecessor as the default model on the free plan. On the Artificial Analysis Intelligence Index v5.1, Opus 5.6 took first place with 65 points at its highest effort setting, ahead of Claude Fable 5.2 on 62 and GPT-6.3 Astra on 61, and 10 points clear of Opus 5.5 on 55.\n\nThe interesting number is cost per task rather than price per token. On the xhigh setting Opus 5.6 matched Fable 5.2 on max at about 10 percent of the cost, $3.35 against $32.63, because it uses fewer tokens to finish the same work, and Sonnet 5.6 on xhigh beat Opus 5.5 on max by two points at roughly 23 percent of the cost. The capability gains are lopsided: Opus 5.6 solved a spatial puzzle in all five timed runs where Opus 5.5 solved none, and it edged GPT-6.3 Astra on OSWorld, while Sonnet 5.6 caught 94 percent of planted errors across 540 pages of documents against 65 percent before.\n\nAnthropic also introduced 3D Builds, a new artifact format in beta for Pro, Max and Ultra subscribers where you describe, create and refine a 3D object, simulate how it behaves and export it for construction or 3D printing. Opus still generates no images or video, so every visual it makes is written as code. The gains are not uniform: hallucination on AA-Omniscience fell to 31 percent from 50 percent, but both models slipped behind their predecessors on AA-Briefcase, with Opus 5.6 down to 1,758 Elo from 1,789.",
+          "plain": "A benchmark score is a number from a standard set of tests, so 65 against 61 means the model got more of those test questions right, not that it is 65 percent better at anything. Cost per task is the money it takes to finish a job, which can fall even when the price per word stays the same, if the model wastes fewer words getting there.",
+          "example": "Take one job you repeat every week, like turning a messy brief into a slide outline, run it once on the free default and note how many tokens the answer needed, then run the same job next week and compare the cost, not the length.",
+          "questions": [
+            {
+              "q": "Where did Opus 5.6 land on the Artificial Analysis index?",
+              "a": "First, with 65 points at its highest effort setting, ahead of Fable 5.2 on 62 and GPT-6.3 Astra on 61, and 10 points above Opus 5.5."
+            },
+            {
+              "q": "What is 3D Builds?",
+              "a": "A new artifact format in beta for Pro, Max and Ultra subscribers where you describe, create and refine a 3D object, simulate how it behaves, and export it for construction or 3D printing."
+            },
+            {
+              "q": "Did the price go up?",
+              "a": "No. Per-token prices are unchanged, and the measured cost per task fell sharply because the models use fewer tokens."
+            }
+          ],
+          "source_name": "the-decoder.com",
+          "source_url": "https://the-decoder.com/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-with-improved-computer-use-and-spatial-reasoning/",
+          "reading_time": 5,
+          "image": "img/2026-12-22-1.jpg",
+          "image_alt": "Cut-paper plate: three flat paper plates in cobalt, vermilion and amber stacked with one tilted, and a solid cobalt cube floating above them with a thin amber arrow.",
+          "image_caption": "Three flat plates and one solid cube: the new artifact format lifts a picture into an object you can simulate, then print.",
+          "info_image": "img/2026-12-22-1-schematic.jpg",
+          "info_alt": "Schematic: a flat stack of three paper plates, an arrow to the same stack with one plate lifted into the air, and an arrow to a single solid cobalt cube.",
+          "info_caption": "Diagram: flat plates, one plate lifted into space, a solid object, which is the path from a picture to a 3D build.",
+          "info_labels": [
+            {
+              "t": "flat",
+              "x": 18,
+              "y": 30
+            },
+            {
+              "t": "lifted",
+              "x": 50,
+              "y": 22
+            },
+            {
+              "t": "3D object",
+              "x": 82,
+              "y": 26
+            }
+          ],
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#F2C200",
+            "#E8480C"
+          ]
+        },
+        {
+          "id": "2026-12-22-2",
+          "kind": "AI TIP",
+          "headline": "A Free Coding Agent in Your Terminal, With One Honest Catch",
+          "short": "Lumo Code Agent",
+          "deck": "Proton released Lumo Code, an open-source terminal coding agent for Windows, macOS and Linux that can drive Anthropic, OpenAI or local models. It costs nothing if you bring your own model, and at launch you could not yet compile it from source.",
+          "lead": "Proton released Lumo Code, its own open-source AI coding agent, alongside a Lumo API for its models. Both were built for internal use first, and the agent runs in a terminal on Windows, macOS and Linux, analysing a project, writing and revising code and running tests.",
+          "ptrs": [
+            "Control stays with you by design: you decide which actions need approval, and in a hunting mode the agent scans bug databases, log files and support requests on its own, then creates and tests fixes and opens merge request drafts on GitLab for a person to accept.",
+            "It is model-agnostic. Proton's Lumo 2.0 Max is the default, and the agent also supports Anthropic and OpenAI models, the OpenRouter platform, and local models through Ollama or LM Studio, though you still sign in to Lumo either way.",
+            "The money: you do not need a paid Lumo subscription if you connect external or local models. If you use Proton's own, the Lumo API charges $0.25 per million input tokens and $1 per million output tokens for Lumo Lite, and $1.50 and $5 for Lumo Max. Proton also doubled the Plus price for new customers to $19.99 a month, with existing customers keeping their current price.",
+            "The catch, stated plainly: the source is GPLv3, but at release the internal libraries needed to compile it were still missing and Proton said it planned to add them, so for now this is a binary release with an open licence rather than something you can build yourself.",
+            "The timing is awkward for Proton. It came under fire in late October after internal messages showed leaders pushing developers to ship faster with AI, and the CEO answering security concerns with personal attacks before apologising and promising to disclose internal tools like this one. A November blog post pledged that every code change still needs human approval, while the CTO's published AI manifesto aims to largely remove human code review.",
+            "For your machine: connecting a local model through Ollama or LM Studio is the free route, but a 6GB RTX 4050 with 16GB of RAM only holds small models, so the local path means a modest model doing the reasoning while the agent handles the file work."
+          ],
+          "why": "This is the shape of the free alternative worth trying: an open agent that runs on your machine and talks to whichever model you can afford, including a local one. Test it on a throwaway repo before you trust it with anything that matters, and keep the approval prompts on.",
+          "body": "Proton released Lumo Code, its own open-source AI coding agent, alongside a Lumo API for its models, both of which were built for internal use first. The agent runs in a terminal on Windows, macOS and Linux, analyses a project, writes and revises code and runs tests, with you deciding which actions need approval. In a hunting mode it scans bug databases, log files and support requests on its own, creates and tests fixes, and opens merge request drafts on GitLab for a person to accept.\n\nIt is model-agnostic: Lumo 2.0 Max is the default, and the agent also drives Anthropic and OpenAI models, OpenRouter, and local models through Ollama or LM Studio, though you still sign in to Lumo. Connecting external or local models means you do not need a paid Lumo subscription. Using Proton's own models runs through the Lumo API at $0.25 per million input tokens and $1 per million output tokens for Lumo Lite, and $1.50 and $5 for Lumo Max.\n\nThe catch is in the release itself. The source is GPLv3, but the internal libraries needed to compile it were still missing at launch and Proton said it planned to add them, so for now it is a binary with an open licence rather than a project you can build. The timing is awkward too: Proton came under fire in late October after internal messages showed leaders pushing developers to ship faster with AI, and its CEO answering security concerns with personal attacks before apologising and promising to disclose internal tools like this one.",
+          "plain": "A coding agent is a program that reads your project, edits files and runs commands on your behalf, instead of you copying answers out of a chat window. Approval prompts are the moments it stops and asks before it changes something, which is the difference between a helper and something loose in your folder.",
+          "example": "Clone a small project you do not care about, point Lumo Code at it with a local model selected in Ollama, ask it to fix one failing test, and read every diff it proposes before approving. That tells you in twenty minutes whether the workflow suits you.",
+          "questions": [
+            {
+              "q": "Does Lumo Code need a paid subscription?",
+              "a": "No, not if you connect external or local models through Anthropic, OpenAI, OpenRouter, Ollama or LM Studio. Proton's own models are billed through the Lumo API."
+            },
+            {
+              "q": "What is hunting mode?",
+              "a": "A mode where the agent scans bug databases, logs and support requests on its own, creates and tests fixes, and opens merge request drafts on GitLab for a person to accept."
+            },
+            {
+              "q": "What is the catch?",
+              "a": "The source is GPLv3, but at release the internal libraries needed to compile it were missing, so you cannot yet build it yourself."
+            }
+          ],
+          "source_name": "heise.de",
+          "source_url": "https://www.heise.de/en/news/Proton-releases-open-source-AI-coding-agent-Lumo-Code-11557786.html",
+          "reading_time": 5,
+          "image": "img/2026-12-22-2.jpg",
+          "image_alt": "Cut-paper plate: an open ink-black paper box holding a cobalt wrench shape, a curling vermilion paper strip rising out of it and a thin amber arrow pointing away.",
+          "image_caption": "A box opened with the tool inside and a strip pulled out: the agent shipped its internals, but the parts you need to rebuild it are still missing.",
+          "info_image": "img/2026-12-22-2-schematic.jpg",
+          "info_alt": "Schematic: an ink paper box with a cobalt tool inside, an arrow to a tall vermilion terminal panel with three amber slots, and an arrow to a fan of paper sheets with a tag clipped on top.",
+          "info_caption": "Diagram: a repo goes in, the agent works in the middle, a merge request draft comes out for a human to accept.",
+          "info_labels": [
+            {
+              "t": "your repo",
+              "x": 18,
+              "y": 30
+            },
+            {
+              "t": "agent",
+              "x": 50,
+              "y": 22
+            },
+            {
+              "t": "MR draft",
+              "x": 82,
+              "y": 30
+            }
+          ],
+          "accent": "#141412",
+          "accents": [
+            "#141412",
+            "#E8480C",
+            "#F2C200"
+          ]
+        },
+        {
+          "id": "2026-12-22-3",
+          "kind": "DESIGN",
+          "headline": "A Museum That Onboards You Like an App",
+          "short": "Museum As App",
+          "deck": "Fieldwork Facility designed the wayfinding for the V&A East Storehouse as if the building were software: an onboarding text, three coded colours, and Scrabble-like letter tiles that staff can reprogram when the objects change.",
+          "lead": "Fieldwork Facility designed the wayfinding for London's V&A East Storehouse, the Diller Scofidio + Renfro building that opened 250,000 stored objects to the public, and studio founder Robin Howie started by studying the apps its younger visitors already use.",
+          "ptrs": [
+            "The organising idea is that the building behaves like an operating system: visitors meet an onboarding text at the door, built from printed typography, ticker-tape screens and recycled paper tiles, deliberately like opening an app for the first time.",
+            "Three colours do the navigation: yellow for the viewing galleries, green for the viewable restoration labs, and pink for the Study Centre, where the public can order objects through a service that used to be reserved for researchers.",
+            "The signage is modular in a very literal way. Recycled paper tiles topped with recycled plastic letterforms sit in aluminium cases, one letter each, like Scrabble tiles, so staff can rewrite the wayfinding as the objects on view change. Howie calls it programmable in an analogue way.",
+            "The type had to follow: Fieldwork commissioned a monospaced version of the V&A's brand typeface Spiller, because each letter has to occupy the same width to sit on a tile, and because monospace is the type of code, which nods at the building-as-software idea.",
+            "Enamelled lava-stone discs carry the colour coding on some signs, echoing the three colours from the opening text.",
+            "The interpretation labels are a modular kit too, designed to clip onto the storehouse's standard crates, palettes and forklift-accessible shelving, with digital templates so staff can rewrite them without the designers, and there are expression points where visitors vote with coins."
+          ],
+          "why": "This is what a design system looks like when other people have to use it: a small set of rules, a modular unit, and a way for non-designers to make new signs without breaking the language. Steal the pattern for a brand kit, a template, or a reel series with a fixed set of tiles.",
+          "body": "Fieldwork Facility designed the wayfinding for London's V&A East Storehouse, the Diller Scofidio + Renfro building that opened 250,000 stored objects to the public, and studio founder Robin Howie began by studying the apps its younger visitors already use. The result treats the building like an operating system: an onboarding text at the door made from printed typography, ticker-tape screens and recycled paper tiles, three colours doing the navigation, and signage that staff can rewrite.\n\nThe three colours carry meaning: yellow for the viewing galleries, green for the viewable restoration labs and pink for the Study Centre, where the public can order objects through a service that used to be reserved for researchers. Enamelled lava-stone discs repeat the coding on some signs. The tiles themselves are single letters on recycled paper in aluminium cases, like Scrabble pieces, so the wayfinding can change as the objects on view change, which Howie calls programmable in an analogue way.\n\nThe type followed the system rather than leading it. Fieldwork commissioned a monospaced version of the V&A's brand typeface Spiller, because each letter has to occupy the same width to sit on a tile, and because monospace is the type of code. The interpretation labels are modular too, clipping onto the storehouse's standard crates and forklift-accessible shelving, with digital templates so staff can rewrite them without the designers, plus expression points where visitors vote with coins.",
+          "plain": "Wayfinding is the design of signs and cues that tell you where you are and how to get somewhere, from airport arrows to the colour of a hospital corridor. Calling it an operating system means the signs follow one set of rules, so a new sign built by a different person still feels like the same building.",
+          "example": "Take a project with more than five pages or posts and give each section one colour and one repeated shape, then write a one-line rule for what belongs in each. That single sheet is the operating system, and it is what stops the sixth page from looking like a different project.",
+          "questions": [
+            {
+              "q": "Why study Gen-Z apps for museum signage?",
+              "a": "Because the studio wanted the Storehouse to feel intuitive to visitors who often feel museums are not for them, and those apps are a visual language that audience already knows."
+            },
+            {
+              "q": "How does the signage stay updatable?",
+              "a": "Single letters sit on recycled paper tiles in aluminium cases, so staff can rearrange and rewrite signs as the objects on view change."
+            },
+            {
+              "q": "Why a monospaced typeface?",
+              "a": "Because each letter has to occupy the same width on a tile, and because monospace is the type of code, which echoes the building-as-software idea."
+            }
+          ],
+          "source_name": "dezeen.com",
+          "source_url": "https://www.dezeen.com/2026/11/13/va-east-storehouse-wayfinding-graphics/",
+          "reading_time": 4,
+          "image": "img/2026-12-22-3.jpg",
+          "image_alt": "Cut-paper plate: five square paper tiles in amber, vermilion and cobalt, each with a simple geometric glyph, laid along a diagonal with thin ink arrows between them.",
+          "image_caption": "Five tiles, three colours, one arrow between them: a route built from modular pieces that staff can re-lay when the collection moves.",
+          "info_image": "img/2026-12-22-3-schematic.jpg",
+          "info_alt": "Schematic: a three by three grid of coloured paper tiles, an arrow to a winding vermilion path threading between three dots, and an arrow to one tall ink sign panel with an amber square on it.",
+          "info_caption": "Diagram: a grid of letter tiles becomes a route, and the route becomes one sign on the wall.",
+          "info_labels": [
+            {
+              "t": "tiles",
+              "x": 18,
+              "y": 30
+            },
+            {
+              "t": "route",
+              "x": 50,
+              "y": 22
+            },
+            {
+              "t": "sign",
+              "x": 82,
+              "y": 30
+            }
+          ],
+          "accent": "#F2C200",
+          "accents": [
+            "#F2C200",
+            "#E8480C",
+            "#2B4BE0"
+          ]
+        },
+        {
+          "id": "2026-12-22-4",
+          "kind": "ON SCREEN",
+          "headline": "Disney Built Two Worlds to Make One Feel Like Magic",
+          "short": "Two Worlds",
+          "deck": "For its 65th animated feature, Disney designed suburban Ohio as muted flat shapes and rigid horizontals, then made the magical realm a warm, botanical overload, so the contrast does the storytelling before anyone speaks.",
+          "lead": "Hexed, Disney's 65th animated feature, follows a teenager named Billie from a quiet suburban life in Ohio into a hidden realm where witches have lived openly for centuries, and the design team built that journey as a deliberate visual contrast.",
+          "ptrs": [
+            "Production designer Lorelay Bové, whom director Jason Hand calls a modern-day Mary Blair, set the two realms against each other: suburban Ohio in muted tones, flat shapes and rigid horizontal lines, and the realm of Hexe in autumnal New England warmth, botanical textures and recurring moon iconography.",
+            "The overload is the point. Hand says that when the world opens up to Billie for the first time, they wanted it to be a sensory overload on purpose.",
+            "The premise came from co-director Josie Trinidad, who returned from maternity leave wanting to tell a story about a single mother, and pitched the magical world to Hand as a celebratory witch Wakanda: a secret sanctuary where witches could be who they were meant to be.",
+            "Rather than gothic shadows, the team asked what would have happened if seventeenth-century witches had found a haven where they never had to hide, which director Fawn Veerasunthorn says is what makes the world joyous.",
+            "The film opens in traditional hand-drawn animation before moving into CG, and later introduces a separate stylised look for one pivotal magical sequence, with roughly 700 artists on the crew.",
+            "The character work pushed the rigs: Beef Roger Crummchuk, a three-eyed cat voiced by Walton Goggins, was built to be as stretched and caricatured in CG as the Genie was in hand-drawn animation, which Hand says the studio had not really done before."
+          ],
+          "why": "Contrast is the cheapest storytelling tool you own, and this is the clean version of it: mute the ordinary world, saturate the extraordinary one, and the audience feels the change before the plot explains it. Use it in a reel, a portfolio, a before-and-after.",
+          "body": "Hexed, Disney's 65th animated feature, follows a teenager named Billie from a quiet suburban life in Ohio into a hidden realm where witches have lived openly for centuries, and the design team built that journey as a deliberate visual contrast. Production designer Lorelay Bové, whom director Jason Hand calls a modern-day Mary Blair, designed suburban Ohio in muted tones, flat shapes and rigid horizontal lines, and the realm of Hexe in autumnal New England warmth, botanical textures and recurring moon iconography.\n\nThe overload is the point. Hand says that when the world opens up to Billie for the first time, they wanted it to be a sensory overload on purpose. The premise came from co-director Josie Trinidad, who returned from maternity leave wanting to tell a story about a single mother and pitched the magical world as a celebratory witch Wakanda, a secret sanctuary where witches could be who they were meant to be. Rather than gothic shadows, the team asked what would have happened if seventeenth-century witches had found a haven where they never had to hide, which director Fawn Veerasunthorn says is what makes the world joyous.\n\nThe craft follows the concept. The film opens in traditional hand-drawn animation before moving into CG and later introduces a separate stylised look for one pivotal magical sequence, with roughly 700 artists on the crew. The character rigs were pushed to rubbery extremes for Beef Roger Crummchuk, a three-eyed cat voiced by Walton Goggins, built to be as stretched in CG as the Genie was in hand-drawn animation, which Hand says the studio had not really done before.",
+          "plain": "Production design is the look of everything the camera sees, from the colour of a wall to the shape of a chair, and it is chosen to say something about the story. Muted colours and straight lines read as calm and ordinary, while warm colours and organic shapes read as alive and a little overwhelming, so putting them side by side tells you the character has crossed into another world.",
+          "example": "Take two frames from a project of yours, one ordinary and one important, pull the colour down in the first and flatten its shapes, then push the second warmer and busier. Put them side by side and ask someone which one feels like an arrival.",
+          "questions": [
+            {
+              "q": "How were the two worlds made different?",
+              "a": "Suburban Ohio was designed with muted tones, flat shapes and rigid horizontal lines, while the magical realm uses autumnal New England warmth, botanical textures and moon imagery."
+            },
+            {
+              "q": "Where did the story come from?",
+              "a": "Co-director Josie Trinidad returned from maternity leave wanting to tell a story about a single mother, and pitched the magical world as a celebratory witch Wakanda."
+            },
+            {
+              "q": "What was the animation approach?",
+              "a": "The film opens in traditional hand-drawn animation before moving into CG, and later uses a separate stylised look for one pivotal magical sequence."
+            }
+          ],
+          "source_name": "animationmagazine.net",
+          "source_url": "https://www.animationmagazine.net/2026/12/casting-a-new-spell-the-creative-team-behind-disneys-hexed-looks-back-at-the-studios-65th-feature/",
+          "reading_time": 4,
+          "image": "img/2026-12-22-4.jpg",
+          "image_alt": "Cut-paper plate: a wide rectangle split by a torn edge, the left half flat ink with rigid stripes, the right half a burst of amber petals and cobalt crescent moons.",
+          "image_caption": "Rigid stripes on one side, petals and crescents on the other, split by a torn edge: two worlds designed to be felt in the first second.",
+          "info_image": "img/2026-12-22-4-schematic.jpg",
+          "info_alt": "Schematic: a striped ink rectangle, an arrow to a burst of amber petals with cobalt crescents, and an arrow to a single tall vermilion arch.",
+          "info_caption": "Diagram: the muted world, the warm world, and the single film that holds both.",
+          "info_labels": [
+            {
+              "t": "Ohio",
+              "x": 18,
+              "y": 30
+            },
+            {
+              "t": "Hexe",
+              "x": 50,
+              "y": 22
+            },
+            {
+              "t": "one film",
+              "x": 82,
+              "y": 30
+            }
+          ],
+          "accent": "#F2C200",
+          "accents": [
+            "#F2C200",
+            "#141412",
+            "#2B4BE0"
+          ]
+        },
+        {
+          "id": "2026-12-22-5",
+          "kind": "TRY THIS",
+          "headline": "Mute One Thing, Saturate the Other",
+          "short": "Mute And Saturate",
+          "deck": "Hexed's two worlds work because one is deliberately dull and the other deliberately loud. Take one pair from your own work today and make that gap obvious.",
+          "lead": "The design lesson inside Hexed is not a colour palette, it is a decision about contrast: one world gets muted tones and flat shapes, the other gets warmth and texture, and the audience reads the difference without being told.",
+          "ptrs": [
+            "Step one: pick a pair your work already has, before and after, inside and outside, problem and fix, and write the pair down so both halves are named.",
+            "Step two: pull one half down, using less saturation, flatter shapes and straighter lines, so it reads as ordinary rather than bad.",
+            "Step three: push the other half up, with warmer colour, more texture and one repeating motif, the way Hexe repeats moon shapes through the realm.",
+            "Step four: check the gap at thumbnail size, because contrast that only exists in a full-screen view disappears in a feed.",
+            "Step five: keep the muted half honest, since a world designed to look ordinary should still look designed, not broken."
+          ],
+          "why": "A pair with a visible gap reads faster than either half alone, and it gives you a structure you can reuse for every post in a series. Do it once and you have a template, not a poster.",
+          "body": "The design lesson inside Hexed is not a colour palette, it is a decision about contrast. One world gets muted tones, flat shapes and rigid horizontal lines, the other gets warmth, botanical texture and a repeating moon motif, and the audience reads the difference without being told.\n\nStart with a pair your work already has: before and after, inside and outside, problem and fix. Pull one half down with less saturation, flatter shapes and straighter lines so it reads as ordinary, then push the other half up with warmer colour, more texture and one repeating motif. Check the gap at thumbnail size, because contrast that only exists on a full screen disappears in a feed.\n\nFinally, keep the muted half honest. A world designed to look ordinary should still look designed rather than broken, which is exactly the line the Hexed team walked when it made a utopia feel lived in rather than cheap.",
+          "plain": "Contrast means putting two things next to each other so the difference is obvious, like a quiet room next to a loud one. In design it is often cheaper than adding more elements, because you are changing how strong something is, not how much of it there is.",
+          "example": "Take one carousel you have already posted, rebuild the first slide with half the saturation and no texture, leave the second as it is, and compare which slide people stop on.",
+          "questions": [
+            {
+              "q": "What pair should you start with?",
+              "a": "One your work already has, such as before and after or problem and fix, so both halves are named before you design either."
+            },
+            {
+              "q": "How do you make a half read as ordinary?",
+              "a": "Less saturation, flatter shapes and straighter lines, so it reads as calm rather than badly made."
+            },
+            {
+              "q": "Why check at thumbnail size?",
+              "a": "Because a contrast that only shows in a full-screen view disappears in a feed, where most people will meet it."
+            }
+          ],
+          "source_name": "-",
+          "source_url": "-",
+          "reading_time": 3,
+          "image": "img/2026-12-22-5.jpg",
+          "image_alt": "Cut-paper plate: a single circle split by a torn vertical seam, the left half flat ink-black paper, the right half layered amber, vermilion and cobalt shards radiating outward.",
+          "image_caption": "One circle, torn down the middle: flat ink on one side, layered colour on the other, and the gap is the whole idea.",
+          "info_image": "",
+          "info_alt": "",
+          "info_caption": "",
+          "info_labels": [],
+          "accent": "#141412",
+          "accents": [
+            "#141412",
+            "#F2C200",
+            "#2B4BE0"
+          ]
+        }
+      ]
+    },
+    {
       "number": 65,
       "date": "2026-12-21",
       "items": [
