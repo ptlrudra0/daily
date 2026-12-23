@@ -2,6 +2,324 @@
   "paper": "The Daily Draft",
   "issues": [
     {
+      "number": 67,
+      "date": "2026-12-23",
+      "items": [
+        {
+          "id": "2026-12-23-1",
+          "kind": "AI NEWS",
+          "headline": "A Chinese Model Built to Run on Chinese Chips",
+          "short": "Kimi K3.2 Flash",
+          "deck": "Moonshot released Kimi K3.2 Flash on Tuesday with native image and video input, a million-token context, and inference tuned for Huawei and Alibaba silicon, with weights promised in the coming weeks.",
+          "lead": "Moonshot AI released Kimi K3.2 Flash on Tuesday, its first Flash-series model, with native image and video processing and a 1 million-token context window. The Chinese startup plans to release the model weights and offer API access in the coming weeks.",
+          "ptrs": [
+            "The chips are the headline: the model is optimised for inference on Chinese AI chips, including Huawei's Ascend 950DT and Alibaba T-Head's Zhenwu 890.",
+            "Moonshot says it offers a better balance between speed, cost and performance, while conceding that its flagship K3.1 Pro remains more capable on complex tasks.",
+            "It is rolling out across Kimi Work, Kimi Code, Kimi.com and the Kimi mobile app, with all users expected to gain access within 24 hours.",
+            "The weight release is the part to watch, because open weights would put a million-token multimodal model within reach of anyone with the hardware to run it, rather than only through an API.",
+            "Until those weights land, the speed and cost claims are Moonshot's own, reported by TechNode from Sina Tech, and there is no published model card to check them against yet."
+          ],
+          "why": "Open weights plus a million-token context is the combination that matters for you: if the weights land, a model that reads a whole textbook and a screen recording in one go becomes something you can run rather than rent. Watch for the release, then do the memory maths before you download anything.",
+          "body": "Moonshot AI released Kimi K3.2 Flash on Tuesday, its first Flash-series model, with native image and video processing and a 1 million-token context window, and the company plans to release the model weights and offer API access in the coming weeks. The model is optimised for inference on Chinese AI chips, including Huawei's Ascend 950DT and Alibaba T-Head's Zhenwu 890.\n\nMoonshot says the model offers a better balance between speed, cost and performance, while conceding that its flagship K3.1 Pro remains more capable on complex tasks. It is rolling out across Kimi Work, Kimi Code, Kimi.com and the Kimi mobile app, with all users expected to gain access within 24 hours.\n\nThe weight release is the part to watch, because open weights would put a million-token multimodal model within reach of anyone with the hardware to run it rather than only through an API. Until those weights land, the speed and cost claims are Moonshot's own, reported by TechNode from Sina Tech, and there is no published model card to check them against yet.",
+          "plain": "A context window is how much text a model can hold in view at once, so a million tokens is roughly a shelf of books or a couple of hours of video, and native video input means it can look at footage rather than only read about it. Running on a specific chip means the software was tuned for that hardware, the way a game is tuned for one console.",
+          "example": "Pick a lecture recording and a chapter of notes on the same topic, and ask one model with a long context to pull out the five points the two share. That is the workflow a million-token window actually buys you.",
+          "questions": [
+            {
+              "q": "What is new in Kimi K3.2 Flash?",
+              "a": "It is Moonshot's first Flash-series model, with native image and video processing, a 1 million-token context window, and inference optimised for Chinese AI chips."
+            },
+            {
+              "q": "Which chips?",
+              "a": "Huawei's Ascend 950DT and Alibaba T-Head's Zhenwu 890."
+            },
+            {
+              "q": "What is still missing?",
+              "a": "The model weights and API access are promised in the coming weeks, so for now the speed and cost claims are Moonshot's own."
+            }
+          ],
+          "source_name": "technode.com",
+          "source_url": "https://technode.com/2026/12/22/moonshot-ai-launches-kimi-k3-2-flash-with-support-for-huawei-and-alibaba-chips/",
+          "reading_time": 3,
+          "image": "img/2026-12-23-1.jpg",
+          "image_alt": "Cut-paper plate: three round wafers stacked like coins in cobalt, vermilion and amber, with a small ink chip square on top and a thin ink arrow rising from it.",
+          "image_caption": "Three wafers stacked with a chip on top: the model is tuned for domestic silicon, and that is as much the story as the context window.",
+          "info_image": "img/2026-12-23-1-schematic.jpg",
+          "info_alt": "Schematic: a small ink chip with cobalt pins, an arrow to a stack of three cobalt plates, and an arrow to a vermilion panel holding an amber square.",
+          "info_caption": "Diagram: a chip, a stack of model layers, and the app screen it lands in.",
+          "info_labels": [
+            {
+              "t": "chip",
+              "x": 18,
+              "y": 30
+            },
+            {
+              "t": "model",
+              "x": 50,
+              "y": 22
+            },
+            {
+              "t": "app",
+              "x": 82,
+              "y": 30
+            }
+          ],
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#E8480C",
+            "#F2C200"
+          ]
+        },
+        {
+          "id": "2026-12-23-2",
+          "kind": "AI TIP",
+          "headline": "One Binary That Gives Your Coding Agent Eyes and a Voice",
+          "short": "Agent Media CLI",
+          "deck": "Google open-sourced gemini-api, a single Go binary that lets any agent with shell access call Gemini for images, voiceovers, video, transcripts and PDF analysis, with no SDK code and nothing to install but the file itself.",
+          "lead": "Google released gemini-api (v0.5.0, Apache 2.0), an official open-source command-line tool written as a single Go binary that lets coding agents like Codex, Claude Code and Antigravity use Gemini's multimodal features through plain shell commands.",
+          "ptrs": [
+            "What it does: image, speech, music and video generation write files straight to disk and print only the path, so an agent gets an asset and keeps building. An analyze command pulls information out of long PDFs, screen recordings and YouTube links.",
+            "It is stateless and self-describing, which is the part agents need: commands, flags, request schemas and machine-readable usage are built into the binary, so an agent can inspect what it needs on the fly instead of guessing model IDs or writing throwaway SDK scripts.",
+            "There is a --dry-run flag that validates inputs and prints the resolved HTTP request with credentials redacted, without a network call or reading your keychain, plus JSON or compact TOON output and inline --jq filtering.",
+            "Long jobs can be delegated: start a Gemini managed agent in the background, keep the returned interaction ID, and collect the result later.",
+            "Cost and setup: it needs a Gemini API key from Google AI Studio, stored in your OS keychain (macOS Keychain, Linux Secret Service or Windows Credential Manager) with a config file fallback, and usage is billed by Google through the Gemini API. The binary runs on macOS, Linux and Windows and needs no GPU, because the models run on Google's servers.",
+            "It is explicitly experimental: the repo has 5,436 stars and 69 open issues, and Google does not accept pull requests."
+          ],
+          "why": "This is the cleanest example yet of the pattern worth learning: your agent plans, a cloud model supplies the heavy media, and a thin CLI joins them. For a reel pipeline that means your agent can ask for a title card, a voiceover and a transcript in the same loop it edits the script.",
+          "body": "Google released gemini-api (v0.5.0, Apache 2.0), an official open-source command-line tool written as a single Go binary that lets coding agents like Codex, Claude Code and Antigravity use Gemini's multimodal features through plain shell commands. Image, speech, music and video generation write files straight to disk and print only the path, so an agent gets an asset and keeps building, and an analyze command pulls information out of long PDFs, screen recordings and YouTube links.\n\nThe design is aimed squarely at agents: it is stateless, and commands, flags, request schemas and machine-readable usage are built into the binary, so an agent can inspect what it needs on the fly instead of guessing model IDs or writing throwaway SDK scripts. A --dry-run flag validates inputs and prints the resolved HTTP request with credentials redacted, without a network call or reading your keychain, and output can be JSON or compact TOON with inline --jq filtering. Long jobs can be delegated to a Gemini managed agent in the background, with an interaction ID to collect the result later.\n\nSetup needs a Gemini API key from Google AI Studio, stored in your OS keychain with a config file fallback, and usage is billed by Google through the Gemini API. The binary runs on macOS, Linux and Windows and needs no GPU, because the models run on Google's servers. It is explicitly experimental: the repo has 5,436 stars and 69 open issues, and Google does not accept pull requests.",
+          "plain": "A CLI is a program you run by typing its name in a terminal, and a stateless one forgets everything between runs, so each call has to carry its own instructions. That is exactly what an AI agent wants, because it can call the tool, read the path it returns, and move on without keeping a session alive.",
+          "example": "Install it, run gemini-api auth login, then ask your coding agent to generate three 16:9 title cards into a folder and list the files it wrote. The agent never needs an SDK, only the binary and the paths it prints.",
+          "questions": [
+            {
+              "q": "What is gemini-api?",
+              "a": "An official open-source Google CLI, v0.5.0 under Apache 2.0, a single Go binary that gives shell-capable agents access to Gemini models, media generation, file analysis and managed agents."
+            },
+            {
+              "q": "Does it need a GPU?",
+              "a": "No. It is a client, so the models run on Google's servers and you only need an API key."
+            },
+            {
+              "q": "What is the dry-run flag for?",
+              "a": "It validates inputs and prints the resolved HTTP request with credentials redacted, without making a network call or reading your keychain."
+            }
+          ],
+          "source_name": "github.com/google-gemini",
+          "source_url": "https://github.com/google-gemini/gemini-api-cli",
+          "reading_time": 5,
+          "image": "img/2026-12-23-2.jpg",
+          "image_alt": "Cut-paper plate: one solid cobalt cube with a vermilion picture square, an amber ring and an ink film triangle floating off it on thin ink lines.",
+          "image_caption": "One cube with a picture, a ring and a frame flying off it: one binary, and the media it can produce on demand.",
+          "info_image": "img/2026-12-23-2-schematic.jpg",
+          "info_alt": "Schematic: a cobalt cube, an arrow to three shapes fanned out from it, and an arrow to a stack of paper files with an amber tag.",
+          "info_caption": "Diagram: a single binary, the media it makes, and the files your agent reads back.",
+          "info_labels": [
+            {
+              "t": "one binary",
+              "x": 18,
+              "y": 30
+            },
+            {
+              "t": "media",
+              "x": 50,
+              "y": 22
+            },
+            {
+              "t": "files",
+              "x": 82,
+              "y": 30
+            }
+          ],
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#141412",
+            "#E8480C"
+          ]
+        },
+        {
+          "id": "2026-12-23-3",
+          "kind": "DESIGN",
+          "headline": "Squarespace Swapped Its Logo and Said Almost Nothing",
+          "short": "Silent Rebrand",
+          "deck": "Around 15 December the chain-link S that had been on Squarespace since 2004 was replaced by a plain black square and a heavier wordmark, and a designer on Threads noticed before the company said a word.",
+          "lead": "Squarespace, a company that sells logo tools to millions of small businesses, changed its own logo without an announcement: around 15 December the interlocking chain links on its homepage were replaced by a solid black square, and web designer Allie Gibson spotted it and posted about it on Threads first.",
+          "ptrs": [
+            "A day or so later Squarespace posted a short video captioned meet the new Squarespace, which was the whole announcement, ten days before Christmas, from a brand that used to buy Super Bowl ads.",
+            "What changed: a filled black square exactly as tall as the capital letters, next to the name redrawn in a much heavier grotesque, with thicker strokes, tighter spacing and a taller, denser look.",
+            "The details are in the letters. The old Q had a short diagonal tail crossing the bowl, and the new one has a notch dropping straight below the baseline like a little foot; the S ends in flat horizontal cuts, and the A has its tops sliced off flat. The colour did not move: still black on white or white on black.",
+            "What went missing matters more. The double S made of two linked chain shapes had been on the brand since 2004, when it appeared in lime green beside the tagline smarter web publishing; the links stood for hyperlinks and the negative space hid two S's. New York studio DIA thickened it in 2018 and kept the shape.",
+            "The app icon and favicon explain why the square exists: a white square inside a black rounded square reads instantly at 32 pixels in a browser tab, where the old chain symbol turned into a grey scribble. The new favicon files sit in a folder named forma on Squarespace's servers.",
+            "The critique is that a plain black square is about the least ownable shape available, since it is the stop button on every player and the bullet in half the slide decks on earth, and it lands close to Square's logo from Block; one art director commented @square u up under the post."
+          ],
+          "why": "This is a live case study in the trade you will make constantly: simplify a mark so it survives at 32 pixels, and risk losing the thing that made it yours. Read the whole piece before you copy the move, then look at your own avatar at tab size and decide what you are willing to give up.",
+          "body": "Squarespace, a company that sells logo tools to millions of small businesses, changed its own logo without an announcement. Around 15 December the interlocking chain links on its homepage were replaced by a solid black square, and web designer Allie Gibson spotted the swap and posted about it on Threads before the company said anything; a day or so later Squarespace posted a short video captioned meet the new Squarespace, which was the whole announcement.\n\nThe new lockup is a filled black square exactly as tall as the capital letters, next to the name redrawn in a much heavier grotesque with thicker strokes, tighter spacing and a denser look. The details live in the letters: the old Q had a short diagonal tail crossing the bowl, the new one has a notch dropping straight below the baseline like a little foot, the S ends in flat horizontal cuts and the A has its tops sliced off flat. The colour did not move, still black on white or white on black.\n\nWhat went missing matters more. The double S of two linked chain shapes had been on the brand since 2004, when it appeared in lime green beside the tagline smarter web publishing, and the links stood for hyperlinks with two S's hidden in the negative space; New York studio DIA thickened it in 2018 and kept the shape. The app icon and favicon explain the square, because a white square inside a black rounded square reads instantly at 32 pixels where the old chain symbol turned into a grey scribble. The critique is that a plain black square is about the least ownable shape available, and it sits close to Square's logo from Block.",
+          "plain": "A wordmark is the name of a brand drawn as a logo, and a symbol is the shape that stands for it when the name is not there, like the little icon in a browser tab. Making a symbol simpler makes it readable when it is tiny, but a shape that is too simple stops being recognisable as yours.",
+          "example": "Shrink your own logo or channel avatar to 32 by 32 pixels and look at it on a phone. If you cannot tell what it is, you have found the problem the square was trying to solve, and you can solve it without losing your shape.",
+          "questions": [
+            {
+              "q": "What replaced the chain links?",
+              "a": "A solid black square, sized to the height of the capital letters, next to a heavier redrawn wordmark, still in black and white."
+            },
+            {
+              "q": "Why a square?",
+              "a": "Because the app icon and favicon, a white square inside a black rounded square, stay readable at 32 pixels, where the old chain symbol turned into a grey scribble."
+            },
+            {
+              "q": "What is the criticism?",
+              "a": "That a plain black square is barely ownable, since it is the stop button and the bullet point everywhere, and it sits close to Square's logo."
+            }
+          ],
+          "source_name": "1000logos.net",
+          "source_url": "https://1000logos.net/news/squarespace-swapped-its-chain-links-for-a-black-square-and-told-nobody/",
+          "reading_time": 4,
+          "image": "img/2026-12-23-3.jpg",
+          "image_alt": "Cut-paper plate: two interlocking paper rings in cobalt and vermilion on the left, a thin amber arrow, and a plain solid ink-black square on the right.",
+          "image_caption": "Two linked rings becoming one plain square: the old mark carried a meaning, and the new one is legible at any size.",
+          "info_image": "img/2026-12-23-3-schematic.jpg",
+          "info_alt": "Schematic: a crowded cluster of many small coloured marks, an arrow to one plain solid black square, and an arrow to a tiny square outline.",
+          "info_caption": "Diagram: a crowded old mark, one plain square, and the size it has to work at.",
+          "info_labels": [
+            {
+              "t": "many marks",
+              "x": 18,
+              "y": 30
+            },
+            {
+              "t": "one square",
+              "x": 50,
+              "y": 22
+            },
+            {
+              "t": "32 pixels",
+              "x": 82,
+              "y": 30
+            }
+          ],
+          "accent": "#141412",
+          "accents": [
+            "#141412",
+            "#2B4BE0",
+            "#E8480C"
+          ]
+        },
+        {
+          "id": "2026-12-23-4",
+          "kind": "ON SCREEN",
+          "headline": "Disney Chose the Medium Shot by Shot",
+          "short": "Medium Per Shot",
+          "deck": "For its first theatrical short in five years, Disney built a pipeline where hand-drawn and CG artists work side by side and the medium is picked per shot, so one frame can be pencil, the next CG, the next watercolour.",
+          "lead": "Lilo & Scratch, Disney's first theatrical short in five years, is written and directed by Fawn Veerasunthorn and Malcon Pierce and is playing in front of Hexed, and its production built a pipeline where hand-drawn and CG artists work on the same film.",
+          "ptrs": [
+            "The decision that matters is where the medium gets chosen: not at the start of the project but shot by shot, with the team able to say this part should be hand-drawn, this should be CG, and that should be watercolour, then building a pipeline that supports the choice.",
+            "The goal was continuity with 2002's Lilo & Stitch, which both directors cite as the film that got them into animation, so the short had to feel like it belonged beside it.",
+            "Scratch, a mischievous kitten adopted by Lilo, gave the team a new character vocabulary built to complement Stitch's design language, and the working question was what is the weirder, wackier version of this beat.",
+            "Old characters got new gags too, including an eject button nose that lets Lilo reach inside Stitch's stomach to remove ingested family members.",
+            "The mix is visible in motion: when Disney showed stills at Annecy in June, the audience gasped as the 2D drawings in the image began to rotate.",
+            "The wider context: Disney's chief creative officer Jared Bush has said the studio's current house style has likely come to an end, at least for now, which makes a short that switches mediums a test case rather than a one-off."
+          ],
+          "why": "Choosing the medium per shot instead of per project is the most useful production idea here, because it kills the false choice between clean and handmade. In a reel, that means one beat can be a screen recording, the next a drawn diagram, the next a filmed object, and the edit decides rather than the tool.",
+          "body": "Lilo & Scratch, Disney's first theatrical short in five years, is written and directed by Fawn Veerasunthorn and Malcon Pierce, produced by Nathan Curtis, and playing in front of Hexed. Its production built a pipeline where hand-drawn and CG artists work on the same film, and the medium gets chosen shot by shot rather than fixed at the start.\n\nThat is the decision worth studying: the team wanted to be able to say this part should be hand-drawn, this should be CG, and that should be watercolour, and then build a pipeline that supports the choice, while keeping the short close enough to 2002's Lilo & Stitch that both directors, who cite it as the film that got them into animation, felt it belonged beside it. Scratch, a mischievous kitten adopted by Lilo, gave them a new character vocabulary built to complement Stitch's design language, and the working question was what is the weirder, wackier version of this beat, which also produced an eject button nose gag for Stitch.\n\nThe mix is visible in motion rather than in stills: when Disney showed the first public look at Annecy in June, the audience gasped as the 2D drawings in the image began to rotate. The wider context is that Disney's chief creative officer Jared Bush has said the studio's current house style has likely come to an end, at least for now, which makes a short that switches mediums a test case rather than a one-off.",
+          "plain": "Hand-drawn animation is drawn frame by frame, and CG animation is built and animated in a 3D program, so the two normally live in separate productions. Choosing per shot means one scene can be drawn and the next modelled, and the film is edited so the change feels like a choice rather than a mistake.",
+          "example": "Take a thirty-second reel you have already made and replace one beat with a different medium, a hand-drawn arrow instead of a text overlay, or a filmed object instead of a stock clip, then watch whether the switch reads as intentional.",
+          "questions": [
+            {
+              "q": "Who directed Lilo & Scratch?",
+              "a": "Fawn Veerasunthorn and Malcon Pierce, with Nathan Curtis producing, and it plays in front of Hexed."
+            },
+            {
+              "q": "What is new about the pipeline?",
+              "a": "Hand-drawn and CG artists work alongside each other, with the medium chosen shot by shot rather than fixed for the whole film."
+            },
+            {
+              "q": "Why does the mix matter beyond this short?",
+              "a": "Because Disney's chief creative officer has said the studio's current house style has likely come to an end for now, so a short that switches mediums tests what comes next."
+            }
+          ],
+          "source_name": "cartoonbrew.com",
+          "source_url": "https://www.cartoonbrew.com/shorts/lilo-scratch-malcon-pierce-interview-2d-cg-pipeline-270830.html",
+          "reading_time": 4,
+          "image": "img/2026-12-23-4.jpg",
+          "image_alt": "Cut-paper plate: one wide rectangle split into three panels by torn seams, showing ink line work, a saturated amber wash and a loose cobalt watercolour blot.",
+          "image_caption": "Pencil line, amber wash and watercolour blot in one frame: three media, chosen per panel, held together by a single border.",
+          "info_image": "img/2026-12-23-4-schematic.jpg",
+          "info_alt": "Schematic: a plain ink frame, an arrow to the same frame split into three strips of line work, amber wash and cobalt watercolour, and an arrow to a filled vermilion frame holding all three.",
+          "info_caption": "Diagram: one frame, split into three media, reassembled into a single film.",
+          "info_labels": [
+            {
+              "t": "one frame",
+              "x": 18,
+              "y": 30
+            },
+            {
+              "t": "three media",
+              "x": 50,
+              "y": 22
+            },
+            {
+              "t": "one film",
+              "x": 82,
+              "y": 30
+            }
+          ],
+          "accent": "#F2C200",
+          "accents": [
+            "#F2C200",
+            "#2B4BE0",
+            "#141412"
+          ]
+        },
+        {
+          "id": "2026-12-23-5",
+          "kind": "TRY THIS",
+          "headline": "Pick the Medium Beat by Beat",
+          "short": "Medium Per Beat",
+          "deck": "The short's best production idea scales down to a phone: stop choosing one look for the whole thing, and choose a medium for each beat of what you are making.",
+          "lead": "The interesting decision in Lilo & Scratch is not that it mixes hand-drawn and CG, it is where the choice happens: shot by shot, with the team asking what each moment needs rather than what the project is.",
+          "ptrs": [
+            "Step one: break the thing you are making into beats and write one line per beat, so the decision is made about a moment rather than the whole piece.",
+            "Step two: next to each line, name the medium that carries it best, a screen recording, a drawn diagram, a filmed object, a stock clip, a still photo.",
+            "Step three: cap the number of media at three, because the short works as a mix rather than a collage and the viewer still needs to read it as one thing.",
+            "Step four: keep one constant across all of them, a border, a colour or a font, which is the job the character designs do in the short.",
+            "Step five: watch it once at normal speed and cut any switch that reads as an accident rather than a choice."
+          ],
+          "why": "This kills the two habits that make student work look flat: picking one tool for everything because it is comfortable, and mixing everything because it feels creative. Per-beat decisions with one constant give you range without chaos.",
+          "body": "The interesting decision in Lilo & Scratch is not that it mixes hand-drawn and CG, it is where the choice happens: shot by shot, with the team asking what each moment needs rather than what the project is.\n\nThat scales down to a phone. Break what you are making into beats, write one line per beat, and next to each line name the medium that carries it best: a screen recording, a drawn diagram, a filmed object, a stock clip, a still photo. Cap the number of media at three, because the short works as a mix rather than a collage, and keep one constant across all of them, a border, a colour or a font, which is the job the character designs do in the film.\n\nThen watch it once at normal speed and cut any switch that reads as an accident rather than a choice. Per-beat decisions with one constant give you range without chaos.",
+          "plain": "A beat is one small moment in a piece, like a single line in a reel or one panel in a carousel. Deciding the medium per beat means asking what each moment needs, instead of forcing every moment through the same tool.",
+          "example": "Take your last reel and label each beat with the medium you actually used, then replace the two weakest with a different medium and see if the piece reads faster.",
+          "questions": [
+            {
+              "q": "Why cap it at three media?",
+              "a": "Because the goal is a mix that still reads as one piece, and more than three starts to feel like a collage."
+            },
+            {
+              "q": "What holds it together?",
+              "a": "One constant, such as a border, a colour or a typeface, which does the job the character designs do in the short."
+            },
+            {
+              "q": "How do you judge a switch?",
+              "a": "Watch at normal speed and cut any switch that reads as an accident rather than a choice."
+            }
+          ],
+          "source_name": "-",
+          "source_url": "-",
+          "reading_time": 3,
+          "image": "img/2026-12-23-5.jpg",
+          "image_alt": "Cut-paper plate: five round dots along a line, each connected upward to a different simple medium shape, a drawn square, a flat circle, an amber patch, a cobalt spiral and an ink triangle.",
+          "image_caption": "Five beats, five different media hanging off them: the choice is made per beat, and the line keeps them one piece.",
+          "info_image": "",
+          "info_alt": "",
+          "info_caption": "",
+          "info_labels": [],
+          "accent": "#2B4BE0",
+          "accents": [
+            "#2B4BE0",
+            "#F2C200",
+            "#E8480C"
+          ]
+        }
+      ]
+    },
+    {
       "number": 66,
       "date": "2026-12-22",
       "items": [
