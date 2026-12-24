@@ -2,6 +2,329 @@
   "paper": "The Daily Draft",
   "issues": [
     {
+      "number": 68,
+      "date": "2026-12-24",
+      "items": [
+        {
+          "id": "2026-12-24-1",
+          "kind": "AI TIP",
+          "headline": "One Port for Every Model on Your Machine",
+          "short": "NeuralSplice 1.0",
+          "deck": "NeuralSplice 1.0 is an open-source switchboard that sits above 20+ local inference engines, gives them one OpenAI-compatible port, and steers your model with a tiny controller that decides in 0.4 microseconds.",
+          "lead": "Joshua Warren released NeuralSplice 1.0 on December 20 under Apache-2.0: an inference compositor that sits above 20+ unmodified local engines and exposes one OpenAI-compatible port on :18092.",
+          "ptrs": [
+            "The pieces you already run stay untouched. llama.cpp, vLLM, SGLang, MLX, Ollama, LM Studio and a dozen more get discovered and coordinated behind that single port.",
+            "The trick is a small controller inside the generation loop. Neural Reflex runs on the CPU in L1 cache, decides how many draft tokens to guess in 0.4 microseconds, and needs zero extra VRAM and no separate draft model.",
+            "Warren's own numbers: 22.4% faster decode on an RTX 5090 with Qwen3-14B, 1.45x on an RTX 5060 Ti with a 4B model, 1.14x on an M1 Max. The large model still verifies every token, so the answers do not change.",
+            "A second tier hands the same decisions to the Apple Neural Engine, reaching 260 tok/s on an M6, or 2.16x plain MLX. That tier is Apple-only until Warren gets other NPUs in his lab to test on.",
+            "The third tier is the strange one: live KV cache handoff between engines mid-request. A 64K-token session moves from CUDA llama.cpp to MLX on an M1 Max in 47.48 seconds instead of 339.90, a 7.16x saving, and it needs engine authors to adopt the OECP-1 wire contract.",
+            "The rollback path is proved in Lean 4 and model-checked in TLA+, which matters because batched speculative decoding normally drifts from serial output: unmodified llama.cpp matched serial greedy on only 1 to 4 of 36 rows.",
+            "These are the author's measurements, published with a 22-page paper and the code, not an independent benchmark."
+          ],
+          "why": "On a 16GB laptop with a 6GB 4050, the interesting part is the first tier: it runs on the CPU side, needs no extra VRAM, and does not care which card you own. A 4B model at Q4 is already the sweet spot for 6GB, and Warren's 1.45x figure came from exactly that shape of setup on a newer card. Treat it as an experiment, not an upgrade.",
+          "body": "Joshua Warren released NeuralSplice 1.0 on December 20 under Apache-2.0, an inference compositor that sits above 20+ unmodified local engines and exposes one OpenAI-compatible port on :18092. llama.cpp, vLLM, SGLang, MLX, Ollama, LM Studio and a dozen more get discovered and coordinated behind that single port, with no engine changes.\n\nThe controller is the idea. Neural Reflex runs on the CPU inside L1 cache and decides how many tokens to guess per round in 0.4 microseconds, with zero extra VRAM and no separate draft model, while the large model still verifies every token so the answers do not change. Warren's own measurements: 22.4% faster decode on an RTX 5090 with Qwen3-14B, 1.45x on an RTX 5060 Ti with a 4B model, 1.14x on an M1 Max. On Apple Silicon a second tier hands the same decisions to the Neural Engine, reaching 260 tok/s on an M6, though that tier is Apple-only until Warren has other NPUs to test on.\n\nThe third tier is the strange one: live KV cache handoff between engines mid-request, moving a 64K-token session from CUDA llama.cpp to MLX on an M1 Max in 47.48 seconds instead of 339.90, a 7.16x saving, if engine authors adopt the OECP-1 wire contract. The rollback path is proved in Lean 4 and model-checked in TLA+, which matters because batched speculative decoding normally drifts from serial output. These are the author's numbers, published with a 22-page paper and the code, not an independent benchmark.",
+          "plain": "An inference engine is the program that actually runs a model and produces tokens. A compositor is a layer above several of them that decides who handles what, the way a switchboard routes calls instead of you dialling every line yourself.",
+          "example": "Install it in a venv, run splice up, and see which engines it finds on your machine. Then point one OpenAI-compatible client at http://127.0.0.1:18092/v1 and compare tokens per second with your usual setup on the same prompt.",
+          "questions": [
+            {
+              "q": "What does NeuralSplice actually do?",
+              "a": "It puts 20+ local inference engines behind one OpenAI-compatible port on :18092 and adds a small CPU-side controller that tunes speculative decoding while your model keeps verifying every token."
+            },
+            {
+              "q": "Does it need more VRAM?",
+              "a": "Not for the controller. Neural Reflex runs on the CPU in L1 cache with zero extra VRAM and no separate draft model."
+            },
+            {
+              "q": "Whose numbers are these?",
+              "a": "All Warren's. The speedups come from his own matched measurements across Apple Silicon, Blackwell and Ampere hardware, published with a 22-page paper and the Apache-2.0 code."
+            }
+          ],
+          "source_name": "joshuawarren.com",
+          "source_url": "https://joshuawarren.com/blog/neuralsplice-1-0/",
+          "image": "img/2026-12-24-2.jpg",
+          "image_alt": "Cut-paper plate: a cobalt cube, a vermilion cylinder and an amber disc, each linked by a thin ink line into one tall vermilion column, with a single ink arrow leaving it to the right.",
+          "image_caption": "Three different engines, one column, one way out: the compositor is the column.",
+          "info_image": "img/2026-12-24-2-schematic.jpg",
+          "info_alt": "Schematic: an amber dot inside an ink square outline, an arrow to a large cobalt block, an arrow to a row of five ink tokens with speed lines.",
+          "info_caption": "Diagram: a CPU-side controller inside the loop, the engine doing the work, and tokens coming out faster.",
+          "info_labels": [
+            {
+              "t": "cpu controller",
+              "x": 15,
+              "y": 45
+            },
+            {
+              "t": "engine",
+              "x": 48,
+              "y": 30
+            },
+            {
+              "t": "faster tokens",
+              "x": 80,
+              "y": 45
+            }
+          ],
+          "accents": [
+            "#E8480C",
+            "#2B4BE0",
+            "#F2C200"
+          ],
+          "accent": "#E8480C",
+          "reading_time": 3
+        },
+        {
+          "id": "2026-12-24-2",
+          "kind": "DESIGN",
+          "headline": "AWS Rebuilt Itself From Its Own Bricks",
+          "short": "AWS Tiles",
+          "deck": "Koto's new AWS identity takes the pieces AWS already owned, squares of colour and big type, and turns them into a modular system that debuted at re:Invent in November.",
+          "lead": "Koto has published the AWS rebrand it launched at re:Invent in November 2026: the building blocks AWS already owned, squared off and saturated, rebuilt into a modular system under the line \"There's a builder in everyone.\"",
+          "ptrs": [
+            "The strategy moved the story from infrastructure to people. Twenty years of quiet utility became a brand about the drive to build, which is a bigger change than any logo.",
+            "The logo barely moved. Everything around it did: saturated square tiles, large-scale typography, motion and illustration, all pulled from AWS's existing visual vocabulary.",
+            "The tiles are the system. They stack into staircases, cascade across billboards and keynotes, and fill the Sphere in Las Vegas for the launch.",
+            "Koto built a custom internal tool so AWS teams can mix tiles, type and colour themselves without breaking the rules. That is the part most rebrands skip, and the part that decides whether a system survives year two.",
+            "It shipped on the loud surfaces (the Sphere, rooftop billboards, the re:Invent stage) and the practical ones (product pages, dashboards, badges, signage) with the same character.",
+            "Copy does as much work as the tiles: \"Start here.\", \"Brick by brick\", \"Ask what if?\", \"Do. Doing. Done.\""
+          ],
+          "why": "A system that a hundred internal teams can use without wrecking it is the only kind that survives, and the custom mixing tool is the mechanism. If you make things for clients, that is the deliverable to copy: not the look, but the rules plus a way to play inside them.",
+          "body": "Koto has published the AWS rebrand it launched at re:Invent in November 2026: the building blocks AWS already owned, squared off and saturated, rebuilt into a modular system under the line \"There's a builder in everyone.\"\n\nThe strategy moved the story from infrastructure to people, which is a bigger change than any logo. The logo barely moved; everything around it did. Saturated square tiles, large-scale typography, motion and illustration were pulled from AWS's existing visual vocabulary and turned into a system that stacks into staircases, cascades across billboards and keynotes, and fills the Sphere in Las Vegas for the launch.\n\nKoto also built a custom internal tool so AWS teams can mix tiles, type and colour themselves without breaking the rules, which is the part most rebrands skip and the part that decides whether a system survives year two. It shipped on the loud surfaces and the practical ones, product pages, dashboards, badges and signage, with copy doing the heavy lifting: \"Start here.\", \"Brick by brick\", \"Ask what if?\", \"Do. Doing. Done.\"",
+          "plain": "A modular identity is a brand built from parts, a set of tiles, shapes and type rules, that people inside the company can rearrange. It stays recognisable because the parts and the rules are fixed, not because every layout looks the same.",
+          "example": "Take one shape you already use everywhere, a square thumbnail or a corner bracket, and write down three rules for it: what colours it can take, how big it can get, and what it may never touch. Then build one page using only that.",
+          "questions": [
+            {
+              "q": "Who did the work?",
+              "a": "Koto, the studio with offices in Los Angeles, New York, London, Berlin and Sydney."
+            },
+            {
+              "q": "What actually changed?",
+              "a": "The strategy moved from infrastructure to human drive, and the identity became a modular system of saturated square tiles and large type built from AWS's existing building blocks."
+            },
+            {
+              "q": "Why does the internal tool matter?",
+              "a": "Because a system only holds if the teams using it can make new work inside the rules, quickly, without a designer in the room."
+            }
+          ],
+          "source_name": "koto.com",
+          "source_url": "https://koto.com/projects/aws",
+          "image": "img/2026-12-24-3.jpg",
+          "image_alt": "Cut-paper plate: a stepped staircase of square tiles in vermilion, cobalt, amber, ink and bare white, rising from left to right.",
+          "image_caption": "The staircase that ran under AWS's \"Start here.\" billboards, rebuilt as paper: one tile, repeated, doing the whole job.",
+          "info_image": "img/2026-12-24-3-schematic.jpg",
+          "info_alt": "Schematic: one vermilion tile, an arrow to a grid of eight coloured tiles, an arrow to a wide rectangle filled edge to edge with a mosaic of small tiles.",
+          "info_caption": "Diagram: one tile, a grid of them, and the same grid stretched across a billboard.",
+          "info_labels": [
+            {
+              "t": "one tile",
+              "x": 15,
+              "y": 50
+            },
+            {
+              "t": "grid",
+              "x": 47,
+              "y": 32
+            },
+            {
+              "t": "billboard",
+              "x": 82,
+              "y": 50
+            }
+          ],
+          "accents": [
+            "#E8480C",
+            "#2B4BE0",
+            "#F2C200"
+          ],
+          "accent": "#2B4BE0",
+          "reading_time": 3
+        },
+        {
+          "id": "2026-12-24-3",
+          "kind": "ON SCREEN",
+          "headline": "The Sky Is a Cemetery, and the Lines Are Drawn by Algorithm",
+          "short": "Ghost's Sky",
+          "deck": "In Shingo Natsume's first original feature, everyone becomes a star when they die. CG visual programmer Kezzardrix explains how he draws the lines between them.",
+          "lead": "A new clip from ghost – end of night shows Neekei standing against a sky that keeps the dead. In an interview on the film's site, CG visual programmer Kezzardrix explained how he built the constellations.",
+          "ptrs": [
+            "The premise: in the near future everyone becomes a star when they die, and the virtual Starry Sky keeps their memories and the record of their lives.",
+            "Neekei takes charge of that sky at an observatory at 15, and meets Mass, a man mourning his family. Mayu Hotta and Issey Takahashi voice them.",
+            "Natsume wanted the constellations to reflect the communities people belonged to in life, so Kezzardrix used an algorithm that grows spiderweb-like networks to animate the lines between the stars.",
+            "At Busan the director likened the sky to a cemetery: every person a point of light, visible to anyone who looks up.",
+            "Emotions appear as flowers. They add colour until there are too many, then they pollute the sky and strain the system, and a ghost is the being that clears them.",
+            "No two flowers repeat, even in scenes with hundreds, and parts of the sky move at random, so running the same process twice could give a different sky.",
+            "The split is deliberate: CG for the sky and the art festival, hand-drawn for every car and truck, according to producer Yuichiro Fukushi.",
+            "It is Kezzardrix's third collaboration with Natsume, after Sonny Boy and The Tatami Time Machine Blues. He describes the director's briefs as riddles, and answers them with tests."
+          ],
+          "why": "Randomness is usually the enemy in animation, because you have to reproduce the frame exactly. Natsume asked for it on purpose, and got a sky that cannot be rebuilt the same way twice. That is a rare permission, and it is why the sky reads as alive rather than painted.",
+          "body": "A new clip from ghost – end of night shows Neekei standing against a sky that keeps the dead, and CG visual programmer Kezzardrix explained on the film's site how he built the constellations. In this near future everyone becomes a star when they die, and the virtual Starry Sky keeps their memories and the record of their lives. Neekei takes charge of that sky at an observatory at 15 and meets Mass, a man mourning his family; Mayu Hotta and Issey Takahashi voice them.\n\nNatsume wanted the constellations to reflect the communities people belonged to in life, so Kezzardrix used an algorithm that grows spiderweb-like networks to animate the lines between stars. At Busan the director likened the sky to a cemetery: every person a point of light, visible to anyone who looks up. Emotions take the form of flowers, adding colour until there are too many, at which point they pollute the sky and strain the system, and a ghost is the being that clears them. No two flowers repeat, even in scenes with hundreds, and parts of the sky move at random, so the same process run twice could give a different sky.\n\nThe split is deliberate: CG for the sky and the art festival, hand-drawn for every car and truck, according to producer Yuichiro Fukushi. It is Kezzardrix's third collaboration with Natsume, after Sonny Boy and The Tatami Time Machine Blues, and he describes the director's briefs as riddles, answered with tests rather than arguments.",
+          "plain": "A CG visual programmer writes the code that generates effects an animator would otherwise draw by hand. A constellation is a pattern people agreed to see in scattered stars, so building one by algorithm means letting a network decide which points belong together.",
+          "example": "Draw the people you actually talk to as dots on paper, then connect only the pairs who know each other. The shape you get is a constellation of a community, and it will not look like anyone else's.",
+          "questions": [
+            {
+              "q": "When does it open?",
+              "a": "In Japan on February 11, 2027. It is animated by MADHOUSE and is Natsume's first original feature as writer and director."
+            },
+            {
+              "q": "Why do the constellations move like spiderwebs?",
+              "a": "Because Kezzardrix used an algorithm that builds networks, so the lines between stars animate as a web rather than as fixed drawings."
+            },
+            {
+              "q": "What is a ghost in the film?",
+              "a": "A being that clears the flowers out of the sky, wiping out human emotions that have piled up and started to pollute it."
+            }
+          ],
+          "source_name": "anihk.com",
+          "source_url": "https://anihk.com/en/news/ghost-end-of-night-kezzardrix-constellations",
+          "image": "img/2026-12-24-4.jpg",
+          "image_alt": "Cut-paper plate: a web of ink dots and thin lines across white, with three amber paper flowers and larger cobalt and vermilion nodes.",
+          "image_caption": "Points, lines, and flowers that pollute the sky: the constellations were grown by algorithm, not drawn star by star.",
+          "info_image": "img/2026-12-24-4-schematic.jpg",
+          "info_alt": "Schematic: five loose ink dots, an arrow to the same dots joined by thin lines into a web, an arrow to one shape filled with amber and cobalt paper.",
+          "info_caption": "Diagram: scattered points, a network grown between them, and the constellation they resolve into.",
+          "info_labels": [
+            {
+              "t": "points",
+              "x": 15,
+              "y": 50
+            },
+            {
+              "t": "web",
+              "x": 47,
+              "y": 30
+            },
+            {
+              "t": "shape",
+              "x": 80,
+              "y": 50
+            }
+          ],
+          "accents": [
+            "#E8480C",
+            "#2B4BE0",
+            "#F2C200"
+          ],
+          "accent": "#2B4BE0",
+          "reading_time": 3
+        },
+        {
+          "id": "2026-12-24-4",
+          "kind": "AI NEWS",
+          "headline": "Five Models Thinking at Once, One Answer Out",
+          "short": "Laser Blue",
+          "deck": "Fortytwo's Laser Blue wraps a swarm of reasoning paths around DeepSeek V4.1 Flash and claims up to 90% fewer tokens per solved task, and it tops Fortytwo's own GPU-kernel charts.",
+          "lead": "Fortytwo launched Laser Blue on December 23, its first general-purpose model: a swarm inference adapter wrapped around DeepSeek V4.1 Flash 1214, with the base weights left untouched.",
+          "ptrs": [
+            "The idea is to catch a bad path early. The adapter samples several reasoning routes during generation and judges whether the reasoning is working before the answer is finished. CTO Vlad Larin says catching a single mistake early can save thousands of tokens.",
+            "Across more than 100 end-to-end software tasks, checked by each project's own tests, Fortytwo reports up to 90% fewer tokens per successful change than the base model, which it calls up to 10x token efficiency.",
+            "In goal mode on KernelBench CUDA it scored 1.00 on the normalised scale at an estimated $4.61 per task. Claude Sonnet 5.5 scored 0.675 at $68.16, and Gemini 4 Neon 0.770 at $120.50.",
+            "On KernelBench Mega's Kimi-Linear Decode workload, goal mode reported a 36.83x speedup at $4.79 per task, against Gemini 4 Neon's 36.66x at $65.44.",
+            "Read the comparison carefully. Fortytwo refined its own results over several rounds and compared them with published frontier scores that got no such rounds, on a two-million-token budget, on GPU kernel tasks only.",
+            "Standard mode, without that refinement, scored 0.649 at $0.67. The gap between standard and goal mode is the price of the extra work, and it is the honest number for one cheap attempt.",
+            "Access is an OpenAI-compatible API plus on-premises deployment for companies that want the hardware in their own building.",
+            "CEO Ivan Nikitin's argument is about who gets to do research at all: some of the most capable models ship with those abilities held back, while the labs that built them keep using them."
+          ],
+          "why": "The useful idea is cheaper reasoning, not a better model: judge the path while it runs instead of paying to finish a wrong one. If the API prices hold anywhere near these numbers, the thing to test is your own task, not the leaderboard, because the win shows up where models tend to wander.",
+          "body": "Fortytwo launched Laser Blue on December 23, its first general-purpose model: a swarm inference adapter wrapped around DeepSeek V4.1 Flash 1214, with the base weights left untouched. The adapter samples several reasoning routes during generation and judges whether the reasoning is working before the answer is finished, which CTO Vlad Larin says can save thousands of tokens by catching a single mistake early.\n\nAcross more than 100 end-to-end software tasks, checked by each project's own tests, Fortytwo reports up to 90% fewer tokens per successful change than the base model, which it calls up to 10x token efficiency. In goal mode on KernelBench CUDA it scored 1.00 on the normalised scale at an estimated $4.61 per task, against Claude Sonnet 5.5 at 0.675 for $68.16 and Gemini 4 Neon at 0.770 for $120.50. On KernelBench Mega's Kimi-Linear Decode workload, goal mode reported a 36.83x speedup at $4.79 per task against Gemini 4 Neon's 36.66x at $65.44.\n\nRead the comparison carefully. Fortytwo refined its own results over several rounds and compared them with published frontier scores that got no such rounds, on a two-million-token budget, on GPU kernel tasks only. Standard mode, without the refinement, scored 0.649 at $0.67, and that gap is the price of the extra work. Access is an OpenAI-compatible API plus on-premises deployment, and CEO Ivan Nikitin's argument is about who gets to do research at all: some of the most capable models ship with those abilities held back while the labs keep using them.",
+          "plain": "Swarm inference means running several possible lines of reasoning at once and merging them, instead of committing to the first one. Token efficiency is how much work you get per unit of billed text, so fewer tokens for the same finished task means a smaller bill.",
+          "example": "Take a coding task you have already solved and run it twice through the API, once in standard mode and once in goal mode, then compare the tokens billed and whether the tests pass. That tells you more than any benchmark chart.",
+          "questions": [
+            {
+              "q": "What is Laser Blue built on?",
+              "a": "DeepSeek V4.1 Flash 1214, with Fortytwo's swarm inference adapter added and the underlying weights unchanged."
+            },
+            {
+              "q": "Are the benchmark wins independent?",
+              "a": "No. They are Fortytwo's own comparison, with its own results refined over several rounds and the frontier models judged on published scores."
+            },
+            {
+              "q": "What does it cost?",
+              "a": "Fortytwo estimates under $5 per task in goal mode, and about 90% less than Claude Sonnet 5.5 on the CUDA benchmark."
+            }
+          ],
+          "source_name": "unite.ai",
+          "source_url": "https://www.unite.ai/fortytwo-launches-laser-blue-gpu-optimization-token-efficiency/",
+          "image": "img/2026-12-24-1.jpg",
+          "image_alt": "Cut-paper plate: five ink-black cubes arranged in a ring, each linked by a thin ink line to one large amber cube at the centre.",
+          "image_caption": "Many paths, one answer in the middle: the swarm runs in parallel, and the merge is the product.",
+          "info_image": "img/2026-12-24-1-schematic.jpg",
+          "info_alt": "Schematic: three cobalt blocks in a row, three thin ink arrows converging into one vermilion bar, then an arrow to a single amber square.",
+          "info_caption": "Diagram: several reasoning paths, merged into one judgement, and a single answer out.",
+          "info_labels": [
+            {
+              "t": "paths",
+              "x": 15,
+              "y": 50
+            },
+            {
+              "t": "merge",
+              "x": 47,
+              "y": 32
+            },
+            {
+              "t": "answer",
+              "x": 82,
+              "y": 50
+            }
+          ],
+          "accents": [
+            "#F2C200",
+            "#E8480C",
+            "#2B4BE0"
+          ],
+          "accent": "#F2C200",
+          "reading_time": 3
+        },
+        {
+          "id": "2026-12-24-5",
+          "kind": "TRY THIS",
+          "headline": "Make One Tile, Then Repeat It",
+          "short": "One Tile",
+          "deck": "Koto gave AWS a grid of tiles and a tool to mix them. Kezzardrix grew constellations from a network algorithm. Same move: build one piece, then let it repeat.",
+          "lead": "Two of this week's stories are the same trick in different clothes. One small piece, repeated by rule, beats a hundred bespoke decisions.",
+          "ptrs": [
+            "Koto's AWS system is a set of square tiles plus rules for colour, size and type, and a tool that lets teams mix them without breaking the system.",
+            "Kezzardrix's constellations come from an algorithm that grows a network between fixed points, so the lines follow a rule instead of being drawn one at a time.",
+            "Both get variety from repetition, not from invention. The tile changes colour, the web changes shape, the system holds.",
+            "The rule is what makes it yours. A grid you can describe in one sentence will survive being used by other people, and a look you cannot describe will not.",
+            "Start with one tile and three rules: what it can become, how big it may get, and what it must never touch.",
+            "Then test it the way Koto did, by letting someone else make something with it and seeing what breaks."
+          ],
+          "why": "You make reels, decks and posts on a schedule, and every one of them starts from a blank page. One tile plus three rules turns that into a five-minute job and makes a month of work look like one body of work.",
+          "body": "Two of this week's stories are the same trick in different clothes: one small piece, repeated by rule, beats a hundred bespoke decisions. Koto's AWS identity is a set of square tiles plus rules for colour, size and type, with a tool that lets internal teams mix them without breaking the system. Kezzardrix's constellations come from an algorithm that grows a network between fixed points, so the lines follow a rule instead of being drawn one at a time.\n\nBoth get variety from repetition rather than invention. The tile changes colour, the web changes shape, the system holds. The rule is what makes it yours: a grid you can describe in one sentence survives being used by other people, and a look you cannot describe will not. Start with one tile and three rules, what it can become, how big it may get, and what it must never touch, then test it the way Koto did, by letting someone else make something with it and seeing what breaks.",
+          "plain": "A tile here means one repeatable piece of design, a square, a shape, a corner mark, that you can reuse at different sizes and colours. Repeating it by rule is how a system stays consistent without you redesigning it every time.",
+          "example": "Pick one tile for your next five posts, fix its three rules, and build all five from that tile only. If the fifth still looks like the first, the system works.",
+          "questions": [
+            {
+              "q": "Why one tile and not a whole kit?",
+              "a": "Because a single piece with clear rules is easier to keep consistent, and it still produces variety through colour, scale and rotation."
+            },
+            {
+              "q": "How do I know the rules are right?",
+              "a": "Give the tile to someone else and see what they make. If their work still reads as yours, the rules hold."
+            },
+            {
+              "q": "What about the algorithm version?",
+              "a": "Same principle in code: fix the points, let a rule draw the connections, and accept that you will not get an identical result twice."
+            }
+          ],
+          "source_name": "-",
+          "source_url": "-",
+          "image": "img/2026-12-24-5.jpg",
+          "image_alt": "Cut-paper plate: one cobalt square repeated nine times at different sizes and rotations, scattered across white.",
+          "image_caption": "One square, nine times, never twice the same size: the whole system is the repeat.",
+          "info_image": "",
+          "info_alt": "",
+          "info_caption": "",
+          "info_labels": [],
+          "accents": [
+            "#2B4BE0"
+          ],
+          "accent": "#2B4BE0",
+          "reading_time": 3
+        }
+      ]
+    },
+    {
       "number": 67,
       "date": "2026-12-23",
       "items": [
