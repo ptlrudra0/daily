@@ -2,6 +2,332 @@
   "paper": "The Daily Draft",
   "issues": [
     {
+      "number": 69,
+      "date": "2026-12-25",
+      "items": [
+        {
+          "id": "2026-12-25-1",
+          "kind": "AI NEWS",
+          "headline": "A 220-Billion-Parameter Model Where Only 12 Billion Wake Up",
+          "short": "Hy4.1 Flash",
+          "deck": "Tencent put the weights of Hy4.1 flash online on Tuesday: 220 billion parameters, about 12 billion active per token, a million-token context, and a license with a catch for anyone reselling it.",
+          "lead": "Tencent has released open weights for Hy4.1 flash, a mixture-of-experts model with 220 billion total parameters that activates only about 12 billion per token, takes text and images, and carries a context window of just over a million tokens.",
+          "ptrs": [
+            "The shape is the story: 42 layers, one dense feed-forward layer and 41 mixture-of-experts layers, each token routed to 16 of 512 experts plus one shared expert.",
+            "Tencent credits three changes from Hy4 flash: sparse attention interleaved with sliding-window attention at a 1:3 ratio, a LatentMoE design where experts work in a lower-dimensional space, and learned bigram and trigram embeddings it calls Engram, fetched by hash lookup.",
+            "Those Engram tables are 63.5 billion of the parameters. Strip out Engram, the vision encoder and the drafter and the model is 155.5 billion.",
+            "A built-in 0.85-billion-parameter drafter, DFly2.1, does speculative decoding by reusing the main model's KV cache and sparse-attention selections, so drafting cost stays flat as context grows.",
+            "Tencent reports 74.9% task success on the OSWorld 2.1 computer-use benchmark, 6.8 points above Hy4 flash, and says it beats its larger Hy4 on SVGs, 2D animations and visual design.",
+            "On its own base-model tables Hy4.1 flash Base trails the bigger Hy4 Base on most knowledge tests, 88.7 against 91.6 on five-shot MMLU, and Tencent warns heavy synthetic instruction data can distort few-shot scores.",
+            "Weights and an INT4 build are on Hugging Face, ModelScope and AtomGit under the Tencent Hy License, which is not open source: a model-as-a-service business above $50 million revenue, or a product above 100 million monthly users, needs a separate written license. Internal use is exempt.",
+            "The WorkIndex comparison chart is Tencent's own and has not been independently reproduced."
+          ],
+          "why": "Do not download this one expecting to run it: 220 billion parameters is a data-centre model, and even the INT4 build is served across eight GPUs in Tencent's own example. The useful part for you is the shape, because 12 billion active per token is how a giant model gets cheap to serve, and that is the price pressure that keeps showing up in your API bills.",
+          "body": "Tencent has released open weights for Hy4.1 flash, a mixture-of-experts model with 220 billion total parameters that activates only about 12 billion per token, takes text and images, and carries a context window of just over a million tokens. It has 42 layers, one dense feed-forward layer and 41 mixture-of-experts layers, with each token routed to 16 of 512 experts plus one shared expert.\n\nTencent credits three changes from Hy4 flash: sparse attention interleaved with sliding-window attention at a 1:3 ratio, a LatentMoE design where experts work in a lower-dimensional space, and learned bigram and trigram embeddings it calls Engram, fetched by hash lookup. Those Engram tables are 63.5 billion of the parameters, and without them, the vision encoder and the drafter, the model is 155.5 billion. A built-in 0.85-billion-parameter drafter, DFly2.1, does speculative decoding by reusing the main model's KV cache and sparse-attention selections, so drafting cost stays flat as context grows.\n\nTencent reports 74.9% task success on the OSWorld 2.1 computer-use benchmark, 6.8 points above Hy4 flash, and says it beats its larger Hy4 on SVGs, 2D animations and visual design. On its own base-model tables Hy4.1 flash Base still trails the bigger Hy4 Base on most knowledge tests, 88.7 against 91.6 on five-shot MMLU, and Tencent warns heavy synthetic instruction data can distort few-shot scores. Weights and an INT4 build are on Hugging Face, ModelScope and AtomGit under the Tencent Hy License, which is not open source: a model-as-a-service business above $50 million revenue, or a product above 100 million monthly users, needs a separate written license, while internal use is exempt. The WorkIndex chart is Tencent's own and has not been independently reproduced.",
+          "plain": "A mixture-of-experts model is a big team where only a few specialists get called for each small decision, so it can hold a lot of knowledge without running all of it every time. Think of a hospital where one patient triggers a cardiologist and a radiologist, not the whole building.",
+          "example": "If you are choosing an API for a long-document task, the useful test is the same one this architecture answers: how much of the model runs per token, because that is what you pay for. Try one 100-page document on two providers and compare the bill before comparing the answers.",
+          "questions": [
+            {
+              "q": "How many parameters actually run per token?",
+              "a": "About 12 billion of the 220 billion, because each token is routed to 16 of 512 experts plus one shared expert."
+            },
+            {
+              "q": "Is the license open source?",
+              "a": "No. It is the Tencent Hy License: internal use is free, but large model-as-a-service providers or products with over 100 million monthly users need a separate written license."
+            },
+            {
+              "q": "Could you run it at home?",
+              "a": "No. It is a data-centre model, and Tencent's own serving example spreads the INT4 build across eight GPUs."
+            }
+          ],
+          "source_name": "mlq.ai",
+          "source_url": "https://mlq.ai/news/tencent-releases-open-weight-hy41-flash-220b-parameters-12b-active/",
+          "image": "img/2026-12-25-1.jpg",
+          "image_alt": "Cut-paper plate: twelve small ink-black squares in a grid with exactly three amber squares among them, and one thin ink arrow pointing to a solid cobalt bar.",
+          "image_caption": "Twelve squares, three awake: the field is huge, but only a slice of it runs for each token.",
+          "info_image": "img/2026-12-25-3-schematic.jpg",
+          "info_alt": "Schematic: a grid of ink squares, then a single amber dot sending thin arrows into exactly three amber squares, then one solid cobalt bar.",
+          "info_caption": "Diagram: a router picks a few experts per token, and the answer comes out as one bar.",
+          "info_labels": [
+            {
+              "t": "router",
+              "x": 15,
+              "y": 45
+            },
+            {
+              "t": "3 of 512",
+              "x": 48,
+              "y": 28
+            },
+            {
+              "t": "one token",
+              "x": 82,
+              "y": 45
+            }
+          ],
+          "accents": [
+            "#F2C200",
+            "#2B4BE0"
+          ],
+          "accent": "#F2C200",
+          "reading_time": 3
+        },
+        {
+          "id": "2026-12-25-2",
+          "kind": "DESIGN",
+          "headline": "A Brand Built Out of Twelve Letters and a Clock",
+          "short": "Twelve-Part Hub",
+          "deck": "Manual evolved The Social Hub's badge into a twelve-part form: twelve letters in the name, twelve hours on a clock, twelve months in a year, and a system that runs from wayfinding to tableware.",
+          "lead": "Manual, the Amsterdam studio, has published its evolution of The Social Hub's identity, built on one move: the brand's hub symbol became a twelve-part form that reads at once as the letters of the name, the hours of a clock and the months of a year.",
+          "ptrs": [
+            "The brand grew out of The Student Hotel, and the problem was maturity: the original identity was youthful, and the business had become hotels, coworking, gyms, cafes and cultural programming under one roof.",
+            "Manual's insight was time. Nobody visits for one thing, and what the brand actually sells is time spent together, so time became the organising idea instead of a list of facilities.",
+            "The symbol kept its familiarity: the old badge evolved into twelve segments, one per letter of The Social Hub, and the geometry then drove the whole system.",
+            "A bespoke typeface came out of a collaboration with type studio Blast, Diana Ovezea and Barbara Bigosińska, with angled cuts that echo the spacing of a clock face.",
+            "The shape is used as a frame, a cut-out and a hole punch: in the membership brochure a clockface-shaped hole cuts through the pages beside a photograph.",
+            "Motion follows the same logic, with radial animations revealing imagery through angular segments and rays of colour radiating outward.",
+            "Photography by Ana Cuba is deliberately candid, real people together rather than the empty polished interiors hotel brands usually shoot.",
+            "Tone of voice runs on three principles: Human, Defiantly Optimistic and Alive. Manual also delivered templates and an image library so teams can run the brand across markets themselves."
+          ],
+          "why": "This is the cleanest version of a lesson you can use on a reel or a portfolio: find one true fact about the thing, here twelve letters and twelve hours, and let the geometry of that fact generate the whole look. One idea that is actually true beats ten that are only stylish, and it survives being handed to other people.",
+          "body": "Manual, the Amsterdam studio, has published its evolution of The Social Hub's identity, built on one move: the brand's hub symbol became a twelve-part form that reads at once as the letters of the name, the hours of a clock and the months of a year. The brand grew out of The Student Hotel, and the problem was maturity: the original identity was youthful, while the business had become hotels, coworking, gyms, cafes and cultural programming under one roof.\n\nManual's insight was time. Nobody visits for one thing, and what the brand actually sells is time spent together, so time became the organising idea instead of a list of facilities. The symbol kept its familiarity, the old badge evolving into twelve segments, one per letter of The Social Hub, and that geometry then drove the whole system: a bespoke typeface made with type studio Blast, Diana Ovezea and Barbara Bigosińska, with angled cuts that echo the spacing of a clock face, and the shape used as a frame, a cut-out and a hole punch. In the membership brochure a clockface-shaped hole cuts through the pages beside a photograph.\n\nMotion follows the same logic, with radial animations revealing imagery through angular segments and rays of colour radiating outward. Photography by Ana Cuba is deliberately candid, real people together rather than the empty polished interiors hotel brands usually shoot, and the tone of voice runs on three principles: Human, Defiantly Optimistic and Alive. Manual also delivered templates and an image library so teams can run the brand across markets themselves.",
+          "plain": "A modular identity is a brand built from parts and rules rather than one fixed logo, so the same system can dress a sign, a website and a coffee cup. It works like a set of Lego: the pieces are fixed, the combinations are not.",
+          "example": "Count something true about your own work, three beats per reel, five posts a week, and turn that number into one shape with that many sides or segments. Use it as the frame on every post for a month and see if the set reads as one body of work.",
+          "questions": [
+            {
+              "q": "What does the twelve stand for?",
+              "a": "Three things at once: the twelve letters of The Social Hub, the twelve hours on a clock face and the twelve months of a year."
+            },
+            {
+              "q": "Why rebuild an existing symbol instead of a new logo?",
+              "a": "Because the old badge already carried recognition, so evolving it kept the brand familiar while the geometry gave it a system to grow into."
+            },
+            {
+              "q": "What makes the system usable by other teams?",
+              "a": "Templates, an image library and rules for the shape, so people across markets can make new work without a designer in the room."
+            }
+          ],
+          "source_name": "manual.studio",
+          "source_url": "https://manual.studio/work/the-social-hub",
+          "image": "img/2026-12-25-2.jpg",
+          "image_alt": "Cut-paper plate: a rosette of twelve separate paper segments in vermilion, cobalt and amber around an empty white hole, with one segment pulled out to the side.",
+          "image_caption": "Twelve segments, one pulled loose: the badge is the system, and the system is the brand.",
+          "info_image": "img/2026-12-25-2-schematic.jpg",
+          "info_alt": "Schematic: a ring of eight ink petals, an arrow to a ring of twelve coloured petals, an arrow to a square paper frame with a circular hole punched through it.",
+          "info_caption": "Diagram: the old badge grows to twelve parts, and the shape becomes a frame you can punch through.",
+          "info_labels": [
+            {
+              "t": "old badge",
+              "x": 15,
+              "y": 50
+            },
+            {
+              "t": "twelve parts",
+              "x": 48,
+              "y": 30
+            },
+            {
+              "t": "a frame",
+              "x": 82,
+              "y": 50
+            }
+          ],
+          "accents": [
+            "#2B4BE0",
+            "#E8480C",
+            "#F2C200"
+          ],
+          "accent": "#2B4BE0",
+          "reading_time": 3
+        },
+        {
+          "id": "2026-12-25-3",
+          "kind": "AI TIP",
+          "headline": "A Small Model That Answers With a Number, Not a Paragraph",
+          "short": "Decision 4B",
+          "deck": "SenseTime open-sourced a 4B model that skips writing and returns a probability, a box or a timestamp in one forward pass. The 4-bit build needs 3.24GB of GPU memory, which means it fits your laptop.",
+          "lead": "SenseTime has open-sourced SenseNova Decision 4B, an Apache-2.0 model that reads text, images or video and answers with structured decisions instead of prose: a probability, a bounding box, or the start and end of an event.",
+          "ptrs": [
+            "The design is the point. It extends a Qwen3.5 vision-language backbone with prediction heads and makes one forward pass, with no token-by-token generation, so the answer is a number rather than a paragraph.",
+            "The output types cover most of what a workflow actually needs: a probability across 1 to 255 candidate answers, a true/false probability, an ordinal score from 1 to 10, normalised box coordinates, or event start and end times in seconds.",
+            "On the Decision Index 0.4.1 public benchmarks it scored 77.41 overall, 79.02 on Vision Public, first among 4B-scale models, and 75.80 on Text Public. Those are SenseTime's own published numbers.",
+            "SenseTime measured median decision latency of 41 milliseconds for text and 125 milliseconds for vision on a single data-centre GPU, and it drove a racing game from live footage with a decision every 0.2 seconds.",
+            "The use cases are practical: checking an AI agent's next command against what you actually asked for before it runs, finding the moments a person appears in long footage from a text prompt, spotting damaged packages or mouldy fruit, and checking storyboard frames against a character reference.",
+            "Memory is where this gets interesting for you. The 8-bit build needs 6.2GB of GPU memory, just over your 4050's 6GB, and SenseTime names an RTX 3060 8GB as the local target. The 4-bit build needs 3.24GB.",
+            "The GGUF files are 4.502GB for Q8 and 2.763GB for Q4, plus a shared 0.672GB vision projector. The HTTP service runs locally on port 18777, and the API is $0.042 per million input tokens.",
+            "It ships under Apache-2.0 with weights on Hugging Face and GitHub, so nothing here is a subscription."
+          ],
+          "why": "This is the first local model in a while that fits your 6GB card and does something a chat model is bad at: answering with a calibrated number instead of a paragraph. Point the 4-bit build at your own footage and ask where a face, a product or a moment appears, or run it as a check before an agent command executes. It is an experiment, not an upgrade, and the 4-bit build is the one to try.",
+          "body": "SenseTime has open-sourced SenseNova Decision 4B, an Apache-2.0 model that reads text, images or video and answers with structured decisions instead of prose: a probability, a bounding box, or the start and end of an event. It extends a Qwen3.5 vision-language backbone with prediction heads and makes one forward pass, with no token-by-token generation, so the answer is a number rather than a paragraph.\n\nThe output types cover most of what a workflow actually needs: a probability across 1 to 255 candidate answers, a true/false probability, an ordinal score from 1 to 10, normalised box coordinates, or event start and end times in seconds. On the Decision Index 0.4.1 public benchmarks it scored 77.41 overall, 79.02 on Vision Public, first among 4B-scale models, and 75.80 on Text Public, all SenseTime's own published numbers. SenseTime measured median decision latency of 41 milliseconds for text and 125 milliseconds for vision on a single data-centre GPU, and it drove a racing game from live footage with a decision every 0.2 seconds.\n\nThe use cases are practical: checking an AI agent's next command against what you actually asked for before it runs, finding the moments a person appears in long footage from a text prompt, spotting damaged packages or mouldy fruit, and checking storyboard frames against a character reference. Memory is where this gets interesting: the 8-bit build needs 6.2GB of GPU memory, just over a 6GB card, and SenseTime names an RTX 3060 8GB as the local target, while the 4-bit build needs 3.24GB. The GGUF files are 4.502GB for Q8 and 2.763GB for Q4, plus a shared 0.672GB vision projector, the HTTP service runs locally on port 18777, and the API is $0.042 per million input tokens.",
+          "plain": "Most chat models write an answer one word at a time, which is slow and vague when all you need is a decision. This one skips the writing and hands back the decision itself, a score or a box or a timestamp, the way a smoke alarm returns one bit instead of a paragraph about smoke.",
+          "example": "Run the 4-bit build on a two-minute screen recording and ask for the start and end time of every segment where a person is on screen. That is the same job as scrubbing a timeline by hand for a reel, and it returns seconds, not sentences.",
+          "questions": [
+            {
+              "q": "What does it return?",
+              "a": "Structured JSON: probabilities across up to 255 options, true/false likelihoods, a 1 to 10 score, box coordinates, or event start and end times."
+            },
+            {
+              "q": "Does it fit a 6GB GPU?",
+              "a": "The 4-bit build does, at 3.24GB of GPU memory. The 8-bit build needs 6.2GB, which is over 6GB."
+            },
+            {
+              "q": "Why is one pass faster?",
+              "a": "Because it does not generate tokens one at a time; the prediction heads produce the answer directly, so latency is a single forward pass."
+            }
+          ],
+          "source_name": "sensetime.com",
+          "source_url": "https://www.sensetime.com/en/news/sensenova-decision-4b-open-source-20261224-1515",
+          "image": "img/2026-12-25-3.jpg",
+          "image_alt": "Cut-paper plate: a thin ink frame with one small vermilion dot inside, a cobalt arrow leaving it, and three small amber cards stacked beyond the arrow.",
+          "image_caption": "One frame in, a small tidy stack out: the model returns decisions, not sentences.",
+          "info_image": "img/2026-12-25-1-schematic.jpg",
+          "info_alt": "Schematic: an ink frame holding a shape, an arrow to one solid amber block, an arrow to four small output shapes: bars, a box outline, a short timeline.",
+          "info_caption": "Diagram: one forward pass, and the outputs are a score, a box and a timestamp.",
+          "info_labels": [
+            {
+              "t": "one frame",
+              "x": 15,
+              "y": 45
+            },
+            {
+              "t": "one pass",
+              "x": 48,
+              "y": 28
+            },
+            {
+              "t": "answers",
+              "x": 80,
+              "y": 45
+            }
+          ],
+          "accents": [
+            "#F2C200",
+            "#2B4BE0",
+            "#E8480C"
+          ],
+          "accent": "#F2C200",
+          "reading_time": 3
+        },
+        {
+          "id": "2026-12-25-4",
+          "kind": "ON SCREEN",
+          "headline": "They Built a Forest on 104 Stages and Lit It From Across the Room",
+          "short": "Wildwood Sets",
+          "deck": "For Laika's Wildwood, production designer Nelson Lowry rebuilt his hometown as a hundred-plus miniature sets, and cinematographer Caleb Deschanel found the trick to making them look real: put the lights as far away as possible.",
+          "lead": "Wildwood is Laika's stop-motion feature about a teenager who walks into an enchanted forest to find her brother, and the craft story behind it is about scale: production designer Nelson Lowry built his own hometown of Portland as more than a hundred miniature sets across 104 stages.",
+          "ptrs": [
+            "The sets are not dollhouse small. Some are 40 feet long by 20 feet wide, big enough that visitors are taken aback, and everything sits on tables so animators can reach in.",
+            "Lowry is from Portland, so the research was a bike ride: he visited the locations in the book, then built each environment with its own distinctive look, a history, a feeling of being lived in and a narrative purpose.",
+            "He studied colour design and does a colour script for every environment, sometimes hand-mixing the colours himself. The film opens somber, the government scenes are lit with amber lights that cinematographer Caleb Deschanel picked, and the north tower room is deliberately dreary.",
+            "Deschanel had never shot stop motion before Wildwood, and his rule for realism was distance: place the lights as far from the miniature sets as the stage allowed, because close light gives a miniature away.",
+            "The cameras are still cameras taking one frame at a time, and inside the world of the sets they are the size of a small car, driven by motion-control rigs.",
+            "The working method is the strange part. Instead of shooting a scene end to end, a day can jump from the first shot of the film to the last to something in the middle, a mosaic of hundreds of pieces, which means the performance has to be anticipated rather than felt.",
+            "Before any of that, Deschanel and director Travis Knight built a bible of imagery from photographs, frames from other films and paintings to fix the emotion and mood of each scene.",
+            "Deschanel spent six years on the film, and describes stop motion as sitting somewhere between storytelling around a fire and live action with visual effects."
+          ],
+          "why": "Two ideas here transfer to anything you shoot or render. First, the colour script: decide the mood of each section before you build it, in colour, not in notes. Second, the distance rule, which is really about scale cues, because what makes a small thing read as big is the same thing that makes a flat frame read as deep.",
+          "body": "Wildwood is Laika's stop-motion feature about a teenager who walks into an enchanted forest to find her brother, and the craft story behind it is about scale: production designer Nelson Lowry built his own hometown of Portland as more than a hundred miniature sets across 104 stages. The sets are not dollhouse small. Some are 40 feet long by 20 feet wide, big enough that visitors are taken aback, and everything sits on tables so animators can reach in.\n\nLowry is from Portland, so the research was a bike ride: he visited the locations in the book, then built each environment with its own distinctive look, a history, a feeling of being lived in and a narrative purpose. He studied colour design and does a colour script for every environment, sometimes hand-mixing the colours himself. The film opens somber, the government scenes are lit with amber lights that cinematographer Caleb Deschanel picked, and the north tower room is deliberately dreary.\n\nDeschanel had never shot stop motion before Wildwood, and his rule for realism was distance: place the lights as far from the miniature sets as the stage allowed, because close light gives a miniature away. The cameras are still cameras taking one frame at a time, and inside the world of the sets they are the size of a small car, driven by motion-control rigs. Instead of shooting a scene end to end, a day can jump from the first shot of the film to the last to something in the middle, a mosaic of hundreds of pieces, so the performance has to be anticipated rather than felt. Before any of that, Deschanel and director Travis Knight built a bible of imagery from photographs, frames from other films and paintings to fix the emotion and mood of each scene. Deschanel spent six years on the film, and describes stop motion as sitting somewhere between storytelling around a fire and live action with visual effects.",
+          "plain": "A colour script is a set of colour decisions made before any building starts, one per scene or section, so the mood is planned instead of discovered in the edit. It works like choosing the lighting for each room of a house before you paint the walls.",
+          "example": "Pick five frames from your last video and put them side by side in order. If they all sit in the same colour range, you have no colour script, and you can fix that in the next edit by deciding the mood of each section first and grading to it.",
+          "questions": [
+            {
+              "q": "Why put the lights far from a miniature set?",
+              "a": "Because distance is how a real scene reads, and light placed close to a small set makes the smallness obvious. Deschanel pushed the lights as far away as the stage allowed."
+            },
+            {
+              "q": "How big are the sets?",
+              "a": "Some are 40 feet long by 20 feet wide, and the production used more than a hundred sets across 104 stages."
+            },
+            {
+              "q": "What is a colour script?",
+              "a": "A planned colour decision for each environment or section, made before building or shooting, so the mood of every scene is deliberate."
+            }
+          ],
+          "source_name": "indiewire.com",
+          "source_url": "https://www.indiewire.com/features/craft/wildwood-production-design-cinematography-1235233483/",
+          "image": "img/2026-12-25-4.jpg",
+          "image_alt": "Cut-paper plate: five wide stacked paper bands in ink, cobalt, amber, vermilion and white, with one small ink tree silhouette standing across the middle bands.",
+          "image_caption": "A colour script in paper: the mood changes band by band, and the world stands across all of it.",
+          "info_image": "img/2026-12-25-4-schematic.jpg",
+          "info_alt": "Schematic: a small ink house and tree, an arrow to the same pair lit by long amber rays arriving from a distant sun, an arrow to three stacked colour bands.",
+          "info_caption": "Diagram: build the set, light it from far away, then grade the section to its colour script.",
+          "info_labels": [
+            {
+              "t": "the set",
+              "x": 15,
+              "y": 50
+            },
+            {
+              "t": "distant light",
+              "x": 48,
+              "y": 28
+            },
+            {
+              "t": "colour script",
+              "x": 82,
+              "y": 50
+            }
+          ],
+          "accents": [
+            "#F2C200",
+            "#E8480C",
+            "#2B4BE0"
+          ],
+          "accent": "#F2C200",
+          "reading_time": 3
+        },
+        {
+          "id": "2026-12-25-5",
+          "kind": "TRY THIS",
+          "headline": "Ask for a Score, Not an Opinion",
+          "short": "Score It",
+          "deck": "A decision model returns a probability instead of a paragraph. Use that shape on your own choices: write the candidates, ask for numbers, ship the top one.",
+          "lead": "Most people ask a model what it thinks and get a paragraph of hedging. The useful move is to hand it a fixed set of candidates and ask for a probability across them, so the answer is a ranking you can act on.",
+          "ptrs": [
+            "The shape matters more than the model. SenseTime's 4B decision model returns exactly this: a probability distribution across 1 to 255 candidate answers, or an ordinal score from 1 to 10.",
+            "That is a different job from writing. One forward pass gives you a number, so it is fast enough to run on every post instead of once in a while.",
+            "Write five candidate titles for the same reel, or five thumbnail concepts, and ask for the probability of each as the best option. You get a ranking, not a review.",
+            "Use it as a tiebreaker, not a judge. A model's probability is a guess trained on other people's choices, so it will happily rank five bad options and hand you the least bad.",
+            "The rule that keeps it honest: if the top two scores are within a few points, the model has no opinion and the decision is yours.",
+            "Run the same five candidates twice and see if the ranking holds. If it moves, the question was too vague, and rewriting it sharper is the actual work."
+          ],
+          "why": "You ship reels on a schedule, which means you make the same small choice over and over: which title, which frame. A ranking in ten seconds beats a paragraph of maybes, and it costs nothing to run on a 6GB card.",
+          "body": "Most people ask a model what it thinks and get a paragraph of hedging. The useful move is to hand it a fixed set of candidates and ask for a probability across them, so the answer is a ranking you can act on. The shape matters more than the model: SenseTime's 4B decision model returns exactly this, a probability distribution across 1 to 255 candidate answers or an ordinal score from 1 to 10, in one forward pass, which makes it fast enough to run on every post instead of once in a while.\n\nWrite five candidate titles for the same reel, or five thumbnail concepts, and ask for the probability of each as the best option. You get a ranking, not a review. Use it as a tiebreaker, not a judge: a model's probability is a guess trained on other people's choices, so it will happily rank five bad options and hand you the least bad. The rule that keeps it honest is that if the top two scores are within a few points, the model has no opinion and the decision is yours. Run the same five candidates twice and see if the ranking holds; if it moves, the question was too vague, and rewriting it sharper is the actual work.",
+          "plain": "A probability here is the model's estimate of how likely each option is to be the one you want, expressed as a number between 0 and 1. It is a shortlist tool, like asking three friends to raise a hand for one of five names.",
+          "example": "Next reel: write five titles, paste them as a numbered list, and ask for a probability for each. Ship the highest, and note whether it was the one you would have picked anyway.",
+          "questions": [
+            {
+              "q": "Why not just ask which is best?",
+              "a": "Because a single choice hides how close it was. A distribution shows whether the top option won clearly or the field was a coin toss."
+            },
+            {
+              "q": "Is the top score the right answer?",
+              "a": "No. It is a tiebreaker trained on other people's choices, so it can rank five weak options. Treat a narrow gap as the model having no opinion."
+            },
+            {
+              "q": "What makes the question work?",
+              "a": "A fixed set of candidates and one clear criterion. Vague candidates produce a ranking that changes when you run it again."
+            }
+          ],
+          "source_name": "-",
+          "source_url": "-",
+          "image": "img/2026-12-25-5.jpg",
+          "image_alt": "Cut-paper plate: five small square paper chips in a row alternating ink and cobalt, with one large amber disc floating above the middle chip.",
+          "image_caption": "Five candidates, one marked: the point of asking for numbers is seeing which one is actually ahead.",
+          "info_image": "",
+          "info_alt": "",
+          "info_caption": "",
+          "info_labels": [],
+          "accents": [
+            "#F2C200",
+            "#2B4BE0"
+          ],
+          "accent": "#F2C200",
+          "reading_time": 3
+        }
+      ]
+    },
+    {
       "number": 68,
       "date": "2026-12-24",
       "items": [
