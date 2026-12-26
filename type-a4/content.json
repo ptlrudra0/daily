@@ -2,6 +2,332 @@
   "paper": "The Daily Draft",
   "issues": [
     {
+      "number": 70,
+      "date": "2026-12-26",
+      "items": [
+        {
+          "id": "2026-12-26-1",
+          "kind": "AI NEWS",
+          "headline": "Nvidia Shipped the Bad Numbers With the Demo",
+          "short": "Code to 3D",
+          "deck": "Nvidia open-sourced an agent harness that builds editable Blender scenes from a written brief, and published its own logs: two hours and 180 million tokens for ten seconds of video, and not one frame anyone mistook for a photo.",
+          "lead": "Nvidia has open-sourced nano-code2video, an Apache-2.0 research preview that lets coding agents build, light and render editable 3D scenes in Blender from a written brief, and it shipped the benchmark logs along with the code.",
+          "ptrs": [
+            "Across 17 measured development runs on December 23 and 24, 15 finished a 10-second, 240-frame clip at 960 by 540 with sound and no human intervention. One failed and one needed an operator.",
+            "Each completed clip took 95.8 to 170.8 minutes and burned 150 million to 213 million Codex input tokens, about 98 percent of them cache hits.",
+            "By the outlet's calculation from Nvidia's table, the 16 completed runs averaged 124.2 minutes and 179.9 million tokens per 10-second clip, roughly 18 million input tokens per second of 540p video.",
+            "There are two ways in. A standalone skill directory you copy into a coding agent's skills folder, and a full harness that schedules agents on a Linux Slurm cluster with shared storage, rendering in Blender 4.5.17 LTS on H100 GPUs.",
+            "The honest part is the limitations file. Across 126 frames from six earlier films, human reviewers mistook zero frames for a photograph at first sight.",
+            "Run-to-run variance is bigger than any setting they tested: two runs with byte-identical configs split 85 to 15, 5 to 95 and 78 to 22 in blind preference votes, so a single A/B test proves nothing.",
+            "The steam locomotive brief failed once at 32.1 minutes when a reviewer rejected all four coarse bakes, and the patched rerun still needed one manual intervention.",
+            "An earlier teaser run with GPT-6.3 Astra reported 69 percent fewer tokens, 53 percent lower cost and 51 percent less code when the skill was applied to recreate a rally demo.",
+            "The output is a real Blender scene with meshes, cameras and lighting you can edit, which is the difference from pixel-diffusion video: change a camera angle instead of regenerating and hoping."
+          ],
+          "why": "The lesson is not the tool, it is the reporting. Two hours of compute and 180 million tokens for ten non-photographic seconds is what an early agent pipeline actually costs, and almost nobody publishes that. When you evaluate any agent demo this year, ask for the run log, because a single good run and a distribution of runs are different products.",
+          "body": "Nvidia has open-sourced nano-code2video, an Apache-2.0 research preview that lets coding agents build, light and render editable 3D scenes in Blender from a written brief, and it shipped the benchmark logs along with the code. Across 17 measured development runs on December 23 and 24, 15 finished a 10-second, 240-frame clip at 960 by 540 with sound and no human intervention, while one failed and one needed an operator.\n\nEach completed clip took 95.8 to 170.8 minutes and burned 150 million to 213 million Codex input tokens, about 98 percent of them cache hits. By the outlet's calculation from Nvidia's table, the 16 completed runs averaged 124.2 minutes and 179.9 million tokens per 10-second clip, roughly 18 million input tokens per second of 540p video. There are two ways in: a standalone skill directory you copy into a coding agent's skills folder, and a full harness that schedules agents on a Linux Slurm cluster with shared storage, rendering in Blender 4.5.17 LTS on H100 GPUs.\n\nThe honest part is the limitations file. Across 126 frames from six earlier films, human reviewers mistook zero frames for a photograph at first sight. Run-to-run variance is bigger than any setting they tested: two runs with byte-identical configs split 85 to 15, 5 to 95 and 78 to 22 in blind preference votes, so a single A/B test proves nothing. The steam locomotive brief failed once at 32.1 minutes when a reviewer rejected all four coarse bakes, and the patched rerun still needed one manual intervention. The output, though, is a real Blender scene with meshes, cameras and lighting you can edit, which is the difference from pixel-diffusion video: change a camera angle instead of regenerating and hoping.",
+          "plain": "Code-to-video means an AI writes a Blender script instead of painting pixels, so the result is a 3D scene you can open and edit rather than a flat clip. It is the difference between a chef handing you a photo of dinner and handing you the kitchen.",
+          "example": "Take one object on your desk and ask an agent to script it in Blender with a moving camera. If it takes four attempts to get a usable frame, that ratio is the real cost, and it is the number worth remembering before you plan a whole video around it.",
+          "questions": [
+            {
+              "q": "How long does one clip take?",
+              "a": "95.8 to 170.8 minutes for 10 seconds at 960 by 540, averaging about 124 minutes across the 16 completed runs."
+            },
+            {
+              "q": "Did any frame pass as a photo?",
+              "a": "No. Reviewers mistook zero of 126 frames from six earlier films for a photograph at first sight."
+            },
+            {
+              "q": "What can you do with the output?",
+              "a": "Open it as a real Blender scene with meshes, cameras and lighting, so you can move a camera or swap a material instead of regenerating the clip."
+            }
+          ],
+          "source_name": "i10x.ai",
+          "source_url": "https://i10x.ai/news/nvidia-nano-code2video-open-source-3d-blender-agent-harness-results",
+          "image": "img/2026-12-26-1.jpg",
+          "image_alt": "Cut-paper plate: a long curling ribbon of small ink-black film frames arcing across white, with exactly one amber frame near the far end.",
+          "image_caption": "Hundreds of frames, one keeper: the logs say what the demo leaves out.",
+          "info_image": "img/2026-12-26-1-schematic.jpg",
+          "info_alt": "Schematic: one small ink square, an arrow to a long vertical strip of many tiny ink frames, an arrow to a single amber frame.",
+          "info_caption": "Diagram: one brief, many generated attempts, one usable frame.",
+          "info_labels": [
+            {
+              "t": "the brief",
+              "x": 15,
+              "y": 45
+            },
+            {
+              "t": "many runs",
+              "x": 48,
+              "y": 30
+            },
+            {
+              "t": "one clip",
+              "x": 82,
+              "y": 45
+            }
+          ],
+          "accents": [
+            "#141412",
+            "#F2C200"
+          ],
+          "accent": "#141412",
+          "reading_time": 3
+        },
+        {
+          "id": "2026-12-26-2",
+          "kind": "DESIGN",
+          "headline": "A Jewellery Mark Built From Three Pieces of the Jewellery",
+          "short": "Three-Piece Mark",
+          "deck": "Manifest built Soularsol's talisman out of elements of three pieces from the debut collection, then dressed the whole brand in a palette named after earth and light.",
+          "lead": "Soularsol is a new jewellery label from Jules von Hep, and the mark Manifest built for it is made of parts: the talisman borrows elements of three pieces from the debut collection rather than inventing a symbol from nothing.",
+          "ptrs": [
+            "The strategic tension was specific. Fine jewellery is usually too precious to wear daily, and fast fashion is too disposable to carry meaning, so Soularsol sits in between as something worn every day that records change.",
+            "The brand platform came out of the name: light within us met by light above. From that came jewellery as a marker of a moment you recognised yourself.",
+            "The identity draws on the places that shaped von Hep's eye, the faded heat of Ibiza, the colour and craft of India, the symbolism of Mexico and Australia's light, with the sun at the centre of the system.",
+            "The wordmark is set in Memoir, chosen for elegant proportions and melting joints that read as something being uncovered, and Manifest partially redrew it for a more rugged finish.",
+            "Colour swatches take their names and their tones from nature, so the palette feels at one with the earth instead of pulled from a trend report.",
+            "The intended feel is warm, weathered and found, as if each piece carried a life before it reached you, which is why the collection is handcrafted in Jaipur in gold-plated brass, sterling silver and semi-precious stones.",
+            "The mark outgrew the deck. Design Week reports that von Hep liked the talisman enough to turn it into an actual piece in the collection.",
+            "The copy runs the same idea: an object that carries who you are becoming, rather than a reward saved for best."
+          ],
+          "why": "This is the most transferable design method in the issue: build the mark out of the product. Take three real parts of what you sell, combine them into one symbol, and the logo stops being decoration and starts being a diagram of the thing. Do that and every caption writes itself.",
+          "body": "Soularsol is a new jewellery label from Jules von Hep, and the mark Manifest built for it is made of parts: the talisman borrows elements of three pieces from the debut collection rather than inventing a symbol from nothing. The strategic tension was specific. Fine jewellery is usually too precious to wear daily, and fast fashion is too disposable to carry meaning, so Soularsol sits in between as something worn every day that records change.\n\nThe brand platform came out of the name: light within us met by light above. From that came jewellery as a marker of a moment you recognised yourself. The identity draws on the places that shaped von Hep's eye, the faded heat of Ibiza, the colour and craft of India, the symbolism of Mexico and Australia's light, with the sun at the centre of the system. The wordmark is set in Memoir, chosen for elegant proportions and melting joints that read as something being uncovered, and Manifest partially redrew it for a more rugged finish. Colour swatches take their names and their tones from nature, so the palette feels at one with the earth instead of pulled from a trend report.\n\nThe intended feel is warm, weathered and found, as if each piece carried a life before it reached you, which is why the collection is handcrafted in Jaipur in gold-plated brass, sterling silver and semi-precious stones. The mark outgrew the deck: Design Week reports that von Hep liked the talisman enough to turn it into an actual piece in the collection.",
+          "plain": "A talisman is an object believed to carry meaning or protection, and here it is also a logo built from the shapes of real products. Building a mark that way is like making a family crest out of the tools your family actually uses.",
+          "example": "Open your three best-selling or most personal items and trace one curve from each. Stack those three curves and adjust until they read as a single shape. That shape is a logo with a reason, and you can explain it in one sentence.",
+          "questions": [
+            {
+              "q": "Where does the mark come from?",
+              "a": "Elements of three pieces in the inaugural collection, combined into one talisman shape."
+            },
+            {
+              "q": "What does the typeface add?",
+              "a": "Memoir's melting joints read as something being uncovered, which matches jewellery that looks found rather than manufactured, and it was partially redrawn to feel more rugged."
+            },
+            {
+              "q": "Why does the palette come from nature?",
+              "a": "Because the brand is positioned as earthy and worn daily, so the swatches take both their names and tones from the natural world."
+            }
+          ],
+          "source_name": "manifest.group",
+          "source_url": "https://manifest.group/work/soularsol/",
+          "image": "img/2026-12-26-2.jpg",
+          "image_alt": "Cut-paper plate: a large amber oval with a cobalt blue circle at its centre and short ink-black rays radiating from its edge.",
+          "image_caption": "Light inside, light outside: the mark is three pieces of jewellery folded into one shape.",
+          "info_image": "img/2026-12-26-3-schematic.jpg",
+          "info_alt": "Schematic: three separate shapes, a cobalt circle, a vermilion crescent and an ink spike, an arrow to one amber oval, an arrow to the oval sitting on an ink tag.",
+          "info_caption": "Diagram: three pieces of the collection become one mark, and the mark goes on the product.",
+          "info_labels": [
+            {
+              "t": "three pieces",
+              "x": 15,
+              "y": 50
+            },
+            {
+              "t": "one mark",
+              "x": 48,
+              "y": 30
+            },
+            {
+              "t": "on the tag",
+              "x": 82,
+              "y": 50
+            }
+          ],
+          "accents": [
+            "#F2C200",
+            "#2B4BE0"
+          ],
+          "accent": "#F2C200",
+          "reading_time": 3
+        },
+        {
+          "id": "2026-12-26-3",
+          "kind": "AI TIP",
+          "headline": "A Free Text-to-CAD App That Runs on Your Own PC",
+          "short": "Open Maker",
+          "deck": "Open Maker turns a sentence into a parametric 3D model you can edit and print, runs locally on Windows or Mac, and is a free alternative to Anthropic's paid, cloud-only Claude 3D Builds.",
+          "lead": "Afterlight Engineering, a team of four engineers in Bengaluru, released Open Maker in beta on December 24: a free, AGPL-3.0 text-to-CAD app that turns a description into a printable design on your own computer.",
+          "ptrs": [
+            "It replaces a specific paid thing. Claude 3D Builds only works inside Claude, runs on Anthropic's servers and needs a paid plan. Open Maker runs locally and drives the AI tool you already pay for.",
+            "That is the catch worth knowing: the app is free, but you point it at Claude Code, Codex, Cursor or OpenCode, or plug in your own Anthropic API key, so the model usage is still yours to pay for.",
+            "The design is parametric, which is the useful part. You describe an object, optionally with a photo or sketch, and the AI writes a design whose dimensions you can change later, asking when a detail is missing.",
+            "Edits come three ways: in words, by clicking a spot on the model, or by dragging a slider. Every earlier version is kept so you can go back.",
+            "There are views for checking the object before you print: a slider that pulls a multi-part model apart, a crank that shows how a mechanism moves, and a step-by-step assembly view that lists the screws, nuts, glue and tools to buy.",
+            "A push-it mode lets you shove a design with the mouse to see whether it slides or topples, which the team labels as its own estimate rather than a real stress test.",
+            "Before printing it checks for common problems such as parts hanging in the air, then exports STL or 3MF for a slicer, or STEP for a CAD program. Designs made with it belong to the maker.",
+            "The beta runs on Apple silicon Macs and Windows 11, and the desktop app is not signed yet, so both systems will warn you on first launch. Designs stay in local folders and prompts go to whichever AI you chose.",
+            "On its own comparison it covers 10 of the 14 features it lists for Claude 3D Builds, with stress tests, editing existing CAD files and wood or cardboard designs still in progress."
+          ],
+          "why": "This is the shape of tool you should be collecting: free, local, and built on top of a subscription you already have. You get parametric parts, an assembly list and print checks for a design you can actually make, which is a better use of a Saturday than another chat window.",
+          "body": "Afterlight Engineering, a team of four engineers in Bengaluru, released Open Maker in beta on December 24: a free, AGPL-3.0 text-to-CAD app that turns a description into a printable design on your own computer. It replaces a specific paid thing. Claude 3D Builds only works inside Claude, runs on Anthropic's servers and needs a paid plan, while Open Maker runs locally and drives the AI tool you already pay for.\n\nThat is the catch worth knowing: the app is free, but you point it at Claude Code, Codex, Cursor or OpenCode, or plug in your own Anthropic API key, so model usage is still yours to pay for. The design is parametric, which is the useful part. You describe an object, optionally with a photo or sketch, and the AI writes a design whose dimensions you can change later, asking when a detail is missing. Edits come three ways: in words, by clicking a spot on the model, or by dragging a slider, and every earlier version is kept.\n\nThere are views for checking the object before you print: a slider that pulls a multi-part model apart, a crank that shows how a mechanism moves, and a step-by-step assembly view listing the screws, nuts, glue and tools to buy. A push-it mode lets you shove a design with the mouse to see whether it slides or topples, which the team labels as its own estimate rather than a real stress test. Before printing it checks for common problems such as parts hanging in the air, then exports STL or 3MF for a slicer, or STEP for a CAD program. The beta runs on Apple silicon Macs and Windows 11, the desktop app is unsigned so both systems warn on first launch, designs stay in local folders, and on its own comparison it covers 10 of the 14 features it lists for Claude 3D Builds.",
+          "plain": "Text-to-CAD means you describe an object and a program writes the 3D model file, the same file a printer or a workshop needs. Parametric means the model is built from adjustable numbers, so you can make the box 5mm wider later instead of redrawing it.",
+          "example": "Ask for a phone stand with a 12mm slot and a 60-degree tilt, then change the slot to 14mm with one edit. If the model survives that change without breaking, it was built parametrically, which is the whole point.",
+          "questions": [
+            {
+              "q": "What does it replace?",
+              "a": "Claude 3D Builds, Anthropic's beta for designing printable objects inside a paid Claude chat."
+            },
+            {
+              "q": "Is it really free?",
+              "a": "The app is free and open source, but it drives an AI coding tool or your own Anthropic API key, so model usage is a separate cost."
+            },
+            {
+              "q": "What can you export?",
+              "a": "STL or 3MF for a slicer, or STEP for a CAD program."
+            }
+          ],
+          "source_name": "3dprinting.com",
+          "source_url": "https://3dprinting.com/news/afterlight-engineering-releases-open-maker-a-free-open-source-alternative-to-claude-3d-builds/",
+          "image": "img/2026-12-26-3.jpg",
+          "image_alt": "Cut-paper plate: a cobalt paper cube with a thin ink crank handle on one face and a short ink slider rail lying beside it.",
+          "image_caption": "A cube you can crank and slide: parametric means every dimension stays editable.",
+          "info_image": "img/2026-12-26-2-schematic.jpg",
+          "info_alt": "Schematic: a small ink speech shape, an arrow to a cobalt cube with a slider and crank, an arrow to three flat cobalt parts spread apart.",
+          "info_caption": "Diagram: describe it, adjust it, then take it apart into printable parts.",
+          "info_labels": [
+            {
+              "t": "describe it",
+              "x": 15,
+              "y": 45
+            },
+            {
+              "t": "adjust it",
+              "x": 48,
+              "y": 30
+            },
+            {
+              "t": "print parts",
+              "x": 82,
+              "y": 45
+            }
+          ],
+          "accents": [
+            "#2B4BE0",
+            "#F2C200"
+          ],
+          "accent": "#2B4BE0",
+          "reading_time": 3
+        },
+        {
+          "id": "2026-12-26-4",
+          "kind": "ON SCREEN",
+          "headline": "Ten Students Made 3D Look Like Stop Motion, Then Broke Its Rules",
+          "short": "FOOL Short",
+          "deck": "FOOL is a graduation short about a porcelain acrobat escaping a circus, and the team chased a stop-motion feel in 3D while deliberately animating at 24 frames per second instead of the usual 12.",
+          "lead": "FOOL is a 3D animated short by ten students from ESMA about Thémis, a porcelain acrobat trying to escape a circus run by an entity that controls everything through strings, and its craft is a study in borrowing a look without borrowing its limits.",
+          "ptrs": [
+            "They wanted the tactile, imperfect, slightly unsettling quality of stop motion but the freedom of 3D for character movement, so they animated at 24 frames per second rather than the 12 usually associated with stop motion.",
+            "The references were specific: Coraline, Madame Tutli-Putli, The House and Jibaro from Love, Death & Robots for the visual language, and Little Nightmares for the trick of pairing a childlike surface with something disturbing.",
+            "The research was physical. The team bought around 30 centimetre porcelain dolls at a second-hand shop and studied the surfaces, clothing, proportions and signs of aging, including one with a broken head.",
+            "The world is a 1:6 scale miniature, so texture scale had to match that, and they referenced dollhouse objects to get the texel density right.",
+            "The twins Thémis and Asbel share one body to save production time, with individuality coming from clothing and hair, while the crowd wears five different mask variations so it never reads as a copy-paste mob.",
+            "The story was rebuilt late. Their first version was a story within a story and too complex for viewers to follow, so they reset to a clear premise and used the simplicity to push the cinematography.",
+            "The aim was that almost every frame could stand alone as a key visual, which made storyboarding the hardest part of the year.",
+            "Modeling was in Maya and detailed sculpting in ZBrush, all built from scratch by a team of ten."
+          ],
+          "why": "The transferable move is the 24 frames per second decision. They wanted the feeling of stop motion, not the technical constraint, so they kept the look and dropped the rule. That is how you borrow a style without inheriting its ceiling, and it applies to any aesthetic you are chasing in a tool that does not have to obey it.",
+          "body": "FOOL is a 3D animated short by ten students from ESMA about Thémis, a porcelain acrobat trying to escape a circus run by an entity that controls everything through strings, and its craft is a study in borrowing a look without borrowing its limits. They wanted the tactile, imperfect, slightly unsettling quality of stop motion but the freedom of 3D for character movement, so they animated at 24 frames per second rather than the 12 usually associated with stop motion.\n\nThe references were specific: Coraline, Madame Tutli-Putli, The House and Jibaro from Love, Death & Robots for the visual language, and Little Nightmares for the trick of pairing a childlike surface with something disturbing. The research was physical. The team bought around 30 centimetre porcelain dolls at a second-hand shop and studied the surfaces, clothing, proportions and signs of aging, including one with a broken head. The world is a 1:6 scale miniature, so texture scale had to match that, and they referenced dollhouse objects to get the texel density right.\n\nThe twins Thémis and Asbel share one body to save production time, with individuality coming from clothing and hair, while the crowd wears five different mask variations so it never reads as a copy-paste mob. The story was rebuilt late: their first version was a story within a story and too complex for viewers to follow, so they reset to a clear premise and used the simplicity to push the cinematography, aiming for frames that could stand alone as key visuals. Modeling was in Maya and detailed sculpting in ZBrush, all built from scratch.",
+          "plain": "Stop motion is filmed by moving a physical puppet a little and shooting one frame at a time, which usually gives 12 frames per second and a slight jerk. Animating at 24 frames per second in 3D keeps the textures and the mood but smooths the movement.",
+          "example": "If you want a hand-made feel in a digital tool, pick the two or three artefacts that actually carry it, such as grain, uneven edges and small light flicker, and skip the rest. Recreate those and the eye fills in the style.",
+          "questions": [
+            {
+              "q": "Why 24 frames per second?",
+              "a": "Because they wanted the freedom of 3D movement with the tactile feel of stop motion, so they kept the look and dropped the 12fps convention."
+            },
+            {
+              "q": "Why buy real dolls?",
+              "a": "To study real porcelain surfaces, clothing, proportions and aging, so the characters kept authentic proportions and imperfections."
+            },
+            {
+              "q": "What went wrong first?",
+              "a": "The original story within a story was too complex for viewers to follow, so the team restarted with a simpler premise and pushed the visuals harder."
+            }
+          ],
+          "source_name": "80.lv",
+          "source_url": "https://80.lv/articles/inside-the-making-of-stop-motion-inspired-3d-animated-circus-short",
+          "image": "img/2026-12-26-4.jpg",
+          "image_alt": "Cut-paper plate: an ink-black mask with two empty eye holes hanging from three thin strings above a small vermilion paper ring.",
+          "image_caption": "A mask on strings above the ring: control is the theme, and the crowd wears it.",
+          "info_image": "img/2026-12-26-4-schematic.jpg",
+          "info_alt": "Schematic: a small ink sphere on a vermilion cylinder, an arrow to a cobalt cube beside an ink measuring bar, an arrow to a single ink film frame.",
+          "info_caption": "Diagram: study the physical object, match the texture scale, then shoot the frame.",
+          "info_labels": [
+            {
+              "t": "real object",
+              "x": 15,
+              "y": 50
+            },
+            {
+              "t": "texture scale",
+              "x": 48,
+              "y": 30
+            },
+            {
+              "t": "the frame",
+              "x": 82,
+              "y": 50
+            }
+          ],
+          "accents": [
+            "#141412",
+            "#E8480C"
+          ],
+          "accent": "#141412",
+          "reading_time": 3
+        },
+        {
+          "id": "2026-12-26-5",
+          "kind": "TRY THIS",
+          "headline": "Build Your Mark Out of Three Real Parts",
+          "short": "Three Parts",
+          "deck": "Manifest made Soularsol's talisman from elements of three actual pieces of jewellery. Do the same with what you make: three real parts, one shape, no invention required.",
+          "lead": "The strongest logo in this issue was not drawn from imagination. It was assembled from three existing pieces of product, which means the method is copyable by anyone who makes something.",
+          "ptrs": [
+            "Soularsol's talisman takes elements of three pieces from the debut collection, so the mark is a diagram of the range rather than a decoration next to it.",
+            "Start by listing three things you actually make or sell, and pick the one distinctive line, curve or proportion from each.",
+            "Combine those three lines into one shape and check it at small size first, because a mark that dies at 20 pixels is not a mark.",
+            "Then run the same test Manifest ran: does the shape survive being made physical, as a tag, a stamp, a sticker or an actual piece? If it only works on a screen, it is a graphic, not a mark.",
+            "Write one sentence that names the three sources. If you cannot say where each part came from, you are decorating, not building.",
+            "Keep the version you can redraw from memory. That is the one people will actually use."
+          ],
+          "why": "You have a body of work, not a blank page. Deriving the mark from three things you already made gives you a logo you can defend, and it gives every caption and case study a reason to exist.",
+          "body": "The strongest logo in this issue was not drawn from imagination. It was assembled from three existing pieces of product, which means the method is copyable by anyone who makes something. Soularsol's talisman takes elements of three pieces from the debut collection, so the mark is a diagram of the range rather than a decoration next to it.\n\nStart by listing three things you actually make or sell, and pick the one distinctive line, curve or proportion from each. Combine those three lines into one shape and check it at small size first, because a mark that dies at 20 pixels is not a mark. Then run the same test Manifest ran: does the shape survive being made physical, as a tag, a stamp, a sticker or an actual piece? If it only works on a screen, it is a graphic, not a mark. Write one sentence that names the three sources, and keep the version you can redraw from memory, because that is the one people will actually use.",
+          "plain": "A mark here means the small shape that stands for the whole thing, the way a stamp stands for an organisation. Building it from three real parts means the shape carries information instead of just looking tidy.",
+          "example": "Take three of your best reels and trace one shape from each: the crop, the caption bar, the recurring transition. Overlay the three and simplify until one clean shape is left. Use that as the badge on your next five posts.",
+          "questions": [
+            {
+              "q": "Why three parts?",
+              "a": "Enough to say something specific about the range, few enough that the shape still reads at small sizes."
+            },
+            {
+              "q": "What is the small-size test?",
+              "a": "Shrink the mark until it is roughly 20 pixels wide. If you cannot tell what it is, simplify it before using it anywhere."
+            },
+            {
+              "q": "What proves it works?",
+              "a": "It survives being made physical, as a tag, stamp or sticker, and you can still redraw it from memory."
+            }
+          ],
+          "source_name": "-",
+          "source_url": "-",
+          "image": "img/2026-12-26-5.jpg",
+          "image_alt": "Cut-paper plate: one large amber oval above three separate small paper shapes, a cobalt circle, a vermilion crescent and an ink spike.",
+          "image_caption": "Three parts, one shape: the mark is a diagram of what you actually make.",
+          "info_image": "",
+          "info_alt": "",
+          "info_caption": "",
+          "info_labels": [],
+          "accents": [
+            "#F2C200",
+            "#2B4BE0",
+            "#E8480C"
+          ],
+          "accent": "#F2C200",
+          "reading_time": 3
+        }
+      ]
+    },
+    {
       "number": 69,
       "date": "2026-12-25",
       "items": [
