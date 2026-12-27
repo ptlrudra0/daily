@@ -2,6 +2,318 @@
   "paper": "The Daily Draft",
   "issues": [
     {
+      "number": 71,
+      "date": "2026-12-27",
+      "items": [
+        {
+          "id": "2026-12-27-1",
+          "kind": "AI NEWS",
+          "headline": "A Model Found a 1968 Nuclear Test in an Apollo Photo",
+          "short": "Flash From Orbit",
+          "deck": "An Anthropic researcher asked Claude Opus 5.6 to hunt for nuclear tests visible from orbit. It put a bright dot over western China in an Apollo 8 frame taken the same day China set off a hydrogen bomb.",
+          "lead": "Nitarshan Rajkumar, a researcher at Anthropic, pointed Claude Opus 5.6 at the Apollo photo archive and asked it to look for nuclear tests a spacecraft could have caught on film. It came back with a bright dot over western China in a frame from 27 December 1968, the same day China detonated a 3-megaton hydrogen bomb at Lop Nur.",
+          "ptrs": [
+            "The prompt was loose on purpose: find nuclear tests that would have been visible from orbit. The model worked through the Apollo 8 frames from the mission's six days around the Moon.",
+            "In the frame it flagged, a small bright point sits over western China. Across the next exposures the dot weakens, and by the third it is almost gone.",
+            "China's test that day was a 3-megaton hydrogen bomb over Lop Nur. It was never a secret: the New York Times carried it on the front page the next morning, next to Apollo 8's return.",
+            "Jeffrey Lewis, an arms-control analyst, said the timing and the direction both line up with what the model found.",
+            "Ankit Panda of the Carnegie Endowment ran the frame through OpenAI's Codex and estimates the first photo was taken nine seconds after the blast, give or take 90 seconds.",
+            "Andy Saunders, who restores Apollo photography, thinks the mission records list the wrong lens. Swap in the other one and Earth's apparent size matches the distance Apollo 8 was known to be at.",
+            "NASA's own mission report gives two different figures for the spacecraft's path. One of them puts the photo about 17 minutes after the blast instead of seconds.",
+            "Critics asked why the flash looks so large for something that far away. The answer from the people who work on this: the dot is the light radiating from the explosion, not the fireball itself.",
+            "Cloud over China hid the exact location, which is why the frame alone cannot pin the test site.",
+            "Nothing here is settled. The photograph is a candidate, the timing is contested between two readings of the mission data, and the identification rests on a shape a few pixels wide.",
+            "What does hold up is the method: a general-purpose model, a public archive, and a question phrased loosely enough to turn something up."
+          ],
+          "why": "It is a small demonstration of something bigger. Models can now search archives no human has the patience to search, and the hard part becomes checking what they find.",
+          "body": "The frame is not dramatic. A small bright point sits over western China, fades across the next exposures and is nearly gone by the third. What makes it interesting is the date: 27 December 1968, the day China detonated a 3-megaton hydrogen bomb at Lop Nur, while Apollo 8 was on its way home from the Moon.\n\nThe test itself was never hidden. Newspapers reported it the next morning. The point is that a model, given a loose question about nuclear tests visible from orbit, found a candidate in a public photo archive that nobody had gone looking through for that purpose.\n\nThree people then did the checking. An arms-control analyst said the timing and direction line up. A Carnegie researcher estimated from the frame that the exposure came nine seconds after the blast, with a wide margin either way. A photographer who restores Apollo images argued the mission records list the wrong lens, and with the correct one Earth's size matches the spacecraft's known distance.\n\nThat last point matters because NASA's own mission report carries two different path figures, and one of them would put the photo about 17 minutes after the blast rather than seconds. The candidate is real; the arithmetic around it is not settled.",
+          "plain": "A camera in orbit can catch a nuclear test as a bright flash. Someone asked an AI to go looking through old Moon-mission photos for one, and it found a dot that may be exactly that.",
+          "example": "Picture a camera on a spacecraft pointed back at Earth. A bomb goes off below. On film it is a tiny white point that fades over the next few frames, and if you know the day and the direction, you can match the point to the test.",
+          "questions": [
+            {
+              "q": "Why does the flash fade over three frames?",
+              "a": "Because the light from a blast is brief. Once it dims, the film records little but cloud."
+            },
+            {
+              "q": "What would settle it?",
+              "a": "The original camera and lens records, plus a firm exposure time. The lens question is the piece that changes the arithmetic."
+            }
+          ],
+          "source_name": "The Next Web",
+          "source_url": "https://thenextweb.com/news/apollo-8-photo-chinese-nuclear-test-1968-claude-opus",
+          "image": "img/2026-12-27-1.jpg",
+          "image_alt": "Cut-paper collage: a disc half ink black and half white paper, with a tiny amber dot near its lower edge.",
+          "image_caption": "A dark disc, half lit, one amber point. The dot in the Apollo frame is a few pixels wide.",
+          "info_image": "img/2026-12-27-1-schematic.jpg",
+          "info_alt": "Schematic: a stack of ink frames, an arrow to a frame under a lens ring, an arrow to a single amber dot.",
+          "info_caption": "How it was found: a stack of frames, one lens, one bright dot that fades.",
+          "info_labels": [
+            {
+              "t": "Stack of frames",
+              "x": 18,
+              "y": 78
+            },
+            {
+              "t": "One lens",
+              "x": 50,
+              "y": 78
+            },
+            {
+              "t": "One bright dot",
+              "x": 82,
+              "y": 78
+            }
+          ],
+          "accents": [
+            "ink"
+          ],
+          "accent": "ink",
+          "reading_time": 3
+        },
+        {
+          "id": "2026-12-27-2",
+          "kind": "DESIGN",
+          "headline": "Flossing Gets a Brand That Belongs on a Table",
+          "short": "Pink Floss",
+          "deck": "Unfound Studio built an identity for Thredy around a number: everyone says they floss, almost nobody does. Then it moved the pack out of the bathroom cabinet and into a matchbox.",
+          "lead": "London studio Unfound has given Thredy, an oral-health startup, an identity that treats flossing as a habit worth wanting rather than a chore you were told to do.",
+          "ptrs": [
+            "The number the whole thing hangs on: 100 percent of dentists recommend flossing daily, and about 30 percent of adults actually do it.",
+            "So the brief was not hygiene, it was behaviour. The brand had to make flossing feel like part of a life rather than a medical instruction.",
+            "The colour comes from the product itself: a bold pink pulled from the flosser, set against generous white space instead of the clinical white of a pharmacy shelf.",
+            "There is a star in the system, borrowed from two places at once: the shine on teeth after a clean, and the sparkle of vintage cinema.",
+            "The star turns up in the gaps between people's teeth in the photography, and sometimes inside the wordmark.",
+            "Packaging is a small matchbox-style pack you can carry and share, in place of the tall pouch that lives in the bathroom cabinet.",
+            "Photography is candid and shot against pink backdrops, with people flossing around real food rather than in a mirror.",
+            "Social assets are built in stop motion, which suits a product made of small, quick, disposable gestures.",
+            "Tone of voice, as creative director Jay Topham puts it: live life without your mouth shut.",
+            "No gradients, no trend graphics, no before-and-after smiles. The identity has to work on a box the size of a matchbook."
+          ],
+          "why": "Category design usually signals expertise. This one signals permission, which is a different job and a harder one.",
+          "body": "Most health brands start from what the product does. Thredy started from the gap between what people say and what they do. Dentists recommend flossing daily and almost everyone agrees; roughly three in ten adults actually floss. So the design problem was never awareness.\n\nUnfound answered it by taking the product out of the bathroom. The pack is a small matchbox-style box you can carry and hand to someone, not the tall pouch that sits in a cabinet behind a mirror. The palette is the pink of the flosser itself, on white rather than on clinical white. A star runs through the system, pulled from the shine on clean teeth and from the sparkle of old cinema, and it shows up in the gaps between teeth in the photography and inside the wordmark.\n\nThe photography is candid, shot on pink, with people flossing around actual food instead of in front of a mirror. Social work is stop motion, which fits a product used in short, throwaway gestures. Even the tone is a permission slip rather than an instruction.",
+          "plain": "A new floss brand decided the problem is not that people don't know about flossing, it is that flossing feels like homework. So the design makes it look like something you would carry and show, not something hidden in a cupboard.",
+          "example": "The old pack is a tall bag at the back of a shelf next to the toothpaste. The new one is a flat box you could pull out at a table, the way you would offer someone a mint.",
+          "questions": [
+            {
+              "q": "Why pink?",
+              "a": "It is the colour of the flosser itself, so the palette comes from the product rather than from the health category."
+            },
+            {
+              "q": "Why a matchbox?",
+              "a": "A pack you carry and share changes when and where the habit happens. A bathroom pouch can only be used in the bathroom."
+            }
+          ],
+          "source_name": "Design Week",
+          "source_url": "https://www.designweek.co.uk/unfound-studio-takes-flossing-out-of-the-bathroom-with-thredy-brand-identity/",
+          "image": "img/2026-12-27-4.jpg",
+          "image_alt": "Cut-paper collage: a vermilion matchbox slid open to show ink-black sticks inside, with a small amber star beside it.",
+          "image_caption": "The pack as a matchbox. Pull the drawer and the flossers are the matches.",
+          "info_image": "img/2026-12-27-4-schematic.jpg",
+          "info_alt": "Schematic: a tall ink pouch, an arrow to a small flat vermilion box, an arrow to a rounded ink pocket.",
+          "info_caption": "The move: out of the cabinet, into a box, into a pocket.",
+          "info_labels": [
+            {
+              "t": "Cabinet pouch",
+              "x": 18,
+              "y": 78
+            },
+            {
+              "t": "Pocket box",
+              "x": 50,
+              "y": 78
+            },
+            {
+              "t": "Carried out",
+              "x": 82,
+              "y": 78
+            }
+          ],
+          "accents": [
+            "vermilion",
+            "cobalt"
+          ],
+          "accent": "vermilion",
+          "reading_time": 3
+        },
+        {
+          "id": "2026-12-27-3",
+          "kind": "AI TIP",
+          "headline": "Turn a Spare PC Into a Machine for Coding Agents",
+          "short": "Agent Box",
+          "deck": "Theo Browne open-sourced t3os, a stripped Ubuntu that exists to run several AI coding agents on one cheap desktop, each with its own screen and browser.",
+          "lead": "Theo Browne has open-sourced t3os, an Ubuntu-based system image that turns a spare x86 desktop into a machine whose only job is running AI coding agents, with Claude Code, Codex and T3 Code installed out of the box.",
+          "ptrs": [
+            "It went open source on 25 December under the MIT licence. Alpha 0.0.6 landed the next day.",
+            "The base is Ubuntu 26.04 Server, headless, on Linux 7.3 with a fallback to 7.0 if the newer kernel will not boot.",
+            "Snap is removed, sleep is disabled, the CPU governor is pinned to performance, and the machine reboots itself after a kernel crash.",
+            "Sudo runs without a password, and an AGENTS file tells agents to install what they need with apt instead of routing around the system.",
+            "The part that matters: every agent thread gets its own private X11 display, its own VNC port and its own Chrome profile. When the session ends, all three are torn down.",
+            "So parallel agents never share a mouse or a browser, and you can watch any of them over Tailscale from another machine.",
+            "Browne's own tests, which he has not published: about 70 percent fewer tool-call errors than macOS, no permission errors, up to twice as fast on interface work, up to three times as many parallel agents on similar hardware.",
+            "'Up to' is doing real work in that sentence. These are his tests, on his tasks, at their best.",
+            "Requirements are 64-bit x86, 8 GB of RAM and 128 GB of disk. No ARM, and laptops are untested.",
+            "Known problems: MediaTek MT7925 Wi-Fi cards crash, and the default kernel has no working NVIDIA driver.",
+            "The install erases the disk. The result is unencrypted, has no backup and no rollback, and any account signed in on that machine is reachable by whatever the agents decide to do.",
+            "For your setup: this is a second machine, not a change to the laptop. The 6 GB of VRAM is irrelevant, because the agents run in the cloud; 8 GB of RAM and a spare disk are the whole requirement."
+          ],
+          "why": "Most friction in agent work is not the model, it is two processes wanting the same screen. Giving each one its own display is a cheap fix that changes what you can run at once.",
+          "body": "The problem t3os solves is dull and real. Run two coding agents at the same time on the same desktop and they fight over the same window, the same browser session and the same clipboard. One clicks while the other is typing.\n\nThe fix is to give each agent thread its own private X11 display, its own VNC port and its own Chrome profile, and to tear all three down when the session ends. Nothing is shared, so nothing collides, and you can watch any thread over Tailscale from another machine.\n\nThe rest of the image is housekeeping that makes that possible: headless Ubuntu, sleep off, CPU pinned to performance, passwordless sudo, auto-reboot after a kernel crash, and an AGENTS file telling agents to install dependencies with apt rather than working around the system. Browne's own unpublished tests put it at roughly 70 percent fewer tool-call errors than macOS and up to three times the parallel agents on similar hardware.\n\nThe trade is stark. Installing wipes the disk, the disk is unencrypted, there is no backup or rollback, and every account signed in on that box is available to the agents. It is a machine that belongs to them.",
+          "plain": "If you have an old desktop lying around, you can turn it into a box whose only job is running AI coding agents. Each agent gets its own screen and its own browser, so they stop tripping over each other.",
+          "example": "Run three agents on one machine: one refactoring a database layer, one writing tests, one fixing CSS. On a laptop they fight over the same window. On this box each has a display number, so you can watch all three and none of them sees the others' browser.",
+          "questions": [
+            {
+              "q": "Do I need this?",
+              "a": "Only if you already run several agents at once and they collide. One agent at a time is fine on a normal machine."
+            },
+            {
+              "q": "What is the risk?",
+              "a": "The install wipes the disk, the disk is unencrypted, and agents get passwordless root. Treat it as a machine that belongs to them, not to you."
+            }
+          ],
+          "source_name": "Open Tools",
+          "source_url": "https://opentools.ai/news/theo-t3os-open-source-ubuntu-os-for-ai-coding-agents",
+          "image": "img/2026-12-27-3.jpg",
+          "image_alt": "Cut-paper collage: a cobalt blue cube with three ink-black screens fanned above it on thin lines.",
+          "image_caption": "One box, three screens. Each agent thread gets its own display and browser.",
+          "info_image": "img/2026-12-27-3-schematic.jpg",
+          "info_alt": "Schematic: a cobalt cube, an arrow to the same cube with three ink screens above it, an arrow to three amber squares in a row.",
+          "info_caption": "One machine, a screen per thread, three jobs running at once.",
+          "info_labels": [
+            {
+              "t": "One machine",
+              "x": 17,
+              "y": 82
+            },
+            {
+              "t": "A screen each",
+              "x": 50,
+              "y": 22
+            },
+            {
+              "t": "Three at once",
+              "x": 82,
+              "y": 78
+            }
+          ],
+          "accents": [
+            "ink",
+            "cobalt"
+          ],
+          "accent": "ink",
+          "reading_time": 4
+        },
+        {
+          "id": "2026-12-27-4",
+          "kind": "ON SCREEN",
+          "headline": "The Animated Film Whose Virtual World Is Live Action",
+          "short": "Light Pillar",
+          "deck": "Xu Zao's debut feature flips the usual order: the real world is drawn, the virtual one is filmed. A janitor paid in headset time meets a girl he will never meet.",
+          "lead": "Light Pillar, Xu Zao's debut feature, is an animated film about a man who lives part of his life inside a headset, and the virtual world he escapes into is the only part of the film shot in live action.",
+          "ptrs": [
+            "The story: a lonely janitor looks after a dilapidated film studio and is paid in VR headset time instead of wages.",
+            "Inside the headset he forms a bond with a girl. In reality, they never meet.",
+            "The inversion was a choice, not a gimmick. Zao experimented with the arrangement and kept it because it worked best, both as an idea and as a way to shoot.",
+            "The spark came in 2023 from a news story about an adult who was fooled by an elementary schooler inside an online game.",
+            "On the studios themselves: they are expensive to build, slow to develop and inflexible, which makes their obsolescence hard to argue with.",
+            "Zao's line on it: there is something deeply sad about watching these studios decline, but once you have mourned them you still have to keep making films.",
+            "On dating apps and the rest of it: technology is another option, most new things arrive with good intentions, and you should stay alert in both worlds.",
+            "The film also catches an industry paradox: while you are working you want a break, and on the break you worry about the next job.",
+            "His next project is an animated comedy."
+          ],
+          "why": "The interesting thing is not the twist, it is that the twist does the arguing. A film about a simulated life lands harder when the simulation is the only footage with a real camera behind it.",
+          "body": "A janitor minds a film studio that is falling apart, and instead of wages he is paid in time inside a VR headset. There he meets a girl. In the physical world they never meet at all.\n\nXu Zao shot the virtual world in live action and drew the real one, which is the reverse of what this kind of film usually does. He says he tried the arrangement rather than assuming it, and kept it because it worked both as an idea and as a production method.\n\nThe idea arrived in 2023 from a news story about an adult taken in by an elementary schooler inside an online game. The studio setting carries its own argument. Film studios are expensive to build, slow to develop and hard to change, so their decline is not hard to explain, and Zao is clear that mourning them does not remove the need to keep making films.\n\nWhat the film keeps circling is the trade. You are paid in a place that is not real. You meet someone you cannot reach. You work and wish for a break, then spend the break worrying about the next job.",
+          "plain": "A film where the fake world looks real and the real world looks drawn. A lonely man pays for his escape with the only thing he has, his time, and the person he meets there he will never actually meet.",
+          "example": "Think of the office in a cartoon and the holiday in a photograph. Here the office is the cartoon and the holiday is the photo, and the man can only reach the photo by working the cartoon.",
+          "questions": [
+            {
+              "q": "Why shoot the virtual world for real?",
+              "a": "Because flipping the order makes the point without a line of dialogue. The fake place is the one with colour and depth, the real one is flat."
+            },
+            {
+              "q": "Is it a film about VR?",
+              "a": "Partly. It is more about being paid in something other than money, and what that does to the person being paid."
+            }
+          ],
+          "source_name": "High On Films",
+          "source_url": "https://www.highonfilms.com/light-pillar-2026-movie-xu-zao-interview/",
+          "image": "img/2026-12-27-2.jpg",
+          "image_alt": "Cut-paper collage: two overlapping frames, one flat vermilion and one cobalt with a grainy photographic texture.",
+          "image_caption": "Two worlds, one film. The textured frame is the one that was photographed.",
+          "info_image": "img/2026-12-27-2-schematic.jpg",
+          "info_alt": "Schematic: a flat vermilion rectangle, an arrow to a textured cobalt rectangle, an arrow to both side by side with two crossing ink arrows between them.",
+          "info_caption": "The inversion: what is drawn and what is filmed swap places.",
+          "info_labels": [
+            {
+              "t": "Drawn world",
+              "x": 18,
+              "y": 80
+            },
+            {
+              "t": "Filmed world",
+              "x": 50,
+              "y": 80
+            },
+            {
+              "t": "Swapped",
+              "x": 82,
+              "y": 80
+            }
+          ],
+          "accents": [
+            "vermilion",
+            "cobalt"
+          ],
+          "accent": "vermilion",
+          "reading_time": 3
+        },
+        {
+          "id": "2026-12-27-5",
+          "kind": "TRY THIS",
+          "headline": "Design for the Pocket, Not the Shelf",
+          "short": "Pocket Not Shelf",
+          "deck": "Two projects in this issue did the same thing. They moved a product out of the place it was supposed to live and into the place people actually are.",
+          "lead": "The floss brand put its product in a matchbox instead of a bathroom pouch. The agent system put itself on a dedicated box instead of sharing your laptop. Same move, twice.",
+          "ptrs": [
+            "Thredy's old pack lived where flossing happens, which is also where it gets forgotten. The new pack lives in a pocket, which is where sharing happens.",
+            "t3os could have been a folder of scripts on your existing machine. It is a whole image instead, so the agents get a place that is theirs and your desktop stays yours.",
+            "Both answers come from asking where the thing actually gets used, not where the category says it belongs.",
+            "Both also accept a cost. The matchbox is small, so it holds less. The dedicated box is another machine to own and patch.",
+            "The test for your own work: name the shelf your thing sits on, then name the pocket it could sit in instead.",
+            "If moving it does not change when or with whom it gets used, the move is decoration."
+          ],
+          "why": "It is the cheapest kind of design change and the one most often skipped, because teams optimise the thing and not the moment it gets reached for.",
+          "body": "Thredy could have redesigned the pouch. Instead it replaced the pouch with a matchbox, and in doing so changed when the product is used and who sees it. t3os could have been a set of scripts you run on the machine you already own. Instead it is an image that claims a whole machine, so the agents get somewhere to live and your own desktop stops being the battleground.\n\nNeither move is about the object. Both are about the address. A thing in a cupboard is used alone, in one room, once a day. The same thing in a pocket is used in public, with other people, all day. A thing on your laptop is used in the gaps between your work. The same thing on its own box runs while you do something else.\n\nEach move has a price, and both projects paid it openly. The matchbox holds fewer flossers. The dedicated box is another machine to buy, patch and secure, and it wipes its disk to get there. The test worth running on your own work is whether the new address changes when or with whom the thing gets used. If it does not, you have moved furniture.",
+          "plain": "If you want a product to be used more, change where it lives. A thing in a cupboard is used alone, in a bathroom, once a day. The same thing in a pocket gets used in public, with other people, all day.",
+          "example": "Take a note-taking app that lives in a browser tab. Move it to a phone widget and it gets used at the moment the thought happens instead of at the desk. Same app, different shelf.",
+          "questions": [
+            {
+              "q": "Does this work for software?",
+              "a": "Yes, and it is usually cheaper than redesigning the interface. Change the surface it appears on and the behaviour changes with it."
+            },
+            {
+              "q": "When is it wrong?",
+              "a": "When the new place adds friction instead of removing it, or when the thing genuinely needs the setup of the old place."
+            }
+          ],
+          "source_name": "Design Week",
+          "source_url": "https://www.designweek.co.uk/unfound-studio-takes-flossing-out-of-the-bathroom-with-thredy-brand-identity/",
+          "image": "img/2026-12-27-5.jpg",
+          "image_alt": "Cut-paper collage: a tall ink-black pouch standing beside a small flat vermilion box.",
+          "image_caption": "The shelf and the pocket, side by side. The small one travels.",
+          "info_image": "",
+          "info_alt": "",
+          "info_caption": "",
+          "info_labels": [],
+          "accents": [
+            "ink",
+            "vermilion"
+          ],
+          "accent": "ink",
+          "reading_time": 2
+        }
+      ]
+    },
+    {
       "number": 70,
       "date": "2026-12-26",
       "items": [
