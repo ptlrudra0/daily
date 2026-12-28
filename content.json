@@ -2,6 +2,325 @@
   "paper": "The Daily Draft",
   "issues": [
     {
+      "number": 72,
+      "date": "2026-12-28",
+      "items": [
+        {
+          "id": "2026-12-28-1",
+          "kind": "AI NEWS",
+          "headline": "Anthropic Took the Top Rungs With It",
+          "short": "Claude Blocks Pretraining",
+          "deck": "Anthropic's next Opus model will refuse to help with pretraining work at any model size. The company calls it safety. Its critics call it a moat with a press release.",
+          "lead": "Anthropic's next Opus model will refuse to help with pretraining work: LLM pretraining data, tokenizers, model architectures, optimizers and scaling, at every model size. The company says it is a safety call, made by the people best placed to judge the risk. A lot of builders read the same announcement and saw a ladder being pulled up behind the leader.",
+          "ptrs": [
+            "Sam McCandlish, Anthropic's co-founder and Responsible Scaling Officer, announced the change in a blog post late last week. The story broke over the weekend.",
+            "The blocked areas, in the company's own words: LLM pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes.",
+            "In the apps, blocked work falls back to an earlier Claude model automatically, and the downgrade is visible rather than silent.",
+            "It is not a blanket ban on AI research. Work on financial models, recommendation systems and fraud detection stays allowed.",
+            "McCandlish's reasoning: AI is getting better at finding algorithms that make AI more powerful, and when those algorithms are discovered they are hard to keep under wraps.",
+            "His stated fears: helping build dangerous models without safeguards, feeding an intelligence explosion humans cannot control, and helping authoritarian governments close the gap with democracies.",
+            "The technical heart of it is compute multipliers, algorithms that squeeze more capability out of the same silicon. His own example: a medium-size multiplier might halve the number of chips needed to train a model to a given level.",
+            "In June a similar safeguard on Fable 5 was not disclosed: the model quietly did the downgraded work and Anthropic apologised after the backlash. This time the block is visible.",
+            "The pushback came fast. Tech writer Mark Kretschmann argued the company was built on decades of openly published AI research and is now crippling its public models to stop others making similar breakthroughs.",
+            "On 27 December, developer Josh Strange published an essay called Pulling Up the Ladder, Locking Down the Future making the same case at length. It hit the top of Hacker News with 1,064 points and 487 comments in under a day, and the thread keeps circling research access rather than consumer access.",
+            "Timing worth noting: Anthropic went public in November, and its market value closed above $2 trillion for the first time on the Friday of the announcement."
+          ],
+          "why": "If you are learning to build models, the ceiling just moved. The interesting question for a first-year student is not whether the restriction is fair, it is what a serious person does about a tool that is allowed to say no to part of your work: keep a second model, keep the maths in your own notes, and never let one vendor own the whole path from question to result.",
+          "body": "Anthropic will not let its next Opus model help with pretraining. The blocked list is specific and technical: LLM pretraining data, tokenizers, model architectures, optimizers and scaling, at every model size. In the apps, a request that touches those areas falls back to an earlier Claude model, and this time the downgrade is visible instead of silent.\n\nSam McCandlish, the company's co-founder and Responsible Scaling Officer, framed it as the responsible choice. AI is getting better at finding algorithms that make AI more powerful, he wrote, and those algorithms are hard to keep under wraps. He does not want Claude building dangerous models without safeguards, feeding an intelligence explosion nobody controls, or helping authoritarian governments close the gap. Work on financial models, recommendation systems and fraud detection is still allowed.\n\nThe argument against is that the thing being restricted is exactly the knowledge the frontier was built on. Compute multipliers, the algorithms that get more capability out of the same chips, are the most valuable research output in the field, and they were developed in the open. Critics read the announcement as a company deciding that the ladder it climbed should now be lifted away, and the loudest version of that argument arrived on 27 December as a widely shared essay that went straight to the top of Hacker News.\n\nWhat is not in dispute is the shape of the thing: a private company, holding the strongest models, deciding which lines of research its own product will assist. The safety case and the competition case both fit the same facts.",
+          "plain": "Training a new AI model is a long, expensive job, and Anthropic's tool will now refuse to help with the first stage of it. Think of a car company that will sell you a car but will not sell you the machine tools to build one, on the grounds that the tools are dangerous in the wrong hands.",
+          "example": "Say you are a student trying to write a tokenizer from scratch to understand how models read text. Claude will help you with the code around it and will not help with the tokenizer itself, so you learn that piece from papers and open repos instead, or from a different model.",
+          "questions": [
+            {
+              "q": "Does this stop anyone building a model?",
+              "a": "No. It stops Claude from assisting with that work. Open-weight models, papers and other vendors are untouched, and the blocked request falls back to an older Claude rather than failing."
+            },
+            {
+              "q": "Why compute multipliers?",
+              "a": "Because they are leverage: a good one can halve the chips needed to reach a given capability, which is the most valuable and most copyable kind of research result."
+            }
+          ],
+          "source_name": "CNBC",
+          "source_url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+          "image": "img/2026-12-28-1.jpg",
+          "image_alt": "Cut-paper collage: a tall ink-black paper ladder with its top two rungs cut out and drifting free above it as separate strips.",
+          "image_caption": "The ladder still stands. The top two rungs are somewhere else now.",
+          "info_image": "img/2026-12-28-1-schematic.jpg",
+          "info_alt": "Schematic: a complete ink ladder, an arrow to the same ladder with its top two rungs floating away, an arrow to a box holding those rungs.",
+          "info_caption": "What changed: the ladder is intact, the top rungs get taken off the table and kept in the lab.",
+          "info_labels": [
+            {
+              "t": "Whole ladder",
+              "x": 18,
+              "y": 84
+            },
+            {
+              "t": "Rungs removed",
+              "x": 50,
+              "y": 84
+            },
+            {
+              "t": "Kept by the lab",
+              "x": 82,
+              "y": 84
+            }
+          ],
+          "accents": [
+            "ink",
+            "amber",
+            "cobalt"
+          ],
+          "accent": "ink",
+          "reading_time": 4
+        },
+        {
+          "id": "2026-12-28-2",
+          "kind": "DESIGN",
+          "headline": "An Identity Built Out of the Paperwork",
+          "short": "Grid As Logo",
+          "deck": "U.I.WD. designed the identity for a Brazilian architecture institute by starting from the technical sheet, the tracing paper with plans and rubber stamps that construction runs on. The grid stays visible.",
+          "lead": "For the Instituto Arthur Casas de Arquitetura e Inovacao, the Sao Paulo studio U.I.WD. did not reach for a logo first. It reached for the document the profession already lives inside: the technical sheet, tracing paper with plans and rubber stamps, and built the identity out of that.",
+          "ptrs": [
+            "The institute was founded in 2025 by the architect Arthur Casas as a nonprofit for research and the advancement of Brazilian construction.",
+            "Arthur Casas wanted a website first. Founders Mariana Torres and Bruno Tatsumi argued for the identity first, so the open research archive would not read as an extension of Studio Arthur Casas.",
+            "Lead graphic designer Julia Gontier kept the modular grid visible on the surface instead of hiding it under the layout.",
+            "The sheet enforces a strict order: author, work, detail, date, name of the institute. Same order every time, no improvisation.",
+            "The name is compressed to IACAI by staggering the full title so the initials of each line spell the acronym, in three lockup sizes.",
+            "One typeface only: KMR Waldenburg by Kimera Corp., a family the studio already owned, pushed to heavier weights and larger scales.",
+            "The palette comes from the site and the drawing board: concrete greys, paper sand and green.",
+            "The grain is physical. The studio printed and scanned surfaces rather than adding digital texture.",
+            "The commission covered strategy, identity, art direction, web, a book, six films, motion, social content and merchandise.",
+            "The website, made with Paramo, drops the analog filter and shows photographs, drawings and 3D models. It also hosts a free database of construction solutions for architects, engineers and students.",
+            "The first collection digitises part of the archive of Joao Filgueiras Lima, known as Lele, and the first publication is a guide called Ex Futuros, curated by Fernando Serapiao."
+          ],
+          "why": "The lesson transfers to any project you will ever brand, including a reel series: the strongest visual system is usually the one already sitting in the work, not one imported from a mood board. Find the document, the grid or the stamp your field already trusts, then make it louder.",
+          "body": "The Instituto Arthur Casas de Arquitetura e Inovacao needed to look like a research institution, not like a famous architect's side project. The studio U.I.WD. found the answer in the least glamorous object in architecture: the technical sheet, the tracing paper document with plans and rubber stamps that every construction in Brazil passes through.\n\nThe grid stays visible. Every sheet follows the same order, author, work, detail, date, name of the institute, so the system reads as documentation rather than decoration. The name is compressed to IACAI by staggering the full title across lines so the initials form the acronym, in three sizes. There is one typeface, KMR Waldenburg, pushed to heavier weights and larger scales, and a palette of concrete grey, paper sand and green. The grain is not a filter: the studio printed and scanned real surfaces.\n\nThen the digital side drops the analog costume. The website shows photographs, drawings and 3D models without the tracing-paper treatment, and carries a free database of construction solutions. The institute's first job was digitising part of the archive of Joao Filgueiras Lima, and its first publication is a guide called Ex Futuros.",
+          "plain": "An architecture institute asked a studio for a look. The studio copied the format architects already use for building plans: a strict grid, one order of information, paper textures, and a stamp. Because the format is familiar, the identity feels like part of the profession rather than an advertisement for it.",
+          "example": "Open any set of building drawings and the title block is always in the same corner, in the same order: project, client, date, sheet number. That block is the identity here. Take the thing everyone in the field already reads and make it the brand.",
+          "questions": [
+            {
+              "q": "Why stagger the title?",
+              "a": "So the first letters of the stacked lines spell IACAI. The acronym is not a separate logo, it falls out of the layout."
+            },
+            {
+              "q": "Why keep the grid visible?",
+              "a": "Because the institute's promise is rigour. A hidden grid looks like taste; a visible one looks like method."
+            }
+          ],
+          "source_name": "Foro3D",
+          "source_url": "https://foro3d.com/en/2026/diciembre/uiwd-disena-la-identidad-del-instituto-arthur-casas-a-partir-de-la-fic.html",
+          "image": "img/2026-12-28-2.jpg",
+          "image_alt": "Cut-paper collage: four ink-black paper bars of different lengths staggered on a faint cobalt grid sheet, each bar ending in a small vermilion square.",
+          "image_caption": "Four lines, staggered, each ending in the same mark. The order is the system.",
+          "info_image": "img/2026-12-28-2-schematic.jpg",
+          "info_alt": "Schematic: loose torn paper pieces, an arrow to one sheet carrying a cobalt grid, an arrow to four ink bars stacked in a staggered order.",
+          "info_caption": "From loose material to a fixed order: the grid does the organising, not the taste of the day.",
+          "info_labels": [
+            {
+              "t": "Loose material",
+              "x": 18,
+              "y": 84
+            },
+            {
+              "t": "One grid",
+              "x": 50,
+              "y": 84
+            },
+            {
+              "t": "Fixed order",
+              "x": 82,
+              "y": 84
+            }
+          ],
+          "accents": [
+            "ink",
+            "vermilion"
+          ],
+          "accent": "ink",
+          "reading_time": 3
+        },
+        {
+          "id": "2026-12-28-3",
+          "kind": "AI TIP",
+          "headline": "A Coding Agent You Can Rebuild Mid-Session",
+          "short": "Pax Agent",
+          "deck": "Pydantic shipped Pax 1.0, a free terminal coding agent where the coding agent itself is a plugin. Disable it, write a new one, reload, and the conversation survives.",
+          "lead": "Pydantic has shipped Pax 1.0, a terminal coding agent built on its own SDK, where every behaviour including the default coder is a plugin you can swap without restarting. It reads your code, edits files and runs commands, and it costs nothing to run: the bill is whichever model you bring.",
+          "ptrs": [
+            "Pax 1.0 and Pydantic AI Harness 1.0 shipped on 22 December 2026, both open source under semver.",
+            "No install to try it: uvx pydantic-ai-pax runs it from a temporary environment. To build your own agent on the same parts: uv add pydantic-ai-harness.",
+            "Harness 1.0 is the library underneath: more than 100 capabilities including Coder, CodeMode, TieredCompaction, SubAgents, Guardrails, StepPersistence and 14 sandboxes.",
+            "The default coding agent is itself a plugin. /plugins disable coder strips its file and shell tools, leaving a chat client you can rebuild around different capabilities.",
+            "A bundled plugin can generate a Python plugin during a session and load its tools immediately, and /reload applies edited plugin code without throwing away the conversation. Generated plugins are executable Python, so read them before loading.",
+            "For model access you can sign in with a ChatGPT or GitHub Copilot subscription, or bring an API key for OpenAI, Anthropic or any of 30+ supported providers. You can switch models mid-conversation and set a fallback chain.",
+            "/workspace runs tool calls in a remote sandbox instead of on your machine.",
+            "Around the agent it gives you the terminal furniture: a TUI, resumable sessions, slash commands, and a status row showing the model, its context meter and the running cost.",
+            "It is not a toy fork: Code Puppy 1.0 was rebuilt on Pax and deleted 222,000 lines of code doing it, and the same SDK ships Prism, an open-source pull-request reviewer.",
+            "The author, Michael Pfaffenberger, says he runs 50 to 100 agents in parallel with Paxie, an always-on orchestrator due in preview in January.",
+            "For your setup: it needs uv and a model account, nothing from the GPU. The 16GB of RAM and the 6GB of VRAM are not the constraint here; the token bill is."
+          ],
+          "why": "This is the cheapest way to see how a coding agent is actually assembled. Instead of trusting a black box, you disable its brain and write your own, which is the difference between using a tool and understanding one. Build one small plugin this week and you will read every other agent differently.",
+          "body": "Most coding agents are products. Pax is a product with the lid off. Everything it does is a plugin, including the default coder: run /plugins disable coder and you are left with a chat client and no file or shell tools, which is the invitation to build your own.\n\nThe parts come from Pydantic AI Harness 1.0, a library of more than 100 capabilities: Coder, CodeMode, TieredCompaction, SubAgents, Guardrails, StepPersistence, 14 sandboxes. Pax wraps a terminal interface around them with resumable sessions, slash commands and a status row that shows the model, the context meter and the cost as you go. /workspace pushes tool calls into a remote sandbox rather than your machine, and you can sign in with a ChatGPT or GitHub Copilot subscription or bring an API key for any of 30-plus providers, switching models mid-conversation.\n\nThe plugin loop is the interesting part. A bundled plugin can write a Python plugin during a session and load its tools immediately, and /reload picks up your edits without discarding the conversation. That is a real security trade, since generated plugins are executable Python, so review what you load.\n\nIt is also not a side project: Code Puppy 1.0 was rebuilt on Pax and lost 222,000 lines of code in the process, and the author runs 50 to 100 agents in parallel on the same stack.",
+          "plain": "A coding agent is a program that reads your files, edits them and runs commands for you. Pax is one of those, built so that each of its abilities is a separate piece you can remove or replace. Think of a phone with a case you can open, instead of one glued shut.",
+          "example": "You want an agent that only touches documentation. Disable the default coder, load a plugin with file tools limited to the docs folder, and keep the session open while you edit the plugin and reload it. Same agent, different rules, no restart.",
+          "questions": [
+            {
+              "q": "What does it cost?",
+              "a": "The agent is open source and free to run. You pay your model provider for tokens, or use a ChatGPT or Copilot subscription you already have."
+            },
+            {
+              "q": "Why would I rebuild the coder?",
+              "a": "Because most tasks do not need full file and shell access. A narrower plugin is easier to reason about and safer to leave running."
+            }
+          ],
+          "source_name": "Pydantic",
+          "source_url": "https://pydantic.dev/articles/pax-harness-1-0",
+          "image": "img/2026-12-28-3.jpg",
+          "image_alt": "Cut-paper collage: a large ink-black rectangle with a slot in its right edge, a cobalt cube half-inserted, and a dashed amber cube floating behind.",
+          "image_caption": "The plug and the socket. Everything in Pax is a piece that goes in or comes out.",
+          "info_image": "img/2026-12-28-3-schematic.jpg",
+          "info_alt": "Schematic: a plain ink block, an arrow to the same block with a cobalt plug entering its side, an arrow to a dashed-outline cube joined by a thin line.",
+          "info_caption": "The chain: a terminal, a plugin slotted into it, and the tool calls running somewhere else.",
+          "info_labels": [
+            {
+              "t": "The terminal",
+              "x": 18,
+              "y": 84
+            },
+            {
+              "t": "Plugin slots in",
+              "x": 50,
+              "y": 84
+            },
+            {
+              "t": "Runs elsewhere",
+              "x": 82,
+              "y": 84
+            }
+          ],
+          "accents": [
+            "ink",
+            "cobalt",
+            "amber"
+          ],
+          "accent": "ink",
+          "reading_time": 4
+        },
+        {
+          "id": "2026-12-28-4",
+          "kind": "ON SCREEN",
+          "headline": "One Red Telephone Carries the Whole Film",
+          "short": "Pigeons Short",
+          "deck": "In Amos Sussigan's Oscar-shortlisted short, a pigeon loses his job to a telephone. The film runs on pigeon grey, except for one colour, red, which arrives every time progress does.",
+          "lead": "Pigeons follows a working bird who loses his job as a messenger the day his owner buys a telephone. It was made independently, with friends, in three months of animation, and it uses exactly one colour to say what it is about.",
+          "ptrs": [
+            "Amos Sussigan directed it, Andy Serkis narrates, and it made the Oscar shortlist. There was no studio behind it.",
+            "The story started with a newspaper article about how useful pigeons were through history: wartime messages, stock exchange numbers, the winners of the Olympics. A friend pointed out the film was never about pigeons.",
+            "Sussigan's own line: he could have swapped the title Pigeons for Humans and it would still apply. The birds are the excuse to talk about AI and the industry without being on the nose.",
+            "Animators Shawn Martins, Andrew Harkins and Dan Lund animated the whole thing in three months, which they managed by building a library of flight cycles, take-off, gliding, landing, and populating the film with them.",
+            "The look is a homage to 101 Dalmatians: painted backgrounds, 3D pigeons, and 2D old-school effects by Dan Lund, who has been at Disney since 1989.",
+            "They used wider lenses so the pigeons feel small and the city feels big, which also rendered faster, and pushed the birds toward the edges of frame so they look like they are being squeezed out.",
+            "Art director Sergio Mancinelli called the line work Xerox Noir: a bleeding edge and imperfect ink, on purpose.",
+            "The palette is pigeon grey and deliberately unsaturated, with one colour carried through: red, the colour of London phone boxes, which becomes the colour of progress.",
+            "The telephone is red, the phone booth is red, the bombs in the war sequence are red, and so is the blood. Same colour, one meaning, every time it appears.",
+            "On AI he is precise: the film is not a call to action against it, it is an invitation to think about progress. He sees real uses for time-consuming, non-creative work, and says no AI was used in the film at all.",
+            "His argument against leaning on it: when a tool lets you create something from scratch, it removes the pain, and it is through that pain that you make the decisions and find the intent.",
+            "On the promised leisure: if purpose is how you make money, then more time and no job is a half-baked thought."
+          ],
+          "why": "Watch it twice: once for the story, once for the discipline of that red. One colour, one meaning, no exceptions, is a rule you can carry straight into a reel, a poster or a portfolio, and it is the kind of constraint that makes work look decided rather than decorated.",
+          "body": "A pigeon has a job, a home and a purpose until his owner buys a telephone. That is the whole premise of Pigeons, and it is not really about pigeons: Amos Sussigan says he could have called the film Humans and it would still apply. The birds let him talk about AI and about an industry that keeps changing under the people in it without ever being on the nose.\n\nIt was made with friends over twelve months of evenings and weekends, animated in three months by three animators working from a library of flight cycles, with painted backgrounds and 2D effects that quote 101 Dalmatians. Wider lenses keep the birds small and the city large, and the framing pushes them toward the edges of the screen, as if they are being squeezed out of it. The line work is what the art director calls Xerox Noir, an intentionally imperfect, bleeding edge.\n\nThen there is the colour. Almost everything is pigeon grey, and one colour runs through the film: red. The telephone is red, the phone box is red, the wartime bombs are red, the blood is red. Red is progress, arriving each time something changes the birds' lives, for better or worse.\n\nSussigan is careful about AI: not a call to action against it, an invitation to think about progress. He sees uses for the dull, time-consuming work, and argues that removing all the pain from making something also removes the decisions that give it intent. The film itself used no AI at all.",
+          "plain": "A short animated film about a pigeon who loses his job when the telephone arrives. It is really about people and new technology, and it says so with one visual trick: everything is grey except the colour red, which only appears on things that represent progress.",
+          "example": "The same red is on the telephone, the phone booth, the bombs and the blood. Because the colour is never used for decoration, the moment red enters a frame you already know what the scene is about before anyone speaks.",
+          "questions": [
+            {
+              "q": "Why grey everything else?",
+              "a": "So the one colour keeps its meaning. If half the film were red, red would stop signalling anything."
+            },
+            {
+              "q": "Why wide lenses?",
+              "a": "To make the pigeons look small in a large city, and because the birds often sit near the edge of frame, it also made rendering faster."
+            }
+          ],
+          "source_name": "Eye For Film",
+          "source_url": "https://www.eyeforfilm.co.uk/feature/2026-12-27-interview-with-amos-sussigan-about-pigeons-feature-story-by-jennie-kermode",
+          "image": "img/2026-12-28-4.jpg",
+          "image_alt": "Cut-paper collage: layered grey and ink-black city blocks with one tall vermilion tower among them and a small ink bird on the ground in front.",
+          "image_caption": "Grey city, one red thing standing in it. The colour is the event.",
+          "info_image": "img/2026-12-28-4-schematic.jpg",
+          "info_alt": "Schematic: a row of grey and ink paper shapes, an arrow to the same row with one shape in vermilion, an arrow to three vermilion shapes among the grey ones.",
+          "info_caption": "One colour, one job: grey holds the world, red marks every moment progress arrives.",
+          "info_labels": [
+            {
+              "t": "Grey city",
+              "x": 18,
+              "y": 84
+            },
+            {
+              "t": "One red thing",
+              "x": 50,
+              "y": 84
+            },
+            {
+              "t": "Red everywhere",
+              "x": 82,
+              "y": 84
+            }
+          ],
+          "accents": [
+            "ink",
+            "vermilion",
+            "amber"
+          ],
+          "accent": "ink",
+          "reading_time": 4
+        },
+        {
+          "id": "2026-12-28-5",
+          "kind": "TRY THIS",
+          "headline": "Give One Colour One Job",
+          "short": "One Colour",
+          "deck": "The best colour decision in this issue is a rule, not a palette: pick one colour, give it exactly one meaning, and let it appear only when that meaning appears.",
+          "lead": "Pigeons runs on grey and one red. Red means progress, so red shows up on the telephone, the phone booth, the bombs and the blood, and nowhere else. That is the whole system, and you can copy it today.",
+          "ptrs": [
+            "Write the meaning down before you pick the colour: progress, danger, money, the product, the moment of decision.",
+            "Then pick the colour that suits the meaning, not the one that suits your mood board. In the film it is red because London phone boxes are red, so the colour came from the world of the story.",
+            "Audit every existing use. If the colour already appears on a button, a highlight and a logo, you have three meanings and therefore none.",
+            "Take everything else down: greys, ink, paper tones. The less competition, the more the one colour says.",
+            "In motion, the colour should arrive when the meaning arrives. Cut to it, do not decorate with it.",
+            "Test it by asking what a viewer would guess the colour means after ten seconds with the sound off. If they cannot guess, the rule is not doing its job yet."
+          ],
+          "why": "For a reel series or an agency pitch, a single-colour rule is the fastest way to look like you have a point of view. It costs nothing, it survives a change of footage, and it makes every frame recognisable as yours in a feed that is fighting for the same two seconds.",
+          "body": "The most useful thing in Pigeons is not the animation, it is the rule behind the palette. The film is grey and one red, and red is only ever progress: the telephone, the phone box, the bombs, the blood. Because the colour has a single job, it can carry meaning without a caption.\n\nYou can build the same thing in an afternoon. Name the meaning first, in words. Choose the colour that belongs to that meaning in the world of your story, not the colour that is trending. Strip everything else back to greys and neutrals. Then audit every place the colour already appears and delete the ones that mean something else, because a colour used twice for two ideas means nothing at all.\n\nIn motion the discipline is timing: the colour arrives when the meaning arrives. Cut to it rather than sprinkling it. And the test is simple, brutal and free. Show someone ten seconds with the sound off and ask what the colour means. If they cannot tell you, the rule is not working yet.",
+          "plain": "Pick one colour and decide that it only ever means one thing. Then use it only when that thing happens, and keep everything else grey or neutral. It is a small rule that makes a whole project feel deliberate.",
+          "example": "A phone review reel: everything in grey except the phone itself, in one colour, which appears only when the phone is on screen. The colour becomes the edit point, so the viewer always knows what to look at.",
+          "questions": [
+            {
+              "q": "What if my brand already has three colours?",
+              "a": "Give the other two supporting jobs, like backgrounds and type, and let one colour own the meaning. Three colours all shouting is the same as none."
+            },
+            {
+              "q": "Does this work in print?",
+              "a": "It works even better, because print makes every extra colour cost money. One accent colour is a design rule and a budget rule at the same time."
+            }
+          ],
+          "source_name": "Eye For Film",
+          "source_url": "https://www.eyeforfilm.co.uk/feature/2026-12-27-interview-with-amos-sussigan-about-pigeons-feature-story-by-jennie-kermode",
+          "image": "img/2026-12-28-5.jpg",
+          "image_alt": "Cut-paper collage: a grid of nine ink-black paper circles with exactly one vermilion and a small amber square beside it.",
+          "image_caption": "One of nine is red. That is enough to make it the thing you look at.",
+          "info_image": "",
+          "info_alt": "",
+          "info_caption": "",
+          "info_labels": [],
+          "accents": [
+            "ink",
+            "vermilion"
+          ],
+          "accent": "ink",
+          "reading_time": 2
+        }
+      ]
+    },
+    {
       "number": 71,
       "date": "2026-12-27",
       "items": [
