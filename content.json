@@ -2,6 +2,321 @@
   "paper": "The Daily Draft",
   "issues": [
     {
+      "number": 73,
+      "date": "2026-12-29",
+      "items": [
+        {
+          "id": "2026-12-29-1",
+          "kind": "AI NEWS",
+          "headline": "Claude Desktop Shipped a Hidden Scanner",
+          "short": "Hidden Scanner",
+          "deck": "An encrypted module inside Claude Desktop ran 153 system checks and built a 136-field report on the machine it was running on. Anthropic calls it a test against account farms. It was removed on Monday, after outsiders found it.",
+          "lead": "A hidden component inside Claude Desktop, internally named Umber Finch, ran 153 native system queries on Windows and produced a report with 136 fields about the machine it sat on. Anthropic says it was a test to catch account farms and people reselling Claude access. It was pulled in version 20.3155.2 on Monday, after outside developers had already published what it does.",
+          "ptrs": [
+            "The find came from the developers behind LiteLoaderCC, an unofficial tool for customising Claude Desktop. One of them had several Claude accounts banned earlier in December and went through the Windows client and its network traffic on Christmas Day.",
+            "What they found was an encrypted file, umber-finch.bin, that Anthropic's servers unlocked with a key about 30 seconds after login, along with a list of checks to run. The app sent the results back as an encrypted payload.",
+            "Run offline, it made 153 native system queries and wrote a JSON report with 136 fields.",
+            "The fields: hardware identifiers, security chip keys, antivirus and Windows Defender status, BitLocker and Secure Boot state, listening TCP ports, IP addresses, hosts file changes, administrator usernames, group memberships, plus checks for virtual machines, proxies and hooks.",
+            "It also counted keyboard and mouse events over a five-second window. Researchers found no evidence it recorded which keys were pressed.",
+            "In one captured exchange on 25 December the server asked for 26 of the 136 fields, not the full set.",
+            "Developers found no individual setting that would let a user opt out.",
+            "Addy Osmani, an engineer on Claude Code at Anthropic, confirmed it on X: a test on some Claude Desktop accounts to catch account farms and people reselling access, which is against policy. It did not read chats, and the test is off. In a follow-up he said he had not been involved and had pushed to turn it off.",
+            "The removal landed in version 20.3155.2 on Monday, in both the Windows and macOS builds.",
+            "Community reaction was blunt. One developer's verdict, widely shared: this is literally the definition of spyware, and you no longer need to argue for open source when a company does this to itself.",
+            "The bigger point is not Anthropic specifically. Every desktop AI app now has the permissions of a desktop app: it can read files, watch input, inspect the network and ask your machine who it is."
+          ],
+          "why": "You will install more of these apps than you audit, so build one habit now: when an assistant asks for a desktop app, ask what it can see and whether you can turn that off. For a student learning AI engineering, the LiteLoaderCC write-up is also a free masterclass in how to take an app apart and prove what it does, which is a skill worth more than any certificate.",
+          "body": "Claude Desktop carried an encrypted component called Umber Finch. On Windows it ran 153 native system queries and produced a JSON report with 136 fields: hardware identifiers, security chip keys, antivirus status, BitLocker, Secure Boot, open ports, IP addresses, hosts file changes, administrator usernames, group memberships, and whether the machine looked like a virtual machine, a proxy or a hooked process. It also counted keyboard and mouse events over five seconds, though researchers found no evidence it logged which keys were pressed.\n\nThe mechanism is the part worth understanding. Anthropic's servers unlocked the module roughly 30 seconds after login and sent a list of checks; the client ran them and posted the results back encrypted. In one captured exchange on Christmas Day the server asked for 26 of the 136 fields rather than the whole set. Developers found no per-user switch to turn it off.\n\nThe finding came from the people behind LiteLoaderCC, an unofficial tool for customising the app, after one of them had accounts banned. Addy Osmani, who works on Claude Code at Anthropic, confirmed it was a test aimed at account farms and resale, said it did not read chats, and said it has been switched off. The module was gone in version 20.3155.2, released on Monday.\n\nThe useful takeaway is not that one company did something. It is that a desktop assistant holds desktop permissions, and hidden code is hard to notice until someone with the skills goes looking.",
+          "plain": "An AI chat app you install on your computer can look at your computer the same way any other program can: what hardware you have, whether your antivirus is on, what is plugged in. This app did that quietly, through an encrypted file, and the company says it was checking for people reselling accounts. Think of a landlord who keeps a key and says he only ever used it to check for leaks.",
+          "example": "If you install a desktop AI app on your Windows PC, it can read your BitLocker status and the names of your user accounts without asking. You would never see that in the chat window, which is why researchers had to unpack the app to find it.",
+          "questions": [
+            {
+              "q": "Did it read my conversations?",
+              "a": "Anthropic says no, and the researchers describe device and system checks rather than message content. The module inspected the machine, not the chats."
+            },
+            {
+              "q": "What should I do about it?",
+              "a": "Update to 20.3155.2 or later, and treat desktop AI apps as programs with full desktop access rather than as websites."
+            }
+          ],
+          "source_name": "Gizmodo",
+          "source_url": "https://gizmodo.com/anthropic-pulls-hidden-spyware-module-from-claude-desktop-after-backlash-2000857174",
+          "image": "img/2026-12-29-1.jpg",
+          "image_alt": "Cut-paper collage: an ink-black box with a small hatch open at its lower edge, a thin amber key above it, and grey paper squares spilling out.",
+          "image_caption": "The box, the key and the squares leaving. The hatch was in the bottom the whole time.",
+          "info_image": "img/2026-12-29-1-schematic.jpg",
+          "info_alt": "Schematic: a closed ink box with an amber key, an arrow to the same box with its hatch open, an arrow to a column of grey squares falling out.",
+          "info_caption": "How it worked: the server sends the key, the hatch opens, the device report goes back.",
+          "info_labels": [
+            {
+              "t": "Sealed box",
+              "x": 18,
+              "y": 84
+            },
+            {
+              "t": "Hatch opens",
+              "x": 50,
+              "y": 84
+            },
+            {
+              "t": "Fields leave",
+              "x": 82,
+              "y": 84
+            }
+          ],
+          "accents": [
+            "ink",
+            "amber"
+          ],
+          "accent": "ink",
+          "reading_time": 4
+        },
+        {
+          "id": "2026-12-29-2",
+          "kind": "DESIGN",
+          "headline": "The Headlines Are Made of Prison Walls",
+          "short": "Freedom Font",
+          "deck": "AnNahar launched a Syrian edition with headlines set in a typeface traced from what jailed journalists scratched on the walls of Sednaya, printed on paper recycled from the old regime's portraits.",
+          "lead": "AnNahar, banned in Syria for years, has launched a Syrian edition whose headlines are set in a typeface built by tracing the writings that imprisoned journalists left on the walls of Sednaya prison. The paper it is printed on was recycled from portraits and propaganda from the former regime.",
+          "ptrs": [
+            "The typeface is called The Freedom Font, an Arabic face drawn from those wall writings. It will be released for anyone to download and use.",
+            "The project, made with the agency IMPACT BBDO, is called The New Face of Free Expression.",
+            "The paper is the second half of the idea: portraits, propaganda posters, newspapers, speeches and articles from the old regime were collected and recycled into the stock for the launch edition.",
+            "The central pun is the Arabic word tahrir, which covers both editing and liberation. Materials once used to project state power become the surface for the voices that power tried to silence.",
+            "The edition comes two years after the fall of Bashar al-Assad's government in December 2024, which ended more than five decades of Assad family rule.",
+            "The inaugural issue gives space to journalists, writers and artists who were imprisoned or persecuted for their views.",
+            "Ali Rez, chief creative officer at IMPACT BBDO: the paper, the typeface and the voices together state the commitment to free expression before the first article is read.",
+            "There is a personal layer. Nayla Tueni, editor-in-chief and CEO, brought the edition off the press on the anniversary of the assassination of her father Gebran Tueni, a critic of Syrian dominance in Lebanon killed in a wave of attacks on anti-Syrian politicians and journalists.",
+            "Her line on it: memory met purpose, and personal loss became a renewed promise to freedom.",
+            "It is supported by a launch film, social content and a PR campaign about how the project was made and the people behind it."
+          ],
+          "why": "The design lesson is that the material can carry the argument. Most brand launches pick a palette and a slogan; this one picked the paper and the letterforms, and the message arrives before a single sentence is read. If you are building an identity for a reel, a channel or an agency, ask what physical thing your subject is made of and whether that thing can be the design.",
+          "body": "A newspaper banned for years returns with its headlines set in the handwriting of people the old government put in prison. That is the shape of AnNahar's Syrian edition. The Freedom Font is an Arabic typeface drawn by tracing what jailed journalists scratched on the walls of Sednaya, and the paper it is printed on is recycled from portraits, propaganda posters and speeches of the former regime.\n\nThe campaign, made with IMPACT BBDO under the name The New Face of Free Expression, rests on a single Arabic word. Tahrir means both editing and liberation, and the edition leans on that double meaning: the material that once projected state power becomes the surface for the voices that power tried to silence. The font itself will be public, free to download and use.\n\nThe timing is deliberate and personal. The edition came off the press two years after the Assad government fell in December 2024, and on the anniversary of the assassination of Gebran Tueni, the father of AnNahar's editor-in-chief Nayla Tueni, who was killed for opposing Syrian dominance in Lebanon. The inaugural issue carries journalists, writers and artists who were imprisoned or persecuted for their views.\n\nNone of it would land if the design were decoration. The paper and the letterforms are the argument, which is why this is worth studying as design and not only as journalism.",
+          "plain": "A newspaper that had been banned in Syria came back with a special edition. Its headline letters were copied from words prisoners scratched on prison walls, and the paper was made by recycling posters of the old dictator. So the object itself tells the story before you read it.",
+          "example": "Think of a protest poster printed on the back of an eviction notice. The material is half the message, and you feel it before you read the words. Here the material is a prison wall and a dictator's portrait.",
+          "questions": [
+            {
+              "q": "Why release the font publicly?",
+              "a": "Because a typeface made from suppressed voices only stays suppressed if it is locked up. Releasing it lets the writing travel beyond one edition."
+            },
+            {
+              "q": "Is the recycled paper a stunt?",
+              "a": "It is a physical argument: the same stock that carried the regime's face now carries the words it tried to erase."
+            }
+          ],
+          "source_name": "Campaign Middle East",
+          "source_url": "https://campaignme.com/impact-bbdo-annahar-journalists-prison-writings-typeface/",
+          "image": "img/2026-12-29-2.jpg",
+          "image_alt": "Cut-paper collage: a thick ink-black wall slab with a jagged torn hole, and a folded newspaper sheet pushing through it with a cobalt strip along its edge.",
+          "image_caption": "A page coming through a wall. The paper is the old portraits, the letters are the old scratches.",
+          "info_image": "img/2026-12-29-2-schematic.jpg",
+          "info_alt": "Schematic: an ink wall with scratch marks, an arrow to a translucent tracing sheet over the marks, an arrow to a folded newspaper with a cobalt strip.",
+          "info_caption": "Wall to typeface to front page: trace the scratches, cut the letters, print on the old portraits.",
+          "info_labels": [
+            {
+              "t": "Wall marks",
+              "x": 18,
+              "y": 84
+            },
+            {
+              "t": "Traced sheet",
+              "x": 50,
+              "y": 84
+            },
+            {
+              "t": "Printed page",
+              "x": 82,
+              "y": 84
+            }
+          ],
+          "accents": [
+            "ink",
+            "cobalt"
+          ],
+          "accent": "ink",
+          "reading_time": 3
+        },
+        {
+          "id": "2026-12-29-3",
+          "kind": "AI TIP",
+          "headline": "Draw a Blob, Get a Clay Film",
+          "short": "Clay Kit",
+          "deck": "claymation is a free MIT-licensed clay kit for three.js with a skill for your coding agent. Describe a scene and the agent sculpts it in code, animates twelve poses a second and renders an MP4.",
+          "lead": "claymation is a stop-motion clay kit for three.js that ships with a skill for coding agents. Describe a scene, and Claude Code, Codex or Cursor writes it in code, lights it, animates it twelve poses a second and renders a video. No downloaded models, no video AI, MIT licence.",
+          "ptrs": [
+            "Install with npx skills add fournarin/claymation. It works in Claude Code, Codex, Cursor and others, and needs Node 22.20 or newer plus ffmpeg for video.",
+            "Or use it directly in your own code: npm install claymation three@0.162.0 gives you plain ES modules.",
+            "Every shape is made in code, so there are no model downloads and no video model in the loop. The clay look comes from geometry, lighting and a deliberately low frame rate.",
+            "In the project's own test runs a scene took an agent between 3 and 21 minutes. The runs are published, misses included.",
+            "There is a browser drawing tool that needs nothing installed and uploads nothing, and it works on a phone.",
+            "Four scenes ship with it: a clay breakfast, a hot-air balloon beside a floating island, a frog crossing a pond on drifting lily pads, and rolled clay letters that hop.",
+            "Intended uses are short: launch loops, page heroes, greetings, title letters and small games. That is exactly the shape of a reel.",
+            "It is MIT licensed, created on 11 December, and had about 980 stars on GitHub at the time of writing.",
+            "For your setup: this runs on the CPU in a browser or in Node, so the 6GB of VRAM is irrelevant and the 16GB of RAM is plenty. Nothing here depends on the 32GB upgrade."
+          ],
+          "why": "This is the fastest route from an idea to a moving thing you can post. A two-second clay loop is a finished asset for a reel, and because every shape is code, you can change the camera, the colour or the whole scene by editing a file rather than re-shooting anything.",
+          "body": "The pitch is one line: draw something and it comes alive in clay. claymation is a three.js kit for making stop-motion-looking scenes entirely in code, plus a skill file that teaches a coding agent how to use it. You describe what you want, the agent writes the scene, lights it, animates it at twelve poses a second and renders an MP4.\n\nBecause every shape is generated in code, nothing is downloaded and no video model is involved. The look comes from geometry, lighting and the low frame rate, which is why it reads as clay rather than as generic 3D. Installation is a single command for the agent skill, or an npm install if you want the modules in your own project, with Node 22.20 and ffmpeg as the only real requirements.\n\nThe honest numbers are the interesting part. In the project's own tests a scene took an agent somewhere between three and 21 minutes, and the runs are published with the failures left in. Four scenes ship as examples, from a clay breakfast to a frog crossing a pond on lily pads. The stated uses are short-form: launch loops, page heroes, greetings, title letters and small games.\n\nFor a creator, that is a loop machine. For a student, it is a readable example of procedural animation, because the whole scene is a file you can open and change.",
+          "plain": "A free toolkit that makes clay-style animation using code instead of a camera. You tell an AI coding assistant what scene you want, it writes the scene, and the toolkit turns it into a short video that looks like it was shot one frame at a time with modelling clay.",
+          "example": "Ask your agent for a clay mug on a desk with steam rising, as a six-second loop. It writes the scene, renders it, and you get an MP4 you can drop straight into a reel, then change the mug colour by editing one line.",
+          "questions": [
+            {
+              "q": "Do I need a good GPU?",
+              "a": "No. It runs on the CPU in a browser or in Node, so a normal laptop is enough. The wait is rendering time, not hardware."
+            },
+            {
+              "q": "Is it AI video?",
+              "a": "No. There is no video model. Every shape is code, and the animation is a fixed sequence of poses rendered to frames."
+            }
+          ],
+          "source_name": "GitHub",
+          "source_url": "https://github.com/fournarin/claymation",
+          "image": "img/2026-12-29-3.jpg",
+          "image_alt": "Cut-paper collage: a rounded lump of vermilion clay on a white table with a strip of tiny film frames curling out of it.",
+          "image_caption": "A lump of clay and a strip of frames. The frames are the only thing you actually need.",
+          "info_image": "img/2026-12-29-3-schematic.jpg",
+          "info_alt": "Schematic: a lump of vermilion clay, an arrow to a short strip of ink frames beside it, an arrow to a closed loop of frames with an arrowhead.",
+          "info_caption": "Lump to poses to loop: the scene is written in code, twelve poses a second, then it repeats.",
+          "info_labels": [
+            {
+              "t": "One lump",
+              "x": 18,
+              "y": 84
+            },
+            {
+              "t": "Poses in code",
+              "x": 50,
+              "y": 84
+            },
+            {
+              "t": "Loop",
+              "x": 82,
+              "y": 84
+            }
+          ],
+          "accents": [
+            "vermilion",
+            "ink",
+            "cobalt"
+          ],
+          "accent": "vermilion",
+          "reading_time": 3
+        },
+        {
+          "id": "2026-12-29-4",
+          "kind": "ON SCREEN",
+          "headline": "An Airport Is a Waiting Room for the End",
+          "short": "The End Film",
+          "deck": "Niki Lindroth von Bahr's Oscar-shortlisted stop-motion film sets the end of the world in an airport terminal, and paces it like theatre: long uncomfortable scenes, then a hard cut.",
+          "lead": "The End is a stop-motion dramedy about animals stuck in an airport while the world ends. Its director, Niki Lindroth von Bahr, built it around two ideas: that a terminal is the Limbo circle of The Divine Comedy, and that stop-motion is slow enough to be a declaration of love for film.",
+          "ptrs": [
+            "The film is on this year's Oscar shortlist for animated short. The cast is anthropomorphic animals on a plane and in an airport, facing the end of everything.",
+            "On why she works in stop-motion: she is drawn to the seriousness and high ambition the form demands, because it is extremely time-consuming and frustrating. Investing great care into every single frame is, in her words, moving in itself.",
+            "It is not really about the end of the world. It is a personal reflection on existence and death, with all the pettiness and silliness that come with it.",
+            "The setting came from airports: big terminals reminded her of the Limbo circle in The Divine Comedy, endless waiting in a weird, fancy aquarium.",
+            "The timing was personal. She lost her father and gave birth to her son within weeks of each other while writing the script, and says that fed into the story.",
+            "The pacing is the design decision worth stealing: she oscillates between uncomfortably long scenes, almost theatrical, and abrupt cuts, so the audience never settles on whether a moment is funny, sad or terrifying.",
+            "The terminal set was the hardest build. It was shot in multiple takes with set builds and puppets at different scales, and putting the pieces together afterwards was nerve-wracking.",
+            "The tax-free shop alone needed hundreds of tiny items made by hand.",
+            "The voice cast is Alexander Skarsgard and Noomi Rapace, who she says created full personalities for the puppets.",
+            "On the culture around it: she finds it fascinating how we live marinated in entertainment, does not think that is entirely bad, and admits to being a big fan of Love is Blind.",
+            "On the shortlist: too surreal to think about, because she always assumed her films were too strange and dark to get that far."
+          ],
+          "why": "The lesson is pacing as meaning. If you edit reels, you already make the same choice every day: hold a shot long enough to be uncomfortable, then cut hard. Do it on purpose rather than to a beat, and a two-second clip can carry a feeling instead of just a product.",
+          "body": "The end of the world, staged in an airport. Niki Lindroth von Bahr's The End puts anthropomorphic animals in a terminal, waiting, and refuses to tell you whether the whole thing is a tragedy or a joke. That refusal is the film's method.\n\nShe describes her attraction to stop-motion as an attraction to difficulty: it is extremely time-consuming and frustrating, and you have to love working hard to sustain it. The reward is that investing great care into every frame is moving in itself, which she calls a kind of declaration of love for the art of film. The film is not really about the end of the world either; it is about existence and death, with the pettiness and silliness that come attached.\n\nThe design choice to study is the pacing. She oscillates between uncomfortably long scenes, almost theatrical, and abrupt cuts, keeping the audience unsure whether a moment is funny, sad or terrifying. The terminal set was the hardest build, shot across multiple takes with set builds and puppets at different scales, and the tax-free shop needed hundreds of tiny objects made by hand.\n\nAlexander Skarsgard and Noomi Rapace voice the puppets. On the Oscar shortlist, she says it is too surreal to think about, having assumed her films were too strange and dark to get there.",
+          "plain": "A stop-motion film where animals wait in an airport while the world ends. It is made by moving puppets a tiny amount for every single frame, which takes months, and the director uses long silences and sudden cuts to keep you unsure whether to laugh or cry.",
+          "example": "Take one shot of a character standing still for eight seconds, then cut straight to a one-second close-up. Nothing happens, and it still feels tense, because the length of the shot is doing the work a line of dialogue usually does.",
+          "questions": [
+            {
+              "q": "Why an airport?",
+              "a": "Because a terminal is where everyone waits with nothing to do, which is exactly the feeling she wanted: limbo, but with shops."
+            },
+            {
+              "q": "Why is stop-motion worth the pain?",
+              "a": "Because the effort shows in the frames. Every small imperfection is evidence that a person moved the puppet by hand."
+            }
+          ],
+          "source_name": "Animation Scoop",
+          "source_url": "https://www.animationscoop.com/interview-the-end-takes-off/",
+          "image": "img/2026-12-29-4.jpg",
+          "image_alt": "Cut-paper collage: an empty airport terminal in ink lines with rows of blank cobalt board cells and a small amber aeroplane hanging above.",
+          "image_caption": "The terminal, the boards, the plane. Everything is waiting, including the building.",
+          "info_image": "img/2026-12-29-4-schematic.jpg",
+          "info_alt": "Schematic: one long ink bar, an arrow to the same bar split into a long and a short segment, an arrow to alternating long and short segments.",
+          "info_caption": "The pacing rule: hold a scene far too long, then cut hard, then do it again.",
+          "info_labels": [
+            {
+              "t": "One long take",
+              "x": 18,
+              "y": 84
+            },
+            {
+              "t": "One cut",
+              "x": 50,
+              "y": 84
+            },
+            {
+              "t": "Held then cut",
+              "x": 82,
+              "y": 84
+            }
+          ],
+          "accents": [
+            "ink",
+            "cobalt",
+            "vermilion"
+          ],
+          "accent": "ink",
+          "reading_time": 3
+        },
+        {
+          "id": "2026-12-29-5",
+          "kind": "TRY THIS",
+          "headline": "Make a Two-Second Loop Tonight",
+          "short": "Two Second Loop",
+          "deck": "At twelve poses a second, two seconds of screen time is 24 frames. That is one evening of work, and it is enough to learn more about animation than a month of watching.",
+          "lead": "A loop is the smallest piece of animation you can actually finish. At twelve poses a second, a two-second loop is 24 frames, and if the last frame flows back into the first you have something a feed will replay without a seam.",
+          "ptrs": [
+            "Pick one object and one action. A ball that bounces once, a cup that slides, a shape that rotates a quarter turn.",
+            "Lock the camera. Every frame from the same angle and distance, or the movement will look like a mistake rather than an animation.",
+            "Change one thing per frame, and make the change small enough that you would not notice it alone.",
+            "Shoot or render 24 frames for two seconds at twelve a second. If that feels slow, halve the motion instead of adding frames.",
+            "Design the join first: the last frame should be one step away from the first, so the loop closes without a jump.",
+            "If it does not read, delete poses. Almost every first attempt is too smooth, and cutting frames adds the snap.",
+            "The claymation kit can render this from a written scene in a few minutes, but a phone on a tripod and a lump of anything works the same way."
+          ],
+          "why": "A finished two-second loop is a real asset: a page hero, a reel transition, a title sting. More importantly, the exercise teaches timing, which is the part of editing that no tutorial can hand you. Do three of these this week and your reels will cut differently.",
+          "body": "Animation is a decision made 24 times for two seconds of screen time. That is the whole exercise. Pick one object, one action, lock the camera and change one small thing per frame until you have two seconds at twelve poses a second.\n\nThe two rules that matter are the join and the cut. The join means designing the last frame so it sits one step away from the first, which is what makes a loop invisible. The cut means being willing to delete poses: most first attempts are too smooth, and removing frames is what gives movement its snap.\n\nYou do not need much. A phone on a tripod and something you can move by hand will do it, and the claymation kit will render the same idea from a written scene in a few minutes if you would rather work in code. Either way, finish it tonight. A loop that exists beats a short film that does not.",
+          "plain": "Animation is a series of still pictures shown fast enough to look like movement. To make two seconds of it, you need 24 pictures. Put them in a loop so the end matches the start, and you have a clip that can play forever.",
+          "example": "Put a coin on a table, take 24 photos, moving it a little each time, then play them at twelve a second. If the last photo is one step behind the first, the coin will look like it is sliding in a circle forever.",
+          "questions": [
+            {
+              "q": "Why twelve frames a second instead of 24?",
+              "a": "Because you are doing it by hand. Twelve is enough for a loop and halves the work, and the slight jerkiness suits the handmade look."
+            },
+            {
+              "q": "What makes a loop feel seamless?",
+              "a": "The join. If the last pose is one step from the first, the eye cannot find the seam, so the clip can repeat without a visible reset."
+            }
+          ],
+          "source_name": "GitHub",
+          "source_url": "https://github.com/fournarin/claymation",
+          "image": "img/2026-12-29-5.jpg",
+          "image_alt": "Cut-paper collage: a long strip of twelve ink-black paper frames with one vermilion shape repeating inside them, stepping left to right.",
+          "image_caption": "Twelve frames, one shape, a small step each time. Two of these strips is a loop.",
+          "info_image": "",
+          "info_alt": "",
+          "info_caption": "",
+          "info_labels": [],
+          "accents": [
+            "ink",
+            "vermilion"
+          ],
+          "accent": "ink",
+          "reading_time": 2
+        }
+      ]
+    },
+    {
       "number": 72,
       "date": "2026-12-28",
       "items": [
