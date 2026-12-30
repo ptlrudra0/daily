@@ -2,6 +2,320 @@
   "paper": "The Daily Draft",
   "issues": [
     {
+      "number": 74,
+      "date": "2026-12-30",
+      "items": [
+        {
+          "id": "2026-12-30-1",
+          "kind": "AI NEWS",
+          "headline": "Someone Walked Out With Gemini 4 Code",
+          "short": "Gemini Code Stolen",
+          "deck": "Between Christmas Eve and Christmas Day, an attacker used an employee credential to get into a Google cloud test environment and copy code from two Gemini models. Google told the SEC on Tuesday.",
+          "lead": "An attacker exploited a vulnerability involving a Google employee credential to get into a standalone cloud testing environment on 24 and 25 December and copy code from two publicly available Gemini models, Gemini 4 Hydrogen and Gemini 4 Carbon. Google disclosed it in a blog post and Alphabet filed an 8-K with the SEC the same day.",
+          "ptrs": [
+            "Google's security teams blocked the attacker's access to the environment once the intrusion was found.",
+            "The company says there are no signs of model tampering, no insider involvement, and no unauthorised access to customer, user or training data.",
+            "It also says it has seen no indication that the attacker reached its other models, including unreleased next-generation ones, and that products and operations are running normally.",
+            "Google did not say what the vulnerability was or how much code was taken.",
+            "The statement came from Heather Adkins, VP of security engineering, and Chris Betz, CISO of Google Cloud, and the company says it is working with law enforcement to identify the attacker.",
+            "Both affected models are public and were rolled out in November, which limits the damage: the code was for models anyone can already call.",
+            "The broader warning is the interesting part. Google says it has seen a number of attempts to access, distil or exfiltrate model code from Google and from other AI companies.",
+            "Its countermeasures: automated detection, anti-distillation sampling, rapid account enforcement, and the layered controls of its Secure AI Framework.",
+            "The timing sits inside a wave of AI-assisted intrusion tooling. Reporting on the breach notes offensive frameworks such as ARTEX and Cairn that automate finding vulnerabilities, exploiting them and getting a first foothold.",
+            "On Hacker News the disclosure was the top story of 29 December, with 1,536 points and 765 comments at the time of writing.",
+            "The pattern worth remembering: the credential, not the model, was the weak point. One employee login opened a door that no amount of model safety work would have closed."
+          ],
+          "why": "This is the security lesson that will follow you for the rest of your career: the model is rarely the way in, the account is. If you are building anything that calls an API, your keys and logins are the crown jewels, and a leaked token in a public repo does more damage than any prompt injection. Learn how secrets are stored and rotated now, while the stakes are a side project.",
+          "body": "Google lost copies of code from two of its Gemini models, and it lost them the boring way. According to the company, an attacker exploited a vulnerability involving an employee credential to get into a standalone cloud testing environment on 24 and 25 December and copied code from Gemini 4 Hydrogen and Gemini 4 Carbon, both of which are public models released in November.\n\nGoogle's security teams blocked the access, and the company says there are no signs of model tampering, no insider involvement, and no unauthorised access to customer, user or training data. It also says it has found no indication that unreleased models were reached. Alphabet reported the incident to the SEC on an 8-K, and Google says it is working with law enforcement to identify the attacker. It has not said what the vulnerability was or how much code was taken.\n\nThe company used the moment to describe a wider pattern: repeated attempts to access, distil or exfiltrate model code from Google and its competitors, met with automated detection, anti-distillation sampling and fast account enforcement. Reporting on the breach places it inside a broader wave of AI-assisted intrusion tools that automate finding and exploiting vulnerabilities.\n\nFor anyone building, the lesson is unglamorous. The door was a credential, not a model. Your API keys, your logins and your environment variables are the part of the system that actually gets stolen.",
+          "plain": "Someone used a Google employee's login to get into a test computer system and copied the code for two AI models. Those models were already public, so the loss is more about secrets than about magic. Think of a hotel where the master key card was copied, rather than a wall being smashed.",
+          "example": "If you push a project to GitHub with your API key still in a config file, a bot will find it within minutes. That is the same class of mistake, one credential wide open, and it is the one you can actually prevent today.",
+          "questions": [
+            {
+              "q": "Were the stolen models secret?",
+              "a": "No. Both Gemini 4 Hydrogen and Carbon are public and were released in November, which makes the code less valuable than it sounds."
+            },
+            {
+              "q": "What should worry me?",
+              "a": "The mechanism. An employee credential was enough. Any account with access to a test environment is a way in."
+            }
+          ],
+          "source_name": "Google",
+          "source_url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+          "image": "img/2026-12-30-1.jpg",
+          "image_alt": "Cut-paper collage: a vermilion paper key pushed into a white cloud cutout with an ink keyhole, and a cobalt paper cube sliding out behind it.",
+          "image_caption": "A key, a cloud, a cube leaving. The door was a login, not a model.",
+          "info_image": "img/2026-12-30-1-schematic.jpg",
+          "info_alt": "Schematic: a vermilion key, an arrow to the key inserted into a cloud, an arrow to a cobalt cube sliding out from behind the cloud.",
+          "info_caption": "How it went: a stolen credential, a test environment, then copies of model code leaving.",
+          "info_labels": [
+            {
+              "t": "Stolen key",
+              "x": 18,
+              "y": 84
+            },
+            {
+              "t": "Test room",
+              "x": 50,
+              "y": 84
+            },
+            {
+              "t": "Code copied",
+              "x": 82,
+              "y": 84
+            }
+          ],
+          "accents": [
+            "vermilion",
+            "cobalt",
+            "ink"
+          ],
+          "accent": "vermilion",
+          "reading_time": 3
+        },
+        {
+          "id": "2026-12-30-2",
+          "kind": "DESIGN",
+          "headline": "The Logo Is a Preposition",
+          "short": "Street Branding",
+          "deck": "Oxford Street closed a kilometre to traffic and got an identity from Koto whose wordmark is the word already hiding inside its own name: OxFORd, read as For everyone.",
+          "lead": "When a kilometre of Oxford Street closed to cars on 26 October, it needed more than bollards. Koto's identity for the Greater London Authority and the Oxford Street Development Corporation turns the word already sitting inside the street's name into the whole argument: OxFORd, read as For everyone.",
+          "ptrs": [
+            "Pedestrianising Oxford Street had been argued over since the 1970s. Sadiq Khan revived the proposal in 2017 and met Conservative opposition.",
+            "The street needed saving on its own terms. Around 500,000 people pass through daily, and the vacancy rate rose from 4.5 per cent in 2019 to 16.9 per cent in 2023, with long-established shops giving way to souvenir outlets, vape shops and American sweet shops.",
+            "The pedestrian stretch runs roughly a kilometre, between Orchard Street and Great Portland Street, and has been live since 26 October.",
+            "The identity's core move is a preposition in place of a symbol. It does not say what the street is, it says whom it speaks to.",
+            "The type system pairs London Sans, developed from the city's typographic traditions, with London Serif.",
+            "A lozenge shape nods to historic signage, and an interlocking-letter monogram borrows from the neighbourhood's shop signs and architecture.",
+            "Across applications the words flow, overlap and change direction, following the movement of a crowd rather than sitting in a tidy grid.",
+            "The reference point is old and exact: in 1932 Virginia Woolf described Oxford Street as a tide of people.",
+            "The brief was public-realm branding, which is harder than a product launch, because the audience cannot opt out of seeing it and the client is a city."
+          ],
+          "why": "Every identity you build has a name to work with, and most people treat the name as a fixed label. This one read the name again and found the argument inside it. Do that with your channel, your agency idea, your portfolio: write the name in caps, look for the smaller word hiding in it, and see whether that word is a better statement than any slogan you were about to write.",
+          "body": "Oxford Street has been a place you pass through, not a place you stop, for most of a century. The pedestrianisation argument ran since the 1970s, Sadiq Khan revived it in 2017 against Conservative opposition, and the street kept declining in the meantime: 500,000 people a day, and a vacancy rate that climbed from 4.5 per cent in 2019 to 16.9 per cent in 2023 as established shops gave way to souvenir outlets and sweet shops.\n\nSince 26 October, roughly a kilometre between Orchard Street and Great Portland Street belongs to pedestrians. Koto's identity for the Greater London Authority and the Oxford Street Development Corporation answers the obvious question, which is what a street's brand is even for, with a single move: the word for, already inside OxFORd, becomes the statement, For everyone.\n\nIt is a preposition where a symbol would normally go, and that changes what the identity claims. It does not describe the street. It says whom the street is for. Around it, London Sans and London Serif carry the type, a lozenge echoes old signage, an interlocking monogram borrows from shopfronts and architecture, and the words themselves flow, overlap and change direction like a crowd. Virginia Woolf called Oxford Street a tide of people in 1932, and the identity is built to move like one.\n\nPublic-realm design is the hardest kind of branding, because nobody can opt out of seeing it and the client is a city rather than a marketing director.",
+          "plain": "A famous shopping street in London closed part of itself to cars and needed a new look. The designers noticed that the word for is already inside the name OxFORd, so they made that the whole idea: the street is for everyone. A brand that says who something is for, instead of what it is.",
+          "example": "Write a name in capital letters and look for a smaller word inside it. OxFORd contains for. That is the entire identity, and it cost nothing but a second reading of a name everyone already knew.",
+          "questions": [
+            {
+              "q": "Why not just a new symbol?",
+              "a": "Because a symbol would have to invent a meaning. The word for already carries one, and it is a promise about access rather than a picture of a place."
+            },
+            {
+              "q": "Why do the words move?",
+              "a": "Because the subject is a crowd in motion. A tidy grid would describe an office; overlapping, drifting type describes a street."
+            }
+          ],
+          "source_name": "Domus",
+          "source_url": "https://www.domusweb.it/en/news/2026/12/22/oxford-street-london-pedestrianisation-rebranding.html",
+          "image": "img/2026-12-30-2.jpg",
+          "image_alt": "Cut-paper collage: a long ink-black road strip with a bold vermilion band down its centre, small cobalt and amber awning blocks either side, and a white lozenge on the band.",
+          "image_caption": "The street as a strip: the band down the middle is the part that belongs to people now.",
+          "info_image": "img/2026-12-30-2-schematic.jpg",
+          "info_alt": "Schematic: a straight row of separate ink squares, an arrow to the squares overlapping and turning, an arrow to one bold vermilion band running through them.",
+          "info_caption": "The system: separate letters, then words that overlap and drift, then one line that holds them together.",
+          "info_labels": [
+            {
+              "t": "Plain row",
+              "x": 18,
+              "y": 84
+            },
+            {
+              "t": "Words overlap",
+              "x": 50,
+              "y": 84
+            },
+            {
+              "t": "One line through",
+              "x": 82,
+              "y": 84
+            }
+          ],
+          "accents": [
+            "ink",
+            "vermilion",
+            "cobalt"
+          ],
+          "accent": "ink",
+          "reading_time": 3
+        },
+        {
+          "id": "2026-12-30-3",
+          "kind": "AI TIP",
+          "headline": "Overthrow Yourself First",
+          "short": "Overthrow Yourself",
+          "deck": "A DeepSeek kernel engineer says the models he builds will make his own job pointless, and that this is exactly why he keeps doing it by hand. Call it the overthrow rule, and it is the best study plan you will read this month.",
+          "lead": "Liu Shengyu, a DeepSeek researcher who delivered the primary attention kernel for DeepSeek V4.1, wrote a year-end essay arguing that the work he does today will be obsolete soon, and that stopping now is the one move guaranteed to make that worse. He calls it choosing to overthrow himself.",
+          "ptrs": [
+            "Liu specialises in kernel development and optimisation, was captain of Peking University's Weiming Supercomputing Team, joined DeepSeek in April 2025, and shipped the attention kernel for V4.1.",
+            "He is not sentimental about it. He expects recursive self-improvement to gradually take humans out of AI development, and he knows future models will make much of his current work pointless.",
+            "The catch he names: if he stops doing that work today, those future models may never arrive, because the work is what produces them.",
+            "That is the answer to what he calls the Big Sleep Theory, the popular idea that since AI is improving so fast you may as well get some sleep and wait for a better model.",
+            "His framing: better to stage a revolution against myself than let someone across the Pacific bury me.",
+            "And the line worth writing on a wall: I would rather not be overthrown, but if I must be overthrown, I would like to be the one who overthrows me.",
+            "He is also sharply critical of closed labs holding the strongest models, which is a separate argument from the study method and worth reading in his own words.",
+            "The method is transferable even if you never touch a GPU kernel: pick the work that trains the next version of you, do it by hand once so you understand it, then automate it and move up a level.",
+            "Applied to a first-year AIML student: build the thing manually before you let an agent build it, keep the notes from the manual attempt, and let the agent inherit them.",
+            "Do not confuse this with hustle. The point is not hours, it is direction: work that makes your next skill cheaper to acquire beats work that only finishes today's task."
+          ],
+          "why": "You are learning AI in the exact window where the tools keep eating the homework. The overthrow rule gives you a filter for every study choice: does this make the next thing easier for me, or does it only produce an answer? Do the hard version once by hand, then let the agent do the tenth one, and keep the notes. That is how you stay the person who overthrows you.",
+          "body": "Liu Shengyu builds kernels at DeepSeek, the low-level code that makes training runs fast. He is also the author of a year-end essay about the fact that the models he helps build will eventually make his own expertise pointless. His answer is not denial and not despair. It is to do the work anyway, deliberately, so that he is the one who replaces himself.\n\nHe rejects what he calls the Big Sleep Theory, the idea that because AI is improving so fast you might as well sleep and wait for a stronger model. His reasoning is a loop: future models will make his current work obsolete, but those models only exist because someone does that work now. Stopping early does not accelerate the future, it just removes him from it.\n\nThe line he lands on is worth keeping: he would rather not be overthrown, but if he must be, he would like to be the one doing the overthrowing. That is a study plan disguised as an attitude. Do the thing by hand once, understand it, then automate it and climb a level, and keep the notes so the next climb is cheaper.\n\nHe is also blunt about closed labs holding the strongest models, which is a separate argument. The part that transfers to a student is the loop: the work that trains your replacement is the work worth doing now.",
+          "plain": "An engineer at a top AI lab says the AI he builds will soon be able to do his job. Instead of waiting for that to happen, he keeps doing the hard work by hand, because that is what makes him the person who moves up to the next job first. Think of a chess player who studies the engine's lines instead of refusing to play it.",
+          "example": "Write a small tokenizer or a sorting routine by hand once, with notes. Then ask an agent to do the next one and compare. You now understand the machine and you can direct it, which is a different skill from pasting a prompt.",
+          "questions": [
+            {
+              "q": "What is the Big Sleep Theory?",
+              "a": "The idea that AI improves so fast you should stop working and wait for a better model. Liu's objection is that the better model only arrives if someone keeps working."
+            },
+            {
+              "q": "Is this just hustle culture?",
+              "a": "No. The claim is about direction, not hours: choose work that makes your next skill cheaper, not work that only finishes today's task."
+            }
+          ],
+          "source_name": "Fred Gao",
+          "source_url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
+          "image": "img/2026-12-30-3.jpg",
+          "image_alt": "Cut-paper collage: a stack of flat ink-black paper layers with the top layer peeled back and a fresh cobalt layer sliding into its place.",
+          "image_caption": "The top layer comes off, a new one goes on. Do it yourself and you choose the order.",
+          "info_image": "img/2026-12-30-3-schematic.jpg",
+          "info_alt": "Schematic: a neat stack of ink layers, an arrow to the top layer peeled back, an arrow to a fresh cobalt layer settled in its place.",
+          "info_caption": "The overthrow rule: do the work, peel off the old layer yourself, put the new one on.",
+          "info_labels": [
+            {
+              "t": "Old stack",
+              "x": 18,
+              "y": 84
+            },
+            {
+              "t": "Peel it back",
+              "x": 50,
+              "y": 84
+            },
+            {
+              "t": "New layer",
+              "x": 82,
+              "y": 84
+            }
+          ],
+          "accents": [
+            "ink",
+            "cobalt"
+          ],
+          "accent": "ink",
+          "reading_time": 4
+        },
+        {
+          "id": "2026-12-30-4",
+          "kind": "ON SCREEN",
+          "headline": "Paintings That Move Like Sets",
+          "short": "Camera Mapping",
+          "deck": "Fool Night gives painted backgrounds real depth with a technique called camera mapping, at least once an episode and about ten times in the premiere. The trick is asking the painters for one picture, cuttable later.",
+          "lead": "Fool Night uses camera mapping to make painted backgrounds move in three dimensions, at least once in every episode and around ten times in the premiere. The method, explained by SUNRISE's CG director, is a lesson in asking for the right kind of artwork up front.",
+          "ptrs": [
+            "The series comes from Kasumi Yasuda's manga and is made by SUNRISE with SHAFT. The technique discussion comes from the second joint roundtable, published on 26 December.",
+            "SUNRISE CG director Junya Hirano singled out a sequence in Episode 2 that takes the camera through the memories of Sumi Matsuno, a young pianist.",
+            "In the story, Sumi's father underwent Transfloration, a procedure that turns humans into oxygen-supplying plants, to pay for her education. Toshiro Kamiya can hear the voices of the Spiriflora, and on his first day at Transflora Medical he is sent to find the plant her father became.",
+            "Camera mapping means painting a scene flat and then placing its parts at different depths so a moving camera reveals parallax. The painted scenery appears to move like a physical set.",
+            "Hirano's team mixed compositing effects into the CG scene, and the animators timed their hand-drawn work to the CG animation rather than the other way round.",
+            "He says he rarely gets to attempt that kind of camera move at SUNRISE, which makes the sequence a useful look at what the studio can do when the shot justifies the cost.",
+            "The production rule is the part you can steal: he asked the background artists to finish each scene as a single picture wherever possible, with elements that could be separated later.",
+            "To SHAFT assistant director Ryo Shimura, the diagrams showing where each piece goes looked like a die unfolded flat. Detailed notes made them easy to follow.",
+            "The world itself was designed around light. In the manga, clouds blanket the sky and most plants have withered, so the team worked out where any light in a city like that could come from.",
+            "SHAFT producer Ryusuke Suzuki asked Yasuda about the landscapes and cultures in her drawings, and SUNRISE producer Keisuke Iwata recalled using early CG models to test the world before committing."
+          ],
+          "why": "This is a production habit worth copying at any scale: design the artwork so it can be taken apart later. If you shoot or draw something you might want to animate, keep the layers separate and label them, and a flat image becomes a camera move in an afternoon.",
+          "body": "Fool Night makes painted backgrounds behave like sets. The technique is camera mapping: the artwork is painted as a picture, then its pieces are placed at different depths so a camera moving through the scene produces real parallax. The show uses it at least once per episode and about ten times in the premiere alone, and SUNRISE's CG director Junya Hirano walked through one of those shots, a trip through the memories of a young pianist in Episode 2.\n\nWhat makes the sequence work is a request made early. Hirano asked the background artists to finish a scene as a single picture wherever possible, with elements that could be separated later, so the paintings keep their painted quality instead of looking like cutouts. His team then folded compositing effects into the CG scene and timed the hand-drawn animation to the CG rather than the reverse. To SHAFT's assistant director Ryo Shimura, the placement diagrams looked like a die unfolded flat, and detailed notes made them easy to follow.\n\nThe world supplies its own constraint. In Kasumi Yasuda's manga, clouds cover the sky and most plants have withered, so the team had to work out where light in such a city could even come from. Producers on both sides describe going back to the author about the landscapes and cultures in her drawings, and testing the world in early CG before committing.\n\nHirano says he rarely gets to try a camera move like that at SUNRISE. The lesson is that he could, because someone painted the scene in a way that allowed it.",
+          "plain": "An anime makes flat painted backgrounds look deep by cutting the painting into pieces and placing them at different distances, then moving a virtual camera past them. It is the same trick as a theatre set, where painted flats at different depths give you a sense of space as you walk past.",
+          "example": "Take one landscape painting, cut out the hills, the trees and the foreground as separate layers, and slide a camera sideways. The near layer moves faster than the far one, and a flat image becomes a place.",
+          "questions": [
+            {
+              "q": "Why ask for one finished picture?",
+              "a": "So the art keeps its painted look. If it is painted in pieces from the start, the joins show and the scene reads as cutouts."
+            },
+            {
+              "q": "Who does the timing?",
+              "a": "The animators time their drawings to the CG camera move, so the characters and the moving background stay locked together."
+            }
+          ],
+          "source_name": "ANIHK",
+          "source_url": "https://anihk.com/en/news/fool-night-sunrise-shaft-camera-mapping",
+          "image": "img/2026-12-30-4.jpg",
+          "image_alt": "Cut-paper collage: layered paper hills in cobalt, vermilion and ink at different depths, with a thin ink line running through them and a small amber frame riding it.",
+          "image_caption": "Three depths, one camera line. The frame rides the line and the layers slide past at different speeds.",
+          "info_image": "img/2026-12-30-4-schematic.jpg",
+          "info_alt": "Schematic: one flat painted landscape, an arrow to the same landscape pulled apart into three overlapping layers, an arrow to the layers seen edge on with a camera line and a moving amber frame.",
+          "info_caption": "Camera mapping: one painting, cut into depths, then a camera that moves through them.",
+          "info_labels": [
+            {
+              "t": "Flat painting",
+              "x": 18,
+              "y": 84
+            },
+            {
+              "t": "Pulled apart",
+              "x": 50,
+              "y": 84
+            },
+            {
+              "t": "Camera moves",
+              "x": 82,
+              "y": 84
+            }
+          ],
+          "accents": [
+            "ink",
+            "vermilion",
+            "cobalt"
+          ],
+          "accent": "ink",
+          "reading_time": 4
+        },
+        {
+          "id": "2026-12-30-5",
+          "kind": "TRY THIS",
+          "headline": "Find the Word Hiding in the Name",
+          "short": "Hidden Word",
+          "deck": "OxFORd contains for, and that one discovery became an entire city identity. Your project name probably has a word inside it too, and that word is a better statement than anything you will write on a whiteboard.",
+          "lead": "Write your name, your channel or your project in capital letters and read it slowly. Oxford Street's identity exists because someone noticed that OxFORd already contains the word for, and turned it into For everyone.",
+          "ptrs": [
+            "Write the name in caps with spaces removed and read it in overlapping chunks, not as one word.",
+            "Prefer a small word with a job: a preposition, a verb, a direction. For says who something is for. Make says what it does.",
+            "Test the candidate by covering the rest of the name. If the fragment alone reads as a statement, it works.",
+            "Check that the fragment is honest. A hidden word that promises something the thing does not do is a slogan wearing a trick.",
+            "Build the rest of the identity around it: the type, the spacing, the way the words move should all serve that one word.",
+            "If nothing hides in the name, change the name. A name with no word inside it is a name you will have to explain forever."
+          ],
+          "why": "This is a ten-minute exercise with a real payoff. A name that argues for itself saves you a tagline, a pitch line and half your explainer copy, and it gives every future design decision a test: does this serve the word, or not?",
+          "body": "The best identity trick in this issue costs nothing. Someone looked at Oxford Street, saw the word for sitting inside it, and built an entire visual system around the idea that the street is for everyone. No invented symbol, no Latin motto, just a second reading of a name everybody already knew.\n\nThe exercise takes ten minutes. Write your name in capitals, remove the spaces, and read it in overlapping chunks. Look for a preposition, a verb or a direction, something with a job rather than a vibe. Then cover the rest of the name and see whether the fragment still reads as a statement. If it does, you have your idea.\n\nThe check is honesty. A hidden word that promises something the thing does not deliver is a slogan in disguise, and people notice. If nothing hides in the name, that is useful information too: it means the name is a label, and labels need a tagline forever.\n\nOnce you have the word, the rest of the design has a test. Does this serve the word? If not, it goes.",
+          "plain": "Some names have a smaller word hidden inside them. OxFORd has for inside it, and a design studio made that the whole idea. You can do the same with your own name or project: read it slowly, find the hidden word, and use it as the message.",
+          "example": "MAKER contains MAKE. If you run a build channel called Maker Something, the word make is already in the name, and every thumbnail can be about making rather than about the channel.",
+          "questions": [
+            {
+              "q": "What if the hidden word is silly?",
+              "a": "Then it is not the idea. Test it by covering the rest of the name: if it does not read as a statement on its own, keep looking."
+            },
+            {
+              "q": "Does this work in other languages?",
+              "a": "Yes, and often better, because a pun that lands in one language gives you a statement nobody else in the market can copy."
+            }
+          ],
+          "source_name": "Domus",
+          "source_url": "https://www.domusweb.it/en/news/2026/12/22/oxford-street-london-pedestrianisation-rebranding.html",
+          "image": "img/2026-12-30-5.jpg",
+          "image_alt": "Cut-paper collage: a row of small ink-black paper squares with one vermilion square lifted out and held above the row on a thin line.",
+          "image_caption": "One square lifted out of the row. The name was always carrying it.",
+          "info_image": "",
+          "info_alt": "",
+          "info_caption": "",
+          "info_labels": [],
+          "accents": [
+            "ink",
+            "vermilion"
+          ],
+          "accent": "ink",
+          "reading_time": 2
+        }
+      ]
+    },
+    {
       "number": 73,
       "date": "2026-12-29",
       "items": [
