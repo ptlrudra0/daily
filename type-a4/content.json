@@ -2,6 +2,324 @@
   "paper": "The Daily Draft",
   "issues": [
     {
+      "number": 75,
+      "date": "2026-12-31",
+      "items": [
+        {
+          "id": "2026-12-31-1",
+          "kind": "AI NEWS",
+          "headline": "The Image That Survives 500 Edits",
+          "short": "500 Edits",
+          "deck": "Alibaba's Qwen-Image-3.5 keeps a picture intact through more than a hundred rounds of edits, ships native transparency, and undercuts its own previous models on price. No weights, so your GPU does not enter the conversation.",
+          "lead": "Alibaba's Qwen team released Qwen-Image-3.5 on 30 December: a model for generating and editing images that holds pixel-level consistency outside the area you asked it to change, for more than a hundred successive edits. In its own demos, the Mona Lisa changes outfits 500 times without losing her smile or moving her folded hands.",
+          "ptrs": [
+            "It handles text-to-image, image-to-image and multi-turn editing, one prompt at a time.",
+            "The headline claim is consistency. Qwen says it can confine a change to the requested area and preserve the rest at pixel level for more than 100 rounds, where the team says three to five edits used to be enough to warp a face or blur lettering.",
+            "The demos are a good index of what that means: a handwritten letter built one character at a time over 158 edits, a Sokoban puzzle solved across 42 single-arrow-key prompts, a terrarium changing through 365 days, and four identity projects carried from packaging to print to retail at 55 to 60 edits each.",
+            "It accepts up to 10 reference images in one request, so a person, a coat, a pair of sunglasses and a staircase can arrive as separate photos and come out as one shot with consistent scale, perspective and lighting.",
+            "Native transparency is the sleeper feature: it generates RGBA images directly instead of cutting a subject out afterwards, which is where glass, fine hair and glow effects usually fall apart.",
+            "Text renders in dozens of languages, including Chinese, English, Japanese, Korean, Spanish, Portuguese, German, French, Arabic and Hindi, and the model adapts layout for longer headlines and different reading directions.",
+            "An agent mode can search the web for scene-relevant information, but the launch post gives no details on how it works.",
+            "The launch post carries no independent benchmarks and no licensing information, and Alibaba has not released the weights.",
+            "That last point settles the hardware question: this is a cloud API only, so your 16GB of RAM and 6GB of VRAM are not the constraint, the API bill is.",
+            "Pricing, per reporting on the launch: $0.012 per 1K image and $0.024 per 2K, which is up to 60 percent cheaper than Qwen-Image-3.0 and up to 70 percent cheaper than the Pro version. Reference images went the other way, from $0.003 to $0.008 each.",
+            "Available now through QwenCloud and Alibaba Cloud Model Studio."
+          ],
+          "why": "You will be making thumbnails, reel covers and channel art for years, and the thing that kills AI image workflows is drift: the fifth edit changes the face, the tenth smears the lettering. A model that holds the frame steady turns image editing into something you can iterate on like code. The catch is the price of reference images, so batch your iterations instead of feeding it ten references per attempt.",
+          "body": "Alibaba's Qwen team shipped Qwen-Image-3.5 on 30 December, and the claim that matters is not prettier pictures, it is consistency. Qwen says the model can confine a change to the area you asked for and preserve everything else at pixel level for more than a hundred successive edits, where the team says three to five used to be enough to warp a face or blur lettering. Its demos lean into that: the Mona Lisa through 500 wardrobe changes without losing her smile or her folded hands, a handwritten letter built one character at a time over 158 edits, a Sokoban puzzle solved across 42 single-keystroke prompts.\n\nIt also takes up to 10 reference images per request, so a person, a coat, sunglasses and a staircase can arrive as separate photos and leave as one coherent shot. It generates RGBA images directly rather than cutting subjects out afterwards, which is where glass, fine hair and glow effects usually break, and it renders text in dozens of languages with layout adapted for longer headlines and different reading directions. An agent mode can search the web for scene information, though the launch post says nothing about how.\n\nWhat the post does not carry is independent benchmarks, licensing information, or weights, so this is a cloud API and nothing you can run on your own machine. Pricing, per reporting on the launch, is $0.012 per 1K image and $0.024 per 2K, up to 60 percent cheaper than Qwen-Image-3.0 and up to 70 percent cheaper than the Pro version, while reference images rose from $0.003 to $0.008 each.",
+          "plain": "You give an AI an image and a change to make, like putting a different coat on a model. Old models slowly wreck the picture over a few rounds: the face drifts, the letters blur. This one keeps everything you did not ask it to touch the same, so you can keep going for hundreds of rounds. Think of editing a document where the paragraphs you did not select never move.",
+          "example": "Take one photo of your desk, then ask for ten changes one at a time: a different mug, a different lamp, a new wall colour. With an old model the desk drifts by round five. This is the test worth running on any image model before you build a workflow on it.",
+          "questions": [
+            {
+              "q": "Can I run it locally?",
+              "a": "No. Alibaba has not released the weights, so it is a cloud API only, and your GPU is not the limit."
+            },
+            {
+              "q": "What is actually new?",
+              "a": "Consistency across long edit chains, up to 10 reference images per request, and direct RGBA output instead of cutting subjects out afterwards."
+            }
+          ],
+          "source_name": "Qwen",
+          "source_url": "https://qwen.ai/blog?id=qwen-image-3.5",
+          "image": "img/2026-12-31-1.jpg",
+          "image_alt": "Cut-paper collage: one ink-black paper square at the front, a fan of thin vermilion outline copies of the same square stacked behind it, and a small cobalt corner detail staying sharp.",
+          "image_caption": "One square, a hundred thin copies behind it, and the corner detail that never moves.",
+          "info_image": "img/2026-12-31-1-schematic.jpg",
+          "info_alt": "Schematic: a crisp vermilion paper square, an arrow to the same square with a fan of pale copies stacked behind it, an arrow to the crisp square again with one small cobalt corner still sharp.",
+          "info_caption": "The edit chain: the frame stays, the copies pile up behind it, the detail you care about stays sharp.",
+          "info_labels": [
+            {
+              "t": "Original",
+              "x": 18,
+              "y": 84
+            },
+            {
+              "t": "100 edits later",
+              "x": 50,
+              "y": 84
+            },
+            {
+              "t": "Same details",
+              "x": 82,
+              "y": 84
+            }
+          ],
+          "accents": [
+            "ink",
+            "vermilion",
+            "cobalt"
+          ],
+          "accent": "ink",
+          "reading_time": 3
+        },
+        {
+          "id": "2026-12-31-2",
+          "kind": "DESIGN",
+          "headline": "795 Rebrands, and the Chart Is Lying a Little",
+          "short": "Year of Rebrands",
+          "deck": "A new log counted 795 rebrands dated 2026 against 200 for all of 2025, then explained why that number cannot be trusted as a trend. The caveat is the most useful thing in it.",
+          "lead": "Rebrand Log published its year in review on 28 December: 795 rebrands dated 2026, against 200 for all of 2025, from 223 credited studios. The report then spends its opening section explaining why that jump is coverage, not a boom, because logging only began in October.",
+          "ptrs": [
+            "259 of the 795 came in the three months since logging began. The nine months before it hold 37 to 86 entries each, because earlier work was added after the fact from announcements and press, and that backfill is not finished.",
+            "So monthly counts measure how complete the log is, not how busy the year was. Shares are steadier than counts, which is why the report charts 2026 next to 2025.",
+            "The most interesting share: 107 of the 795 rebrands came with a new name. That is 13 percent, against 19 percent in 2025 and 20 percent across 2021 to 2025.",
+            "Read that as brands changing their systems rather than their identities. Fewer companies paid for a new name this year, and more paid to look different while keeping the name they had.",
+            "SaaS leads the year with 75 rebrands (9 percent), then Technology at 62 (8 percent) and Fintech at 56 (7 percent). AI sits at 38 (5 percent), below its 2025 share of 7 percent.",
+            "Nonprofit and Health each at 37, Education at 34 and Culture at 33 suggest the wave is wider than tech, though the log leans toward brands with a global digital footprint and English-language sources.",
+            "The three largest industries hold 24 percent of 2026 rebrands, down from 30 percent for the same three in 2025, so the work is spread thinner across sectors than last year.",
+            "223 studios are credited, 20 of them on two or more. But 531 of the 795 rebrands have no public design credit at all, which makes any studio ranking a snapshot of who publicises, not who works.",
+            "In-house teams are credited on 8 percent of credited rebrands, against 18 percent in 2025 and 26 percent across 2021 to 2025, though that rests on 264 credited rebrands and is still being added to.",
+            "Typefaces are barely recorded: 36 of the 795 have one logged, and 20 of those are custom. The report says plainly that this is too few to call a trend.",
+            "A rebrand only counts once it has both a before and an after logo, so brand refreshes that kept the logo are excluded entirely. The most-viewed entries were Firefox in March with JKR Studio Drama, and University of Bath and Remote in October with Mammoth and Collins."
+          ],
+          "why": "You will read charts like this for the rest of your career, and the most valuable skill in them is the one this report demonstrates: stating what the data cannot support before someone else states it for you. When you build your own numbers for a channel, a pitch or a portfolio, publish the caveat yourself. It costs one sentence and it buys the rest of the page.",
+          "body": "Rebrand Log published its year in review on 28 December, and the first thing it does is talk you out of the headline. Yes, the log holds 795 rebrands dated 2026 against 200 for all of 2025, but logging only began in October, and 259 of those 795 arrived in the three months since. The nine months before hold 37 to 86 entries each because earlier work was backfilled from announcements and press, and that backfill is unfinished. Monthly counts measure the log, not the year.\n\nShares are more honest, and the share worth knowing is this: 107 of the 795 rebrands came with a new name. That is 13 percent, against 19 percent in 2025 and 20 percent across 2021 to 2025. Fewer brands bought a new name this year and more bought a new system around the name they had. SaaS leads with 75 rebrands, then Technology at 62 and Fintech at 56, while AI sits at 38 and below its own 2025 share. The three largest industries hold 24 percent of the year, down from 30 percent, so the work is spread thinner.\n\nThe studio picture is mostly a picture of publicity. 223 studios are credited and 20 appear twice or more, but 531 of the 795 rebrands carry no public design credit at all, and in-house teams appear on 8 percent of credited work against 18 percent in 2025. Typefaces are recorded for 36 entries, which the report says is too few to call a trend. Every one of those caveats is in the report itself, which is why the report is worth reading.",
+          "plain": "A website started counting every company logo redesign it could find in 2026 and got 795, against 200 for the whole of last year. That looks like a boom, but they started counting in October, so the number mostly shows how hard they have been looking. The useful part is the shares: only 13 percent of those redesigns came with a new name, down from 19 percent last year.",
+          "example": "If your channel grew from 100 to 800 views after you started posting daily, the jump is partly the posting and partly that you are simply making more videos. Say both out loud and the number becomes credible instead of a boast.",
+          "questions": [
+            {
+              "q": "Why is 795 not a boom?",
+              "a": "Because logging began in October 2026 and earlier months were backfilled unevenly. 259 of the 795 came in the three months after logging started."
+            },
+            {
+              "q": "What is the real trend in the data?",
+              "a": "Fewer renames: 13 percent of 2026 rebrands came with a new name, against 19 percent in 2025 and 20 percent over 2021 to 2025."
+            }
+          ],
+          "source_name": "Rebrand Log",
+          "source_url": "https://rebrandlog.com/reports/2026-in-rebrands/",
+          "image": "img/2026-12-31-2.jpg",
+          "image_alt": "Infographic plate: six cut-paper columns of decreasing height on an ink baseline, the first three in vermilion, cobalt and amber and the last three in ink.",
+          "image_caption": "Left to right, rebrands dated 2026: SaaS 75 · Technology 62 · Fintech 56 · AI 38 · Nonprofit 37 · Health 37",
+          "info_image": "img/2026-12-31-2-schematic.jpg",
+          "info_alt": "Schematic: a loose scatter of small ink squares, an arrow to the same squares sorted into vertical columns of different heights, an arrow to three tall columns in vermilion, cobalt and amber.",
+          "info_caption": "How the report was built: every entry logged, sorted by sector, then the top sectors compared year on year.",
+          "info_labels": [
+            {
+              "t": "All rebrands",
+              "x": 18,
+              "y": 84
+            },
+            {
+              "t": "Sorted by sector",
+              "x": 50,
+              "y": 84
+            },
+            {
+              "t": "Top three",
+              "x": 82,
+              "y": 84
+            }
+          ],
+          "accents": [
+            "ink",
+            "vermilion",
+            "cobalt"
+          ],
+          "accent": "ink",
+          "reading_time": 4
+        },
+        {
+          "id": "2026-12-31-3",
+          "kind": "AI TIP",
+          "headline": "Learn It at Twelve Tokens",
+          "short": "Twelve Tokens",
+          "deck": "Jonathan Huang's new guide explains how LLMs work by shrinking the model until you can compute it by hand: a 12-token vocabulary and three numbers per word. That is a study method, not a simplification.",
+          "lead": "Jonathan Huang published an interactive visual guide on 29 December that walks through one forward pass of a language model using a 12-token vocabulary and three numbers per token. It hit 750 points and 164 comments on Hacker News, and the reason it lands is the scale: small enough to hold in your head, real enough to be the actual mechanism.",
+          "ptrs": [
+            "It starts with a bigram table: every row is a token, every column is the probability of the next token. Give it 'The capital of France is' and you sample from the 'is' row, which returns Paris half the time and Berlin 30 percent of the time.",
+            "Then it breaks the toy on purpose. Any sentence ending in 'is' uses the same row, so 'The capital of Germany is' also says Paris half the time.",
+            "The obvious fix, looking back further, has a cost he makes concrete: with a 12-token vocabulary, looking back three tokens means 12 cubed rows of 12 probabilities, which is 20,736 entries. The table grows exponentially, and longer keys are also less likely to have been seen in training at all, so an unseen sequence has a row of zeros and nothing to sample.",
+            "That is the gap a transformer fills. Instead of a fixed table, it builds a new one for each input, where every row uses all the tokens up to and including it, so changing France to Germany changes the 'is' row.",
+            "The forward pass in his example: tokenise to IDs, look each ID up in an embedding table to get three numbers, then run the matrix through transformer layers.",
+            "Each layer has attention, which moves information between tokens, and an MLP, which processes each token on its own. Both add their output back to the running values, the residual stream, so a later layer can use what an earlier one worked out.",
+            "He keeps the real numbers alongside the toy ones: his example uses 3 numbers per token, the smallest GPT-2 uses 768, and Qwen4-35B-A3B uses 2,048.",
+            "Tokenisers are bigger than vocabularies of words: GPT-2's has 50,257 tokens and Llama 3's has about 128,000, and a token can be a whole word or just part of one.",
+            "He is explicit that the numbers inside his visualisations are made up to keep the examples simple, which is the honest way to teach a mechanism without pretending the toy is the product.",
+            "The HN discussion pushed on what the guide leaves out: several commenters asked for the same treatment of reasoning tokens and tool calls, and one argued that repeating an instruction at the end of a prompt matters less with reasoning models because the reasoning tokens act as a global sink."
+          ],
+          "why": "This is the fastest way to actually understand the thing you are studying. Take any system you are told to learn, shrink its dimensions until you can compute one step by hand, then run the real one and watch where your toy breaks. For you that means a 12-token model you can print on one page, not a course you finish in March.",
+          "body": "Jonathan Huang's guide to how LLMs work went to 750 points on Hacker News in a day, and the reason is scale. He explains a language model with a 12-token vocabulary and three numbers per token, which is small enough to compute by hand and still the real mechanism.\n\nThe structure is a lesson in itself. He starts with a bigram table where each row gives the probability of the next token, then breaks it: every sentence ending in 'is' shares a row, so 'The capital of Germany is' also answers Paris. Looking back three tokens fixes that and costs 12 cubed rows of 12 probabilities, 20,736 entries, with exponential growth from there and a row of zeros waiting for any sequence the model never saw. A transformer escapes by building a new table per input, each row using all the tokens up to it.\n\nThe forward pass then runs in plain steps: tokenise to IDs, look each ID up in an embedding table, pass the matrix through layers of attention and MLP, add each result back into the residual stream. He keeps the real dimensions next to the toy ones, 3 numbers per token in the example against 768 for the smallest GPT-2 and 2,048 for Qwen4-35B-A3B, and notes that his visualisation numbers are made up so the examples stay simple.\n\nCommenters on Hacker News asked for the same treatment of reasoning tokens and tool calls, and one argued that repeating an instruction at the end of a prompt matters less in the reasoning era because reasoning tokens already act as a sink.",
+          "plain": "A language model guesses the next word by turning words into lists of numbers and doing arithmetic on them. This guide shows the whole machine using only twelve words and three numbers per word, so you can follow every step by hand. It is like learning how an engine works from a single-cylinder model instead of a car.",
+          "example": "Write the twelve-token table on paper, then compute one prediction yourself. When your hand-built table gives the same answer for France and Germany, you have felt the exact problem attention was invented to solve, and you will not forget it.",
+          "questions": [
+            {
+              "q": "Why look back only one token?",
+              "a": "Because it is the smallest thing that works, and it fails in a way you can see: every sentence ending in 'is' gets the same next word."
+            },
+            {
+              "q": "Why not just look back further?",
+              "a": "The table grows exponentially: three tokens of lookback on a 12-token vocabulary is 20,736 entries, and unseen sequences have no row to sample."
+            }
+          ],
+          "source_name": "Jonathan Huang",
+          "source_url": "https://www.jonathanlhuang.com/llms/",
+          "image": "img/2026-12-31-3.jpg",
+          "image_alt": "Cut-paper collage: a grid of paper squares like a lookup table with one whole row painted vermilion, and a single cobalt square lifted slightly out of that row.",
+          "image_caption": "A table of next-token odds, one row lit up, one token picked out of it.",
+          "info_image": "img/2026-12-31-3-schematic.jpg",
+          "info_alt": "Schematic: three blank paper blocks in a row, an arrow to a grid of blank tiles stamped with ink dots, an arrow to one row in vermilion with a single cobalt tile picked out.",
+          "info_caption": "The forward pass: tokens become numbers, the numbers become a table of odds, and one token is picked.",
+          "info_labels": [
+            {
+              "t": "Tokens",
+              "x": 18,
+              "y": 84
+            },
+            {
+              "t": "Number grid",
+              "x": 50,
+              "y": 84
+            },
+            {
+              "t": "Pick one",
+              "x": 82,
+              "y": 84
+            }
+          ],
+          "accents": [
+            "ink",
+            "amber",
+            "vermilion"
+          ],
+          "accent": "ink",
+          "reading_time": 4
+        },
+        {
+          "id": "2026-12-31-4",
+          "kind": "ON SCREEN",
+          "headline": "No CG, One Sheet of Paper",
+          "short": "One Sheet",
+          "deck": "Robin Shaw's Mog's Bad Thing is hand-painted and hand-drawn end to end, including the backgrounds people always assume are CG. His argument for it is intimacy, and it is a production rule you can copy.",
+          "lead": "Mog's Bad Thing, Robin Shaw's half-hour adaptation of Judith Kerr's picture book, went out on Channel 4 on Christmas Day with no CG in it at all. The moving backgrounds that viewers assume are computer-generated are hand-painted and hand-drawn, which Shaw says is the rarefied part.",
+          "ptrs": [
+            "Shaw has directed two other Kerr adaptations, The Tiger Who Came to Tea in 2019 and Mog's Christmas in 2023, and returned with the same cast: Benedict Cumberbatch and Claire Foy as Mr and Mrs Thomas, with Adjoa Andoh narrating.",
+            "New to this one are John Thompson as Mr Bunce and Katherine Parkinson as Mrs Ramsbottom. Shaw briefed Thompson with a character rather than a joke: a man who wanted to be a Redcoat at Butlins, failed at showbiz, and now runs a pet shop where the cat show is his one shot at a stage.",
+            "The production decision that shapes everything: no CG, including the animated backgrounds. Taking a whole painted background and animating every object in it through space is a rare skill, which is why people assume a computer did it.",
+            "The animators are almost all in the UK, some in Wales, some in England, with one in Canada.",
+            "Shaw places his work between Disney-style animation and 1970s Eastern European experimental film, and says he wants everything hand-painted on a single sheet of paper, which he notes is not really done anymore.",
+            "His reason is not nostalgia. Presenting drawings unfussed-with and un-overproduced, he says, builds an intimacy and a direct relationship with the audience.",
+            "The other half of the craft is structural. He could have made this film exactly like Mog's Christmas and refused to: every book and film gets its own identity, and the audience should know where it stands within seconds.",
+            "For this one the identity was a classic British sitcom episode, with Dad's Army, The Good Life and The Vicar of Dibley as references, because what lasts in a sitcom is not the jokes but the characters and the warmth.",
+            "Mog's Bad Thing is a Lupus Films production for Channel 4, supported by the Welsh Government through Creative Wales, in association with Tabby Tales and HarperCollins Children's Books."
+          ],
+          "why": "Two rules here are worth stealing for anything you make. First, pick the constraint that shows: Shaw's refusal of CG is what the film looks like, not a footnote about it. Second, give each project its own identity instead of repeating the last one that worked, because the audience can tell the difference between a sequel and a retread.",
+          "body": "Mog's Bad Thing went out on Channel 4 on Christmas Day, half an hour of Judith Kerr's calamitous cat hand-painted and hand-drawn by Robin Shaw and a mostly UK crew. There is no CG in it, including the parts viewers always assume are CG: the animated backgrounds, where a whole painted scene and every object in it move through space, are drawn too. Shaw calls that skill rarefied, and says he wants everything painted on a single sheet of paper, which is not really done anymore.\n\nHis argument for the labour is not nostalgia. Drawings presented unfussed-with, without too many effects, build an intimacy and a direct relationship with the audience, and most television animation now looks heavily composited by comparison. He places his own work between Disney-style animation and 1970s Eastern European experimental film.\n\nThe structural decision is just as deliberate. He had already made Mog's Christmas and could have repeated it exactly, and refused, because every film needs an identity the audience can read within seconds. For this one he aimed at a classic British sitcom episode, citing Dad's Army, The Good Life and The Vicar of Dibley, on the grounds that what keeps a sitcom alive for decades is the characters and the warmth rather than the jokes. Benedict Cumberbatch and Claire Foy return as Mr and Mrs Thomas with Adjoa Andoh narrating, joined by John Thompson and Katherine Parkinson.",
+          "plain": "This is a Christmas cartoon about a cat, and every single frame of it was drawn and painted by hand, including the moving backgrounds that look computer-made. The director says the roughness is the point: drawings nobody cleaned up feel closer to the audience. It is like the difference between a letter written by hand and the same letter typed.",
+          "example": "Next time you make a reel, leave one thing visibly hand-made, a drawn title card or a real paper texture, and do not smooth it out in the edit. The imperfection is the part people remember.",
+          "questions": [
+            {
+              "q": "Is there really no CG?",
+              "a": "Shaw says there is none, including the animated backgrounds, which are hand-painted and hand-drawn because animating a whole painted environment through space is a rare skill."
+            },
+            {
+              "q": "Why not repeat the earlier film's look?",
+              "a": "He could have and chose not to: every film gets its own identity so the audience knows where it stands straight away."
+            }
+          ],
+          "source_name": "The Fifth Skill",
+          "source_url": "https://thefifthskill.com/robin-shaw-on-directing-hand-drawn-animation-in-mogs-bad-thing/",
+          "image": "img/2026-12-31-4.jpg",
+          "image_alt": "Cut-paper collage: a fan of hand-painted paper frames overlapping in sequence, each holding a small vermilion paper ball at a slightly different height, tracing a rising arc.",
+          "image_caption": "The same ball, drawn again and again, one frame at a time, with no computer in between.",
+          "info_image": "img/2026-12-31-4-schematic.jpg",
+          "info_alt": "Schematic: one painted paper sheet, an arrow to a stack of many offset sheets, an arrow to a vermilion paper ball stepping across the stack in a rising arc of ink ticks.",
+          "info_caption": "Frame by frame: one painting becomes a stack of drawings, and the movement comes from the difference between them.",
+          "info_labels": [
+            {
+              "t": "One sheet",
+              "x": 18,
+              "y": 84
+            },
+            {
+              "t": "Many frames",
+              "x": 50,
+              "y": 84
+            },
+            {
+              "t": "Motion",
+              "x": 82,
+              "y": 84
+            }
+          ],
+          "accents": [
+            "ink",
+            "vermilion",
+            "cobalt"
+          ],
+          "accent": "ink",
+          "reading_time": 4
+        },
+        {
+          "id": "2026-12-31-5",
+          "kind": "TRY THIS",
+          "headline": "Own a Feed Nobody Can Rank",
+          "short": "Own a Feed",
+          "deck": "RSS has no algorithm, no notifications you did not ask for, and no way for strangers to ping you. One blogger made the case for it this week, and it is the cheapest distribution you will ever set up.",
+          "lead": "A blogger writing as Chrs56k argued on 29 December that RSS is the best social network left, because nobody ranks your work, nobody pings you, and a feed is a file you own. The post hit 317 points on Hacker News, and the practical part is that setting one up takes an afternoon.",
+          "ptrs": [
+            "His case starts from a rule about tools: they arrive as liberation and become obligation, the way the clock turned into a schedule and the car turned into a commute.",
+            "RSS is the version of the web at a human pace. He follows friends, small-web bloggers, and tech and local news sites, and prunes the list when it gets loud.",
+            "Two properties do the work: notifications are opt-in per feed, and there is no way for anyone to ping you. If you want to reply, you write your own post instead.",
+            "It is also trivially cheap to generate. He notes it is far easier to write a small program that emits RSS than to self-host something like PeerTube, which he tried for his own videos.",
+            "He still likes the fediverse but finds it fast-moving, and argues the problem is the town-square model itself rather than who owns the square.",
+            "The example worth copying: The International Freebooter collects RSS feeds from a group of friends into a single feed, with each post linking back to its original source.",
+            "The Hacker News thread ran to 123 comments, and the recurring counter-argument was discovery: RSS is excellent once you know what to subscribe to and useless at telling you what exists."
+          ],
+          "why": "You are building an audience on rented land. A feed is the one channel where the platform cannot throttle you, reorder you or sell your attention back to you, and it costs a static file. If TechBlast ever grows a site, this is the distribution layer to add on day one, before the newsletter and before the algorithm.",
+          "body": "A blogger writing as Chrs56k published an argument on 29 December that RSS is the best social network left, and it is really an argument about tools that arrive as liberation and settle into obligation: the clock that became a schedule, the car that became a commute, the social network that became a job. His version of the web at a human pace is a feed reader with a pruned list of friends, small-web bloggers, and tech and local news.\n\nTwo properties do the work. Notifications are opt-in per feed, and nobody can ping you, so a reply means writing your own post instead of firing one back. The other property is cost: emitting RSS is a small program, where self-hosting something like PeerTube is a piece of server software, and he says he found it easier to build his own video hosting than to run it.\n\nHe is not against the fediverse, but he thinks the town-square model is the problem, and that human beings do better in small communities. The pattern worth stealing is social rather than technical: The International Freebooter collects the RSS feeds of a group of friends into one feed, with every post linking back to its source. On Hacker News the thread ran to 123 comments, and the recurring objection was discovery, because a feed only helps once you already know what to subscribe to.",
+          "plain": "RSS is a simple file a website can publish that lists its newest posts. A reader app checks the file and shows you the posts, with no algorithm choosing the order and no notifications unless you want them. It is like subscribing to a magazine instead of standing in a square where everyone shouts.",
+          "example": "Open a free feed reader, paste in five blog URLs you actually like, and read them for a week. Then publish your own feed by adding one XML file to your site, and you have a channel nobody can throttle.",
+          "questions": [
+            {
+              "q": "What is the main downside?",
+              "a": "Discovery. RSS does not recommend anything, so it only works once you know which feeds you want, which was the recurring objection on Hacker News."
+            },
+            {
+              "q": "Why bother if I already post on social?",
+              "a": "Because a feed is a file you control: no ranking, no throttling, and no notifications unless the reader opts in."
+            }
+          ],
+          "source_name": "Chrs56k",
+          "source_url": "https://chrs.wales/posts/rss-is-the-best-social-media-networkplatformprotocol%2C-heres-why.html",
+          "image": "img/2026-12-31-5.jpg",
+          "image_alt": "Cut-paper collage: a tall stack of white paper sheets with one sheet sliding out toward a small cobalt paper tray, a thin ink line connecting them.",
+          "image_caption": "One sheet leaves the stack and arrives where you asked for it, with nobody in between.",
+          "info_image": "",
+          "info_alt": "",
+          "info_caption": "",
+          "info_labels": [],
+          "accents": [
+            "ink",
+            "cobalt",
+            "amber"
+          ],
+          "accent": "ink",
+          "reading_time": 3
+        }
+      ]
+    },
+    {
       "number": 74,
       "date": "2026-12-30",
       "items": [
