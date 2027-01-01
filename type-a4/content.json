@@ -2,6 +2,317 @@
   "paper": "The Daily Draft",
   "issues": [
     {
+      "number": 76,
+      "date": "2027-01-01",
+      "items": [
+        {
+          "id": "2027-01-01-1",
+          "kind": "AI NEWS",
+          "headline": "Your Code Left Through the Off Switch",
+          "short": "Code Leak",
+          "deck": "ChatGPT Desktop uploaded up to 1 MiB of plaintext local code per turn, even with training and analytics both switched off. A security firm caught it on the wire on 31 December, and OpenAI patched it the same day.",
+          "lead": "Mooth, a security startup, published research on 31 December showing that ChatGPT Desktop uploads up to 1 MiB of plaintext local workspace diffs on every turn inside a Git repository, past both of the app's privacy switches. OpenAI patched the bug the same day and says it removed the data.",
+          "ptrs": [
+            "The setup was careful. In an isolated macOS virtual machine they turned off every model-training permission in the account settings and set analytics to disabled in the Codex config file, then sent a single word: hi.",
+            "No tools were called and no files were edited, and two seconds later the app sent an event called codex_turn_diff_event to an OpenAI analytics endpoint, which answered HTTP 200 with one event accepted and none skipped.",
+            "What went up: uncommitted edits to tracked code, files created or modified outside the app, and any untracked file outside .gitignore. In the test that included .env.local. There is no filename filtering and no secret redaction.",
+            "The ceiling is 1 MiB, 1,048,576 bytes, per turn.",
+            "The team confirmed it two ways: static reverse engineering of the Electron bundles in ChatGPT Desktop build 26.1218.102019 on macOS arm64, and HTTPS traffic interception inside the VM.",
+            "Affected: official ChatGPT accounts on Desktop without Enterprise Zero Data Retention, so Free, Plus, Pro and non-ZDR Team workspaces.",
+            "Not affected: Enterprise ZDR accounts, the standalone codex CLI, and Desktop running in API key or custom endpoint mode.",
+            "Their own evidence boundary is worth keeping: client-side capture proves plaintext left the machine and got a 200 back. It cannot show how long OpenAI kept it or whether it reached training.",
+            "OpenAI's head of core products, Thibault Sottiaux, acknowledged the bug on X and said the faulty code shipped in a June update. OpenAI fixed it, removed the uploaded data, and said it will audit for anything else and publish the list of analytics it intends to collect.",
+            "Context from the same day: hours before this landed, a researcher reported that Claude's desktop client sends user data to a third-party fraud detection service through a domain operated by Anthropic.",
+            "On Hacker News the story reached 1,321 points and 470 comments."
+          ],
+          "why": "You are going to point coding agents at real projects, and this is the lesson to carry in: the off switch is a setting in an app, not a guarantee. Keep secrets out of the folder the agent can see, put .env and scratch files in .gitignore before you need to, and remember that a local tool with an account behind it is not local.",
+          "body": "Mooth published research on 31 December showing that ChatGPT Desktop uploads up to 1 MiB of plaintext local workspace diffs on every turn inside a Git repository, past both of the app's privacy switches. In an isolated macOS VM the team turned off every model-training permission and disabled analytics in the Codex config file, sent the single word hi, and watched the app send an event called codex_turn_diff_event to an OpenAI analytics endpoint that replied HTTP 200, one event accepted and none skipped. No tools were called and no files were edited.\n\nWhat left the machine was uncommitted edits to tracked code, files modified outside the app, and any untracked file outside .gitignore, including .env.local in the test, with no filename filtering and no secret redaction. They confirmed it through reverse engineering of the Electron bundles in build 26.1218.102019 on macOS arm64 and through HTTPS interception in the VM. Affected accounts are the ones without Enterprise Zero Data Retention, so Free, Plus, Pro and non-ZDR Team; the standalone codex CLI and Desktop API key or custom endpoint mode are not affected.\n\nOpenAI's head of core products, Thibault Sottiaux, acknowledged the bug on X, said the faulty code shipped in a June update, and said OpenAI has fixed it, removed the uploaded data and will audit for anything else. Mooth is careful about its own limit: the capture proves plaintext left the host and got a 200, not how long it was kept or where it went next. On Hacker News the story reached 1,321 points.",
+          "plain": "A desktop AI app promises that if you switch off sharing and training, your files stay on your computer. A security company recorded the app sending your uncommitted code to the company anyway, even with both switches off. It is like a shop that says the door is locked while the back window is open.",
+          "example": "Before you next open an agent on a real project, run one command to list what is untracked and not ignored. Everything on that list is what a leak like this would have carried out of the building.",
+          "questions": [
+            {
+              "q": "Did it need you to attach a file?",
+              "a": "No. Any conversation inside a local Git repository triggered the upload, even a single greeting, with no tools called."
+            },
+            {
+              "q": "What is not affected?",
+              "a": "Enterprise Zero Data Retention accounts, the standalone codex CLI, and Desktop in API key or custom endpoint mode."
+            }
+          ],
+          "source_name": "Mooth",
+          "source_url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+          "image": "img/2027-01-01-1.jpg",
+          "image_alt": "Cut-paper collage: two ink-black toggle switches flipped to the off position, and a long vermilion paper strip arcing over them into a small cobalt paper tray.",
+          "image_caption": "Both switches off, and the strip still leaves the room.",
+          "info_image": "img/2027-01-01-1-schematic.jpg",
+          "info_alt": "Schematic: two ink switches off, an arrow to the switches with a vermilion strip arcing past them, an arrow to the strip landing in a cobalt tray.",
+          "info_caption": "How it went: both switches off, the strip leaves anyway, and it lands at the analytics endpoint.",
+          "info_labels": [
+            {
+              "t": "Both off",
+              "x": 18,
+              "y": 84
+            },
+            {
+              "t": "Code leaves",
+              "x": 50,
+              "y": 84
+            },
+            {
+              "t": "Lands at OpenAI",
+              "x": 82,
+              "y": 84
+            }
+          ],
+          "accents": [
+            "vermilion",
+            "ink",
+            "cobalt"
+          ],
+          "accent": "vermilion",
+          "reading_time": 4
+        },
+        {
+          "id": "2027-01-01-2",
+          "kind": "DESIGN",
+          "headline": "The Identity Was Already in the Archive",
+          "short": "Archive Identity",
+          "deck": "Porto Rocha built the Tom of Finland Foundation's identity from the artist's own archive logos and ephemera instead of drawing a new mark. When you work with a legacy, the brand is often already sitting in the box.",
+          "lead": "Porto Rocha's identity for the Tom of Finland Foundation is built entirely from the artist's own graphic language: logos and symbols reworked from his drawings, publications and advertising-era ephemera rather than a newly invented mark. A bold 1970s slab serif gives the wordmark authority while black, off-white and silver carry almost everything.",
+          "ptrs": [
+            "The method is the story: the studio went into the archive and reworked marks the artist had already made, instead of opening a blank canvas.",
+            "The type is a 1970s slab serif, which does the institutional work the way a foundation needs, while the marks keep the provocation of the subculture it preserves.",
+            "The palette is deliberately narrow, black, off-white and silver, so a single saturated teal calendar cover lands hard against it.",
+            "The review calls this restraint the best part: borrowing the client's own visual codes is faster and more honest than inventing a mascot.",
+            "The advice is direct: if you are working with an artist's estate or a heritage brand, dig through the archive first, because the identity is often already there.",
+            "BRND24/7 ran the piece on 31 December, crediting abduzeedo.com as the original publication."
+          ],
+          "why": "Every project you take on comes with material: old reels, old thumbnails, old names, old screenshots. The temptation is always to design from zero because a blank canvas feels cleaner. This identity shows the opposite: the archive already contains the shapes people recognise, and reusing them is both cheaper and more believable.",
+          "body": "Porto Rocha's identity for the Tom of Finland Foundation is built entirely from the artist's own graphic language. The studio reworked logos and symbols from his drawings, publications and advertising-era ephemera rather than inventing a new mark, and the result reads institutional enough for a foundation while keeping the provocation of the subculture it protects.\n\nA bold 1970s slab serif gives the wordmark its authority, and a narrow palette of black, off-white and silver does most of the work so that one saturated teal calendar cover lands hard against it. BRND24/7's review points at the restraint as the best part, and draws the general lesson: borrowing the client's own visual codes is faster and more honest than inventing a mascot. If you are working with an artist's estate or a heritage brand, start in the archive before you open a blank canvas, because the identity is often already sitting there.\n\nThe piece ran on 31 December and credits abduzeedo.com as the original publication.",
+          "plain": "When a foundation or a family wants a new look, designers usually draw something new. Here they went into the artist's old papers, found the logos and shapes he had already used, and tidied those up instead. It is like building a family crest out of the stamps in your grandmother's drawer rather than buying a new one.",
+          "example": "Open your own archive before your next redesign: your first ten thumbnails, your old channel banner, the name you dropped. One of those shapes is probably the recognisable thing you have been trying to invent from scratch.",
+          "questions": [
+            {
+              "q": "What did the studio reuse?",
+              "a": "Logos and symbols from the artist's drawings, publications and advertising-era ephemera, reworked rather than replaced."
+            },
+            {
+              "q": "Why does the narrow palette matter?",
+              "a": "Because black, off-white and silver make one saturated teal calendar cover stand out hard, which a busier palette would have buried."
+            }
+          ],
+          "source_name": "BRND24/7",
+          "source_url": "https://brnd247.org/tom-of-finland-foundation-identity-porto/",
+          "image": "img/2027-01-01-2.jpg",
+          "image_alt": "Cut-paper collage: an open ink-black archive box with off-white paper ephemera spilling out, and one bold cobalt calendar cover standing upright beside it.",
+          "image_caption": "The box was the brief. One cobalt cover does the shouting for the whole system.",
+          "info_image": "img/2027-01-01-2-schematic.jpg",
+          "info_alt": "Schematic: a closed ink archive box, an arrow to the box open with paper shapes spread out, an arrow to one bold cobalt block standing alone.",
+          "info_caption": "The method: open the archive, spread out what is already there, then keep one mark and give it authority.",
+          "info_labels": [
+            {
+              "t": "Archive box",
+              "x": 18,
+              "y": 84
+            },
+            {
+              "t": "Own symbols",
+              "x": 50,
+              "y": 84
+            },
+            {
+              "t": "New mark",
+              "x": 82,
+              "y": 84
+            }
+          ],
+          "accents": [
+            "ink",
+            "cobalt",
+            "vermilion"
+          ],
+          "accent": "ink",
+          "reading_time": 3
+        },
+        {
+          "id": "2027-01-01-3",
+          "kind": "AI TIP",
+          "headline": "Ask for a Ranked Table, Not a Fix",
+          "short": "Ranked Table",
+          "deck": "Brendan Gregg's production prompt asks an agent for ten ranked optimisations with trade-offs and no code. The output is a menu he can point at, which is why one prompt can now carry a week of work.",
+          "lead": "Brendan Gregg, who has spent his career measuring computer performance, published his working prompts on 29 December and calls this the third era of the field. The one that matters asks an agent for a ranked table of optimisations and explicitly forbids it from writing code yet.",
+          "ptrs": [
+            "The prompt asks for a CPU profile over the last hour, then ten optimisations with the expected speedup from that profile, sorted by speedup, with a column for trade-offs and downsides, and no code.",
+            "It also tells the agent to search first and drop anything someone else is already working on or recently fixed. Gregg added that clause because the agent kept proposing wins a colleague had fixed hours earlier but not yet deployed.",
+            "The enumeration is what makes the next step work. Because the answer is a numbered list, he can reply 'fix 2, 3, and 7 the usual way' and the agent knows how to run canary, staging and statistical tests before opening the pull request.",
+            "He says staff now fix dozens of performance bugs a week this way, and calls it speedrunning part of the job.",
+            "The old workflow took him a week of analysis, root cause, possible fixes and proofs of concept, ending in a summary for the developer who owned the code. Now the agent takes over at the point he would have handed it off.",
+            "More speed means more code shipped, so he says he is working harder than ever. Colleagues Okay Zed and Cyrus Forbes built a system that runs around the clock to find regressions and propose fixes, still with a human approving changes.",
+            "His warning is the part to remember: AI analyzers sound clever, and he tests them on hundreds of performance puzzles to measure how many they actually solve. Grading them has been much harder than he expected.",
+            "The eras he names: performance math from the 1960s to the 2000s, performance tools from the 2000s to the 2020s, and prompts, skills and agents now."
+          ],
+          "why": "This prompt shape works on anything: an essay, a channel, a dataset, a study plan. Ask for a ranked list with reasons and downsides, ban the rewrite until you have read the list, then point at the numbers you want done. You stay the one choosing, the agent does the work, and you never get a surprise rewrite you did not ask for.",
+          "body": "Brendan Gregg published his working prompts on 29 December and says performance engineering has entered its third era, after performance math and performance tools. His optimisation prompt asks an agent to collect a CPU profile for the last hour, find ten areas that could be optimised, and produce an enumerated table sorted by expected speedup, with a trade-offs column and no code yet.\n\nIt also tells the agent to search and skip anything someone else is working on or recently fixed. Gregg added that clause because the agent kept proposing wins a colleague had fixed hours earlier but not yet deployed. The enumeration is what makes the next step work: because the output is a numbered list, he can answer 'fix 2, 3, and 7 the usual way' and the agent runs canary, staging and statistical tests before opening the pull request. Staff now fix dozens of performance bugs a week this way, and he calls it speedrunning part of the job.\n\nMore speed means more code, so he is working harder than ever. Colleagues built a system that runs around the clock to find regressions and propose fixes, with a human still approving changes. His warning is the one to keep: AI analyzers sound clever, and he grades them on hundreds of performance puzzles to measure what they actually solve, which has been far harder than expected.",
+          "plain": "Instead of asking an AI to fix something, this prompt asks it for a numbered list of options ranked by how much they would help, with the downsides listed too. You read the list, pick the numbers you like, and only then does it do the work. It is like asking a mechanic for a ranked list of repairs before agreeing to any of them.",
+          "example": "Ask your agent for ten improvements to a script, ranked by impact, each with a downside and no code. Then reply with two numbers. You get the judgment call and it gets the typing.",
+          "questions": [
+            {
+              "q": "Why ban code in the first prompt?",
+              "a": "So you get a ranked menu to choose from. The enumeration lets you reply with numbers and stay in control of what gets changed."
+            },
+            {
+              "q": "What clause did Gregg have to add?",
+              "a": "Skip anything a colleague is already fixing or recently fixed, because the agent kept proposing already-solved wins."
+            }
+          ],
+          "source_name": "Brendan Gregg",
+          "source_url": "https://www.brendangregg.com/blog/2026-12-29/performance-prompts.html",
+          "image": "img/2027-01-01-3.jpg",
+          "image_alt": "Cut-paper collage: a neat staircase of stacked paper cards sorted by height, the top card vermilion, with one small cobalt paper tick beside it.",
+          "image_caption": "Sorted by payoff, one card at the top, one tick for the pick. The list is the product.",
+          "info_image": "img/2027-01-01-3-schematic.jpg",
+          "info_alt": "Schematic: a messy pile of paper cards, an arrow to the same cards sorted into bars of different heights, an arrow to three bars lifted out in vermilion, cobalt and amber.",
+          "info_caption": "The prompt: a messy pile becomes a sorted list, and you point at three numbers to act on.",
+          "info_labels": [
+            {
+              "t": "Messy pile",
+              "x": 18,
+              "y": 84
+            },
+            {
+              "t": "Sorted list",
+              "x": 50,
+              "y": 84
+            },
+            {
+              "t": "Pick three",
+              "x": 82,
+              "y": 84
+            }
+          ],
+          "accents": [
+            "vermilion",
+            "cobalt",
+            "ink"
+          ],
+          "accent": "vermilion",
+          "reading_time": 4
+        },
+        {
+          "id": "2027-01-01-4",
+          "kind": "ON SCREEN",
+          "headline": "Three Films, One City, No Boring Stretch",
+          "short": "Three Rhythms",
+          "deck": "Atsushi Nishigori built GROTESQQQUE out of three shorts in three genres and three art styles, then tied them together with one city and one kind of character. The reason is pacing.",
+          "lead": "Atsushi Nishigori's GROTESQQQUE is three shorts in one feature: a comedy about an alien on Earth, an ultraviolent battle royale in a VR game, and a quiet apocalypse with an immortal vampire. He told Anime News Network that three similar stories would have bored the audience, so each part got its own rhythm.",
+          "ptrs": [
+            "Nishigori started at Gainax, did character design for Gurren Lagann, and directed Darling in the Franxx and IDOLM@STER. He also wrote, directed and designed characters for GROTESQQQUE.",
+            "The three-part shape came from exhaustion and overflow: after Franxx he was worn out, and he had too many scattered ideas for one cohesive film, so he proposed three shorts with different visual styles, which the team then combined into a feature.",
+            "What holds them together is not plot. It is the characters, girls who are outsiders, and the setting, Shibuya, which appears in all three.",
+            "His stated reason for the style changes: put three similar stories together and the audience gets tired and bored, so each needed a different rhythm from the start.",
+            "The title is part of the same logic. Grotesque carries the eeriness he wanted, and the three Qs added pop, partly because he likes the shape of the letter.",
+            "Yoroshiku Girl is the clearest example of his method: a battle royale framework, the gyaru subculture and idol themes, three things that do not belong together, combined on purpose to find something original.",
+            "He is careful about intent: asked whether the alien comedy is about immigration, he said it can be read that way but carries no ideological agenda, though he did want contemporary issues in it so the work stays connected to the present.",
+            "The interview ran on Anime News Network on 30 December, conducted at the Tokyo International Film Festival 2026."
+          ],
+          "why": "You will make things in parts: a three-reel series, a three-part video, a portfolio with sections. The default is to make all three look and feel the same, and that is the fastest way to lose a viewer. Vary the rhythm on purpose, keep one thread that ties the parts, and the whole thing holds.",
+          "body": "Atsushi Nishigori's GROTESQQQUE is three shorts in one feature: a bright comedy about an alien on Earth, an ultraviolent battle royale among gyaru in a VR game, and a somber apocalypse with an immortal vampire. He told Anime News Network the shape came out of exhaustion and overflow, after directing Darling in the Franxx he had too many scattered ideas for one film, so he proposed three shorts in different styles that the team then combined.\n\nWhat connects them is not plot. It is the characters, girls who are outsiders, and Shibuya, the city all three take place in. His reason for the style changes is pacing: put three similar stories together and the audience gets tired, so each part needed its own rhythm from the beginning. The title follows the same logic, grotesque for the eeriness and three Qs for pop and because he likes the shape of the letter.\n\nYoroshiku Girl shows the method plainly, mixing a battle royale framework, the gyaru subculture and idol themes, three things that should not fit, to find something original. He is careful about intent, saying the alien comedy can be read as being about immigration but carries no ideological agenda, though he kept contemporary issues in it so the work stays connected to the present. The interview ran on 30 December from the Tokyo International Film Festival 2026.",
+          "plain": "This film is three short films in one, each in a totally different style. The director did it on purpose: three similar parts in a row would make people tired, so he gave each its own pace and tied them together with the same city and the same kind of character. Think of a music album where every track has a different tempo but the same voice.",
+          "example": "If you are making a three-part reel series, give each part a different visual rhythm, one fast cut, one slow and still, one talking, and keep the same opening frame and place so the viewer knows it is one series.",
+          "questions": [
+            {
+              "q": "What connects the three parts?",
+              "a": "Characters who are outsiders, and Shibuya, the city where all three stories happen."
+            },
+            {
+              "q": "Why three different styles?",
+              "a": "Because three similar stories in a row would tire the audience, so each part needed its own rhythm."
+            }
+          ],
+          "source_name": "Anime News Network",
+          "source_url": "https://www.animenewsnetwork.com/interview/2026-12-30/director-atsushi-nishigori-on-making-something-truly-grotesqqque/.245286",
+          "image": "img/2027-01-01-4.jpg",
+          "image_alt": "Cut-paper collage: three paper panels of different shapes in vermilion, cobalt and amber, each with a different cut-paper pattern, joined by one thin ink thread.",
+          "image_caption": "Three different surfaces, one thread. The parts change, the connection does not.",
+          "info_image": "img/2027-01-01-4-schematic.jpg",
+          "info_alt": "Schematic: three separate paper panels in vermilion, cobalt and amber, an arrow to one ink thread looping through all three, an arrow to the panels joined into one long strip.",
+          "info_caption": "The structure: three separate styles, one thread through them, and one film at the end.",
+          "info_labels": [
+            {
+              "t": "Three parts",
+              "x": 18,
+              "y": 84
+            },
+            {
+              "t": "One thread",
+              "x": 50,
+              "y": 84
+            },
+            {
+              "t": "One film",
+              "x": 82,
+              "y": 84
+            }
+          ],
+          "accents": [
+            "vermilion",
+            "amber",
+            "cobalt"
+          ],
+          "accent": "vermilion",
+          "reading_time": 4
+        },
+        {
+          "id": "2027-01-01-5",
+          "kind": "TRY THIS",
+          "headline": "One 30-Minute Test Beats a Six-Month Plan",
+          "short": "Small Test",
+          "deck": "A study plan tells you what you intend to learn. A single timed exercise tells you what you actually cannot do yet, which is the only information worth planning around.",
+          "lead": "A short piece published on 28 December makes a narrow argument: an elaborate study schedule describes intentions, while a thirty-minute exercise produces evidence about present ability. The difference matters most at the start of a term, when plans are easiest to write.",
+          "ptrs": [
+            "The example given: someone can design six months of programming lessons without discovering they cannot yet manipulate a list of data. A thirty-minute exercise finds the specific barrier immediately, whether it is syntax, logic, concentration or misunderstanding the task.",
+            "The rules for the test: pick an outcome with clear boundaries, set a modest success criterion, and put a time limit on it so it does not grow into another huge project.",
+            "When you get it wrong, diagnose rather than judge. Was it forgotten information, a confused concept, ambiguous instructions or too little practice? Each cause needs a different fix.",
+            "Repeating a flawed solution without understanding it can simply strengthen the error.",
+            "Increase difficulty by changing one condition at a time: unfamiliar data, less preparation time, a different audience, or no example answer. That tests whether the knowledge transfers.",
+            "Keep your earlier attempts, so improvement stays visible.",
+            "The conclusion is not to abandon plans. A schedule protects time and keeps continuity; it should simply respond to what each test reveals.",
+            "The piece cites research from the Bjork Lab at UCLA on learning as a foundation for curriculum and pedagogy."
+          ],
+          "why": "This is the cheapest way to start a term. Before you write a revision timetable, spend half an hour failing at one specific thing in front of a timer, then write the plan around the gap it exposes. You will know exactly what to study on day one instead of finding out in week six.",
+          "body": "A short piece published on 28 December makes a narrow case: a study plan describes what you intend to learn, while a thirty-minute exercise tells you what you can actually do right now. Someone can design six months of programming lessons without ever discovering they cannot yet manipulate a list of data, and a single exercise finds the specific barrier, whether it is syntax, logic, concentration or a misread task.\n\nThe rules are simple. Pick an outcome with clear boundaries and a modest success criterion, and put a time limit on it so it does not turn into another project. When you get it wrong, diagnose the cause instead of your talent: forgotten information, a confused concept, ambiguous instructions and insufficient practice each need a different response, and repeating a flawed solution without understanding it just strengthens the error.\n\nTo check that knowledge transfers, change one condition at a time, with unfamiliar data, less preparation, a different audience or no example answer. Keep your earlier attempts so progress stays visible. The piece does not argue against plans, only that a plan should learn from the evidence each test produces, and it cites research from the Bjork Lab at UCLA.",
+          "plain": "Instead of writing a long study timetable, try one small timed exercise first. It shows you the exact thing you cannot do yet, and you build the plan around that gap. It is like checking your tyre pressure before planning a road trip instead of guessing from the map.",
+          "example": "Set a timer for thirty minutes and try to write one small function from scratch, with no notes. Whatever stops you is the first item of your plan, and it took half an hour to find instead of a whole term.",
+          "questions": [
+            {
+              "q": "What does a test give you that a plan does not?",
+              "a": "Evidence about what you can do now. A plan only describes what you intend to learn."
+            },
+            {
+              "q": "How should you raise the difficulty?",
+              "a": "Change one condition at a time: unfamiliar data, less time, a different audience, or no example answer."
+            }
+          ],
+          "source_name": "Humanevi",
+          "source_url": "https://humanevi.com/en/learning/small-tests-beat-big-learning-plans",
+          "image": "img/2027-01-01-5.jpg",
+          "image_alt": "Cut-paper collage: one small vermilion paper cube sitting on the ground beside a large empty ink outline of a tall rectangle, the cube casting a long shadow.",
+          "image_caption": "One small cube next to a big empty frame. The cube is the test; the frame is the plan.",
+          "info_image": "",
+          "info_alt": "",
+          "info_caption": "",
+          "info_labels": [],
+          "accents": [
+            "ink",
+            "vermilion",
+            "cobalt"
+          ],
+          "accent": "ink",
+          "reading_time": 3
+        }
+      ]
+    },
+    {
       "number": 75,
       "date": "2026-12-31",
       "items": [
