@@ -2,6 +2,314 @@
   "paper": "The Daily Draft",
   "issues": [
     {
+      "number": 77,
+      "date": "2027-01-02",
+      "items": [
+        {
+          "id": "2027-01-02-1",
+          "kind": "AI NEWS",
+          "headline": "One 3D Model, Five Jobs, One Mask",
+          "short": "One 3D Model",
+          "deck": "Microsoft Research's TRELLIS.3 handles five 3D tasks with one 3.88B-parameter model by telling it which blocks of a voxel grid it is allowed to write. The code is out; the weights are not.",
+          "lead": "Microsoft Research published TRELLIS.3 on 30 December with co-authors from Tsinghua University and the University of Science and Technology of China. It replaces five separate 3D pipelines with one model that is told which blocks of a 3D grid it may write, then fills them from whatever references you give it.",
+          "ptrs": [
+            "The five jobs are generating a whole shape, editing a region, refining detail, producing a separate part, and extending a scene.",
+            "The mechanism is a target domain: a mask marks which blocks the model may write to, and the conditions come from semantic references like views, clay renders, close-ups and part masks, spatial cues like point clouds, and the neighbouring geometry the new surface has to continue.",
+            "Because the representation is an explicit surface displacement field, each voxel stores the offset to the nearest surface as a four-dimensional vector on the unit sphere. Untouched blocks stay exactly as they were, and nothing is round-tripped through a 3D VAE, so edits chain without re-encoding the whole asset.",
+            "That is what makes the agent loop work: an agent inspects the geometry, picks a region, calls the model, inspects the result, and decides where to work next.",
+            "Architecture as published: a sparse diffusion Transformer, 32 layers, 16 attention heads, 3.88B trainable parameters, plus 2.43B frozen parameters in two auxiliary encoders, Qwen3-VL-2B-Instruct at 2.13B and DINOv3-ViT-L/16 at 0.30B.",
+            "Grids are divided into blocks of 16 cubed voxels, and resolution is 2048 cubed in the released code against 4096 cubed in the showcase.",
+            "Training ran on 16 NVIDIA B200 GPUs for 700K steps on 941,275 curated assets drawn from Objaverse-XL, ABO, HSSD and TexVerse.",
+            "Distribution is the weak part: the repository carries inference code, the weights are awaiting approval, and there is no hosted demo, so the only demo runs on your own GPU.",
+            "For your machine, that settles it for now: a 3.88B model plus 2.43B of encoders is far beyond 6GB of VRAM, and there is nothing released to run anyway.",
+            "On Hacker News the project page reached 696 points on New Year's Day."
+          ],
+          "why": "This is the pattern to watch in 3D tools: one model, and a loop where an agent inspects, edits a region, inspects again. When you build with 3D for a reel or a game asset, you will be composing operations, not running a pipeline. Right now it is research code, so read the method, not a download link.",
+          "body": "Microsoft Research published TRELLIS.3 on 30 December with co-authors from Tsinghua University and the University of Science and Technology of China. It replaces five separate 3D pipelines with one 3.88B-parameter model that is told which blocks of a 3D grid it may write, then fills them from the references you supply. The five jobs are generating a whole shape, editing a region, refining detail, producing a separate part and extending a scene.\n\nThe mask is the mechanism. Conditions come from semantic references such as views, clay renders, close-ups and part masks, from spatial cues like point clouds, and from the neighbouring geometry the new surface has to continue. Because the model works on an explicit surface displacement field, where each voxel stores the offset to the nearest surface as a four-dimensional vector on the unit sphere, untouched blocks stay exactly as they were and nothing is re-encoded through a 3D VAE between steps. That is what makes a loop possible: an agent inspects the geometry, picks a region, calls the model and inspects the result.\n\nThe architecture is a sparse diffusion Transformer with 32 layers, 16 attention heads, 3.88B trainable parameters and 2.43B frozen parameters in two auxiliary encoders, Qwen3-VL-2B-Instruct and DINOv3-ViT-L/16. Grids are divided into 16-cubed voxel blocks, at 2048 cubed in the released code and 4096 cubed in the showcase. Training ran on 16 NVIDIA B200 GPUs for 700K steps on 941,275 assets from Objaverse-XL, ABO, HSSD and TexVerse.\n\nThe repository ships inference code but the weights are awaiting approval and there is no hosted demo, so the only demo runs on your own GPU, which puts it well beyond 6GB of VRAM. On Hacker News the page reached 696 points.",
+          "plain": "This is a single AI model that makes 3D objects and edits them. You tell it which part of a 3D grid it is allowed to touch, and it fills only that part, leaving the rest exactly as it was. It is like a sculptor who only works inside a taped-off square and never disturbs the rest of the block.",
+          "example": "When you next ask a 3D tool for a change, describe the region rather than the whole object: replace the handle, leave the cup. That is the exact shape of the request this model is built for.",
+          "questions": [
+            {
+              "q": "What makes one model do five jobs?",
+              "a": "A mask that says which blocks it may write to. Change the mask and the conditions, and the same weights generate, edit, refine, split a part or extend a scene."
+            },
+            {
+              "q": "Can I run it today?",
+              "a": "No. The repository has inference code but the weights are awaiting approval, and there is no hosted demo."
+            }
+          ],
+          "source_name": "Microsoft Research",
+          "source_url": "https://microsoft.github.io/TRELLIS.3/",
+          "image": "img/2027-01-02-1.jpg",
+          "image_alt": "Cut-paper collage: a big cube built from small ink paper blocks, with one corner block pulled out and a fresh cobalt block sliding into its place.",
+          "image_caption": "One block leaves, one block goes in, the rest of the cube does not move.",
+          "info_image": "img/2027-01-02-1-schematic.jpg",
+          "info_alt": "Schematic: an empty grid of paper cubes, an arrow to one corner cube painted vermilion, an arrow to that same corner replaced by a fresh cobalt cube.",
+          "info_caption": "The target domain: an empty grid, a marked region, then only that region gets rebuilt.",
+          "info_labels": [
+            {
+              "t": "Empty grid",
+              "x": 18,
+              "y": 84
+            },
+            {
+              "t": "Pick region",
+              "x": 50,
+              "y": 84
+            },
+            {
+              "t": "Filled part",
+              "x": 82,
+              "y": 84
+            }
+          ],
+          "accents": [
+            "ink",
+            "cobalt",
+            "vermilion"
+          ],
+          "accent": "ink",
+          "reading_time": 4
+        },
+        {
+          "id": "2027-01-02-2",
+          "kind": "DESIGN",
+          "headline": "Water Is the Hardest Brief",
+          "short": "Water Branding",
+          "deck": "Bulletproof rebuilt Luso, a Portuguese mineral water founded in 1852, by promoting a figure from its own archive to the lead role and making returnable glass part of the story.",
+          "lead": "Bulletproof rebuilt the identity of Luso, the Portuguese mineral water founded in 1852 by three doctors around a thermal spa town, and the answer was not novelty. The strategy, Guardian of Care, promotes Pureza, a figure from the brand's own archive, to the lead role across packaging and communications.",
+          "ptrs": [
+            "The brand started in 1852, founded by three doctors around a thermal spa town, and commercial sales began in 1894.",
+            "The identity leans on two things that already existed: the archive figure Pureza, and the returnable glass bottle.",
+            "A thousand-year water journey from the Serra do Bucaco gives the heritage a working job instead of a museum label.",
+            "The curator's note names the real difficulty: water is the hardest brief in branding because the product refuses to perform. There is nothing to demonstrate and nothing to taste in a photograph.",
+            "The answer is archive and ritual rather than novelty, which is a useful way to describe what a heritage brand can sell that a new one cannot.",
+            "Noob Buff ran the piece on 1 January, crediting BP&O as the source, dated 31 December."
+          ],
+          "why": "Your channel sells a thing that refuses to perform too: a video is just a video. The move here is to find one element you already have, a name, a character, a phrase, a recurring format, and give it a job in every piece instead of inventing a new hook each time. Ritual beats novelty when the product is ordinary.",
+          "body": "Bulletproof rebuilt the identity of Luso, the Portuguese mineral water founded in 1852 by three doctors around a thermal spa town, with commercial sales beginning in 1894. The strategy is called Guardian of Care, and it promotes Pureza, a figure from the brand's own archive, to the lead role across packaging and communications. Returnable glass bottles and a thousand-year water journey from the Serra do Bucaco give the heritage a working job instead of a museum label.\n\nThe curator's note names the real difficulty: water is the hardest brief in branding because the product refuses to perform. There is nothing to demonstrate and nothing to taste in a photograph, so the answer is archive and ritual rather than novelty. That is a useful way to describe what a heritage brand can sell that a new one cannot, and it is the reason the old figure does the work instead of a new mascot.\n\nNoob Buff ran the piece on 1 January, crediting BP&O as the source, dated 31 December.",
+          "plain": "A water brand that is more than 170 years old needed a new look. Instead of inventing a mascot, the designers took a character the brand already had and made her the star, and they made the returnable glass bottle part of the story. It is like a band reusing an old song as its opening number instead of writing a new one.",
+          "example": "Pick one thing you already repeat, a sign-off line, a corner of the frame, a paper texture, and make it appear in every reel on purpose. Viewers learn it in three videos and start recognising you before they read the name.",
+          "questions": [
+            {
+              "q": "Why is water hard to brand?",
+              "a": "Because the product refuses to perform: there is nothing to demonstrate, so the identity has to come from story and ritual."
+            },
+            {
+              "q": "What did the studio promote?",
+              "a": "Pureza, a figure from the brand's own archive, to the lead role across packaging and communications."
+            }
+          ],
+          "source_name": "Noob Buff",
+          "source_url": "https://noobbuff.com/luso-water-identity-by-bulletproof/",
+          "image": "img/2027-01-02-2.jpg",
+          "image_alt": "Cut-paper collage: a cobalt paper bottle silhouette with a vermilion round wax seal on its front, and a single amber drop beside it.",
+          "image_caption": "The bottle and the seal do the work. One archive figure, one returnable bottle.",
+          "info_image": "img/2027-01-02-2-schematic.jpg",
+          "info_alt": "Schematic: an old ink arch, an arrow to one cobalt bottle, an arrow to a neat row of identical cobalt bottles.",
+          "info_caption": "The strategy: an old landmark becomes one bottle, and that one bottle becomes every bottle.",
+          "info_labels": [
+            {
+              "t": "Old archive",
+              "x": 18,
+              "y": 84
+            },
+            {
+              "t": "One bottle",
+              "x": 50,
+              "y": 84
+            },
+            {
+              "t": "Every bottle",
+              "x": 82,
+              "y": 84
+            }
+          ],
+          "accents": [
+            "cobalt",
+            "vermilion",
+            "amber"
+          ],
+          "accent": "cobalt",
+          "reading_time": 3
+        },
+        {
+          "id": "2027-01-02-3",
+          "kind": "AI TIP",
+          "headline": "Three Classes of Model, Three Ways to Ask",
+          "short": "Three Classes",
+          "deck": "Simon Willison's year in LLMs splits 2026's models into three classes: tools in a loop, goal-solvers, and imagination-class. Asking the right one for the right thing is now a skill.",
+          "lead": "Simon Willison's annual review, published on 1 January, sorts the year's models into three classes: agent-class from November 2025, goal-class from June 2026, and imagination-class from the last two months. Each class needs a different kind of request.",
+          "ptrs": [
+            "Agent-class, from November 2025 with GPT-5.1 and Claude Opus 4.5: models that can reliably drive tools in a loop. Give them a goal and the tools, and they grind through it.",
+            "Goal-class, from June 2026 with Claude Fable and Mythos 5: give them a goal and the necessary tools and they solve it by brute force.",
+            "Imagination-class, from November and December 2026: Gemini 4 Neon on 18 November, GPT-6.3 Astra on 11 December, Claude Opus 5.6 on 21 December. His definition: if you can imagine software, and it is possible to build, they can build it for you.",
+            "The distinguishing behaviour is that imagination-class models derive their own goals from under-specified requests, so the vague brief you actually have is enough.",
+            "His demonstration: a prompt asking for elevation data for the Grand Canyon and the Brecon Beacons and a 3D model to test whether the Welsh mountains would fit in the canyon. The result went past what he imagined, with cross sections and a view from inside.",
+            "Open weight models are only 3 to 6 months behind the frontier, per a trend he cites from Sebastian Raschka. His own local favourite is Qwen 4 35B-A3B at 58.8GB, which is far beyond your 6GB of VRAM.",
+            "On money: he pays $200 a month to OpenAI and $200 to Anthropic, and says usage records from two of his machines alone would have cost at least $25,000 at API prices.",
+            "The year's darker stat: Linux security fixes are up 500 percent, and curl published more CVEs in 2026 than in the previous seven years combined."
+          ],
+          "why": "The practical rule is to match the ask to the class. With a loop agent, state the goal and name the tools, because it will not invent the plan for you. With an imagination-class model, give it the fuzzy idea you actually have and let it decide what to build. Most bad prompts are a vague brief sent to a loop agent, or a rigid step list sent to a model that did not need one.",
+          "body": "Simon Willison's annual review, published on 1 January, sorts the year's models into three classes. Agent-class arrived in November 2025 with GPT-5.1 and Claude Opus 4.5, models that can reliably drive tools in a loop. Goal-class arrived in June 2026 with Claude Fable and Mythos 5, which solve a stated goal with the tools available by brute force. Imagination-class arrived in November and December 2026 with Gemini 4 Neon, GPT-6.3 Astra and Claude Opus 5.6, and his definition is blunt: if you can imagine software, and it is possible to build, they can build it for you.\n\nWhat separates the newest class is that they derive their own goals from under-specified requests. His demonstration was a prompt asking for elevation data for the Grand Canyon and the Brecon Beacons and a 3D model to test whether the Welsh mountains would fit inside the canyon, which came back with cross sections and a view from inside.\n\nHe notes that open weight models are only 3 to 6 months behind the frontier, with his own local favourite Qwen 4 35B-A3B needing 58.8GB, far beyond 6GB of VRAM. On money, he pays $200 a month to each of two labs and estimates usage on two machines would have cost at least $25,000 at API prices. The year's darker number: Linux security fixes up 500 percent, and curl published more CVEs in 2026 than in the previous seven years combined.",
+          "plain": "An AI researcher sorted this year's models into three levels: ones that follow a goal step by step using tools, ones that will brute-force a goal until it is done, and the newest ones that can turn a vague idea into working software. You get better results by asking each level in the way it works. It is like asking a builder for a plan versus asking an architect for a house.",
+          "example": "Take a vague idea you have been sitting on, describe it in two sentences with no steps, and give it to the strongest model you have access to. Then try the same idea with a step list and compare which one surprised you more.",
+          "questions": [
+            {
+              "q": "What is an imagination-class model?",
+              "a": "One where, in Willison's words, if you can imagine software and it is possible to build, they can build it for you, including deciding the steps."
+            },
+            {
+              "q": "How far behind are open weight models?",
+              "a": "About 3 to 6 months, per the trend he cites from Sebastian Raschka."
+            }
+          ],
+          "source_name": "Simon Willison",
+          "source_url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "image": "img/2027-01-02-3.jpg",
+          "image_alt": "Cut-paper collage: three nested paper squares, a small ink square inside a cobalt square inside a large amber square, slightly offset like a nest of boxes.",
+          "image_caption": "Three classes, one inside the next: tools in a loop, then a goal, then imagination.",
+          "info_image": "img/2027-01-02-3-schematic.jpg",
+          "info_alt": "Schematic: a small ink square, an arrow to a cobalt square with the ink square nested inside, an arrow to a large amber square with both nested inside.",
+          "info_caption": "The ladder: a loop that uses tools, a goal it can brute-force, then a model that builds what you imagined.",
+          "info_labels": [
+            {
+              "t": "Tools in loop",
+              "x": 18,
+              "y": 84
+            },
+            {
+              "t": "Goal + tools",
+              "x": 50,
+              "y": 84
+            },
+            {
+              "t": "Just imagine",
+              "x": 82,
+              "y": 84
+            }
+          ],
+          "accents": [
+            "amber",
+            "cobalt",
+            "ink"
+          ],
+          "accent": "amber",
+          "reading_time": 4
+        },
+        {
+          "id": "2027-01-02-4",
+          "kind": "ON SCREEN",
+          "headline": "Go Overboard in a Good Way",
+          "short": "Go Overboard",
+          "deck": "Godzilla-0.0 has passed 7.1 billion yen in Japan and 20 billion worldwide. Director Takashi Yamazaki says the sequel playbook was Terminator 2 and Aliens: do not play it safe.",
+          "lead": "Godzilla-0.0, Takashi Yamazaki's sequel to Godzilla Minus One, has passed 7.1 billion yen at the Japanese box office and more than 20 billion yen worldwide. In a long interview published on New Year's Day, he says he decided the sequel would go overboard in a good way, with Terminator 2 and Aliens as the models.",
+          "ptrs": [
+            "The film opened in Japan on 3 November and in North America on 6 November, and is set in 1949, two years after the Godzilla attack in Minus One.",
+            "Yamazaki directs, writes the screenplay and does the VFX. Ryunosuke Kamiki and Minami Hamabe return, with Min Tanaka as Professor Murakami and Masami Nagasawa as a weather forecaster.",
+            "The sequel was officially decided on the opening day of Minus One. The first plot came about a month after the first screening, when audience reaction made a follow-up obvious.",
+            "He names his rule for sequels directly: looking at successful ones like Terminator 2 and Aliens, he thought it might be good to go overboard in a good way.",
+            "On pressure, his method is comic and practical: he says he has gained know-how in forgetting pressure, and that he just pretends not to notice it.",
+            "He resists the low-budget narrative around Minus One, saying he does not want to promote the idea that you can make something good on a low budget because it would lower budgets for the whole industry.",
+            "Minus One was the first Asian film to win the Academy Award for Best Visual Effects, and he says he has no interest in films that seem made with awards in mind.",
+            "The run continues: a black-and-white version began screening on 22 January, and a New Year's Special Extra Edition admission gift started on 1 January.",
+            "Production took about a year from the start of filming to completion, which he describes as a time of fulfilling dreams and, in a way, taking revenge."
+          ],
+          "why": "Sequels are where people play it safe and lose the room. Yamazaki's answer was to go bigger on purpose, not louder, and to name the two films that did it before. If your next reel is a follow-up to one that worked, ask what going overboard in a good way looks like before you just repeat the recipe.",
+          "body": "Godzilla-0.0, Takashi Yamazaki's sequel to Godzilla Minus One, has passed 7.1 billion yen at the Japanese box office and more than 20 billion yen worldwide. It opened in Japan on 3 November and in North America on 6 November, and is set in 1949, two years after the attack in the first film. Yamazaki directs, writes the screenplay and does the VFX, with Ryunosuke Kamiki and Minami Hamabe returning, joined by Min Tanaka and Masami Nagasawa.\n\nIn a long interview published on New Year's Day, he says the sequel was officially decided on the opening day of Minus One, and the first plot arrived about a month after the first screening. His rule for the follow-up: looking at successful sequels like Terminator 2 and Aliens, he thought it might be good to go overboard in a good way. On the pressure, he says he has gained know-how in forgetting it and simply pretends not to notice.\n\nHe also resists the low-budget story around the first film, saying he does not want to promote the idea that you can make something good on a low budget because it would lower budgets across the industry, and that he has no interest in films that seem made with awards in mind. A black-and-white version began screening on 22 January, a New Year's Special Extra Edition admission gift started on 1 January, and production took about a year from the start of filming to completion.",
+          "plain": "A monster movie sequel beat the original at the box office. The director says the trick for a sequel is not to play it safe but to go bigger on purpose, and he points to Terminator 2 and Aliens as examples that did it. Think of a band whose second album adds a whole orchestra instead of repeating the first one.",
+          "example": "If a reel did well, list what made it work and then add one thing that is deliberately bigger: a second location, a new visual effect, a real prop. One upgrade, not five.",
+          "questions": [
+            {
+              "q": "What is Yamazaki's sequel rule?",
+              "a": "Go overboard in a good way, using Terminator 2 and Aliens as the models."
+            },
+            {
+              "q": "How does he handle the pressure?",
+              "a": "He says he has learned to forget it and just pretends not to notice it."
+            }
+          ],
+          "source_name": "MANTANWEB",
+          "source_url": "https://en.mantan-web.jp/e_article/20270101dog00m200033000a.html",
+          "image": "img/2027-01-02-4.jpg",
+          "image_alt": "Cut-paper collage: a huge towering ink paper wave curling over a tiny row of small ink city blocks, with a vermilion paper burst at its crest.",
+          "image_caption": "Go bigger, not safer: the wave is the sequel, the small blocks are the town below.",
+          "info_image": "img/2027-01-02-4-schematic.jpg",
+          "info_alt": "Schematic: a medium ink paper block, an arrow to a much larger pile of ink blocks stacked high, an arrow to a single very tall ink tower with a vermilion block on top.",
+          "info_caption": "The sequel rule: a solid first film, a deliberately bigger second, and a taller result.",
+          "info_labels": [
+            {
+              "t": "First film",
+              "x": 18,
+              "y": 84
+            },
+            {
+              "t": "Go overboard",
+              "x": 50,
+              "y": 84
+            },
+            {
+              "t": "Bigger hit",
+              "x": 82,
+              "y": 84
+            }
+          ],
+          "accents": [
+            "ink",
+            "cobalt",
+            "vermilion"
+          ],
+          "accent": "ink",
+          "reading_time": 4
+        },
+        {
+          "id": "2027-01-02-5",
+          "kind": "TRY THIS",
+          "headline": "localhost Has Free Subdomains",
+          "short": "Free Subdomains",
+          "deck": "Anything.localhost resolves to 127.0.0.1 in your browser, nested ones too, and browsers treat them as secure without HTTPS. You never need to edit hosts again.",
+          "lead": "Michal Charemza pointed out on 1 January that localhost comes with automatic subdomains: anything.localhost resolves to 127.0.0.1, and deeper names like many.nested.subdomains.localhost work too. Browsers also treat those names as secure contexts even without HTTPS.",
+          "ptrs": [
+            "The benefit he names first is not having to tinker with /etc/hosts for projects that span a few different domains.",
+            "The second is security context: browsers treat these names as secure, so features that normally require HTTPS, such as many APIs and clipboard access, just work in development.",
+            "It works for nested names, so you can model a full domain structure locally, for example an app on one subdomain and an API on another.",
+            "He admits he spent years editing hosts files needlessly before finding this out.",
+            "The post is one short paragraph, dated Friday 1 January 2027, and reached 891 points and 199 comments on Hacker News."
+          ],
+          "why": "This is the kind of small fact that saves you an evening when you build anything with a front end and a back end on different origins. Try it on your next local project instead of fighting CORS on a made-up domain name.",
+          "body": "Michal Charemza published a short note on 1 January pointing out that localhost has automatic subdomains. Anything.localhost resolves to 127.0.0.1, and deeper names such as many.nested.subdomains.localhost work as well.\n\nTwo things make it useful. You do not have to edit /etc/hosts for projects that span a few different domains, and browsers treat those names as secure contexts even without HTTPS, so features that normally need a secure origin just work in development. Nested names mean you can model a whole domain structure locally, an app on one subdomain and an API on another.\n\nHe admits he spent years tinkering with hosts files needlessly before finding this out. The post reached 891 points and 199 comments on Hacker News.",
+          "plain": "Every computer has a special address for itself, localhost. It turns out you can put anything in front of it, like myapp.localhost, and it still points at your own machine, with no setup. It is like every flat in a building sharing one doorbell that always rings your own flat.",
+          "example": "Run a small local server, then open myapp.localhost:8000 in your browser instead of localhost:8000. No hosts file, no certificate warning, and a second subdomain for the API works the same way.",
+          "questions": [
+            {
+              "q": "What does anything.localhost resolve to?",
+              "a": "127.0.0.1, your own machine."
+            },
+            {
+              "q": "Why does that matter for browsers?",
+              "a": "Browsers treat those names as secure contexts even without HTTPS, so features that normally need it work in development."
+            }
+          ],
+          "source_name": "Michal Charemza",
+          "source_url": "https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/",
+          "image": "img/2027-01-02-5.jpg",
+          "image_alt": "Cut-paper collage: one small ink paper box with three nested amber paper labels attached to it, connected by a thin ink line to a single cobalt dot.",
+          "image_caption": "One box, three nested labels, one dot it all points to.",
+          "info_image": "",
+          "info_alt": "",
+          "info_caption": "",
+          "info_labels": [],
+          "accents": [
+            "ink",
+            "amber",
+            "cobalt"
+          ],
+          "accent": "ink",
+          "reading_time": 2
+        }
+      ]
+    },
+    {
       "number": 76,
       "date": "2027-01-01",
       "items": [
